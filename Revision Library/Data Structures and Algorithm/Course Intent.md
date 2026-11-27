@@ -6,6 +6,8 @@
 
 Build a long-term, Obsidian-readable revision library for software engineering interviews, with Google preparation as an initial focus. This course covers data structures and algorithms from the ground up and applies them to interview problems in Java. Future subject courses belong alongside this one in the library.
 
+The Obsidian vault root is `Revision Library/`. Keep future subject libraries beside `Data Structures and Algorithm/`, and keep the vault's `.obsidian/` settings at that root.
+
 ## Three ordered tracks
 
 1. **Data structure theory:** learn what each structure is, how it behaves, when it fits, and how to use its Java form. Start with memory and references, then complexity and arrays.
@@ -16,7 +18,7 @@ The order is intentional: establish the structures first, learn the algorithms t
 
 ## Data structures include Java interview APIs
 
-Teach the underlying structure and the Java collection or API used to work with it. Coverage should include relevant behavior and contracts, common operations, expected complexity and its assumptions, choosing between alternatives, and easy-to-miss pitfalls.
+Present reusable concepts in language-neutral terms before Java-specific behavior or APIs. Then teach the underlying structure and the Java collection or API used to work with it. Coverage should include relevant behavior and contracts, common operations, expected complexity and its assumptions, choosing between alternatives, and easy-to-miss pitfalls.
 
 Examples include arrays and strings; **HashMap** and **HashSet**; **ArrayList** and **LinkedList**; **ArrayDeque** for stack or queue use; **PriorityQueue**; ordered maps and sets; and graph representations. Include Java-specific details when they affect interview correctness, such as key equality and hashing, comparator behavior, mutability, and overflow. Treat this as an explicit scope to assess topic by topic, not a claim about question frequency or a requirement to study every API implementation detail.
 

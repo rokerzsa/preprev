@@ -1,9 +1,15 @@
 ---
-type: Note
-title: Project Handoff
+type: Reference
+title: "DSA Project Handoff — Historical Snapshot"
+status: deprecated
+description: Archived undated handoff checkpoint; its counts, paths and Git state are historical.
 ---
 
-# Project Handoff
+# DSA Project Handoff — Historical Snapshot
+
+> **Retired from the active DSA course on 2026-11-27.** The original handoff was undated; this is its retirement date, not an asserted date for the original snapshot. The checkpoint facts below are preserved as history. Its note and prompt counts, file layout, link scan, and Git statement are not current library state or current instructions.
+>
+> For current context, use [[Data Structures and Algorithm/Start Here|Start Here]], [[Data Structures and Algorithm/Course Intent|Course Intent]], [[Data Structures and Algorithm/Overall Roadmap|Overall Roadmap]], and [[Data Structures and Algorithm/Topic Coverage and Outcomes|Topic Coverage and Outcomes]]. The review archive is indexed at [[Audit Index|Audit Index]].
 
 ## Purpose
 

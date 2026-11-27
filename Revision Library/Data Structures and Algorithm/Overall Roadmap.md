@@ -23,7 +23,7 @@ The single detailed sequence is the [[00.00 - Algorithms Reading Index|Algorithm
 
 ## Track 3 — After data-structure and algorithm theory: problem solving and Google interview preparation
 
-After the data-structure and algorithm theory passes, start with [[00.00 - Problem Solving|Problem Solving]] and connect each topic to interview reasoning. Use the [[00.01 - Topic Practice Map|Topic Practice Map]] to see the twelve connected interview paths and one independent comparison set, the shorter [[90.02 - Text and Search Transfer|Text and Search Transfer]], [[90.03 - Graph Ordering and Connectivity Transfer|Graph Ordering and Connectivity Transfer]], and [[90.01 - Core Operations Transfer|Core Operations Transfer]] prompts, and theory topics still waiting for dedicated practice. These transfer prompts are focused checks, not complete interview paths. A problem graph should distinguish:
+After the data-structure and algorithm theory passes, start with [[00.00 - Problem Solving|Problem Solving]] and connect each topic to interview reasoning. Use the [[00.01 - Topic Practice Map|Topic Practice Map]] to see the connected interview paths and one independent comparison set, the shorter [[90.02 - Text and Search Transfer|Text and Search Transfer]], [[90.03 - Graph Ordering and Connectivity Transfer|Graph Ordering and Connectivity Transfer]], and [[90.01 - Core Operations Transfer|Core Operations Transfer]] prompts, and theory topics still waiting for dedicated practice. These transfer prompts are focused checks, not complete interview paths. A problem graph should distinguish:
 
 - A **problem** from its **approaches**.
 - A baseline from an improvement or alternative for the same problem.

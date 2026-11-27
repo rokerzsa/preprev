@@ -10,11 +10,12 @@ The default course order is data structures, algorithms, then problem solving. T
 
 - **Learn:** follow the ordered theory reading path in [[Start Here]].
 - **Revise:** begin with a skill you struggled with and use [[Topic Coverage and Outcomes]] to find supporting notes. Its statuses describe library material, not your skill level.
-- **Cold attempt:** open a standalone problem title in [[00.00 - Problem Solving|Problem Solving]] or its note directly. Read the visible contract only; leave [[00.01 - Topic Practice Map|Topic Practice Map]] until after the attempt because it names topic connections.
+- **Cold attempt.** Choose an unseen title in the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Start with the visible contract and examples. Open the technique map after the attempt.
+- **Mixed practice.** Use [[#Mixed practice|Mixed practice]] to combine targeted review with a fresh attempt.
 
 ## One guided first session
 
-Follow this route when learning the hash-table topic. Because the theory comes before the exercise, record the problem attempt as guided review, not cold practice.
+Follow this route when learning the hash-table topic. Because this route cues the approach before the exercise, record this problem attempt as Review/transfer, not Cold. General familiarity with the topic alone does not change exposure.
 
 1. **Check the foundations.** Follow the opening order in [[Start Here]] through [[00.01 - Memory and References|Memory and References]] and [[00.05 - Time and Space Complexity|Time and Space Complexity]]. Skim the [[01.00 - Arrays|Arrays]] and [[01.03 - Strings|Strings]] hubs next, as the roadmap does, then follow any prerequisite links a recall question shows you need.
 2. **Read the model.** Open [[02.00 - Hash Tables|Hash Tables]] and answer its recall questions. Keep the general hash-table model separate from Java-specific API guarantees.
@@ -28,7 +29,7 @@ Follow this route when learning the hash-table topic. Because the theory comes b
 
    Predict the final size, the result of get("Mina"), and whether iteration order is guaranteed. Also predict what determines whether the second key matches the first.
 4. **Check the Java contract.** Open [[02.02 - HashMap in Java|HashMap in Java]] and compare your predictions with the documented put/get behavior, equality, iteration, null handling, and cost assumptions.
-5. **Try one exercise.** Open [[01.01 - Two Sum|Two Sum]] and solve its visible contract before expanding hints or reference solutions. You may solve the custom prompt locally or use a platform version after checking its exact contract. Since the HashMap material was just reviewed, log this as Review, not Cold.
+5. **Try one exercise.** Open [[01.01 - Two Sum|Two Sum]] and solve its visible contract before expanding hints or reference solutions. You may solve the custom prompt locally or use a platform version after checking its exact contract. Since the immediately preceding HashMap review names the technique for this prompt, log this attempt as Review/transfer. General familiarity with hash tables alone would not change the exposure label.
 
 After one guided exercise, use the notes that match your actual uncertainty; there is no required time or problem count.
 
@@ -36,7 +37,7 @@ After one guided exercise, use the notes that match your actual uncertainty; the
 
 ### Learn
 
-Use the ordered theory path in [[Start Here]] and the prerequisite links in [[Overall Roadmap]]. Read a compact overview, trace an example, answer recall questions, then follow deeper links where they answer a specific question. A problem attempted after that preparation is guided or review practice, not a cold attempt.
+Use the ordered theory path in [[Start Here]] and the prerequisite links in [[Overall Roadmap]]. Read a compact overview, trace an example, answer recall questions, then follow deeper links where they answer a specific question. General topic familiarity is compatible with a cold attempt; prior exposure to this prompt or a prompt-specific approach cue before starting makes it Review/transfer.
 
 ### Revise
 
@@ -49,13 +50,20 @@ Then take a specific next action:
 | The rule or invariant was unclear | Open its theory note, follow one worked trace, and predict the next state before reading the answer. |
 | A Java method, collection contract, or cost was uncertain | Open the focused Java API note and check the relevant operation and assumptions. |
 | The code failed an edge case | Re-state the visible contract, add a small boundary or duplicate test, and trace the changed state. |
-| You needed a hint or saw the solution | Record that evidence, then try a fresh, unseen prompt without opening its technique map or solution first. Mark it Review if its theory was just studied. |
+| You needed a hint or saw the solution | Record that evidence, then try a fresh, unseen prompt without opening its technique map or solution first. Mark it Review/transfer if the preceding theory or map cued the approach for that prompt; general topic familiarity alone does not change exposure. |
 
 ### Try a cold problem
 
-Open [[00.00 - Problem Solving|Problem Solving]] and choose a standalone problem title, or open a known problem note directly. Read only its visible contract and attempt it before opening hints, theory links, or the [[00.01 - Topic Practice Map|Topic Practice Map]]. The map labels topic-to-practice connections, so use it after the attempt when a cold start matters. A prompt seen before or an exercise attempted immediately after its solution or theory is not a cold attempt.
+Choose a title you have never attempted or read from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Read its visible contract and examples. Start with the hints, solution, and technique links folded. Use the [[00.01 - Topic Practice Map|Topic Practice Map]] after the attempt to connect your approach to the theory. The [[99.02 - Practice Quick Capture#Session|capture template]] defines how to record prior exposure and help received.
 
 Use [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] to debrief and copy [[99.02 - Practice Quick Capture|Practice Quick Capture]] for evidence. One successful attempt is useful evidence for that prompt; it does not prove mastery of the topic.
+
+## Mixed practice
+
+1. Read the main gap and next action from your last capture. Use the [[00.01 - Topic Practice Map|Topic Practice Map]] to choose a focused review exercise for that gap. A retry from memory counts as **Review/transfer**.
+2. For a fresh attempt, choose an unseen title from a different numbered section of the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Keep the map, tags, and solution closed for this selection. If the local prompts are familiar, choose an unfamiliar public practice problem with the tags hidden or ask a partner to give you only the contract and neutral examples from a different topic. Treat an equivalent prompt or a prompt-specific approach cue seen before starting as **Review/transfer**. General familiarity with a topic is compatible with a cold start.
+3. Attempt the visible contract and examples. Clarify the result, explain your approach aloud, write Java, and check a case that could break it. If you open a hint or receive help during the attempt, record where it entered your reasoning.
+4. Use the [[99.01 - Google SWE Interview Readiness#Attempt to debrief|debrief guide]] and [[99.02 - Practice Quick Capture|Practice Quick Capture]]. Record one gap and choose a follow-up that addresses it. Retry from memory for review or choose a fresh uncued prompt to check transfer.
 
 ## Custom prompts and platform variants
 
@@ -99,7 +107,7 @@ First check the returned result against the prompt contract and its visible exam
 
 - If a search invariant was unclear, open [[02.01 - Binary Search Boundaries|Binary Search Boundaries]], write the lower/upper lo-hi trace for [1, 2, 2, 5] and target 2 yourself, then check for results 1 and 3.
 - If a Java map operation was uncertain, open [[02.02 - HashMap in Java|HashMap in Java]], predict the result and size after storing the same key twice, then check the contract. Recheck the two-distinct-indices state in the folded [3, 3] trace in [[01.01 - Two Sum|Two Sum]].
-- If you needed a hint or opened a solution, record that and choose a different unseen problem title from [[00.00 - Problem Solving|Problem Solving]]. Attempt its visible contract before opening the topic map or theory. If you just reviewed that technique, log the new exercise as Review rather than Cold.
+- If you needed a hint or opened a solution, record where it helped. Choose a retry from memory for review or a fresh uncued problem from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Log a prompt-specific cue encountered before starting as Review/transfer.
 
 ## Keep practice evidence actionable
 

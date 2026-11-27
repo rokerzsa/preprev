@@ -8,7 +8,8 @@ Read [[How to Use This Library]] for the guided, revision, and cold-practice rou
 
 - **Learn from the start (default):** follow the theory-first reading order below: data structures, algorithms, then problem solving.
 - **Revise a known topic:** identify a topic or skill that was difficult in your own attempt, then use [[Topic Coverage and Outcomes]] to find relevant library evidence. Its statuses describe notes in this vault, not your ability.
-- **Try a cold problem:** open a standalone problem title from [[00.00 - Problem Solving|Problem Solving]] or open its note directly. Read only the visible contract before attempting it. The [[00.01 - Topic Practice Map|Topic Practice Map]] exposes topic connections, so save it until after a cold attempt. Use [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] to debrief and [[99.02 - Practice Quick Capture|Practice Quick Capture]] to record the attempt.
+- **Try a cold problem.** Open an unseen title from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Work from the visible contract and examples, then use the practice map and debrief guide after the attempt.
+- **Mix practice across topics.** Use a gap from your last attempt to choose review material, then try an unfamiliar problem from a different part of the course. See [[How to Use This Library#Mixed practice|Mixed practice]].
 
 The [[Overall Roadmap]] sets the intended learning sequence; the [[00.01 - Topic Practice Map|Topic Practice Map]] points to practice entries; [[Topic Coverage and Outcomes]] records current vault evidence and gaps. These pages describe course material, not learner mastery.
 
