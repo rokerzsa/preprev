@@ -1,12 +1,12 @@
 # Audit Index
 
-[[Start Here|← Revision Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Topic Coverage and Outcomes]]
+[[Archive Index|← Archive]] · [[Start Here|Revision Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Topic Coverage and Outcomes]]
 
 This archive collects the seven historical DSA review reports and their follow-up synthesis. They describe their respective checkpoints; subsequent repairs are recorded in the private phase records. The reports identify both existing strengths and gaps; the coverage map translates them into a bounded view of what the vault currently supports.
 
 ## Historical project context
 
-- [[DSA Project Handoff - Historical Snapshot]] — the undated DSA handoff retired from the active course on 2026-11-27. Its counts, paths, and Git statement are preserved as checkpoint history. For current entry points, use [[Data Structures and Algorithm/Start Here|Start Here]] and [[Data Structures and Algorithm/Topic Coverage and Outcomes|current coverage]].
+- [[Project Context/DSA Project Handoff - Historical Snapshot|DSA Project Handoff — Historical Snapshot]] — the undated DSA handoff retired from the active course on 2026-11-27. Its counts, paths, and Git statement are preserved as checkpoint history. For current entry points, use [[Data Structures and Algorithm/Start Here|Start Here]] and [[Data Structures and Algorithm/Topic Coverage and Outcomes|current coverage]].
 
 ## Reports
 
