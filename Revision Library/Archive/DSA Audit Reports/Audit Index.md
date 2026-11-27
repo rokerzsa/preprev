@@ -2,7 +2,7 @@
 
 [[Start Here|← Revision Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Topic Coverage and Outcomes]]
 
-This index collects the seven review reports and the current synthesis. The reports identify both existing strengths and gaps; the coverage map translates them into a bounded view of what the vault currently supports.
+This archive collects the seven historical DSA review reports and their follow-up synthesis. They describe their respective checkpoints; subsequent repairs are recorded in the private phase records. The reports identify both existing strengths and gaps; the coverage map translates them into a bounded view of what the vault currently supports.
 
 ## Reports
 

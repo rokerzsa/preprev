@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Build a long-term, Obsidian-readable library to understand and recall data structures and algorithms from the ground up, then apply them to Google SWE interview problems in Java.
+Build a long-term, Obsidian-readable revision library for software engineering interviews, with Google preparation as an initial focus. This course covers data structures and algorithms from the ground up and applies them to interview problems in Java. Future subject courses belong alongside this one in the library.
 
 ## Three ordered tracks
 

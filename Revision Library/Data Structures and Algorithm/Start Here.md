@@ -1,6 +1,6 @@
-# Revision Library
+# Data Structures and Algorithms
 
-Long-term, Java-focused notes for understanding and recalling data structures and algorithms, then applying them to Google SWE interview problems.
+This course is part of a broader software engineering interview revision library, initially focused on Google preparation. It covers data structures, algorithms, and problem solving in Java. Additional subject areas can be added alongside this course.
 
 Read [[How to Use This Library]] for the guided, revision, and cold-practice routes; read the [[Course Intent]] and [[Overall Roadmap]] for the full purpose and sequence.
 
@@ -9,9 +9,8 @@ Read [[How to Use This Library]] for the guided, revision, and cold-practice rou
 - **Learn from the start (default):** follow the theory-first reading order below: data structures, algorithms, then problem solving.
 - **Revise a known topic:** identify a topic or skill that was difficult in your own attempt, then use [[Topic Coverage and Outcomes]] to find relevant library evidence. Its statuses describe notes in this vault, not your ability.
 - **Try a cold problem:** open a standalone problem title from [[00.00 - Problem Solving|Problem Solving]] or open its note directly. Read only the visible contract before attempting it. The [[00.01 - Topic Practice Map|Topic Practice Map]] exposes topic connections, so save it until after a cold attempt. Use [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] to debrief and [[99.02 - Practice Quick Capture|Practice Quick Capture]] to record the attempt.
-- **Inspect the review:** open [[Audit Index]] for the seven reports and their synthesis, or [[Project Handoff]] for contributor context and current project status.
 
-The [[Overall Roadmap]] sets the intended learning sequence; the [[00.01 - Topic Practice Map|Topic Practice Map]] points to practice entries; [[Topic Coverage and Outcomes]] records current vault evidence and gaps; [[Audit Index]] collects the review reports. These pages describe course material, not learner mastery.
+The [[Overall Roadmap]] sets the intended learning sequence; the [[00.01 - Topic Practice Map|Topic Practice Map]] points to practice entries; [[Topic Coverage and Outcomes]] records current vault evidence and gaps. These pages describe course material, not learner mastery.
 
 ## Learning path
 

@@ -1,10 +1,10 @@
 # Overall Roadmap
 
-[[Start Here|← Start Here]] · [[Course Intent]] · [[Topic Coverage and Outcomes]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Audit Index]]
+[[Start Here|← Start Here]] · [[Course Intent]] · [[Topic Coverage and Outcomes]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Audit Index|Archived audit]]
 
-A long-term, Java-focused revision library. Work through theory topic by topic, then connect it to interview problems. Each part stays small; expand only when an idea needs more explanation.
+This DSA course is part of a broader software engineering interview revision library. Work through its Java-focused theory topic by topic, then connect it to interview problems. Each part stays small; expand only when an idea needs more explanation.
 
-This page defines the learner sequence. Use [[Topic Coverage and Outcomes]] to check which outcomes have evidence, [[00.01 - Topic Practice Map|Topic Practice Map]] to open a practice entry, and [[Audit Index]] to read the audit reports.
+This page defines the learner sequence. Use [[Topic Coverage and Outcomes]] to check which outcomes have evidence, [[00.01 - Topic Practice Map|Topic Practice Map]] to open a practice entry, and [[Audit Index|Archived audit]] to read the historical audit reports.
 
 ~~~mermaid
 flowchart LR

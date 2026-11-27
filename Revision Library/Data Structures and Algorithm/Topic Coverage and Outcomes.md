@@ -1,6 +1,6 @@
 # Topic Coverage and Outcomes
 
-[[Start Here|← Revision Library]] · [[How to Use This Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Audit Index]] · [[00.00 - Data Structures Reading Index|Data Structures reading order]] · [[00.00 - Algorithms Reading Index|Algorithm reading order]]
+[[Start Here|← Revision Library]] · [[How to Use This Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Audit Index|Archived audit]] · [[00.00 - Data Structures Reading Index|Data Structures reading order]] · [[00.00 - Algorithms Reading Index|Algorithm reading order]]
 
 This is a bounded inventory of the material currently in the vault. It is intended to help choose what to read, practice, or deepen next.
 
@@ -111,4 +111,4 @@ These topics are visible so the library does not imply exhaustive coverage. They
 
 ## Limits and next use
 
-This matrix is a desk-review snapshot based on the linked notes and the seven reports in [[Audit Index]]. It does not measure recall, independent problem-solving, note rendering, or interview readiness. Use it to pick a specific missing or partial outcome; update a status only when evidence is added and checked. For report evidence and the repair sequence, open [[Audit Index]] and [[Audit Summary and Repair Plan]].
+This matrix is a historical desk-review snapshot; later repairs are documented in [[Verification of the Seven Audit Repairs]] and the completed private phase records. It is a desk-review snapshot based on the linked notes and the seven reports in [[Audit Index|Archived audit]]. It does not measure recall, independent problem-solving, note rendering, or interview readiness. Use it to pick a specific missing or partial outcome; update a status only when evidence is added and checked. For report evidence and the repair sequence, open [[Audit Index|Archived audit]] and [[Audit Summary and Repair Plan]].

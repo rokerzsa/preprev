@@ -7,13 +7,12 @@ title: Project Handoff
 
 ## Purpose
 
-This is a long-term, Obsidian-first Data Structures and Algorithms revision library for software engineering interviews, with Google interview preparation as the initial target. The learner uses LeetCode or another platform for practice; these notes explain concepts, connect related problems, and support revision.
+This is a long-term, Obsidian-first revision library for software engineering interviews, with Google interview preparation as the initial target. Data Structures and Algorithms is the current subject course; future subjects can be added alongside it. The learner uses LeetCode or another platform for practice; these notes explain concepts, connect related problems, and support revision.
 
 ## Current library structure
 
 `Revision Library/` remains the Obsidian vault root. Its `.obsidian/` settings folder stays at that root. The DSA course now lives under `Revision Library/Data Structures and Algorithm/`:
 
-- `00 Audit Reports/`
 - `01 Data Structures/`
 - `02 Algorithms/`
 - `03 Problem Solving/`
@@ -38,7 +37,7 @@ Add future subject libraries beside `Data Structures and Algorithm/` under `Revi
 
 ## Completed audit and organization work
 
-The seven-item quality audit and its follow-up slices are complete. The public summary is in `00 Audit Reports/Verification of the Seven Audit Repairs.md`; the private phase records are under the repository's `memory temp/remaining-audit-repairs-and-hints/` directory, ending at Phase 89.
+The seven-item quality audit and its follow-up slices are complete. The historical public summary is in `Revision Library/Archive/DSA Audit Reports/Verification of the Seven Audit Repairs.md`; the private phase records are under the repository's `memory temp/remaining-audit-repairs-and-hints/` directory, ending at Phase 89.
 
 The numbered Problem Solving index contains 66 notes. The reviewed intermediate-checkpoint scope covers all 46 standalone prompts and 13 transfer exercise presentations (12 distinct contracts; the TreeSet prefix variant has its own checkpoint): 59 checkpoints across 49 files. Each intended target has one folded checkpoint with four beats: **Tempting idea**, **Diagnostic test**, **Question**, and **Direction**.
 
@@ -62,4 +61,4 @@ Open `Start Here.md`, then use `Course Intent.md`, `Overall Roadmap.md`, and `To
 
 ## State and limits
 
-The audit and move were checked statically. The vault was not opened in Obsidian for a visual rendering check, and learner effectiveness has not been measured through practice. The `Revision Library/` vault is untracked in Git; no commit was made. Check repository tracking before beginning a Git workflow.
+The audit and move were checked statically. The vault was not opened in Obsidian for a visual rendering check, and learner effectiveness has not been measured through practice. The library was committed and pushed to the configured Git remote after this audit. Check the current Git status before beginning a Git workflow.
