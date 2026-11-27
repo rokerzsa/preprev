@@ -1,0 +1,223 @@
+{
+  "main": {
+    "id": "2afc481fe80e2718",
+    "type": "split",
+    "children": [
+      {
+        "id": "77196a69223cc251",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "08cabcf12a10ed41",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "3d9fc2a26c0051f3",
+    "type": "split",
+    "children": [
+      {
+        "id": "d6f74761ed212c47",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eb6106f2d79da886",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "3ab5e27de170bb13",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "8f3bdf81d37afd12",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "5730893577bee8aa",
+    "type": "split",
+    "children": [
+      {
+        "id": "4bed73c6e580ff0e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "bb570cdcd01bf51c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "140d69bb54b8e443",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "4c12b49bbf22bfe1",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "70811f1f560fe09e",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "9edf2d83840faf6f",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "08cabcf12a10ed41",
+  "lastOpenFiles": [
+    "Data Structures and Algorithm/Project Handoff.md",
+    "Data Structures and Algorithm/Overall Roadmap.md",
+    "Data Structures and Algorithm/How to Use This Library.md",
+    "Data Structures and Algorithm/Course Intent.md",
+    "Design Pattern and System Design",
+    "Core Java - Syntax and Basic Coding",
+    "Design Pattern and System Design - Course",
+    "Core Java - Syntax and Basic Coding - Course",
+    "Data Structures and Algorithm/03 Problem Solving/01.00 - Pair Sum Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map.md",
+    "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving.md",
+    "Data Structures and Algorithm/02 Algorithms/00 Foundations/00.01 - Recursion.md",
+    "Data Structures and Algorithm/01 Data Structures/03 Lists/03.00 - Lists.md",
+    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.03 - HashSet in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.02 - HashMap in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.01 - How Hash Tables Work.md",
+    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.00 - Hash Tables.md",
+    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.00 - Arrays.md",
+    "Data Structures and Algorithm/03 Problem Solving/90.03 - Graph Ordering and Connectivity Transfer.md",
+    "Data Structures and Algorithm/03 Problem Solving/90.02 - Text and Search Transfer.md",
+    "Data Structures and Algorithm/03 Problem Solving/90.01 - Core Operations Transfer.md",
+    "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index.md",
+    "Data Structures and Algorithm/03 Problem Solving/07.02 - Merge K Sorted Sequences.md",
+    "Data Structures and Algorithm/03 Problem Solving/06.03 - Lowest Common Ancestor Interview Path.md",
+    "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.01 - Adjacency Lists in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.00 - Graphs.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.02 - PriorityQueue in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.01 - Binary Heap Structure.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.00 - Heaps and Priority Queues.md",
+    "Data Structures and Algorithm/01 Data Structures/05 Trees/05.02 - TreeMap and TreeSet in Java.md",
+    "Data Structures and Algorithm/02 Algorithms/13 Bit Manipulation",
+    "Data Structures and Algorithm/02 Algorithms/12 Monotonic Structures",
+    "Data Structures and Algorithm/02 Algorithms/11 Linked List Patterns",
+    "Data Structures and Algorithm/00 Audit Reports",
+    "Data Structures and Algorithm/03 Problem Solving",
+    "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming"
+  ]
+}
