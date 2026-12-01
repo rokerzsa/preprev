@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "77196a69223cc251",
+        "id": "a6d57e6e8d53d0b3",
         "type": "tabs",
         "children": [
           {
-            "id": "08cabcf12a10ed41",
+            "id": "ad82fd3b0f86a925",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Graph Theory/00.00 - Graph Theory - Reading Index.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "New tab"
+              "title": "00.00 - Graph Theory - Reading Index"
             }
           }
         ]
@@ -79,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 438.3000183105469
   },
   "right": {
     "id": "5730893577bee8aa",
@@ -181,43 +185,43 @@
       "bases:Create new base": false
     }
   },
-  "active": "08cabcf12a10ed41",
+  "active": "eb6106f2d79da886",
   "lastOpenFiles": [
-    "Data Structures and Algorithm/Project Handoff.md",
-    "Data Structures and Algorithm/Overall Roadmap.md",
-    "Data Structures and Algorithm/How to Use This Library.md",
-    "Data Structures and Algorithm/Course Intent.md",
+    "Graph Theory/07 Extremal Graph Theory/07.03 - Graph Theory - Szemeredi Regularity and Triangle Removal.md",
+    "Graph Theory/07 Extremal Graph Theory/07.02 - Graph Theory - Ramsey Numbers.md",
+    "Graph Theory/07 Extremal Graph Theory/07.01 - Graph Theory - Turan and Mantel.md",
+    "Graph Theory/07 Extremal Graph Theory/07.00 - Graph Theory - Extremal Graph Theory.md",
+    "Graph Theory/07 Extremal Graph Theory",
+    "Graph Theory/06 Matching and Domination/06.03 - Graph Theory - Factors and Factorization.md",
+    "Graph Theory/06 Matching and Domination/06.02 - Graph Theory - Dominating Sets and Vertex Covers.md",
+    "Graph Theory/06 Matching and Domination/06.01 - Graph Theory - Matchings and Augmenting Paths.md",
+    "Graph Theory/06 Matching and Domination/06.00 - Graph Theory - Matching and Domination.md",
+    "Graph Theory/06 Matching and Domination",
+    "Graph Theory/05 Coloring and Planar Graphs/05.04 - Graph Theory - Crossing Number and Thickness.md",
+    "Graph Theory/05 Coloring and Planar Graphs/05.03 - Graph Theory - Coloring Planar Graphs.md",
+    "Graph Theory/05 Coloring and Planar Graphs/05.02 - Graph Theory - Planarity, Euler Formula, and Kuratowski.md",
+    "Graph Theory/05 Coloring and Planar Graphs/05.01 - Graph Theory - Vertex Coloring, Edge Coloring, and Perfect Graphs.md",
+    "Graph Theory/05 Coloring and Planar Graphs/05.00 - Graph Theory - Coloring and Planar Graphs.md",
+    "Graph Theory/05 Coloring and Planar Graphs",
+    "Graph Theory/04 Eulerian and Hamiltonian Graphs/04.02 - Graph Theory - Hamilton Paths and Cycles.md",
+    "Graph Theory/04 Eulerian and Hamiltonian Graphs/04.01 - Graph Theory - Euler Trails and Circuits.md",
+    "Graph Theory/04 Eulerian and Hamiltonian Graphs/04.00 - Graph Theory - Eulerian and Hamiltonian Graphs.md",
+    "Graph Theory/04 Eulerian and Hamiltonian Graphs",
+    "Graph Theory/03 Trees and Connectivity/03.03 - Graph Theory - Arboricity.md",
+    "Graph Theory/03 Trees and Connectivity/03.02 - Graph Theory - Vertex and Edge Connectivity.md",
+    "Graph Theory/03 Trees and Connectivity/03.01 - Graph Theory - Trees, Forests, and Spanning Trees.md",
+    "Graph Theory/03 Trees and Connectivity/03.00 - Graph Theory - Trees and Connectivity.md",
+    "Graph Theory/03 Trees and Connectivity",
+    "Graph Theory/02 Structure and Symmetry/02.03 - Graph Theory - Graph Reconstruction.md",
+    "Graph Theory/02 Structure and Symmetry/02.02 - Graph Theory - Automorphisms and Orbits.md",
+    "Graph Theory/02 Structure and Symmetry/02.01 - Graph Theory - Cut Vertices, Bridges, and Blocks.md",
+    "Graph Theory/02 Structure and Symmetry/02.00 - Graph Theory - Structure and Symmetry.md",
+    "Graph Theory/02 Structure and Symmetry",
+    "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.02 - Core Java - Collections, Views, and Iteration.md",
+    "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.03 - Core Java - HashMap Internals (OpenJDK 21).md",
+    "Core Java - Syntax and Basic Coding/02 Objects Types and Contracts",
+    "Core Java - Syntax and Basic Coding/01 Execution and Language Semantics",
     "Design Pattern and System Design",
-    "Core Java - Syntax and Basic Coding",
-    "Design Pattern and System Design - Course",
-    "Core Java - Syntax and Basic Coding - Course",
-    "Data Structures and Algorithm/03 Problem Solving/01.00 - Pair Sum Interview Path.md",
-    "Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map.md",
-    "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving.md",
-    "Data Structures and Algorithm/02 Algorithms/00 Foundations/00.01 - Recursion.md",
-    "Data Structures and Algorithm/01 Data Structures/03 Lists/03.00 - Lists.md",
-    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.03 - HashSet in Java.md",
-    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.02 - HashMap in Java.md",
-    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.01 - How Hash Tables Work.md",
-    "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.00 - Hash Tables.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.00 - Arrays.md",
-    "Data Structures and Algorithm/03 Problem Solving/90.03 - Graph Ordering and Connectivity Transfer.md",
-    "Data Structures and Algorithm/03 Problem Solving/90.02 - Text and Search Transfer.md",
-    "Data Structures and Algorithm/03 Problem Solving/90.01 - Core Operations Transfer.md",
-    "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index.md",
-    "Data Structures and Algorithm/03 Problem Solving/07.02 - Merge K Sorted Sequences.md",
-    "Data Structures and Algorithm/03 Problem Solving/06.03 - Lowest Common Ancestor Interview Path.md",
-    "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.01 - Adjacency Lists in Java.md",
-    "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.00 - Graphs.md",
-    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.02 - PriorityQueue in Java.md",
-    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.01 - Binary Heap Structure.md",
-    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.00 - Heaps and Priority Queues.md",
-    "Data Structures and Algorithm/01 Data Structures/05 Trees/05.02 - TreeMap and TreeSet in Java.md",
-    "Data Structures and Algorithm/02 Algorithms/13 Bit Manipulation",
-    "Data Structures and Algorithm/02 Algorithms/12 Monotonic Structures",
-    "Data Structures and Algorithm/02 Algorithms/11 Linked List Patterns",
-    "Data Structures and Algorithm/00 Audit Reports",
-    "Data Structures and Algorithm/03 Problem Solving",
-    "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming"
+    "Core Java - Syntax and Basic Coding"
   ]
 }
