@@ -65,6 +65,8 @@ Use [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] to
 3. Attempt the visible contract and examples. Clarify the result, explain your approach aloud, write Java, and check a case that could break it. If you open a hint or receive help during the attempt, record where it entered your reasoning.
 4. Use the [[99.01 - Google SWE Interview Readiness#Attempt to debrief|debrief guide]] and [[99.02 - Practice Quick Capture|Practice Quick Capture]]. Record one gap and choose a follow-up that addresses it. Retry from memory for review or choose a fresh uncued prompt to check transfer.
 
+For an optional standalone candidate-style Java session, use the [Java Coding Mock guide](<../Interview Preparation/02.01 - Interview Preparation - Java Coding Mock.md>). The mixed-practice route above remains the way to pair a targeted review with a fresh attempt.
+
 ## Custom prompts and platform variants
 
 The problem notes in this library are self-contained exercises that can be solved locally. They are not all copies of platform problems or verified Google interview questions. If you practice on LeetCode or another platform, read that platform's own statement, examples, and constraints. Compare its contract with the library prompt before transferring an approach; similarly named problems can differ.

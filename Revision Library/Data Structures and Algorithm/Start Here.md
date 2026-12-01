@@ -6,6 +6,7 @@ Read [[How to Use This Library]] for the guided, revision, and cold-practice rou
 
 ## Choose a route
 
+- **Prepare for an interview:** use the [Interview Preparation index](<../Interview Preparation/00.00 - Interview Preparation Index.md>) to choose among the existing course routes and find role-specific recruiter questions.
 - **Learn from the start (default):** follow the theory-first reading order below: data structures, algorithms, then problem solving.
 - **Revise a known topic:** identify a topic or skill that was difficult in your own attempt, then use [[Topic Coverage and Outcomes]] to find relevant library evidence. Its statuses describe notes in this vault, not your ability.
 - **Try a cold problem.** Open an unseen title from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Work from the visible contract and examples, then use the practice map and debrief guide after the attempt.
