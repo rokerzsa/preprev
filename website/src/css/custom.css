@@ -1,0 +1,17 @@
+:root {
+  --ifm-color-primary: #315ca8;
+  --ifm-color-primary-dark: #2c5297;
+  --ifm-color-primary-darker: #294d8e;
+  --ifm-color-primary-darkest: #224074;
+  --ifm-color-primary-light: #3767b9;
+  --ifm-color-primary-lighter: #3a6cc2;
+  --ifm-color-primary-lightest: #4e7bc9;
+}
+
+.libraryHome {
+  padding: 4rem 0;
+}
+
+.libraryHome .container {
+  max-width: 52rem;
+}
