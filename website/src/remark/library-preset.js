@@ -1,4 +1,5 @@
 const { default: classic } = require('@docusaurus/preset-classic');
+const { courseSidebar } = require('../course-sidebar');
 const { obsidianCompatibility } = require('./obsidian-compatibility');
 const { courseDirectories, excludedNotes, vaultPath } = require('./public-notes');
 
@@ -13,6 +14,7 @@ module.exports = function libraryPreset(context) {
       beforeDefaultRemarkPlugins: [obsidianCompatibility],
       routeBasePath: 'docs',
       sidebarPath: './sidebars.js',
+      sidebarItemsGenerator: courseSidebar,
     },
     blog: false,
     theme: {

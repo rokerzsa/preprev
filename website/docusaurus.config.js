@@ -1,5 +1,5 @@
 const { preprocessMarkdown } = require('./src/remark/obsidian-compatibility');
-const { parseNoteFrontMatter } = require('./src/remark/public-notes');
+const { parseNoteFrontMatter, vaultPath } = require('./src/remark/public-notes');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -22,7 +22,21 @@ const config = {
       onBrokenMarkdownLinks: 'throw',
     },
   },
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        docsDir: vaultPath,
+        docsRouteBasePath: 'docs',
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        hashed: 'filename',
+        ignoreCssSelectors: ['details.obsidian-callout .obsidian-callout-body'],
+      },
+    ],
+  ],
   presets: ['./src/remark/library-preset.js'],
   themeConfig: {
     navbar: {
@@ -30,7 +44,7 @@ const config = {
       items: [
         {
           type: 'docSidebar',
-          sidebarId: 'tutorialSidebar',
+          sidebarId: 'librarySidebar',
           position: 'left',
           label: 'Reading',
         },

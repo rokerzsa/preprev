@@ -8,12 +8,79 @@
   --ifm-color-primary-lightest: #4e7bc9;
 }
 
+[data-theme='dark'] {
+  --ifm-color-primary: #8bb8ff;
+  --ifm-color-primary-dark: #7caaf6;
+  --ifm-color-primary-darker: #729fee;
+  --ifm-color-primary-darkest: #658fe2;
+  --ifm-color-primary-light: #a3c7ff;
+  --ifm-color-primary-lighter: #b3d1ff;
+  --ifm-color-primary-lightest: #c3dbff;
+  --ifm-link-hover-color: var(--ifm-color-primary-lightest);
+}
+
 .libraryHome {
-  padding: 4rem 0;
+  padding: clamp(2.5rem, 7vw, 6rem) 0;
 }
 
 .libraryHome .container {
-  max-width: 52rem;
+  max-width: 68rem;
+}
+
+.libraryIntro {
+  margin-bottom: 2.5rem;
+}
+
+.libraryIntro h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  letter-spacing: -0.04em;
+}
+
+.libraryIntro p {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 1.2rem;
+  max-width: 34rem;
+}
+
+.libraryCourses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.libraryCourseCard {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 12rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.75rem;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+}
+
+.libraryCourseCard:hover,
+.libraryCourseCard:focus-visible {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.libraryCourseCard h2 {
+  font-size: 1.25rem;
+}
+
+.libraryCourseCard p {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.libraryCourseCard span {
+  margin-top: auto;
+  color: var(--ifm-color-primary);
+  font-size: 1.25rem;
 }
 
 .obsidian-callout {

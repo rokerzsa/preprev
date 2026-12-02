@@ -1,14 +1,9 @@
 const path = require('node:path');
+const courses = require('../courses.json');
 
 const vaultPath = '../Revision Library';
 const vaultRoot = path.resolve(__dirname, '../..', vaultPath);
-const courseDirectories = [
-  'Core Java - Syntax and Basic Coding',
-  'Data Structures and Algorithm',
-  'Design Pattern and System Design',
-  'Graph Theory',
-  'Interview Preparation',
-];
+const courseDirectories = courses.map((course) => course.directory);
 const interviewIndex = 'Interview Preparation/00.00 - Interview Preparation Index.md';
 const excludedNotes = [
   'Interview Preparation/02.02 - Interview Preparation - Coding Mock Facilitator Guide.md',

@@ -1,0 +1,32 @@
+[
+  {
+    "label": "Data Structures and Algorithms",
+    "directory": "Data Structures and Algorithm",
+    "entry": "Start Here.md",
+    "description": "Choose data structures, learn algorithm patterns, and practise solving problems in Java."
+  },
+  {
+    "label": "Core Java",
+    "directory": "Core Java - Syntax and Basic Coding",
+    "entry": "00.01 - Core Java - Start Here.md",
+    "description": "Review Java language behavior, collections, concurrency, and JVM fundamentals."
+  },
+  {
+    "label": "Design Patterns and System Design",
+    "directory": "Design Pattern and System Design",
+    "entry": "00.01 - Design Pattern and System Design - Start Here.md",
+    "description": "Work through design patterns, object design, distributed systems, and worked cases."
+  },
+  {
+    "label": "Graph Theory",
+    "directory": "Graph Theory",
+    "entry": "00.00 - Graph Theory - Reading Index.md",
+    "description": "Study graph models, traversals, connectivity, and the reasoning behind graph algorithms."
+  },
+  {
+    "label": "Interview Preparation",
+    "directory": "Interview Preparation",
+    "entry": "00.00 - Interview Preparation Index.md",
+    "description": "Plan a study route, prepare project and behavioral examples, and run a Java coding mock."
+  }
+]
