@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "a6d57e6e8d53d0b3",
+        "id": "7d0a82b4869a2ba3",
         "type": "tabs",
         "children": [
           {
-            "id": "ad82fd3b0f86a925",
+            "id": "1caf2cf1798d6834",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Graph Theory/00.00 - Graph Theory - Reading Index.md",
+                "file": "Design Pattern and System Design/06 Mind Maps/06.00 - Design Pattern and System Design - Mind Maps.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00.00 - Graph Theory - Reading Index"
+              "title": "06.00 - Design Pattern and System Design - Mind Maps"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 438.3000183105469
+    "width": 592.7000122070312
   },
   "right": {
     "id": "5730893577bee8aa",
@@ -185,8 +185,18 @@
       "bases:Create new base": false
     }
   },
-  "active": "eb6106f2d79da886",
+  "active": "1caf2cf1798d6834",
   "lastOpenFiles": [
+    "Design Pattern and System Design/04 System Design Basics/04.02 - Design Pattern and System Design - Request Lifecycle and HTTP.md",
+    "Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates.md",
+    "Design Pattern and System Design/04 System Design Basics/04.03 - Design Pattern and System Design - APIs and Access Control.md",
+    "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md",
+    "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes.md",
+    "Design Pattern and System Design/01 Design Foundations/01.03 - Design Pattern and System Design - Interfaces, Composition, and Contracts.md",
+    "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants.md",
+    "Design Pattern and System Design/01 Design Foundations/01.01 - Design Pattern and System Design - Requirements and Quality Goals.md",
+    "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations.md",
+    "Graph Theory/00.00 - Graph Theory - Reading Index.md",
     "Graph Theory/07 Extremal Graph Theory/07.03 - Graph Theory - Szemeredi Regularity and Triangle Removal.md",
     "Graph Theory/07 Extremal Graph Theory/07.02 - Graph Theory - Ramsey Numbers.md",
     "Graph Theory/07 Extremal Graph Theory/07.01 - Graph Theory - Turan and Mantel.md",
@@ -207,18 +217,8 @@
     "Graph Theory/04 Eulerian and Hamiltonian Graphs/04.01 - Graph Theory - Euler Trails and Circuits.md",
     "Graph Theory/04 Eulerian and Hamiltonian Graphs/04.00 - Graph Theory - Eulerian and Hamiltonian Graphs.md",
     "Graph Theory/04 Eulerian and Hamiltonian Graphs",
-    "Graph Theory/03 Trees and Connectivity/03.03 - Graph Theory - Arboricity.md",
-    "Graph Theory/03 Trees and Connectivity/03.02 - Graph Theory - Vertex and Edge Connectivity.md",
-    "Graph Theory/03 Trees and Connectivity/03.01 - Graph Theory - Trees, Forests, and Spanning Trees.md",
-    "Graph Theory/03 Trees and Connectivity/03.00 - Graph Theory - Trees and Connectivity.md",
     "Graph Theory/03 Trees and Connectivity",
-    "Graph Theory/02 Structure and Symmetry/02.03 - Graph Theory - Graph Reconstruction.md",
-    "Graph Theory/02 Structure and Symmetry/02.02 - Graph Theory - Automorphisms and Orbits.md",
-    "Graph Theory/02 Structure and Symmetry/02.01 - Graph Theory - Cut Vertices, Bridges, and Blocks.md",
-    "Graph Theory/02 Structure and Symmetry/02.00 - Graph Theory - Structure and Symmetry.md",
     "Graph Theory/02 Structure and Symmetry",
-    "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.02 - Core Java - Collections, Views, and Iteration.md",
-    "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.03 - Core Java - HashMap Internals (OpenJDK 21).md",
     "Core Java - Syntax and Basic Coding/02 Objects Types and Contracts",
     "Core Java - Syntax and Basic Coding/01 Execution and Language Semantics",
     "Design Pattern and System Design",
