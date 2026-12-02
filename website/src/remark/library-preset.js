@@ -1,0 +1,22 @@
+const { default: classic } = require('@docusaurus/preset-classic');
+const { obsidianCompatibility } = require('./obsidian-compatibility');
+const { courseDirectories, excludedNotes, vaultPath } = require('./public-notes');
+
+// Docusaurus serializes site config options into the browser bundle. Keep
+// note exclusions in server-side preset options so their names stay out of it.
+module.exports = function libraryPreset(context) {
+  return classic(context, {
+    docs: {
+      path: vaultPath,
+      include: courseDirectories.map((directory) => directory + '/**/*.md'),
+      exclude: excludedNotes,
+      beforeDefaultRemarkPlugins: [obsidianCompatibility],
+      routeBasePath: 'docs',
+      sidebarPath: './sidebars.js',
+    },
+    blog: false,
+    theme: {
+      customCss: './src/css/custom.css',
+    },
+  });
+};

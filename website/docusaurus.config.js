@@ -1,3 +1,6 @@
+const { preprocessMarkdown } = require('./src/remark/obsidian-compatibility');
+const { parseNoteFrontMatter } = require('./src/remark/public-notes');
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Revision Library',
@@ -8,32 +11,19 @@ const config = {
   projectName: 'preprev',
   trailingSlash: false,
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
+  onDuplicateRoutes: 'throw',
   markdown: {
+    format: 'detect',
     mermaid: true,
+    parseFrontMatter: parseNoteFrontMatter,
+    preprocessor: preprocessMarkdown,
     hooks: {
       onBrokenMarkdownLinks: 'throw',
     },
   },
   themes: ['@docusaurus/theme-mermaid'],
-  presets: [
-    [
-      'classic',
-      {
-        docs: {
-          path: '../Revision Library',
-          include: [
-            'Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank.md',
-          ],
-          routeBasePath: 'docs',
-          sidebarPath: './sidebars.js',
-        },
-        blog: false,
-        theme: {
-          customCss: './src/css/custom.css',
-        },
-      },
-    ],
-  ],
+  presets: ['./src/remark/library-preset.js'],
   themeConfig: {
     navbar: {
       title: 'Revision Library',

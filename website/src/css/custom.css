@@ -15,3 +15,39 @@
 .libraryHome .container {
   max-width: 52rem;
 }
+
+.obsidian-callout {
+  --callout-color: var(--ifm-color-primary);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-inline-start: 0.25rem solid var(--callout-color);
+  border-radius: var(--ifm-global-radius);
+  background: var(--ifm-background-surface-color);
+  margin-block: 1rem;
+}
+
+.obsidian-callout--success {
+  --callout-color: var(--ifm-color-success);
+}
+
+.obsidian-callout--important,
+.obsidian-callout--warning {
+  --callout-color: var(--ifm-color-warning);
+}
+
+.obsidian-callout-title {
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  margin: 0;
+}
+
+summary.obsidian-callout-title {
+  cursor: pointer;
+}
+
+.obsidian-callout-body {
+  padding: 0 1rem 0.75rem;
+}
+
+.obsidian-callout-body > :last-child {
+  margin-bottom: 0;
+}
