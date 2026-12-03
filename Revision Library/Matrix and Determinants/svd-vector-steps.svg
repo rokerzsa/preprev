@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340" role="img" aria-labelledby="title desc">
+  <title id="title">A vector passes through three SVD factors</title>
+  <desc id="desc">Four coordinate plots show x=(1,1), V transpose x=(1,-1), Sigma V transpose x=(2,-1), and U Sigma V transpose x=(2,1). Each axis uses the same scale.</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+  </defs>
+  <rect width="920" height="340" fill="white"/>
+  <g font-family="sans-serif" font-size="15" font-weight="bold" fill="#111827"><text x="20" y="26">Input</text><text x="245" y="26">After Vᵀ</text><text x="470" y="26">After Σ</text><text x="695" y="26">After U</text></g>
+  <g stroke="#e5e7eb" stroke-width="1"><path d="M65 65V245 M105 65V245 M145 65V245 M45 95H180 M45 135H180 M45 175H180 M45 215H180"/><path d="M290 65V245 M330 65V245 M370 65V245 M270 95H405 M270 135H405 M270 175H405 M270 215H405"/><path d="M515 65V245 M555 65V245 M595 65V245 M495 95H630 M495 135H630 M495 175H630 M495 215H630"/><path d="M740 65V245 M780 65V245 M820 65V245 M720 95H855 M720 135H855 M720 175H855 M720 215H855"/></g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axis)"><path d="M45 175H185 M65 245V60 M270 175H410 M290 245V60 M495 175H635 M515 245V60 M720 175H860 M740 245V60"/></g>
+  <g stroke="#1d4ed8" stroke-width="4" marker-end="url(#arrow)"><path d="M65 175L105 135"/><path d="M290 175L330 215"/><path d="M515 175L595 215"/><path d="M740 175L820 135"/></g>
+  <g font-family="sans-serif" font-size="14" fill="#111827"><text x="108" y="130">(1,1)</text><text x="335" y="230">(1,−1)</text><text x="600" y="230">(2,−1)</text><text x="825" y="130">(2,1)</text><text x="65" y="272">x</text><text x="290" y="272">Vᵀx</text><text x="515" y="272">ΣVᵀx</text><text x="740" y="272">UΣVᵀx = Bx</text><text x="20" y="315">Each grid step is 1 unit; arrows start at the origin.</text></g>
+  <g font-family="sans-serif" font-size="20" fill="#15803d"><text x="195" y="165">→</text><text x="420" y="165">→</text><text x="645" y="165">→</text></g>
+</svg>
