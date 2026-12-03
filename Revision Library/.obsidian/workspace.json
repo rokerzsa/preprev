@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "7d0a82b4869a2ba3",
+        "id": "a56aff08986cef01",
         "type": "tabs",
         "children": [
           {
-            "id": "1caf2cf1798d6834",
+            "id": "056c752461ebad5b",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Interview Preparation/01.02 - Interview Preparation - Project Walkthrough.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "01.02 - Interview Preparation - Project Walkthrough"
+              "title": "New tab"
             }
           }
         ]
@@ -83,7 +79,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 592.7000122070312
+    "width": 435.1000061035156
   },
   "right": {
     "id": "5730893577bee8aa",
@@ -185,36 +181,36 @@
       "bases:Create new base": false
     }
   },
-  "active": "1caf2cf1798d6834",
+  "active": "056c752461ebad5b",
   "lastOpenFiles": [
+    "Graph Theory/01 Basics/01.01 - Graph Theory - Graph Models and Degree Sequences.md",
+    "Design Pattern and System Design/06 Mind Maps/06.00 - Design Pattern and System Design - Mind Maps.md",
+    "Design Pattern and System Design/03 Low-Level Design/03.01 - Design Pattern and System Design - Feature Design from Requirements to Objects.md",
+    "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index.md",
+    "Design Pattern and System Design/02 Design Patterns/02.01 - Design Pattern and System Design - Abstract Factory.md",
+    "Design Pattern and System Design/02 Design Patterns/02.00 - Design Pattern and System Design - Pattern Reading Index.md",
+    "Design Pattern and System Design/01 Design Foundations/01.03 - Design Pattern and System Design - Interfaces, Composition, and Contracts.md",
+    "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants.md",
+    "Design Pattern and System Design/01 Design Foundations/01.01 - Design Pattern and System Design - Requirements and Quality Goals.md",
+    "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations.md",
+    "Design Pattern and System Design/01 Design Foundations/01.05 - Design Pattern and System Design - Design Diagrams and Communication.md",
+    "Design Pattern and System Design/01 Design Foundations/01.04 - Design Pattern and System Design - SOLID and Design Trade-offs.md",
+    "Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.00 - Core Java - Objects, Types, and Contracts.md",
+    "Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness.md",
+    "Design Pattern and System Design/04 System Design Basics/04.08 - Design Pattern and System Design - Replication, Partitioning, and Consistency.md",
+    "Design Pattern and System Design/04 System Design Basics/04.01 - Design Pattern and System Design - Requirements and Quality Goals.md",
+    "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index.md",
+    "Design Pattern and System Design/04 System Design Basics/04.14 - Design Pattern and System Design - Database Locking and Distributed Leases.md",
+    "Interview Preparation/01.02 - Interview Preparation - Project Walkthrough.md",
     "Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank.md",
     "Interview Preparation/00.00 - Interview Preparation Index.md",
-    "Design Pattern and System Design/06 Mind Maps/06.00 - Design Pattern and System Design - Mind Maps.md",
     "Design Pattern and System Design/04 System Design Basics/04.02 - Design Pattern and System Design - Request Lifecycle and HTTP.md",
     "Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates.md",
     "Design Pattern and System Design/04 System Design Basics/04.03 - Design Pattern and System Design - APIs and Access Control.md",
     "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md",
     "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes.md",
-    "Design Pattern and System Design/01 Design Foundations/01.03 - Design Pattern and System Design - Interfaces, Composition, and Contracts.md",
-    "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants.md",
-    "Design Pattern and System Design/01 Design Foundations/01.01 - Design Pattern and System Design - Requirements and Quality Goals.md",
-    "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations.md",
-    "Graph Theory/00.00 - Graph Theory - Reading Index.md",
-    "Graph Theory/07 Extremal Graph Theory/07.03 - Graph Theory - Szemeredi Regularity and Triangle Removal.md",
-    "Graph Theory/07 Extremal Graph Theory/07.02 - Graph Theory - Ramsey Numbers.md",
-    "Graph Theory/07 Extremal Graph Theory/07.01 - Graph Theory - Turan and Mantel.md",
-    "Graph Theory/07 Extremal Graph Theory/07.00 - Graph Theory - Extremal Graph Theory.md",
     "Graph Theory/07 Extremal Graph Theory",
-    "Graph Theory/06 Matching and Domination/06.03 - Graph Theory - Factors and Factorization.md",
-    "Graph Theory/06 Matching and Domination/06.02 - Graph Theory - Dominating Sets and Vertex Covers.md",
-    "Graph Theory/06 Matching and Domination/06.01 - Graph Theory - Matchings and Augmenting Paths.md",
-    "Graph Theory/06 Matching and Domination/06.00 - Graph Theory - Matching and Domination.md",
     "Graph Theory/06 Matching and Domination",
-    "Graph Theory/05 Coloring and Planar Graphs/05.04 - Graph Theory - Crossing Number and Thickness.md",
-    "Graph Theory/05 Coloring and Planar Graphs/05.03 - Graph Theory - Coloring Planar Graphs.md",
-    "Graph Theory/05 Coloring and Planar Graphs/05.02 - Graph Theory - Planarity, Euler Formula, and Kuratowski.md",
-    "Graph Theory/05 Coloring and Planar Graphs/05.01 - Graph Theory - Vertex Coloring, Edge Coloring, and Perfect Graphs.md",
-    "Graph Theory/05 Coloring and Planar Graphs/05.00 - Graph Theory - Coloring and Planar Graphs.md",
     "Graph Theory/05 Coloring and Planar Graphs",
     "Graph Theory/04 Eulerian and Hamiltonian Graphs",
     "Graph Theory/03 Trees and Connectivity",
