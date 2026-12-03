@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="title desc">
+  <title id="title">Three outcomes for systems of two lines</title>
+  <desc id="desc">Three coordinate plots show intersecting lines with one solution, parallel lines with no solution, and coincident lines with infinitely many solutions.</desc>
+  <rect width="900" height="365" fill="white"/>
+  <g font-family="sans-serif" fill="#111827" font-size="15">
+    <text x="28" y="25" font-weight="bold">One solution</text>
+    <text x="328" y="25" font-weight="bold">No solution</text>
+    <text x="628" y="25" font-weight="bold">Infinitely many solutions</text>
+  </g>
+  <g transform="translate(0,0)">
+    <path d="M45 60V260H210" fill="none" stroke="#374151" stroke-width="2"/>
+    <path d="M45 135L170 260" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <path d="M45 60L145 260" fill="none" stroke="#c2410c" stroke-width="3"/>
+    <circle cx="120" cy="210" r="4" fill="#111827"/>
+    <g font-family="sans-serif" font-size="13" fill="#111827"><text x="125" y="207">(3,2)</text><text x="40" y="278">0</text><text x="208" y="278">x</text><text x="30" y="55">y</text><text x="28" y="307" fill="#1d4ed8">x+y=5</text><text x="28" y="329" fill="#c2410c">2x+y=8</text></g>
+  </g>
+  <g transform="translate(300,0)">
+    <path d="M45 60V260H210" fill="none" stroke="#374151" stroke-width="2"/>
+    <path d="M45 135L170 260" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+    <path d="M45 110L195 260" fill="none" stroke="#c2410c" stroke-width="3"/>
+    <g font-family="sans-serif" font-size="13" fill="#111827"><text x="40" y="278">0</text><text x="208" y="278">x</text><text x="30" y="55">y</text><text x="28" y="307" fill="#1d4ed8">x+y=5</text><text x="28" y="329" fill="#c2410c">x+y=6</text></g>
+  </g>
+  <g transform="translate(600,0)">
+    <path d="M45 60V260H210" fill="none" stroke="#374151" stroke-width="2"/>
+    <path d="M45 135L170 260" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+    <path d="M45 135L170 260" fill="none" stroke="#c2410c" stroke-width="2" stroke-dasharray="6 4"/>
+    <g font-family="sans-serif" font-size="13" fill="#111827"><text x="40" y="278">0</text><text x="208" y="278">x</text><text x="30" y="55">y</text><text x="28" y="307" fill="#1d4ed8">x+y=5</text><text x="28" y="329" fill="#c2410c">2x+2y=10</text></g>
+  </g>
+</svg>
