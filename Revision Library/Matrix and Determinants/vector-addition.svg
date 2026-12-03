@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="370" viewBox="0 0 560 370" role="img" aria-labelledby="title desc">
+  <title id="title">Vector addition on coordinate axes</title>
+  <desc id="desc">From the origin, u goes to (1,2); v starts there and goes to (4,3). Their sum goes directly from the origin to (4,3).</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="560" height="370" fill="white"/>
+  <g stroke="#d1d5db" stroke-width="1">
+    <path d="M90 50V290 M170 50V290 M250 50V290 M330 50V290 M410 50V290"/>
+    <path d="M90 290H410 M90 210H410 M90 130H410 M90 50H410"/>
+  </g>
+  <g stroke="#374151" stroke-width="2"><path d="M90 30V290H450"/></g>
+  <g font-family="sans-serif" font-size="15" fill="#111827">
+    <text x="86" y="312">0</text><text x="166" y="312">1</text><text x="246" y="312">2</text><text x="326" y="312">3</text><text x="406" y="312">4</text>
+    <text x="68" y="215">1</text><text x="68" y="135">2</text><text x="68" y="55">3</text>
+    <text x="458" y="295">x</text><text x="86" y="23">y</text>
+    <text x="95" y="335">(0,0)</text><text x="175" y="121">(1,2)</text><text x="415" y="44">(4,3)</text>
+    <text x="110" y="185" fill="#1d4ed8">u</text><text x="280" y="72" fill="#b45309">v</text><text x="290" y="200" fill="#15803d">u+v</text>
+  </g>
+  <path d="M90 290 L170 130" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#blue)"/>
+  <path d="M170 130 L410 50" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#orange)"/>
+  <path d="M90 290 L410 50" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#green)"/>
+</svg>
