@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">A singular matrix collapses a square to a line segment</title>
+  <desc id="desc">The unit square maps under S of x y equals x plus y, two times x plus y, to the segment from (0,0) to (2,4). The corners (1,0) and (0,1) both map to (1,2).</desc>
+  <defs><marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#374151"/></marker></defs>
+  <rect width="800" height="390" fill="white"/>
+  <g font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827"><text x="48" y="30">Before: unit square</text><text x="412" y="30">After: S = [1 1; 2 2]</text></g>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <path d="M80 90H230 M80 140H230 M80 190H230 M80 240H230 M80 290H230 M80 70V290 M130 70V290 M180 70V290 M230 70V290"/>
+    <path d="M440 90H590 M440 140H590 M440 190H590 M440 240H590 M440 290H590 M440 70V290 M490 70V290 M540 70V290 M590 70V290"/>
+  </g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axis)"><path d="M80 290H245"/><path d="M80 290V60"/><path d="M440 290H605"/><path d="M440 290V60"/></g>
+  <path d="M80 290H130V240H80Z" fill="#93c5fd" fill-opacity=".6" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M440 290L540 90" fill="none" stroke="#c2410c" stroke-width="5"/>
+  <g fill="#111827"><circle cx="80" cy="290" r="4"/><circle cx="130" cy="290" r="4"/><circle cx="80" cy="240" r="4"/><circle cx="130" cy="240" r="4"/><circle cx="440" cy="290" r="4"/><circle cx="490" cy="190" r="4"/><circle cx="540" cy="90" r="4"/></g>
+  <g font-family="sans-serif" font-size="14" fill="#111827">
+    <text x="55" y="310">(0,0)</text><text x="132" y="310">(1,0)</text><text x="18" y="236">(0,1)</text><text x="135" y="236">(1,1)</text>
+    <text x="405" y="310">(0,0)</text><text x="500" y="188">(1,2): image of (1,0) and (0,1)</text><text x="548" y="87">(2,4): image of (1,1)</text>
+    <text x="250" y="295">x</text><text x="75" y="52">y</text><text x="610" y="295">x</text><text x="435" y="52">y</text>
+    <text x="80" y="350">Each grid step is 1 unit; the orange image has area 0.</text>
+  </g>
+</svg>
