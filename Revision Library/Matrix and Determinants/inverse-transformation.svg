@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">Applying a matrix and its inverse</title>
+  <desc id="desc">On equal-scale coordinate axes, the vector x is (2,1), and b equals A x is (5,3). Applying A inverse to b recovers x. A dashed curved arrow denotes this operation, not vector addition.</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="800" height="390" fill="white"/>
+  <g stroke="#e5e7eb" stroke-width="1"><path d="M90 60V300 M150 60V300 M210 60V300 M270 60V300 M330 60V300 M390 60V300 M450 60V300"/><path d="M90 60H450 M90 120H450 M90 180H450 M90 240H450 M90 300H450"/></g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axis)"><path d="M90 300H465"/><path d="M90 300V45"/></g>
+  <path d="M90 300L210 240" stroke="#1d4ed8" stroke-width="4" marker-end="url(#blue)"/>
+  <path d="M90 300L390 120" stroke="#c2410c" stroke-width="4" marker-end="url(#orange)"/>
+  <path d="M390 120 Q260 90 210 240" fill="none" stroke="#15803d" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#green)"/>
+  <g font-family="sans-serif" font-size="15" fill="#111827">
+    <text x="70" y="320">0</text><text x="146" y="320">1</text><text x="206" y="320">2</text><text x="266" y="320">3</text><text x="326" y="320">4</text><text x="386" y="320">5</text>
+    <text x="68" y="245">1</text><text x="68" y="185">2</text><text x="68" y="125">3</text><text x="68" y="65">4</text><text x="470" y="305">x₁</text><text x="80" y="35">x₂</text>
+    <text x="215" y="256" fill="#1d4ed8">x = (2,1)</text><text x="396" y="115" fill="#c2410c">b = Ax = (5,3)</text>
+    <text x="265" y="85" fill="#15803d">apply A⁻¹ to b</text>
+    <text x="90" y="355">A = [2 1; 1 1] · A⁻¹ = [1 −1; −1 2] · A⁻¹b = x</text>
+  </g>
+</svg>
