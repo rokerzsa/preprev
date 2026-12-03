@@ -1,0 +1,327 @@
+[
+  [
+    "01.01 - Largest and Smallest Array Values.md",
+    "check(Arrays.equals(extrema(new int[]{-4,-2,-9}), new int[]{-9,-2})); check(Arrays.equals(extrema(new int[]{7}),new int[]{7,7})); check(Arrays.equals(extrema(new int[]{2,2}),new int[]{2,2})); invalid(() -> extrema(new int[0]));"
+  ],
+  [
+    "01.02 - Second-Largest Distinct Array Value.md",
+    "check(secondLargestDistinct(new int[]{9,9,7,4}).getAsInt()==7); check(secondLargestDistinct(new int[]{8,8}).isEmpty()); check(secondLargestDistinct(new int[]{0,Integer.MIN_VALUE}).getAsInt()==Integer.MIN_VALUE);"
+  ],
+  [
+    "01.03 - Kth-Largest or Kth-Smallest Array Value.md",
+    "check(rankBySort(new int[]{9,9,7,4},2,true)==9); check(rankByHeap(new int[]{9,9,7,4},2,false)==7); check(rankByQuickselect(new int[]{5},1,false)==5); invalid(() -> rankByHeap(new int[]{1},2,true)); Random rand = new Random(33); for (int n=1;n<=15;n++) for(int sample=0;sample<60;sample++){int[] a=rand.ints(n,-3,4).toArray(), before=a.clone(); for(int k=1;k<=n;k++) for(boolean dir:new boolean[]{true,false}){int expected=rankBySort(a,k,dir);check(rankByHeap(a,k,dir)==expected);check(rankByQuickselect(a,k,dir)==expected);}check(Arrays.equals(a,before));}"
+  ],
+  [
+    "01.04 - Return the Largest K Array Values.md",
+    "check(Arrays.equals(largestK(new int[]{3,8,8,1,5},3),new int[]{8,8,5}));check(Arrays.equals(largestK(new int[]{-5,-2},1),new int[]{-2}));check(largestK(new int[0],0).length==0);invalid(() -> largestK(new int[0],1));"
+  ],
+  [
+    "02.01 - Find the Guaranteed Majority.md",
+    "check(guaranteedMajority(new int[]{2,2,1,2,3})==2); check(guaranteedMajority(new int[]{Integer.MIN_VALUE})==Integer.MIN_VALUE); check(guaranteedMajority(new int[]{1,1,2,2,2})==2); invalid(() -> guaranteedMajority(new int[0]));"
+  ],
+  [
+    "02.02 - Find a Majority When One May Be Absent.md",
+    "check(verifiedMajority(new int[]{1,2,3}).isEmpty());check(verifiedMajority(new int[]{1,1,2,2}).isEmpty());check(verifiedMajority(new int[]{2,1,2}).getAsInt()==2);check(verifiedMajority(new int[0]).isEmpty());invalid(() -> verifiedMajority(null));"
+  ],
+  [
+    "02.03 - Find Values Occurring More Than One Third.md",
+    "check(Arrays.equals(moreThanOneThird(new int[]{1,1,1,2,2,2,3}),new int[]{1,2}));check(Arrays.equals(moreThanOneThird(new int[]{9,4}),new int[]{4,9}));check(moreThanOneThird(new int[]{1,2,3}).length==0); Random rand=new Random(2); for(int n=0;n<20;n++) for(int j=0;j<100;j++){int[] a=rand.ints(n,-1,4).toArray();int[] want=Arrays.stream(a).distinct().filter(v->Arrays.stream(a).filter(x->x==v).count()>a.length/3).sorted().toArray();check(Arrays.equals(moreThanOneThird(a),want));}"
+  ],
+  [
+    "03.01 - Find the Missing Number.md",
+    "check(missingNumber(new int[]{3,0,1})==2);check(missingNumber(new int[0])==0);check(missingNumber(new int[]{0,1})==2);"
+  ],
+  [
+    "03.02 - Find All Missing Values.md",
+    "check(Arrays.equals(allMissing(new int[]{4,3,2,7,8,2,3,1}),new int[]{5,6}));check(Arrays.equals(allMissing(new int[]{2,2}),new int[]{1}));check(allMissing(new int[0]).length==0);invalid(() -> allMissing(new int[]{0}));"
+  ],
+  [
+    "03.03 - Find the Duplicate Number Without Changing the Array.md",
+    "check(duplicateNumber(new int[]{1,3,4,2,2})==2);check(duplicateNumber(new int[]{3,3,3,3})==3);check(duplicateNumber(new int[]{1,1})==1);"
+  ],
+  [
+    "03.04 - Find the Missing and Repeated Numbers.md",
+    "check(Arrays.equals(missingAndRepeated(new int[]{4,3,6,2,1,1}),new int[]{5,1}));check(Arrays.equals(missingAndRepeated(new int[]{2,2}),new int[]{1,2}));check(Arrays.equals(missingAndRepeated(new int[]{1,1}),new int[]{2,1}));"
+  ],
+  [
+    "03.05 - Longest Consecutive Sequence.md",
+    "check(longestConsecutive(new int[]{100,4,200,1,3,2,2})==4);check(longestConsecutive(new int[0])==0);check(longestConsecutive(new int[]{Integer.MAX_VALUE,Integer.MIN_VALUE})==1);check(longestConsecutive(new int[]{Integer.MIN_VALUE,Integer.MIN_VALUE+1})==2);"
+  ],
+  [
+    "04.01 - Remove Duplicates from a Sorted Array.md",
+    "int[] a={1,1,1,2,2,3},b=a.clone();check(Arrays.equals(Arrays.copyOf(a,deduplicate(a)),new int[]{1,2,3}));check(Arrays.equals(Arrays.copyOf(b,keepAtMostTwo(b)),new int[]{1,1,2,2,3}));check(deduplicate(new int[0])==0);"
+  ],
+  [
+    "04.02 - Remove a Specified Value In Place.md",
+    "int[] a={3,2,2,3,5};check(Arrays.equals(Arrays.copyOf(a,removeValue(a,3)),new int[]{2,2,5}));check(removeValue(new int[]{7,7},7)==0);"
+  ],
+  [
+    "04.03 - Move Zeroes to the End.md",
+    "int[] a={0,1,0,3,12};moveZeroes(a);check(Arrays.equals(a,new int[]{1,3,12,0,0}));int[] b={0,-3,0};moveZeroes(b);check(Arrays.equals(b,new int[]{-3,0,0}));moveZeroes(new int[0]);"
+  ],
+  [
+    "04.04 - Rotate an Array to the Right.md",
+    "int[] a={1,2,3,4,5},b={1,2,3};rotateRight(a,2);rotateRight(b,4);check(Arrays.equals(a,new int[]{4,5,1,2,3}));check(Arrays.equals(b,new int[]{3,1,2}));rotateRight(new int[0],4);invalid(()->rotateRight(a,-1));"
+  ],
+  [
+    "04.05 - Sort Zeroes Ones and Twos.md",
+    "int[] a={2,0,2,1,1,0},b={1,2,0},c={2,2};sortThreeValues(a);sortThreeValues(b);sortThreeValues(c);check(Arrays.equals(a,new int[]{0,0,1,1,2,2}));check(Arrays.equals(b,new int[]{0,1,2}));check(Arrays.equals(c,new int[]{2,2}));"
+  ],
+  [
+    "05.05 - Three Sum Closest.md",
+    "int[] a={-1,2,1,-4},before=a.clone();check(threeSumClosest(a,1)==2);check(Arrays.equals(a,before));check(threeSumClosest(new int[]{0,1,2,4},4)==3);check(threeSumClosest(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE,Integer.MAX_VALUE},0)==6442450941L);invalid(() -> threeSumClosest(new int[0],0));"
+  ],
+  [
+    "07.01 - Answer Repeated Immutable Range-Sum Queries.md",
+    "int[] a={3,-5,2,8};RangeSums r=new RangeSums(a);a[1]=100;check(r.sum(1,3)==-3);check(r.sum(0,4)==8);check(r.sum(4,4)==0);check(new RangeSums(new int[0]).sum(0,0)==0);check(new RangeSums(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE}).sum(0,2)==4294967294L);invalid(() -> r.sum(3,5));"
+  ],
+  [
+    "07.02 - Count Contiguous Ranges With a Target Sum.md",
+    "check(countTargetRanges(new int[]{1,-1,1},1)==3);check(countTargetRanges(new int[]{0,0},0)==3);check(countTargetRanges(new int[0],0)==0);check(countTargetRanges(new int[100_000],0)==5000050000L);Random r=new Random(7);for(int t=0;t<400;t++){int[] a=r.ints(r.nextInt(15),-3,4).toArray();int k=r.nextInt(13)-6;long want=0;for(int i=0;i<a.length;i++){long s=0;for(int j=i;j<a.length;j++){s+=a[j];if(s==k)want++;}}check(countTargetRanges(a,k)==want);}"
+  ],
+  [
+    "08.01 - Maximum Sum of a Fixed-Length Window.md",
+    "check(maxFixedWindowSum(new int[]{2,1,5,1,3,2},3)==9);check(maxFixedWindowSum(new int[]{-9,-4,-8},2)==-12);check(maxFixedWindowSum(new int[]{Integer.MIN_VALUE,Integer.MAX_VALUE},1)==Integer.MAX_VALUE);invalid(()->maxFixedWindowSum(new int[0],1));"
+  ],
+  [
+    "08.02 - Longest Substring Without Repeated Units.md",
+    "check(longestUniqueUnits(\"abba\")==2);check(longestUniqueUnits(\"pwwkew\")==3);check(longestUniqueUnits(\"\\uD83D\\uDE00\\uD83D\\uDE00\")==2);check(longestUniqueUnits(\"\")==0);"
+  ],
+  [
+    "08.04 - Find Anagram Windows.md",
+    "check(anagramStarts(\"cbaebabacd\",\"abc\").equals(List.of(0,6)));check(anagramStarts(\"aaca\",\"aa\").equals(List.of(0)));check(hasPermutationWindow(\"abc\",\"ca\") == false);check(hasPermutationWindow(\"abc\",\"cb\"));check(anagramStarts(\"a\",\"aa\").isEmpty());check(!hasPermutationWindow(\"a\",\"aa\"));invalid(()->anagramStarts(\"\",\"\"));"
+  ],
+  [
+    "08.05 - Longest Repeating Character Replacement.md",
+    "check(longestAfterReplacements(\"AABABBA\",1)==4);check(longestAfterReplacements(\"ABAB\",2)==4);check(longestAfterReplacements(\"ABA\",0)==1);check(longestAfterReplacements(\"\",1)==0);invalid(()->longestAfterReplacements(\"A\",-1));"
+  ],
+  [
+    "08.06 - Minimum Covering Substring.md",
+    "check(minimumCover(\"ADOBECODEBANC\",\"ABC\").equals(\"BANC\"));check(minimumCover(\"BAAC\",\"AA\").equals(\"AA\"));check(minimumCover(\"abxxba\",\"ab\").equals(\"ab\"));check(minimumCover(\"x\",\"xx\").isEmpty());check(minimumCover(\"x\",\"\").isEmpty());\n\nRandom random = new Random(806);\nfor (int i = 0; i < 300; i++) {\n    String text = randomText(random, random.nextInt(10));\n    String pattern = randomText(random, random.nextInt(5));\n    check(minimumCover(text, pattern).equals(coverByEnumeration(text, pattern)));\n}\n",
+    "\nstatic String randomText(Random random, int length) {\n    StringBuilder text = new StringBuilder();\n    for (int i = 0; i < length; i++) text.append((char) ('a' + random.nextInt(3)));\n    return text.toString();\n}\n\nstatic String coverByEnumeration(String text, String pattern) {\n    if (pattern.isEmpty()) return \"\";\n    int[] required = new int[3];\n    for (char c : pattern.toCharArray()) required[c - 'a']++;\n    for (int width = pattern.length(); width <= text.length(); width++) {\n        for (int start = 0; start + width <= text.length(); start++) {\n            int[] count = new int[3];\n            for (int i = start; i < start + width; i++) count[text.charAt(i) - 'a']++;\n            if (count[0] >= required[0] && count[1] >= required[1] && count[2] >= required[2]) {\n                return text.substring(start, start + width);\n            }\n        }\n    }\n    return \"\";\n}\n"
+  ],
+  [
+    "09.01 - Find an Exact Match in a Sorted Array.md",
+    "int[] a={1,3,3,8};int i=exactIndex(a,3);check(i==1||i==2);check(exactIndex(a,2)==-1);check(exactIndex(new int[0],2)==-1);"
+  ],
+  [
+    "09.03 - Upper Bound Position.md",
+    "check(upperBoundPosition(new int[]{1,3,3,8},3)==3);check(upperBoundPosition(new int[]{1,3,3,8},8)==4);check(upperBoundPosition(new int[0],9)==0);check(upperBoundPosition(new int[]{Integer.MAX_VALUE},Integer.MAX_VALUE)==1);"
+  ],
+  [
+    "09.04 - Find the First and Last Occurrence.md",
+    "int[] a={1,3,3,8};check(Arrays.equals(firstAndLast(a,3),new int[]{1,2}));check(Arrays.equals(firstAndLast(a,2),new int[]{-1,-1}));check(countOccurrences(a,3)==2);check(countOccurrences(a,2)==0);check(countOccurrences(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE},Integer.MAX_VALUE)==2);"
+  ],
+  [
+    "09.06 - Search a Rotated Sorted Array.md",
+    "check(rotatedIndex(new int[]{4,5,6,7,0,1,2},0)==4);check(rotatedIndex(new int[]{4,5,6,7,0,1,2},3)==-1);check(rotatedIndexWithDuplicates(new int[]{1,1,3,1},3)==2);check(rotatedIndexWithDuplicates(new int[]{1,1,1,1},2)==-1);Random r=new Random(5);for(int n=1;n<20;n++)for(int j=0;j<40;j++){int[] s=r.ints(n,-3,4).sorted().toArray(),a=new int[n];int shift=r.nextInt(n);for(int k=0;k<n;k++)a[k]=s[(k+shift)%n];int target=r.nextInt(9)-4,at=rotatedIndexWithDuplicates(a,target);check((at>=0&&a[at]==target)||(at==-1&&Arrays.binarySearch(s,target)<0));}"
+  ],
+  [
+    "09.07 - Find the Minimum in a Rotated Sorted Array.md",
+    "check(minimumRotated(new int[]{4,5,6,7,0,1,2})==0);check(minimumRotated(new int[]{1,2,3})==1);check(minimumRotated(new int[]{9})==9);for(int n=1;n<30;n++)for(int shift=0;shift<n;shift++){int[] a=new int[n];for(int i=0;i<n;i++)a[i]=(i+shift)%n;check(minimumRotated(a)==0);}invalid(()->minimumRotated(new int[0]));"
+  ],
+  [
+    "10.01 - Find the Middle Node of a Linked List.md",
+    "Node a=list(1,2,3,4);check(middle(a)==a.next.next);check(middle(a.next)==a.next.next);check(middle(null)==null);",
+    "static Node list(int... values) {\n    Node head = null;\n    for (int i = values.length - 1; i >= 0; i--) head = new Node(values[i], head);\n    return head;\n}\nstatic int[] values(Node head) {\n    List<Integer> result = new ArrayList<>();\n    for (Node p = head; p != null; p = p.next) result.add(p.value);\n    return result.stream().mapToInt(Integer::intValue).toArray();\n}"
+  ],
+  [
+    "10.02 - Remove the Nth Node From the End.md",
+    "Node a=list(1,2,3,4);check(Arrays.equals(values(removeFromEnd(a,2)),new int[]{1,2,4}));Node b=list(1,2,3);check(removeFromEnd(b,3)==b.next);check(removeFromEnd(list(1),1)==null);Node c=list(1,2);invalid(()->removeFromEnd(c,3));check(Arrays.equals(values(c),new int[]{1,2}));",
+    "static Node list(int... values) {\n    Node head = null;\n    for (int i = values.length - 1; i >= 0; i--) head = new Node(values[i], head);\n    return head;\n}\nstatic int[] values(Node head) {\n    List<Integer> result = new ArrayList<>();\n    for (Node p = head; p != null; p = p.next) result.add(p.value);\n    return result.stream().mapToInt(Integer::intValue).toArray();\n}"
+  ],
+  [
+    "10.03 - Merge Two Sorted Linked Lists.md",
+    "Node a=list(1,3),b=list(1,2);Node c=mergeLists(a,b);check(c==a&&c.next==b);check(Arrays.equals(values(c),new int[]{1,1,2,3}));Node d=list(7);check(mergeLists(null,d)==d);",
+    "static Node list(int... values) {\n    Node head = null;\n    for (int i = values.length - 1; i >= 0; i--) head = new Node(values[i], head);\n    return head;\n}\nstatic int[] values(Node head) {\n    List<Integer> result = new ArrayList<>();\n    for (Node p = head; p != null; p = p.next) result.add(p.value);\n    return result.stream().mapToInt(Integer::intValue).toArray();\n}"
+  ],
+  [
+    "10.10 - Check Whether a Linked List Is a Palindrome.md",
+    "Node a=list(1,2,3,2,1),a4=a.next.next.next,a5=a4.next;check(palindromeList(a));check(a.next.next.next==a4&&a4.next==a5&&a5.next==null);Node b=list(1,2,3,4),b3=b.next.next,b4=b3.next;check(!palindromeList(b));check(b.next.next==b3&&b3.next==b4&&b4.next==null);check(palindromeList(list(2,2)));check(palindromeList(null));",
+    "static Node list(int... values) {\n    Node head = null;\n    for (int i = values.length - 1; i >= 0; i--) head = new Node(values[i], head);\n    return head;\n}\nstatic int[] values(Node head) {\n    List<Integer> result = new ArrayList<>();\n    for (Node p = head; p != null; p = p.next) result.add(p.value);\n    return result.stream().mapToInt(Integer::intValue).toArray();\n}"
+  ],
+  [
+    "10.11 - Find the Intersection of Two Linked Lists.md",
+    "Node shared=list(7,8);Node a=new Node(1,shared),b=new Node(2,new Node(3,shared));check(intersection(a,b)==shared);check(intersection(list(7),list(7))==null);check(intersection(null,b)==null);check(intersection(a,a)==a);",
+    "static Node list(int... values) {\n    Node head = null;\n    for (int i = values.length - 1; i >= 0; i--) head = new Node(values[i], head);\n    return head;\n}\nstatic int[] values(Node head) {\n    List<Integer> result = new ArrayList<>();\n    for (Node p = head; p != null; p = p.next) result.add(p.value);\n    return result.stream().mapToInt(Integer::intValue).toArray();\n}"
+  ],
+  [
+    "11.02 - Daily Temperatures.md",
+    "check(Arrays.equals(warmerWaits(new int[]{73,74,75,71,69,72,76,73}),new int[]{1,1,4,2,1,1,0,0}));check(Arrays.equals(warmerWaits(new int[]{30,30,31}),new int[]{2,1,0}));check(warmerWaits(new int[0]).length==0);"
+  ],
+  [
+    "11.06 - Trapping Rain Water.md",
+    "check(trappedWater(new int[]{4,2,0,3,2,5})==9);check(trappedWater(new int[]{2,0,2})==2);check(trappedWater(new int[]{0,1,2})==0);check(trappedWater(new int[]{Integer.MAX_VALUE,0,0,Integer.MAX_VALUE})==4294967294L);Random r=new Random(30);for(int t=0;t<400;t++){int[] a=r.ints(r.nextInt(20),0,8).toArray();long want=0;for(int i=0;i<a.length;i++){int l=0,h=0;for(int j=0;j<=i;j++)l=Math.max(l,a[j]);for(int j=i;j<a.length;j++)h=Math.max(h,a[j]);want+=Math.min(l,h)-a[i];}check(trappedWater(a)==want);}"
+  ],
+  [
+    "12.01 - Maximum Depth of a Binary Tree.md",
+    "check(maxDepth(null)==0);TreeNode leaf=new TreeNode(3,null,null);TreeNode chain=new TreeNode(1,new TreeNode(2,null,leaf),null);check(maxDepth(chain)==3);check(maxDepth(new TreeNode(0,leaf,new TreeNode(4,null,null)))==2);"
+  ],
+  [
+    "12.02 - Binary Tree Level Order and Right-Side View.md",
+    "TreeNode a=new TreeNode(1,new TreeNode(2,null,new TreeNode(5,null,null)),new TreeNode(3,null,null));check(levelOrder(a).equals(List.of(List.of(1),List.of(2,3),List.of(5))));check(rightSideView(a).equals(List.of(1,3,5)));check(levelOrder(null).isEmpty());check(rightSideView(null).isEmpty());"
+  ],
+  [
+    "12.03 - Invert a Binary Tree.md",
+    "TreeNode x=new TreeNode(4,null,null),l=new TreeNode(2,x,null),r=new TreeNode(3,null,null),t=new TreeNode(1,l,r);check(invertTree(t)==t);check(t.right==l&&t.left==r&&l.right==x&&l.left==null);invertTree(t);check(t.left==l&&l.left==x&&l.right==null);check(invertTree(null)==null);"
+  ],
+  [
+    "12.04 - Check Whether Two Binary Trees Are Identical.md",
+    "TreeNode a=new TreeNode(1,new TreeNode(2,null,null),null);TreeNode b=new TreeNode(1,new TreeNode(2,null,null),null);TreeNode c=new TreeNode(1,null,new TreeNode(2,null,null));check(identicalTrees(a,b));check(!identicalTrees(a,c));check(!identicalTrees(a,null));check(identicalTrees(null,null));"
+  ],
+  [
+    "12.05 - Validate a Strict Binary Search Tree.md",
+    "check(isValidStrictBst(null));check(isValidStrictBst(new TreeNode(0,new TreeNode(Integer.MIN_VALUE,null,null),new TreeNode(Integer.MAX_VALUE,null,null))));check(!isValidStrictBst(new TreeNode(5,null,new TreeNode(8,new TreeNode(4,null,null),null))));check(!isValidStrictBst(new TreeNode(5,new TreeNode(5,null,null),null)));"
+  ],
+  [
+    "14.03 - Maintain the Kth-Largest Value in a Stream.md",
+    "KthLargestTracker t=new KthLargestTracker(3);check(t.add(4).isEmpty());check(t.add(5).isEmpty());check(t.add(5).getAsInt()==4);check(t.add(2).getAsInt()==4);check(t.add(8).getAsInt()==5);invalid(()->new KthLargestTracker(0));"
+  ],
+  [
+    "14.04 - Maintain the Median of a Stream.md",
+    "MedianTracker t=new MedianTracker();check(t.median().isEmpty());int[] a={5,15,1,3};double[] want={5,10,5,4};for(int i=0;i<a.length;i++){t.add(a[i]);check(t.median().getAsDouble()==want[i]);}MedianTracker b=new MedianTracker();b.add(Integer.MAX_VALUE);b.add(Integer.MAX_VALUE);check(b.median().getAsDouble()==Integer.MAX_VALUE);"
+  ],
+  [
+    "14.05 - Merge K Sorted Linked Lists.md",
+    "Node a=new Node(1,new Node(4,null)),b=new Node(1,new Node(3,null)),c=new Node(2,null);Node[] heads={a,b,c,null};Node p=mergeKLists(heads);for(int expected:new int[]{1,1,2,3,4}){check(p!=null&&p.value==expected);p=p.next;}check(p==null&&heads[0]==a&&heads[1]==b&&heads[2]==c);check(mergeKLists(new Node[0])==null);"
+  ],
+  [
+    "15.09 - Maximum Area of a Land Region.md",
+    "int[][] a={{1,0,1},{1,0,1},{0,0,1}};String before=Arrays.deepToString(a);check(largestLandRegion(a)==3);check(Arrays.deepToString(a).equals(before));check(largestLandRegion(new int[][]{{1,0},{0,1}})==1);check(largestLandRegion(new int[0][])==0);"
+  ],
+  [
+    "15.10 - Flood Fill a Grid Region.md",
+    "int[][] a={{1,1,0},{0,1,0},{1,0,1}};check(floodFill(a,0,0,7)==a);check(Arrays.deepEquals(a,new int[][]{{7,7,0},{0,7,0},{1,0,1}}));int[][] b={{1,1}};check(floodFill(b,0,1,1)==b&&b[0][0]==1);invalid(()->floodFill(new int[0][],0,0,7));"
+  ],
+  [
+    "15.11 - Rotting Oranges With Multiple Starting Sources.md",
+    "int[][] a={{2,1,1},{1,1,0},{0,1,1}};String before=Arrays.deepToString(a);check(minutesToRot(a)==4);check(Arrays.deepToString(a).equals(before));check(minutesToRot(new int[][]{{2,1,1,2}})==1);check(minutesToRot(new int[][]{{2,0,1}})==-1);check(minutesToRot(new int[][]{{0,2}})==0);"
+  ],
+  [
+    "16.03 - Check Whether a Task Order Exists and Is Unique.md",
+    "check(classifyOrders(3,new int[][]{{0,1},{1,2},{0,1}})==OrderStatus.UNIQUE);check(classifyOrders(3,new int[][]{{0,2},{1,2}})==OrderStatus.MULTIPLE);check(classifyOrders(4,new int[][]{{0,1},{1,0}})==OrderStatus.NONE);check(classifyOrders(0,new int[0][])==OrderStatus.UNIQUE);check(!canFinishTasks(1,new int[][]{{0,0}}));check(canFinishTasks(1,new int[0][]));invalid(()->classifyOrders(1,new int[][]{{0,1}}));"
+  ],
+  [
+    "17.02 - Insert a Closed Interval.md",
+    "int[][] a={{1,2},{5,7},{9,10}};int[] x={2,6};int[][] result=insertClosed(a,x);check(Arrays.deepEquals(result,new int[][]{{1,7},{9,10}}));check(result[1]!=a[2]&&Arrays.equals(x,new int[]{2,6}));check(Arrays.deepEquals(insertClosed(new int[0][],new int[]{3,3}),new int[][]{{3,3}}));invalid(()->insertClosed(a,new int[]{7,2}));"
+  ],
+  [
+    "17.03 - Intersect Two Lists of Closed Intervals.md",
+    "int[][] a={{0,2},{5,10}},b={{1,5},{8,9}};check(Arrays.deepEquals(closedIntersections(a,b),new int[][]{{1,2},{5,5},{8,9}}));check(closedIntersections(a,new int[0][]).length==0);check(Arrays.deepEquals(closedIntersections(new int[][]{{0,2}},new int[][]{{2,2}}),new int[][]{{2,2}}));"
+  ],
+  [
+    "17.09 - Minimum Interval Removals to Eliminate Overlap.md",
+    "check(minimumRemovals(new int[][]{{1,3},{2,4},{3,5}})==1);check(minimumRemovals(new int[][]{{0,1},{1,2}})==0);check(minimumRemovals(new int[][]{{1,2},{1,2}})==1);check(minimumRemovals(new int[][]{{Integer.MIN_VALUE,-10},{-10,1}})==0);check(minimumRemovals(new int[0][])==0);"
+  ],
+  [
+    "18.07 - Combination Sum With Reuse or Single Use.md",
+    "int[] a={2,2,3,5};check(combinationSums(a,7,true).equals(List.of(List.of(2,2,3),List.of(2,5))));check(combinationSums(a,7,false).equals(List.of(List.of(2,2,3),List.of(2,5))));check(combinationSums(a,6,true).equals(List.of(List.of(2,2,2),List.of(3,3))));check(combinationSums(a,6,false).isEmpty());check(combinationSums(a,0,false).equals(List.of(List.of())));invalid(()->combinationSums(new int[]{0},1,true));"
+  ],
+  [
+    "18.08 - Enumerate Unique Permutations With Repeated Values.md",
+    "int[] a={2,1,1};List<List<Integer>> answer=uniquePermutations(a);check(answer.size()==3&&new HashSet<>(answer).equals(Set.of(List.of(1,1,2),List.of(1,2,1),List.of(2,1,1))));check(Arrays.equals(a,new int[]{2,1,1}));check(uniquePermutations(new int[0]).equals(List.of(List.of())));"
+  ],
+  [
+    "18.09 - Find a Word in a Grid.md",
+    "char[][] a={{'A','B'},{'C','D'}};check(containsWord(a,\"ABD\"));check(!containsWord(a,\"ABA\"));check(!containsWord(a,\"AD\"));check(containsWord(new char[0][],\"\"));check(Arrays.deepEquals(a,new char[][]{{'A','B'},{'C','D'}}));invalid(()->containsWord(new char[][]{{'A'},{}}, \"A\"));"
+  ],
+  [
+    "19.03 - Check a Palindrome After at Most One Deletion.md",
+    "check(canRemoveOneForPalindrome(\"abca\"));check(canRemoveOneForPalindrome(\"deeee\"));check(!canRemoveOneForPalindrome(\"abc\"));check(canRemoveOneForPalindrome(\"\"));check(canRemoveOneForPalindrome(\"abba\"));\n\nfor (int length = 0; length <= 9; length++) {\n    for (int bits = 0; bits < (1 << length); bits++) {\n        StringBuilder text = new StringBuilder();\n        for (int j = 0; j < length; j++) text.append((bits & (1 << j)) == 0 ? 'a' : 'b');\n        check(canRemoveOneForPalindrome(text.toString()) == deletionOracle(text.toString()));\n    }\n}\n",
+    "\nstatic boolean deletionOracle(String text) {\n    for (int remove = -1; remove < text.length(); remove++) {\n        String shorter = remove < 0 ? text : text.substring(0, remove) + text.substring(remove + 1);\n        if (shorter.equals(new StringBuilder(shorter).reverse().toString())) return true;\n    }\n    return false;\n}\n"
+  ],
+  [
+    "19.04 - Longest and Count of Palindromic Substrings.md",
+    "check(longestPalindromicRange(\"babad\").equals(\"bab\"));check(longestPalindromicRange(\"cbbd\").equals(\"bb\"));check(longestPalindromicRange(\"\").isEmpty());check(countPalindromicRanges(\"aaa\")==6);check(countPalindromicRanges(\"\")==0);"
+  ],
+  [
+    "19.05 - Partition a String Into Palindromes.md",
+    "check(palindromePartitions(\"aab\").equals(List.of(List.of(\"a\",\"a\",\"b\"),List.of(\"aa\",\"b\"))));check(palindromePartitions(\"\").equals(List.of(List.of())));check(palindromePartitions(\"ab\").equals(List.of(List.of(\"a\",\"b\"))));"
+  ],
+  [
+    "20.01 - Maximum Subarray Sum and Its Boundaries.md",
+    "BestRange a=maximumSubarrayRange(new int[]{-2,1,-3,4,-1,2,1,-5,4});check(a.sum==6&&a.start==3&&a.end==7);BestRange b=maximumSubarrayRange(new int[]{0,1,0});check(b.sum==1&&b.start==0&&b.end==2);check(maximumSubarray(new int[]{-8,-3,-5})==-3);check(maximumSubarray(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE})==4294967294L);Random r=new Random(4);for(int n=1;n<=14;n++)for(int sample=0;sample<50;sample++){int[] v=r.ints(n,-4,5).toArray();long want=Long.MIN_VALUE;int l=0,h=0;for(int i=0;i<n;i++){long sum=0;for(int j=i;j<n;j++){sum+=v[j];if(sum>want){want=sum;l=i;h=j+1;}}}BestRange actual=maximumSubarrayRange(v);check(actual.sum==want&&actual.start==l&&actual.end==h);}"
+  ],
+  [
+    "20.02 - Maximum Product Subarray.md",
+    "check(maximumProduct(new int[]{-2,3,-4}).equals(BigInteger.valueOf(24)));check(maximumProduct(new int[]{2,3,-2,4}).equals(BigInteger.valueOf(6)));check(maximumProduct(new int[]{-2,0,-1}).equals(BigInteger.ZERO));check(maximumProduct(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE,Integer.MAX_VALUE}).equals(BigInteger.valueOf(Integer.MAX_VALUE).pow(3)));"
+  ],
+  [
+    "20.03 - Maximum Circular Subarray Sum.md",
+    "check(maximumCircularSum(new int[]{5,-3,5})==10);check(maximumCircularSum(new int[]{-3,-2,-3})==-2);check(maximumCircularSum(new int[]{1,2,3})==6);Random r=new Random(20);for(int n=1;n<15;n++)for(int j=0;j<40;j++){int[] a=r.ints(n,-5,6).toArray();long want=Long.MIN_VALUE;for(int i=0;i<n;i++){long sum=0;for(int len=0;len<n;len++){sum+=a[(i+len)%n];want=Math.max(want,sum);}}check(maximumCircularSum(a)==want);}"
+  ],
+  [
+    "21.01 - Climbing Stairs.md",
+    "check(climbWays(0).equals(BigInteger.ONE));check(climbWays(2).equals(BigInteger.TWO));check(climbWays(4).equals(BigInteger.valueOf(5)));check(climbWays(100).bitLength()>63);invalid(()->climbWays(-1));"
+  ],
+  [
+    "21.02 - Minimum Cost Climbing Stairs.md",
+    "check(minimumClimbingCost(new int[]{10,15,20})==15);check(minimumClimbingCost(new int[]{1,100,1,1,1,100,1,1,100,1})==6);check(minimumClimbingCost(new int[]{1,2})==1);invalid(()->minimumClimbingCost(new int[]{1}));"
+  ],
+  [
+    "21.04 - Count Valid Decodings of a Digit String.md",
+    "check(countDecodings(\"226\").equals(BigInteger.valueOf(3)));check(countDecodings(\"06\").signum()==0);check(countDecodings(\"10\").equals(BigInteger.ONE));check(countDecodings(\"100\").signum()==0);check(countDecodings(\"\").signum()==0);invalid(()->countDecodings(\"1x\"));"
+  ],
+  [
+    "22.03 - Minimum Coins for an Exact Amount.md",
+    "check(minimumCoins(new int[]{1,3,4},6)==2);check(minimumCoins(new int[]{2},3)==-1);check(minimumCoins(new int[0],0)==0);invalid(()->minimumCoins(new int[]{0},4));invalid(()->minimumCoins(new int[]{2,2},4));"
+  ],
+  [
+    "22.04 - Count Coin Combinations for an Exact Amount.md",
+    "check(coinCombinations(new int[]{1,2,5},5).equals(BigInteger.valueOf(4)));check(coinCombinations(new int[]{1,2},3).equals(BigInteger.TWO));check(coinCombinations(new int[]{2},3).signum()==0);check(coinCombinations(new int[0],0).equals(BigInteger.ONE));invalid(()->coinCombinations(new int[]{1,1},3));"
+  ],
+  [
+    "23.01 - Count Grid Paths With or Without Obstacles.md",
+    "check(openGridPaths(3,3).equals(BigInteger.valueOf(6)));check(obstaclePaths(new boolean[][]{{false,false,false},{false,true,false},{false,false,false}}).equals(BigInteger.TWO));check(obstaclePaths(new boolean[][]{{true}}).signum()==0);check(obstaclePaths(new boolean[][]{{false}}).equals(BigInteger.ONE));check(openGridPaths(0,10).signum()==0);check(openGridPaths(40,40).bitLength()>63);"
+  ],
+  [
+    "23.02 - Minimum Sum Along a Right-Down Grid Path.md",
+    "check(minimumGridCost(new int[][]{{1,3,1},{1,5,1},{4,2,1}})==7);check(minimumGridCost(new int[][]{{2,-3}})==-1);check(minimumGridCost(new int[][]{{-5}})==-5);check(minimumGridCost(new int[][]{{Integer.MAX_VALUE},{Integer.MAX_VALUE}})==4294967294L);invalid(()->minimumGridCost(new int[][]{{1},{}}));"
+  ],
+  [
+    "24.04 - Longest Increasing Contiguous Range.md",
+    "check(increasingRunLength(new int[]{1,3,5,4,7})==3);check(increasingRunLength(new int[]{2,2,2})==1);check(increasingRunLength(new int[]{4,1,2,0,3})==2);check(increasingRunLength(new int[0])==0);"
+  ],
+  [
+    "24.05 - Longest Increasing Subsequence Length.md",
+    "check(lisWithTails(new int[]{10,9,2,5,3,7,101,18})==4);check(lisWithTails(new int[]{2,2,2})==1);check(lisWithTails(new int[]{3,4,1})==2);check(lisWithTails(new int[0])==0);Random r=new Random(24);for(int n=0;n<25;n++)for(int t=0;t<40;t++){int[] a=r.ints(n,-4,5).toArray();check(lisWithTails(a)==lisQuadratic(a));}"
+  ],
+  [
+    "24.06 - Longest Palindromic Subsequence Length.md",
+    "check(longestPalindromeSubsequence(\"bbbab\")==4);check(longestPalindromeSubsequence(\"cbbd\")==2);check(longestPalindromeSubsequence(\"\")==0);check(longestPalindromeSubsequence(\"abc\")==1);"
+  ],
+  [
+    "25.01 - Best Stock Profit With One Transaction.md",
+    "check(oneTrade(new int[]{7,1,5,3,6,4})==5);check(oneTrade(new int[]{7,6,4,3,1})==0);check(oneTrade(new int[0])==0);"
+  ],
+  [
+    "25.02 - Best Stock Profit With Unlimited Transactions.md",
+    "check(unlimitedTrades(new int[]{7,1,5,3,6,4})==7);check(unlimitedTrades(new int[]{1,2,3})==2);check(unlimitedTrades(new int[]{0,Integer.MAX_VALUE,0,Integer.MAX_VALUE})==4294967294L);check(unlimitedTrades(new int[0])==0);"
+  ],
+  [
+    "25.03 - Best Stock Profit With at Most Two or K Transactions.md",
+    "check(twoTrades(new int[]{3,3,5,0,0,3,1,4})==6);check(cappedTrades(new int[]{2,4,1},2)==2);check(cappedTrades(new int[]{1,3,1,3},1)==2);check(cappedTrades(new int[]{1,3,1,3},0)==0);invalid(()->cappedTrades(new int[]{1},-1));\n\nRandom random = new Random(253);\nfor (int i = 0; i < 400; i++) {\n    int[] prices = random.ints(random.nextInt(9), 0, 9).toArray();\n    int cap = random.nextInt(5);\n    check(cappedTrades(prices, cap) == enumerateCappedTrades(prices, 0, false, cap));\n}\n",
+    "\nstatic long enumerateCappedTrades(int[] prices, int day, boolean holding, int cap) {\n    if (day == prices.length) return holding ? Long.MIN_VALUE / 4 : 0;\n    long skip = enumerateCappedTrades(prices, day + 1, holding, cap);\n    if (holding) {\n        return Math.max(skip, prices[day] + enumerateCappedTrades(prices, day + 1, false, cap - 1));\n    }\n    if (cap == 0) return skip;\n    return Math.max(skip, enumerateCappedTrades(prices, day + 1, true, cap) - prices[day]);\n}\n"
+  ],
+  [
+    "25.04 - Best Stock Profit With a Fee or Cooldown.md",
+    "check(stockWithFee(new int[]{1,3,2,8,4,9},2)==8);check(stockWithFee(new int[]{1,2,3},10)==0);check(stockWithCooldown(new int[]{1,2,3,0,2})==3);check(stockWithCooldown(new int[0])==0);check(stockWithCooldown(new int[]{3,2,1})==0);invalid(()->stockWithFee(new int[]{1},-1));\n\nRandom random = new Random(254);\nfor (int i = 0; i < 400; i++) {\n    int[] prices = random.ints(random.nextInt(9), 0, 9).toArray();\n    int fee = random.nextInt(5);\n    check(stockWithFee(prices, fee) == enumerateTradeRules(prices, 0, false, false, fee, false));\n    check(stockWithCooldown(prices) == enumerateTradeRules(prices, 0, false, false, 0, true));\n}\n",
+    "\nstatic long enumerateTradeRules(int[] prices, int day, boolean holding, boolean barred,\n                                int fee, boolean cooldown) {\n    if (day == prices.length) return holding ? Long.MIN_VALUE / 4 : 0;\n    long skip = enumerateTradeRules(prices, day + 1, holding, false, fee, cooldown);\n    if (holding) {\n        long sell = prices[day] - fee\n                + enumerateTradeRules(prices, day + 1, false, cooldown, fee, cooldown);\n        return Math.max(skip, sell);\n    }\n    if (barred) return skip;\n    long buy = enumerateTradeRules(prices, day + 1, true, false, fee, cooldown) - prices[day];\n    return Math.max(skip, buy);\n}\n"
+  ],
+  [
+    "26.01 - Design a Min Stack.md",
+    "MinStack stack=new MinStack();try{stack.pop();throw new AssertionError();}catch(NoSuchElementException expected){}stack.push(3);stack.push(1);stack.push(1);check(stack.minimum()==1);check(stack.pop()==1&&stack.minimum()==1);check(stack.pop()==1&&stack.minimum()==3);"
+  ],
+  [
+    "26.02 - Implement a Queue Using Two Stacks.md",
+    "QueueUsingStacks q=new QueueUsingStacks();q.add(1);q.add(2);check(q.front()==1);q.add(3);check(q.remove()==1&&q.remove()==2&&q.remove()==3);try{q.front();throw new AssertionError();}catch(NoSuchElementException expected){}"
+  ],
+  [
+    "26.03 - Design an LRU Cache.md",
+    "LruCache c=new LruCache(2);c.put(1,1);c.put(2,2);check(c.get(1).getAsInt()==1);c.put(3,3);check(c.get(2).isEmpty());c.put(1,10);c.put(4,4);check(c.get(3).isEmpty()&&c.get(1).getAsInt()==10);LruCache z=new LruCache(0);z.put(1,-1);check(z.get(1).isEmpty());invalid(()->new LruCache(-1));\n\nRandom random = new Random(263);\nfor (int capacity = 0; capacity < 5; capacity++) {\n    LruCache cache = new LruCache(capacity);\n    LinkedHashMap<Integer, Integer> oracle = new LinkedHashMap<>(16, 0.75f, true);\n    for (int operation = 0; operation < 500; operation++) {\n        int key = random.nextInt(8);\n        if (random.nextBoolean()) {\n            int value = random.nextInt(21) - 10;\n            cache.put(key, value);\n            oracle.put(key, value);\n            if (oracle.size() > capacity) oracle.remove(oracle.keySet().iterator().next());\n        } else {\n            Integer expected = oracle.get(key);\n            check(cache.get(key).equals(expected == null ? OptionalInt.empty() : OptionalInt.of(expected)));\n        }\n    }\n}\n"
+  ],
+  [
+    "27.03 - Find the Two Values Without Pairs.md",
+    "check(Arrays.equals(twoUnpairedValues(new int[]{1,2,1,3,2,5}),new int[]{3,5}));check(Arrays.equals(twoUnpairedValues(new int[]{Integer.MIN_VALUE,0,4,4}),new int[]{Integer.MIN_VALUE,0}));check(Arrays.equals(twoUnpairedValues(new int[]{0,3}),new int[]{0,3}));invalid(()->twoUnpairedValues(new int[]{0}));"
+  ]
+]

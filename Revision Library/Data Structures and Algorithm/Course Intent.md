@@ -36,6 +36,8 @@ A problem can connect to multiple approaches. Compare approaches for the same pr
 
 Example: Two Sum has a brute-force pair scan and a HashMap complement lookup. Closest Pair Sum is a related follow-up with a changed objective; it gets its own baseline and candidate approaches. A graph should show this progression without implying there is only one valid route or revealing full solutions in the theory notes.
 
+The [[00.00 - Problem Solving#Numbered reading sequence|problem reading sequence]] builds from array scans and rank to traversal, dynamic programming, and data-structure design. Each guided path explains which techniques carry over and which problem requirements change.
+
 ## Practice and interview preparation
 
 Practise independently on LeetCode or another platform. Use the library to understand and connect the material, then capture useful discoveries and mistakes for later revision. For coaching, attempt first and use progressive hints; interview simulations can use a stricter interviewer style.

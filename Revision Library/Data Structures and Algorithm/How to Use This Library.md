@@ -13,6 +13,10 @@ The default course order is data structures, algorithms, then problem solving. T
 - **Cold attempt.** Choose an unseen title in the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Start with the visible contract and examples. Open the technique map after the attempt.
 - **Mixed practice.** Use [[#Mixed practice|Mixed practice]] to combine targeted review with a fresh attempt.
 
+## How to follow a problem group
+
+Start with the [[00.01 - Topic Practice Map#Guided group sequence|guided group sequence]] when learning a technique. Attempt the visible contract first. Then compare the baseline and alternatives within the note. Open the next problem only after you can explain the changed constraint or output. For an unseen attempt, use the separate cold directory.
+
 ## One guided first session
 
 Follow this route when learning the hash-table topic. Because this route cues the approach before the exercise, record this problem attempt as Review/transfer, not Cold. General familiarity with the topic alone does not change exposure.
@@ -29,7 +33,7 @@ Follow this route when learning the hash-table topic. Because this route cues th
 
    Predict the final size, the result of get("Mina"), and whether iteration order is guaranteed. Also predict what determines whether the second key matches the first.
 4. **Check the Java contract.** Open [[02.02 - HashMap in Java|HashMap in Java]] and compare your predictions with the documented put/get behavior, equality, iteration, null handling, and cost assumptions.
-5. **Try one exercise.** Open [[01.01 - Two Sum|Two Sum]] and solve its visible contract before expanding hints or reference solutions. You may solve the custom prompt locally or use a platform version after checking its exact contract. Since the immediately preceding HashMap review names the technique for this prompt, log this attempt as Review/transfer. General familiarity with hash tables alone would not change the exposure label.
+5. **Try one exercise.** Open [[05.01 - Two Sum|Two Sum]] and solve its visible contract before expanding hints or reference solutions. You may solve the custom prompt locally or use a platform version after checking its exact contract. Since the immediately preceding HashMap review names the technique for this prompt, log this attempt as Review/transfer. General familiarity with hash tables alone would not change the exposure label.
 
 After one guided exercise, use the notes that match your actual uncertainty; there is no required time or problem count.
 
@@ -108,7 +112,7 @@ For a complete fictional example that moves from clarification through debrief, 
 First check the returned result against the prompt contract and its visible examples. Add a boundary, duplicate, empty, or no-solution case that exercises the rule you were least certain about. Record what happened in [[99.02 - Practice Quick Capture|Practice Quick Capture]], then choose one next action:
 
 - If a search invariant was unclear, open [[02.01 - Binary Search Boundaries|Binary Search Boundaries]], write the lower/upper lo-hi trace for [1, 2, 2, 5] and target 2 yourself, then check for results 1 and 3.
-- If a Java map operation was uncertain, open [[02.02 - HashMap in Java|HashMap in Java]], predict the result and size after storing the same key twice, then check the contract. Recheck the two-distinct-indices state in the folded [3, 3] trace in [[01.01 - Two Sum|Two Sum]].
+- If a Java map operation was uncertain, open [[02.02 - HashMap in Java|HashMap in Java]], predict the result and size after storing the same key twice, then check the contract. Recheck the two-distinct-indices state in the folded [3, 3] trace in [[05.01 - Two Sum|Two Sum]].
 - If you needed a hint or opened a solution, record where it helped. Choose a retry from memory for review or a fresh uncued problem from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Log a prompt-specific cue encountered before starting as Review/transfer.
 
 ## Keep practice evidence actionable

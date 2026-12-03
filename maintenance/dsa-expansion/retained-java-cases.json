@@ -1,0 +1,244 @@
+[
+  [
+    "05.01 - Two Sum.md",
+    "check(Arrays.equals(twoSumBruteForce(new int[]{2,7,11,15},9),new int[]{0,1}));check(Arrays.equals(twoSumHashMap(new int[]{3,3},6),new int[]{0,1}));check(twoSumHashMap(new int[]{3},6).length==0);"
+  ],
+  [
+    "05.02 - Two Sum II.md",
+    "check(Arrays.equals(TwoSumII.findPair(new int[]{2,7,11,15},9),new int[]{1,2}));check(Arrays.equals(TwoSumII.findPairBruteForce(new int[]{3,3},6),new int[]{1,2}));"
+  ],
+  [
+    "05.03 - Closest Pair Sum.md",
+    "int[] a={1,4,6,8};for(int[] p:new int[][]{closestPairBruteForce(a,10),closestPairSorted(a,10)})check(p.length==2&&p[0]!=p[1]&&a[p[0]]+a[p[1]]==10);"
+  ],
+  [
+    "05.04 - Three Sum.md",
+    "check(new HashSet<>(threeSum(new int[]{-1,0,1,2,-1,-4})).equals(Set.of(List.of(-1,-1,2),List.of(-1,0,1))));check(threeSum(new int[]{0,0,0,0}).equals(List.of(List.of(0,0,0))));"
+  ],
+  [
+    "06.01 - Valid Anagram.md",
+    "check(AnagramChecks.bySorting(\"anagram\",\"nagaram\"));check(AnagramChecks.byCounts(\"anagram\",\"nagaram\"));check(!AnagramChecks.byCounts(\"aabc\",\"abbc\"));check(!AnagramChecks.bySorting(\"é\",\"e\\u0301\"));"
+  ],
+  [
+    "06.02 - Group Anagrams.md",
+    "List<List<String>> groups=AnagramGroups.group(new String[]{\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"});check(groups.size()==3);check(groups.stream().map(HashSet::new).anyMatch(group->group.equals(Set.of(\"eat\",\"tea\",\"ate\"))));check(AnagramGroups.group(new String[]{\"Aa\",\"BB\"}).size()==2);"
+  ],
+  [
+    "07.03 - Longest Exact-Sum Range with Nonnegative Values.md",
+    "int[] a={2,0,1,0,3};check(longestExactSumNonnegativeBruteForce(a,3)==4);check(longestExactSumNonnegative(a,3)==4);check(longestExactSumNonnegative(new int[]{0,0,2},0)==2);"
+  ],
+  [
+    "07.04 - Longest Exact-Sum Range with Signed Values.md",
+    "int[] a={4,-3};check(longestExactSumSignedBruteForce(a,1)==2);check(longestExactSumSigned(a,1)==2);check(longestExactSumSigned(new int[]{1,-1,1,-1},0)==4);"
+  ],
+  [
+    "07.05 - Product of Array Except Self.md",
+    "check(Arrays.equals(productExceptSelf(new int[]{2,0,3}),new long[]{0,6,0}));check(Arrays.equals(productExceptSelf(new int[]{7}),new long[]{1}));"
+  ],
+  [
+    "08.03 - Longest Substring with at Most K Distinct Units.md",
+    "check(longestSubstringAtMostKDistinctUnits(\"abac\",2)==3);check(longestSubstringAtMostKDistinctUnits(\"\\uD83D\\uDE00\",1)==1);"
+  ],
+  [
+    "09.02 - Lower Bound Position.md",
+    "check(lowerBound(new int[]{1,3,3,8},3)==1);check(lowerBound(new int[]{1,3,3,8},9)==4);"
+  ],
+  [
+    "09.08 - Minimum Processing Rate.md",
+    "check(minimumRate(new int[]{3,6,7},6)==3);check(minimumRate(new int[]{4,2,9},2)==-1);check(minimumRate(new int[]{Integer.MAX_VALUE},1)==Integer.MAX_VALUE);"
+  ],
+  [
+    "10.05 - Reverse a Linked List.md",
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseWithStack(a)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseIterative(c)==a&&a.next==b&&b.next==c&&c.next==null);"
+  ],
+  [
+    "10.06 - Reverse a Linked List Range.md",
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseRangeWithStack(a,0,3)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseRange(c,0,3)==a&&a.next==b&&b.next==c&&c.next==null);"
+  ],
+  [
+    "10.08 - Find a Linked List Cycle.md",
+    "Node a=new Node(1),b=new Node(2);a.next=b;check(!hasCycle(a)&&!hasCycleWithIdentitySet(a));b.next=a;check(hasCycle(a)&&hasCycleWithIdentitySet(a));",
+    "static final class Node { final int value; Node next; Node(int value){this.value=value;} }"
+  ],
+  [
+    "10.09 - Find the Entry of a Linked List Cycle.md",
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(cycleEntryConstantSpace(a)==null&&cycleEntryWithIdentitySet(a)==null);c.next=b;check(cycleEntryConstantSpace(a)==b&&cycleEntryWithIdentitySet(a)==b);",
+    "static final class Node { final int value; Node next; Node(int value){this.value=value;} }"
+  ],
+  [
+    "11.01 - Validate Nested Delimiters.md",
+    "check(hasValidNesting(\"([]){}\"));check(!hasValidNesting(\"([)]\"));check(hasValidNesting(\"\"));"
+  ],
+  [
+    "11.03 - Next Strictly Greater Position.md",
+    "int[] a={2,1,2,4,3},want={3,2,3,-1,-1};check(Arrays.equals(nextStrictlyGreaterPositions(a),want));check(Arrays.equals(nextStrictlyGreaterPositionsBruteForce(a),want));"
+  ],
+  [
+    "11.04 - Maximum of Each Fixed-Width Window.md",
+    "int[] a={1,3,-1,-3,5,3,6,7},want={3,3,5,5,6,7};check(Arrays.equals(maxOfEachFixedWidthWindow(a,3),want));check(Arrays.equals(maxOfEachFixedWidthWindowBruteForce(a,3),want));"
+  ],
+  [
+    "11.05 - Container With Most Water.md",
+    "int[] a={1,8,6,2,5,4,8,3,7};check(ContainerWithMostWater.maxArea(a)==49);check(ContainerWithMostWater.maxAreaBruteForce(a)==49);"
+  ],
+  [
+    "12.06 - Binary Tree Diameter.md",
+    "TreeNode a=new TreeNode(1);a.left=new TreeNode(2);a.right=new TreeNode(3);check(binaryTreeDiameter(a)==2);check(binaryTreeDiameter(null)==0);"
+  ],
+  [
+    "12.08 - Kth Smallest in a Binary Search Tree.md",
+    "TreeNode a=new TreeNode(2);a.left=new TreeNode(1);a.right=new TreeNode(3);check(kthSmallestBstBySort(a,2)==2);check(kthSmallestBst(a,2)==2);"
+  ],
+  [
+    "12.09 - Kth Smallest in a Binary Tree.md",
+    "TreeNode a=new TreeNode(4);a.left=new TreeNode(7);a.right=new TreeNode(3);check(kthSmallestBinaryTreeBySort(a,2)==4);check(kthSmallestBinaryTree(a,2)==4);"
+  ],
+  [
+    "12.11 - Lowest Common Ancestor in a Binary Tree.md",
+    "Node a=new Node(4);a.left=new Node(7);a.right=new Node(7);check(lcaByPaths(a,a.left,a.right)==a);check(lowestCommonAncestor(a,a.left,a.right)==a);check(lowestCommonAncestor(a,a.left,new Node(7))==null);"
+  ],
+  [
+    "12.12 - Lowest Common Ancestor in a Binary Search Tree.md",
+    "Node a=new Node(4);a.left=new Node(2);a.right=new Node(6);check(lowestCommonAncestorBst(a,a.left,a.right)==a);check(lowestCommonAncestorBst(a,a.left,new Node(6))==null);"
+  ],
+  [
+    "12.13 - Construct a Binary Tree from Traversals.md",
+    "Node a=buildTree(new int[]{3,1,4},new int[]{1,3,4});check(a.key==3&&a.left.key==1&&a.right.key==4);check(buildTree(new int[0],new int[0])==null);"
+  ],
+  [
+    "12.14 - Serialize and Deserialize a Binary Tree.md",
+    "Node a=new Node(1);a.right=new Node(1);check(serialize(a).equals(\"1,#,1,#,#\"));check(serialize(deserialize(serialize(a))).equals(serialize(a)));check(deserialize(\"#\")==null);"
+  ],
+  [
+    "14.01 - Top K Frequent Values.md",
+    "check(Arrays.equals(topKFrequentValues(new int[]{4,4,-1,-1,7,2,2,2},3),new int[]{2,-1,4}));check(topKFrequentValues(new int[0],0).length==0);"
+  ],
+  [
+    "14.02 - Merge K Sorted Sequences.md",
+    "check(Arrays.equals(mergeKSortedSequences(new int[][]{{1,4,9},{},{1,3,10},{2,2,11}}),new int[]{1,1,2,2,3,4,9,10,11}));"
+  ],
+  [
+    "15.02 - Can One Vertex Reach Another.md",
+    "List<List<Integer>> a=List.of(List.of(1),List.of(2),List.of(),List.of());check(canReach(a,0,2));check(!canReach(a,0,3));"
+  ],
+  [
+    "15.03 - Fewest Edges to a Vertex.md",
+    "List<List<Integer>> a=List.of(List.of(1,2),List.of(3),List.of(3),List.of());check(fewestEdges(a,0,3)==2);check(fewestEdges(a,0,0)==0);"
+  ],
+  [
+    "15.04 - Minimum-Cost Route.md",
+    "List<List<Edge>> a=List.of(List.of(new Edge(1,8),new Edge(2,2)),List.of(),List.of(new Edge(1,3)));check(minimumCostByScan(a,0,1)==5L);check(minimumCostRoute(a,0,1)==5L);check(minimumCostRoute(a,1,0)==-1L);"
+  ],
+  [
+    "15.06 - Count Connected Components.md",
+    "check(countConnectedComponents(5,new int[][]{{0,1},{1,2},{3,4}})==2);check(countConnectedComponents(4,new int[0][])==4);"
+  ],
+  [
+    "15.07 - Count Land Regions.md",
+    "check(countLandRegions(new int[][]{{1,0},{0,1}})==2);check(countLandRegions(new int[0][])==0);"
+  ],
+  [
+    "15.08 - Detect an Undirected Graph Cycle.md",
+    "check(hasUndirectedCycle(1,new int[][]{{0,0}}));check(hasUndirectedCycle(2,new int[][]{{0,1},{1,0}}));check(!hasUndirectedCycle(2,new int[][]{{0,1}}));"
+  ],
+  [
+    "15.12 - Fewest Moves Across a Grid.md",
+    "check(fewestGridMoves(new int[][]{{1,0,1},{1,1,1}},new int[]{0,0},new int[]{0,2})==4);check(fewestGridMoves(new int[][]{{1,0},{0,1}},new int[]{0,0},new int[]{1,1})==-1);"
+  ],
+  [
+    "15.13 - Fewest Moves with One Blocked Cell Allowed.md",
+    "int[][] grid={{1,0,1,0,1},{1,1,1,0,0}};int[] start={0,0},goal={0,4};\nint[][] gridBefore = Arrays.stream(grid).map(int[]::clone).toArray(int[][]::new);\nint[] startBefore = start.clone();\nint[] goalBefore = goal.clone();\nlong answer = fewestMovesWithOneBlockedCell(grid, start, goal);\nif (!Arrays.deepEquals(gridBefore, grid)\n        || !Arrays.equals(startBefore, start)\n        || !Arrays.equals(goalBefore, goal)) {\n    throw new AssertionError(\"input changed\");\n}\n\ncheck(answer==6);check(fewestMovesWithOneBlockedCell(new int[][]{{1,0,0,1}},new int[]{0,0},new int[]{0,3})==-1);",
+    "",
+    [
+      2
+    ]
+  ],
+  [
+    "16.01 - Detect a Directed Graph Cycle.md",
+    "check(hasDirectedCycle(List.of(List.of(1),List.of(0))));check(!hasDirectedCycle(List.of(List.of(1),List.of())));"
+  ],
+  [
+    "16.02 - Schedule Tasks with Prerequisites.md",
+    "int[] order=scheduleTasks(2,new int[][]{{0,1},{0,1}}).orElseThrow();check(Arrays.equals(order,new int[]{0,1}));check(scheduleTasks(2,new int[][]{{0,1},{1,0}}).isEmpty());check(scheduleTasks(0,new int[0][]).orElseThrow().length==0);"
+  ],
+  [
+    "17.01 - Merge Closed Intervals.md",
+    "check(Arrays.deepEquals(mergeClosedIntervals(new int[][]{{5,6},{2,4},{1,2},{3,3}}),new int[][]{{1,4},{5,6}}));"
+  ],
+  [
+    "17.05 - Select the Most Compatible Intervals.md",
+    "List<Interval> a=List.of(new Interval(0,3),new Interval(1,2),new Interval(2,4),new Interval(4,5));check(mostCompatible(a).size()==3);check(mostCompatibleBySearch(a).size()==3);"
+  ],
+  [
+    "17.06 - Select the Most Valuable Compatible Intervals.md",
+    "List<WeightedInterval> a=List.of(new WeightedInterval(0,2,5),new WeightedInterval(2,4,5),new WeightedInterval(0,4,12));check(mostValuable(a).totalWeight()==12&&mostValuableBySearch(a).totalWeight()==12);"
+  ],
+  [
+    "17.07 - Minimum Resources for Scheduled Jobs.md",
+    "check(minimumResources(new int[][]{{0,2},{2,4}})==1);check(minimumResources(new int[][]{{0,4},{1,3},{2,5},{4,6}})==3);"
+  ],
+  [
+    "18.01 - Enumerate Subsets of Distinct Values.md",
+    "List<List<Integer>> a=subsetsOfDistinctValues(new int[]{3,1,2});check(a.size()==8&&a.contains(List.of(1,2,3)));check(subsetsOfDistinctValues(new int[0]).equals(List.of(List.of())));"
+  ],
+  [
+    "18.02 - Enumerate Unique Subsets with Repeated Values.md",
+    "int[] a={1,2,2};List<List<Integer>> x=uniqueSubsets(a),y=uniqueSubsetsByDedup(a);check(x.size()==6&&y.size()==6&&new HashSet<>(x).equals(new HashSet<>(y)));"
+  ],
+  [
+    "18.04 - Choose K Distinct Values.md",
+    "check(new HashSet<>(chooseKDistinctValues(new int[]{4,1,7},2)).equals(Set.of(List.of(4,1),List.of(4,7),List.of(1,7))));"
+  ],
+  [
+    "18.05 - Arrange K Distinct Values.md",
+    "List<List<Integer>> a=arrangeKDistinctValues(new int[]{4,1,7},2);check(a.size()==6&&new HashSet<>(a).size()==6&&a.contains(List.of(7,4)));"
+  ],
+  [
+    "18.06 - Place Nonattacking Queens.md",
+    "check(placeNonattackingQueens(0).get(0).length==0);check(placeNonattackingQueens(2).isEmpty());check(placeNonattackingQueens(4).size()==2);"
+  ],
+  [
+    "19.02 - Valid Palindrome.md",
+    "check(ValidPalindrome.isPalindrome(\"A man, a plan, a canal: Panama\"));check(ValidPalindrome.isPalindromeWithCopy(\"A man, a plan, a canal: Panama\"));check(!ValidPalindrome.isPalindrome(\"race a car\"));"
+  ],
+  [
+    "21.03 - Largest Nonadjacent Sum.md",
+    "check(largestNonadjacentSum(new int[]{-8,-3,-5})==-3);check(largestNonadjacentSum(new int[]{Integer.MAX_VALUE,0,Integer.MAX_VALUE})==4294967294L);"
+  ],
+  [
+    "22.01 - Maximum Cargo Value Under a Weight Limit.md",
+    "check(maxCargoValue(new int[]{2,2,3},new int[]{3,4,5},4)==7);check(maxCargoValue(new int[]{0},new int[]{5},0)==5);"
+  ],
+  [
+    "22.02 - Maximum Cargo Value with Reusable Items Under a Weight Limit.md",
+    "check(maxReusableCargoValue(new int[]{2,3},new int[]{4,5},6)==12);check(maxReusableCargoValue(new int[]{1,2},new int[]{-3,-1},4)==0);"
+  ],
+  [
+    "24.02 - Longest Common Subsequence Length.md",
+    "check(longestCommonSubsequenceLength(\"ABC\",\"BAC\")==2);check(longestCommonSubsequenceLength(\"\",\"ABC\")==0);"
+  ],
+  [
+    "24.03 - Minimum Text Edits.md",
+    "check(editDistance(\"ab\",\"ba\")==2);check(editDistance(\"\",\"ABC\")==3);"
+  ],
+  [
+    "27.01 - Find the Value Without a Pair.md",
+    "int[] a={4,1,2,1,2};check(findValueWithoutPairByCounting(a)==4&&findValueWithoutPairXor(a)==4);"
+  ],
+  [
+    "27.02 - Count Set Bits.md",
+    "check(countSetBits(-1)==32&&countSetBitsUsingJdk(-1)==32);check(countSetBits(Integer.MIN_VALUE)==1&&countSetBitsUsingJdk(13)==3);"
+  ],
+  [
+    "../01 Data Structures/08 Tries and Disjoint Sets/08.01 - Trie Operations in Java.md",
+    "Trie t=new Verify().new Trie();check(!t.contains(\"\")&&!t.startsWith(\"\"));t.insert(\"cart\");check(t.contains(\"cart\")&&!t.contains(\"car\")&&t.startsWith(\"car\"));t.insert(\"\");check(t.contains(\"\")&&t.startsWith(\"\"));invalid(()->t.contains(null));"
+  ],
+  [
+    "99.01 - Google SWE Interview Readiness.md",
+    "check(Arrays.equals(walkthroughTwoSum(new int[]{3,3},6),new int[]{0,1}));check(walkthroughTwoSum(new int[]{3},6).length==0);check(walkthroughTwoSum(new int[]{Integer.MAX_VALUE,Integer.MAX_VALUE},-2).length==0);",
+    "static int[] walkthroughTwoSum(int[] values,int target) {\nMap<Integer, Integer> firstIndex = new HashMap<>();\nfor (int j = 0; j < values.length; j++) {\n    long need = (long) target - values[j];\n    if (need >= Integer.MIN_VALUE && need <= Integer.MAX_VALUE) {\n        Integer i = firstIndex.get((int) need);\n        if (i != null) return new int[]{i, j};\n    }\n    firstIndex.putIfAbsent(values[j], j);\n}\nreturn new int[0];\n}\n",
+    [
+      1
+    ]
+  ]
+]

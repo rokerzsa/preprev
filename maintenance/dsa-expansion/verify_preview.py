@@ -1,0 +1,132 @@
+"""Inspect representative pages from the production build in a local browser."""
+
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import threading
+from urllib.parse import quote, unquote, urlsplit
+
+BUILD = Path(__file__).resolve().parents[2] / 'website/build'
+COURSE = '/preprev/docs/Data Structures and Algorithm/03 Problem Solving/'
+
+INSPECT = '''<script>
+window.addEventListener('load', () => {
+    const article = document.querySelector('article');
+    if (!article) return;
+    const folds = [...article.querySelectorAll('details.obsidian-callout')];
+    const defaultClosed = folds.filter(item => !item.open).length;
+    let coldPrompts = 0;
+    const cold = article.querySelector('#cold-attempt-directory');
+    if (cold) {
+        let next = cold.nextElementSibling;
+        while (next && next.tagName !== 'H2') {
+            coldPrompts += next.querySelectorAll('li a').length;
+            next = next.nextElementSibling;
+        }
+    }
+    const diagramTitle = new URLSearchParams(location.search).get('diagram');
+    const guide = diagramTitle && folds.find(item => item.querySelector('summary')?.textContent.includes(diagramTitle));
+    function readPreview(attempts = 0) {
+        if (guide && !guide.open) {
+            guide.scrollIntoView({block: 'center'});
+            guide.querySelector('summary').click();
+        }
+        const mermaid = diagramTitle ? guide?.querySelector('svg[viewBox]')
+            : article.querySelector('.docusaurus-mermaid-container svg, svg[id^="mermaid"]');
+        const bounds = mermaid?.viewBox.baseVal;
+        const renderedDiagram = Boolean(bounds?.width > 0 && bounds?.height > 0 && mermaid.textContent.trim());
+        if (diagramTitle && (!renderedDiagram || !guide?.open) && attempts < 20) {
+            setTimeout(() => readPreview(attempts + 1), 150);
+            return;
+        }
+        const result = document.createElement('pre');
+        result.id = 'dsa-preview-result';
+        result.textContent = JSON.stringify({
+            heading: article.querySelector('h1')?.textContent,
+            defaultClosed,
+            tables: article.querySelectorAll('table').length,
+            java: article.querySelectorAll('pre.language-java').length,
+            diagram: renderedDiagram,
+            guideOpen: guide?.open,
+            svgInGuide: guide?.querySelectorAll('svg').length,
+            coldPrompts,
+            sidebar: Boolean(document.querySelector('a.menu__link'))
+        });
+        document.body.appendChild(result);
+    }
+    setTimeout(readPreview, 500);
+});
+</script>'''
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def translate_path(self, url):
+        route = urlsplit(url).path.removeprefix('/preprev')
+        path = Path(super().translate_path(route))
+        if not path.exists():
+            page = Path(str(path) + '.html')
+            if page.is_file():
+                path = page
+        return str(path)
+
+    def do_GET(self):
+        if 'inspect' not in urlsplit(self.path).query:
+            return super().do_GET()
+        path = Path(self.translate_path(self.path))
+        if not path.is_file() or path.suffix != '.html':
+            self.send_error(404)
+            return
+        page = path.read_text(encoding='utf-8').replace('</body>', INSPECT + '</body>')
+        data = page.encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+def browser_state(browser, url):
+    with tempfile.TemporaryDirectory(prefix='dsa-preview-') as temp:
+        args = [browser, '--headless', '--disable-gpu', '--disable-background-networking',
+                '--no-first-run', f'--user-data-dir={temp}', '--virtual-time-budget=7000',
+                '--window-size=1440,1000', '--dump-dom', url]
+        r = subprocess.run(args, capture_output=True, encoding='utf-8', errors='replace', timeout=25)
+        match = re.search(r'<pre id="dsa-preview-result">(.*?)</pre>', r.stdout)
+        assert r.returncode == 0 and match, (unquote(url), r.stderr[-700:])
+        return json.loads(match[1])
+
+
+if __name__ == '__main__':
+    assert BUILD.is_dir(), 'Run the website production build first.'
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=BUILD)) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base = f'http://127.0.0.1:{server.server_port}' + quote(COURSE, safe='/')
+        try:
+            pages = [
+                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 137),
+                ('01.00 - Array Scanning and Rank Selection Interview Path', '?inspect&diagram=Guided%20route', 'diagram', True),
+                ('01.03 - Kth-Largest or Kth-Smallest Array Value', '?inspect', 'java', 1),
+                ('01.01 - Two Sum', '?inspect', 'java', 2),
+                ('01.00 - Pair Sum Interview Path', '?inspect&diagram=Triplet%20follow-up', 'diagram', True),
+                ('26.03 - Design an LRU Cache', '?inspect&diagram=Recency%20after', 'diagram', True),
+            ]
+            for name, query, field, expected in pages:
+                status = browser_state(sys.argv[1], base + quote(name) + query)
+                assert status['sidebar'] and status[field] == expected, (name, status)
+                if field == 'diagram':
+                    assert status['defaultClosed'] >= 2 and status['guideOpen'], status
+                    if 'Interview Path' in name:
+                        assert status['tables'] >= 1, status
+                if field == 'java':
+                    assert status['defaultClosed'] >= 2, status
+                print(name, status, flush=True)
+        finally:
+            server.shutdown()
