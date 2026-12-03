@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">Eigenvectors before and after a matrix transformation</title>
+  <desc id="desc">Before transformation, v1 is (1,1) and v2 is (1,-1). After transformation by A equals [2 1; 1 2], Av1 is (3,3) and Av2 remains (1,-1).</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+  </defs>
+  <rect width="800" height="390" fill="white"/>
+  <g font-family="sans-serif" font-size="16" font-weight="bold" fill="#111827"><text x="70" y="30">Before: eigenvectors</text><text x="430" y="30">After: A = [2 1; 1 2]</text></g>
+  <g stroke="#e5e7eb" stroke-width="1"><path d="M120 50V320 M165 50V320 M210 50V320 M255 50V320 M300 50V320 M80 95H320 M80 140H320 M80 185H320 M80 230H320 M80 275H320"/><path d="M480 50V320 M525 50V320 M570 50V320 M615 50V320 M660 50V320 M440 95H680 M440 140H680 M440 185H680 M440 230H680 M440 275H680"/></g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axis)"><path d="M80 230H330"/><path d="M120 320V50"/><path d="M440 230H690"/><path d="M480 320V50"/></g>
+  <path d="M120 230L165 185" stroke="#1d4ed8" stroke-width="4" marker-end="url(#blue)"/>
+  <path d="M120 230L165 275" stroke="#c2410c" stroke-width="4" marker-end="url(#orange)"/>
+  <path d="M480 230L615 95" stroke="#1d4ed8" stroke-width="4" marker-end="url(#blue)"/>
+  <path d="M480 230L525 275" stroke="#c2410c" stroke-width="4" marker-end="url(#orange)"/>
+  <g font-family="sans-serif" font-size="14" fill="#111827">
+    <text x="75" y="250">(0,0)</text><text x="170" y="180" fill="#1d4ed8">v₁=(1,1)</text><text x="170" y="291" fill="#c2410c">v₂=(1,−1)</text>
+    <text x="435" y="250">(0,0)</text><text x="620" y="90" fill="#1d4ed8">Av₁=(3,3)</text><text x="530" y="291" fill="#c2410c">Av₂=(1,−1)</text>
+    <text x="335" y="235">x</text><text x="115" y="43">y</text><text x="695" y="235">x</text><text x="475" y="43">y</text>
+    <text x="80" y="360">One grid step = 1 unit in both plots.</text>
+  </g>
+</svg>
