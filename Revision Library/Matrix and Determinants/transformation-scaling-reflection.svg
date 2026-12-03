@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="390" viewBox="0 0 800 390" role="img" aria-labelledby="title desc">
+  <title id="title">Scaling and reflection of a unit square</title>
+  <desc id="desc">The original unit square lies in the first quadrant. The transformation A equals diagonal of 2 and minus 1, giving a rectangle twice as wide in the fourth quadrant. P, Q, R, S correspond to P prime, Q prime, R prime, S prime.</desc>
+  <defs><marker id="axisArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#374151"/></marker></defs>
+  <rect width="800" height="390" fill="white"/>
+  <g font-family="sans-serif" fill="#111827" font-size="16">
+    <text x="90" y="30" font-weight="bold">Before: unit square</text><text x="460" y="30" font-weight="bold">After: A = diag(2, −1)</text>
+  </g>
+  <g stroke="#e5e7eb" stroke-width="1">
+    <path d="M80 110H350 M80 190H350 M80 270H350 M120 60V310 M200 60V310 M280 60V310"/>
+    <path d="M450 110H720 M450 190H720 M450 270H720 M490 60V310 M570 60V310 M650 60V310"/>
+  </g>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axisArrow)">
+    <path d="M80 190H350"/><path d="M120 310V60"/><path d="M450 190H720"/><path d="M490 310V60"/>
+  </g>
+  <path d="M120 190 L200 190 L200 110 L120 110 Z" fill="#93c5fd" fill-opacity=".55" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M490 190 L650 190 L650 270 L490 270 Z" fill="#fdba74" fill-opacity=".55" stroke="#c2410c" stroke-width="3"/>
+  <g font-family="sans-serif" font-size="14" fill="#111827">
+    <text x="355" y="195">x</text><text x="114" y="51">y</text><text x="725" y="195">x</text><text x="484" y="51">y</text>
+    <text x="55" y="211">P (0,0)</text><text x="195" y="211">Q (1,0)</text><text x="205" y="105">R (1,1)</text><text x="50" y="105">S (0,1)</text>
+    <text x="425" y="180">P′ (0,0)</text><text x="655" y="180">Q′ (2,0)</text><text x="655" y="284">R′ (2,−1)</text><text x="405" y="284">S′ (0,−1)</text>
+    <text x="124" y="350">One grid step = 1 unit on both axes</text>
+  </g>
+  <g fill="#111827"><circle cx="120" cy="190" r="3"/><circle cx="200" cy="190" r="3"/><circle cx="200" cy="110" r="3"/><circle cx="120" cy="110" r="3"/><circle cx="490" cy="190" r="3"/><circle cx="650" cy="190" r="3"/><circle cx="650" cy="270" r="3"/><circle cx="490" cy="270" r="3"/></g>
+</svg>
