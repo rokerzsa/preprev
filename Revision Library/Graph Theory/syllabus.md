@@ -22,7 +22,7 @@ Vertex and edge coloring, perfect graphs, planar graphs, Euler's formula, Kurato
 
 ## Module 6: Matching and Domination
 
-Factors and decomposition.
+Bipartite and general matchings, augmenting paths, Hall's and Tutte's theorems, domination and vertex cover, factors, and factorization.
 
 ## Module 7: Extremal Graph Theory
 
