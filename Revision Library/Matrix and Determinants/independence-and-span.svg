@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="390" viewBox="0 0 850 390" role="img" aria-labelledby="title desc">
+  <title id="title">Dependent vectors and independent vectors on coordinate axes</title>
+  <desc id="desc">The left plot shows u=(1,2) and v=(2,4) on the same line. The right plot shows e1 and e2 with a target point (2,1) equal to twice e1 plus e2.</desc>
+  <defs>
+    <marker id="axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker>
+    <marker id="orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c2410c"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="850" height="390" fill="white"/>
+  <g font-family="sans-serif" fill="#111827" font-size="16" font-weight="bold"><text x="35" y="28">Dependent: one-dimensional span</text><text x="445" y="28">Independent: span is the plane</text></g>
+  <g stroke="#e5e7eb" stroke-width="1"><path d="M100 60V330 M148 60V330 M196 60V330 M244 60V330 M52 108H265 M52 156H265 M52 204H265 M52 252H265 M52 300H265"/><path d="M485 60V330 M545 60V330 M605 60V330 M665 60V330 M445 120H715 M445 180H715 M445 240H715 M445 300H715"/></g>
+  <rect x="485" y="120" width="180" height="180" fill="#dcfce7" fill-opacity=".5"/>
+  <g stroke="#374151" stroke-width="2" marker-end="url(#axis)"><path d="M52 300H275"/><path d="M100 330V50"/><path d="M445 300H725"/><path d="M485 330V50"/></g>
+  <path d="M85 330L215 70" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/>
+  <path d="M100 300L148 204" stroke="#1d4ed8" stroke-width="5" marker-end="url(#blue)"/>
+  <path d="M100 300L196 108" stroke="#c2410c" stroke-width="3" marker-end="url(#orange)"/>
+  <path d="M485 300L545 300" stroke="#1d4ed8" stroke-width="4" marker-end="url(#blue)"/>
+  <path d="M485 300L485 240" stroke="#c2410c" stroke-width="4" marker-end="url(#orange)"/>
+  <path d="M485 300L605 240" stroke="#15803d" stroke-width="3" marker-end="url(#green)"/>
+  <circle cx="605" cy="240" r="4" fill="#15803d"/>
+  <g font-family="sans-serif" font-size="14" fill="#111827"><text x="155" y="205" fill="#1d4ed8">u=(1,2)</text><text x="200" y="105" fill="#c2410c">v=(2,4)</text><text x="80" y="320">0</text><text x="279" y="305">x</text><text x="95" y="43">y</text><text x="545" y="320" fill="#1d4ed8">e₁=(1,0)</text><text x="395" y="240" fill="#c2410c">e₂=(0,1)</text><text x="610" y="235" fill="#15803d">(2,1)=2e₁+e₂</text><text x="465" y="320">0</text><text x="730" y="305">x</text><text x="480" y="43">y</text><text x="35" y="368">Dashed line extends in both directions.</text><text x="445" y="368">The span extends beyond the shaded region.</text></g>
+</svg>
