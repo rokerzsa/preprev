@@ -123,7 +123,7 @@ if __name__ == '__main__':
         base = f'http://127.0.0.1:{server.server_port}' + quote(COURSE, safe='/')
         try:
             pages = [
-                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 146),
+                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 147),
                 ('01.00 - Array Scanning and Rank Selection Interview Path', '?inspect&diagram=Guided%20route', 'diagram', True),
                 ('01.03 - Kth-Largest or Kth-Smallest Array Value', '?inspect', 'java', 1),
                 ('01.01 - Two Sum', '?inspect', 'java', 2),

@@ -234,6 +234,10 @@
     "char[][] a={{'A','B'},{'C','D'}};check(containsWord(a,\"ABD\"));check(!containsWord(a,\"ABA\"));check(!containsWord(a,\"AD\"));check(containsWord(new char[0][],\"\"));check(Arrays.deepEquals(a,new char[][]{{'A','B'},{'C','D'}}));invalid(()->containsWord(new char[][]{{'A'},{}}, \"A\"));"
   ],
   [
+    "18.10 - Generate Parentheses.md",
+    "check(generateParentheses(0).equals(List.of(\"\")));\ncheck(generateParentheses(1).equals(List.of(\"()\")));\nList<String> twoPairs = generateParentheses(2);\ncheck(twoPairs.size() == 2 && new HashSet<>(twoPairs).equals(Set.of(\"(())\", \"()()\")));\nList<String> threePairs = generateParentheses(3);\ncheck(threePairs.size() == 5 && new HashSet<>(threePairs).size() == 5);\nfor (String word : threePairs) {\n    int depth = 0;\n    for (char c : word.toCharArray()) {\n        check(c == '(' || c == ')');\n        depth += c == '(' ? 1 : -1;\n        check(depth >= 0);\n    }\n    check(depth == 0 && word.length() == 6);\n}\ninvalid(() -> generateParentheses(-1));\ninvalid(() -> generateParentheses(Integer.MAX_VALUE / 2 + 1));"
+  ],
+  [
     "19.03 - Check a Palindrome After at Most One Deletion.md",
     "check(canRemoveOneForPalindrome(\"abca\"));check(canRemoveOneForPalindrome(\"deeee\"));check(!canRemoveOneForPalindrome(\"abc\"));check(canRemoveOneForPalindrome(\"\"));check(canRemoveOneForPalindrome(\"abba\"));\n\nfor (int length = 0; length <= 9; length++) {\n    for (int bits = 0; bits < (1 << length); bits++) {\n        StringBuilder text = new StringBuilder();\n        for (int j = 0; j < length; j++) text.append((bits & (1 << j)) == 0 ? 'a' : 'b');\n        check(canRemoveOneForPalindrome(text.toString()) == deletionOracle(text.toString()));\n    }\n}\n",
     "\nstatic boolean deletionOracle(String text) {\n    for (int remove = -1; remove < text.length(); remove++) {\n        String shorter = remove < 0 ? text : text.substring(0, remove) + text.substring(remove + 1);\n        if (shorter.equals(new StringBuilder(shorter).reverse().toString())) return true;\n    }\n    return false;\n}\n"
