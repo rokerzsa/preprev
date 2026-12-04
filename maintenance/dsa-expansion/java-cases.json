@@ -271,12 +271,21 @@
     "check(countDecodings(\"226\").equals(BigInteger.valueOf(3)));check(countDecodings(\"06\").signum()==0);check(countDecodings(\"10\").equals(BigInteger.ONE));check(countDecodings(\"100\").signum()==0);check(countDecodings(\"\").signum()==0);invalid(()->countDecodings(\"1x\"));"
   ],
   [
+    "21.05 - Word Break.md",
+    "check(canSegment(\"applepenapple\", List.of(\"apple\", \"pen\")));\ncheck(canSegment(\"applepenapple\", List.of(\"apple\", \"pen\", \"apple\")));\ncheck(canSegment(\"cars\", List.of(\"car\", \"ca\", \"rs\")));\ncheck(!canSegment(\"catsandog\", List.of(\"cats\", \"dog\", \"sand\", \"and\", \"cat\")));\ncheck(canSegment(\"\", List.of()));\ncheck(!canSegment(\"Apple\", List.of(\"apple\")));\ninvalid(() -> canSegment(null, List.of(\"a\")));\ninvalid(() -> canSegment(\"a\", null));\ninvalid(() -> canSegment(\"a\", Arrays.asList(\"a\", null)));\ninvalid(() -> canSegment(\"\", List.of(\"\")));\nList<List<String>> dictionaries = List.of(List.of(), List.of(\"a\", \"ab\"),\n        List.of(\"aa\", \"aaa\"), List.of(\"a\", \"aa\", \"ba\", \"bba\"));\nfor (int length = 0; length <= 8; length++) {\n    for (int mask = 0; mask < (1 << length); mask++) {\n        StringBuilder text = new StringBuilder();\n        for (int i = 0; i < length; i++) text.append((mask & (1 << i)) == 0 ? 'a' : 'b');\n        for (List<String> dictionary : dictionaries) {\n            check(canSegment(text.toString(), dictionary) == segmentByCuts(text.toString(), dictionary));\n        }\n    }\n}",
+    "static boolean segmentByCuts(String remaining, List<String> dictionary) {\n    if (remaining.isEmpty()) return true;\n    for (int end = 1; end <= remaining.length(); end++) {\n        if (dictionary.contains(remaining.substring(0, end))\n                && segmentByCuts(remaining.substring(end), dictionary)) return true;\n    }\n    return false;\n}"
+  ],
+  [
     "22.03 - Minimum Coins for an Exact Amount.md",
     "check(minimumCoins(new int[]{1,3,4},6)==2);check(minimumCoins(new int[]{2},3)==-1);check(minimumCoins(new int[0],0)==0);invalid(()->minimumCoins(new int[]{0},4));invalid(()->minimumCoins(new int[]{2,2},4));"
   ],
   [
     "22.04 - Count Coin Combinations for an Exact Amount.md",
     "check(coinCombinations(new int[]{1,2,5},5).equals(BigInteger.valueOf(4)));check(coinCombinations(new int[]{1,2},3).equals(BigInteger.TWO));check(coinCombinations(new int[]{2},3).signum()==0);check(coinCombinations(new int[0],0).equals(BigInteger.ONE));invalid(()->coinCombinations(new int[]{1,1},3));"
+  ],
+  [
+    "22.05 - Partition Equal Subset Sum.md",
+    "check(canPartitionEqually(new int[]{1,5,11,5}));\ncheck(!canPartitionEqually(new int[]{1,2,3,5}));\nint[] possible = {2,2,3,3};\ncheck(canPartitionEqually(possible));\ncheck(Arrays.equals(possible, new int[]{2,2,3,3}));\nint[] impossible = {1,2,5};\ncheck(!canPartitionEqually(impossible));\ncheck(Arrays.equals(impossible, new int[]{1,2,5}));\ncheck(canPartitionEqually(new int[0]));\ncheck(canPartitionEqually(new int[]{5,5}));\nint[] atLimit = new int[200];\nArrays.fill(atLimit, 100);\ncheck(canPartitionEqually(atLimit));\nint[] tooMany = new int[201];\nArrays.fill(tooMany, 1);\ninvalid(() -> canPartitionEqually(null));\ninvalid(() -> canPartitionEqually(tooMany));\ninvalid(() -> canPartitionEqually(new int[]{0}));\ninvalid(() -> canPartitionEqually(new int[]{101}));\nRandom random = new Random(2205);\nfor (int i = 0; i < 400; i++) {\n    int[] values = random.ints(random.nextInt(11), 1, 8).toArray();\n    int total = Arrays.stream(values).sum();\n    boolean expected = false;\n    for (int subset = 0; subset < (1 << values.length); subset++) {\n        int sum = 0;\n        for (int pos = 0; pos < values.length; pos++) {\n            if ((subset & (1 << pos)) != 0) sum += values[pos];\n        }\n        if (2 * sum == total) { expected = true; break; }\n    }\n    check(canPartitionEqually(values) == expected);\n}"
   ],
   [
     "23.01 - Count Grid Paths With or Without Obstacles.md",

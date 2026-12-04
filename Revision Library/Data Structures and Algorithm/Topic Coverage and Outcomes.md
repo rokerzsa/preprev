@@ -74,6 +74,7 @@ The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [
 | Greedy reachability | [[28.00 - Greedy Reachability Interview Path]] |
 | Matrix traversal and mutation | [[29.00 - Matrix Traversal and Mutation Interview Path]] |
 | Copying linked structures | [[10.12 - Copy List With a Random Pointer]] · [[15.15 - Clone Graph]] |
+| DP feasibility | [[21.05 - Word Break]] · [[22.05 - Partition Equal Subset Sum]] |
 
 ## High-priority gaps named by the audit
 
