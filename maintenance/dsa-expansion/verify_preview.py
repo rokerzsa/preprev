@@ -65,7 +65,8 @@ window.addEventListener('load', () => {
             coldPrompts,
             sidebar: Boolean(document.querySelector('a.menu__link')),
             problemGroups: sidebarChildren('03 Problem Solving').map(label => label?.slice(0, 2)),
-            pairProblems: sidebarChildren('05 · Pairs and triplets')
+            pairProblems: sidebarChildren('05 · Pairs and triplets'),
+            matrixProblems: sidebarChildren('29 · Matrix traversal and mutation')
         });
         document.body.appendChild(result);
     }
@@ -121,12 +122,13 @@ if __name__ == '__main__':
         base = f'http://127.0.0.1:{server.server_port}' + quote(COURSE, safe='/')
         try:
             pages = [
-                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 137),
+                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 140),
                 ('01.00 - Array Scanning and Rank Selection Interview Path', '?inspect&diagram=Guided%20route', 'diagram', True),
                 ('01.03 - Kth-Largest or Kth-Smallest Array Value', '?inspect', 'java', 1),
                 ('01.01 - Two Sum', '?inspect', 'java', 2),
                 ('01.00 - Pair Sum Interview Path', '?inspect&diagram=Triplet%20follow-up', 'diagram', True),
                 ('26.03 - Design an LRU Cache', '?inspect&diagram=Recency%20after', 'diagram', True),
+                ('29.00 - Matrix Traversal and Mutation Interview Path', '?inspect&diagram=Guided%20comparison', 'diagram', True),
             ]
             for name, query, field, expected in pages:
                 status = browser_state(sys.argv[1], base + quote(name) + query)
@@ -142,14 +144,19 @@ if __name__ == '__main__':
                     assert status['heading'] == '05.01 - Two Sum', status
                     assert status['title'].startswith('05.01 - Two Sum |'), status
                     assert status['problemGroups'] == [
-                        '00', '00', *(f'{n:02}' for n in range(1, 28)), '90', '99'
+                        '00', '00', *(f'{n:02}' for n in range(1, 28)), '29', '90', '99'
                     ], status
                     assert status['pairProblems'] == [
                         '05.01 - Two Sum', '05.02 - Two Sum II', '05.03 - Closest Pair Sum',
                         '05.04 - Three Sum', '05.05 - Three Sum Closest',
                     ], status
+                if name.startswith('29.00'):
+                    assert status['matrixProblems'] == [
+                        '29.01 - Spiral Matrix', '29.02 - Rotate Image', '29.03 - Set Matrix Zeroes',
+                    ], status
                 status.pop('problemGroups')
                 status.pop('pairProblems')
+                status.pop('matrixProblems')
                 print(name, status, flush=True)
         finally:
             server.shutdown()

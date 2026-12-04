@@ -51,16 +51,19 @@ def check_navigation(present):
     cold = cold.split('## Interview practice flow', 1)[0]
     ids = [name[:5] for name in present]
     assert len(ids) == len(set(ids))
-    assert len(re.findall(r'^### (?:0[1-9]|1\d|2[0-7]) · ', toc, re.M)) == 27
+    groups = [*range(1, 28), 29]
+    assert re.findall(r'^### (\d{2}) · ', toc, re.M) == [
+        *(f'{number:02}' for number in groups), '90', '99',
+    ]
     exercise = {
-        name for name, path in present.items() if 1 <= int(name[:2]) <= 27
+        name for name, path in present.items() if int(name[:2]) in groups
         and re.search(r'^## (?:Contract|Prompt)\s*$', path.read_text(encoding='utf-8'), re.M)
     }
     listing = re.findall(r'^- .*?\[\[([^|\]]+)\|[^\]]+\]\]$', cold, re.M)
     assert Counter(listing) == Counter(exercise), (exercise - set(listing), set(listing) - exercise)
     count_in_prose = re.search(r'The (\d+) titles below link directly', cold)
     assert count_in_prose and int(count_in_prose[1]) == len(exercise), 'Stale cold-directory count'
-    for number in range(1, 28):
+    for number in groups:
         prefix = f'{number:02}.'
         guide = next(p for name, p in present.items() if name.startswith(prefix + '00 - '))
         content = guide.read_text(encoding='utf-8')
@@ -109,5 +112,5 @@ if __name__ == '__main__':
     present = {p.stem: p for p in FOLDER.glob('*.md')}
     check_relocation(baseline, present)
     print(f'{len(MAPPING)} original notes accounted for; {len(MAPPING) - 2} retained bodies checked')
-    print(f'{check_navigation(present)} unique cold prompts across 27 groups')
+    print(f'{check_navigation(present)} unique cold prompts across 28 groups')
     check_routes()

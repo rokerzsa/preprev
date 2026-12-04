@@ -24,7 +24,7 @@ Follow the ordered [[00.00 - Algorithms Reading Index|Algorithms Reading Index]]
 
 ### 3. Problem solving — next after theory
 
-Begin guided practice with [[01.00 - Array Scanning and Rank Selection Interview Path|array scans and rank selection]], then follow the 27-group sequence in the [[00.00 - Problem Solving#Numbered reading sequence|Problem Solving index]]. Each group connects earlier solutions to a changed contract or to a different approach to the same problem.
+Begin guided practice with [[01.00 - Array Scanning and Rank Selection Interview Path|array scans and rank selection]], then follow the 28-group sequence in the [[00.00 - Problem Solving#Numbered reading sequence|Problem Solving index]]. Each group connects earlier solutions to a changed contract or to a different approach to the same problem.
 
 Open [[00.00 - Problem Solving|Problem Solving]] and the [[00.01 - Topic Practice Map|Topic Practice Map]] for the interview-practice flow and current coverage. Use [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] to review a cold attempt through debrief, and copy [[99.02 - Practice Quick Capture|Practice Quick Capture]] to record one session. Then follow [[05.00 - Pair Sum Interview Path|Pair Sum Interview Path]] to see same-objective alternatives and a changed-objective follow-up. The separate [[10.07 - Linked List Cycle Interview Path|Linked List Cycle Interview Path]] connects cycle detection to the changed output of returning an entry node; [[10.04 - Linked List Reversal Interview Path|Linked List Reversal Interview Path]] covers link-changing problems under an acyclic-list contract.
 

@@ -62,7 +62,7 @@ This inventory includes evidence from both core and optional notes. Optional dee
 
 ## Current problem practice
 
-The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 27 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
+The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 28 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
 
 | New or expanded practice | Current entry points |
 |---|---|
@@ -71,6 +71,7 @@ The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [
 | Pointer, tree, graph, and heap practice | [[10.00 - Linked-List Pointers and Mutation Interview Path]] · [[12.00 - Binary Tree and BST Interview Path]] · [[14.00 - Heaps Selection and Streams Interview Path]] · [[15.00 - Graph and Grid Traversal Interview Path]] |
 | Optimization and DP | [[20.00 - Contiguous Optimization Interview Path]] · [[21.00 - One-Dimensional DP Foundations Interview Path]] · [[22.00 - Coin Choices and Knapsack Interview Path]] · [[23.00 - Grid Dynamic Programming Interview Path]] · [[24.00 - Sequences and Text DP Interview Path]] · [[25.00 - Stock Transaction States Interview Path]] |
 | Data-structure contracts and sources | [[26.00 - Small Data Structure Design Interview Path]] · [[00.02 - Problem Solving References|Problem Solving References]] |
+| Matrix traversal and mutation | [[29.00 - Matrix Traversal and Mutation Interview Path]] |
 
 ## High-priority gaps named by the audit
 
