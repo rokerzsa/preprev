@@ -33,12 +33,14 @@ def verify_published_imports(files):
     print(f'PASS published imports for {len(files)} new notes', flush=True)
 
 
-def verify(filename, body, helpers='', skip=()):
+def verify(filename, body, helpers='', skip=(), standalone=False):
     imports, source = published_java(filename, skip, helpers)
+    # Standalone demos keep their top-level classes outside the fixture wrapper.
+    outer, inner = (source, '') if standalone else ('', source)
     wrapper = """
 import java.util.*;
 import java.util.concurrent.*;
-""" + imports + """
+""" + imports + "\n" + outer + """
 public class Verify {
     static void check(boolean condition) {
         if (!condition) throw new AssertionError("contract check failed");
@@ -48,7 +50,7 @@ public class Verify {
         catch (IllegalArgumentException expected) { return; }
         throw new AssertionError("expected IllegalArgumentException");
     }
-""" + source + '\n' + helpers + '\npublic static void main(String[] args) {\n' + body + '\n}\n}\n'
+""" + inner + '\n' + helpers + '\npublic static void main(String[] args) {\n' + body + '\n}\n}\n'
     with tempfile.TemporaryDirectory(prefix='dsa-verification-') as temp:
         path = Path(temp) / 'Verify.java'
         path.write_text(wrapper, encoding='utf-8')

@@ -231,7 +231,10 @@
   ],
   [
     "../01 Data Structures/08 Tries and Disjoint Sets/08.01 - Trie Operations in Java.md",
-    "Trie t=new Verify().new Trie();check(!t.contains(\"\")&&!t.startsWith(\"\"));t.insert(\"cart\");check(t.contains(\"cart\")&&!t.contains(\"car\")&&t.startsWith(\"car\"));t.insert(\"\");check(t.contains(\"\")&&t.startsWith(\"\"));invalid(()->t.contains(null));"
+    "Trie t=new Trie();check(!t.contains(\"\")&&!t.startsWith(\"\"));t.insert(\"cart\");check(t.contains(\"cart\")&&!t.contains(\"car\")&&t.startsWith(\"car\"));t.insert(\"\");check(t.contains(\"\")&&t.startsWith(\"\"));invalid(()->t.contains(null));",
+    "",
+    [],
+    true
   ],
   [
     "99.01 - Google SWE Interview Readiness.md",
