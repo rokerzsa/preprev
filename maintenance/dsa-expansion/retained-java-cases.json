@@ -1,19 +1,19 @@
 [
   [
     "05.01 - Two Sum.md",
-    "check(Arrays.equals(twoSumBruteForce(new int[]{2,7,11,15},9),new int[]{0,1}));check(Arrays.equals(twoSumHashMap(new int[]{3,3},6),new int[]{0,1}));check(twoSumHashMap(new int[]{3},6).length==0);"
+    "check(Arrays.equals(twoSumBruteForce(new int[]{2,7,11,15},9),new int[]{0,1}));check(Arrays.equals(twoSumHashMap(new int[]{3,3},6),new int[]{0,1}));check(twoSumHashMap(new int[]{3},6).length==0);\n{ Random rng = new Random(5101); for(int n=0;n<30;n++) for(int trial=0;trial<80;trial++) {\n int[] data=rng.ints(n,-7,8).toArray(); if(n>1 && trial==0){data[0]=Integer.MIN_VALUE;data[1]=Integer.MAX_VALUE;} int[] original=data.clone(); int target=trial==0?Integer.MAX_VALUE:rng.nextInt(21)-10;\n boolean exists=false; for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) if((long)data[i]+data[j]==target) exists=true;\n for(int[] result:new int[][]{twoSumBruteForce(data,target),twoSumHashMap(data,target)}) {check((result.length==2)==exists); if(result.length==2) check(result[0]>=0 && result[0]<result[1] && result[1]<n && (long)data[result[0]]+data[result[1]]==target);}\n check(Arrays.equals(data,original)); } invalid(()->twoSumBruteForce(null,0)); invalid(()->twoSumHashMap(null,0)); }\n"
   ],
   [
     "05.02 - Two Sum II.md",
-    "check(Arrays.equals(TwoSumII.findPair(new int[]{2,7,11,15},9),new int[]{1,2}));check(Arrays.equals(TwoSumII.findPairBruteForce(new int[]{3,3},6),new int[]{1,2}));"
+    "check(Arrays.equals(TwoSumII.findPair(new int[]{2,7,11,15},9),new int[]{1,2}));check(Arrays.equals(TwoSumII.findPairBruteForce(new int[]{3,3},6),new int[]{1,2}));\n{ Random rng = new Random(5102); for(int n=0;n<30;n++) for(int trial=0;trial<80;trial++) {\n int[] data=rng.ints(n,-7,8).toArray(); if(n>1 && trial==0){data[0]=Integer.MIN_VALUE;data[1]=Integer.MAX_VALUE;} Arrays.sort(data); int[] original=data.clone(); int target=trial==0?Integer.MAX_VALUE:rng.nextInt(21)-10;\n boolean exists=false; for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) if((long)data[i]+data[j]==target) exists=true;\n for(int[] result:new int[][]{TwoSumII.findPairBruteForce(data,target),TwoSumII.findPair(data,target)}) {check((result.length==2)==exists); if(result.length==2) check(result[0]>=1 && result[0]<result[1] && result[1]<=n && (long)data[result[0]-1]+data[result[1]-1]==target);}\n check(Arrays.equals(data,original)); } }\n"
   ],
   [
     "05.03 - Closest Pair Sum.md",
-    "int[] a={1,4,6,8};for(int[] p:new int[][]{closestPairBruteForce(a,10),closestPairSorted(a,10)})check(p.length==2&&p[0]!=p[1]&&a[p[0]]+a[p[1]]==10);"
+    "int[] a={1,4,6,8};for(int[] p:new int[][]{closestPairBruteForce(a,10),closestPairSorted(a,10)})check(p.length==2&&p[0]!=p[1]&&a[p[0]]+a[p[1]]==10);\n{ Random rng = new Random(5103); for(int n=2;n<30;n++) for(int trial=0;trial<80;trial++) {\n int[] data=rng.ints(n,-10,11).toArray(); if(trial==0){data[0]=Integer.MIN_VALUE;data[1]=Integer.MAX_VALUE;} int[] original=data.clone(); int target=trial==0?Integer.MIN_VALUE:rng.nextInt(31)-15;\n long best=Long.MAX_VALUE; for(int i=0;i<n;i++) for(int j=i+1;j<n;j++) best=Math.min(best,Math.abs((long)data[i]+data[j]-target));\n for(int[] result:new int[][]{closestPairBruteForce(data,target),closestPairSorted(data,target)}) {check(result.length==2 && result[0]>=0 && result[0]<n && result[1]>=0 && result[1]<n && result[0]!=result[1]);check(Math.abs((long)data[result[0]]+data[result[1]]-target)==best);}\n check(Arrays.equals(data,original)); } invalid(()->closestPairBruteForce(null,0)); invalid(()->closestPairSorted(new int[1],0)); }\n"
   ],
   [
     "05.04 - Three Sum.md",
-    "check(new HashSet<>(threeSum(new int[]{-1,0,1,2,-1,-4})).equals(Set.of(List.of(-1,-1,2),List.of(-1,0,1))));check(threeSum(new int[]{0,0,0,0}).equals(List.of(List.of(0,0,0))));"
+    "check(new HashSet<>(threeSum(new int[]{-1,0,1,2,-1,-4})).equals(Set.of(List.of(-1,-1,2),List.of(-1,0,1))));check(threeSum(new int[]{0,0,0,0}).equals(List.of(List.of(0,0,0))));\n{ Random rng=new Random(504); for(int n=0;n<=16;n++) for(int t=0;t<80;t++) { int[] input=rng.ints(n,-5,6).toArray(), before=input.clone(); if(n>1 && t==0) {input[0]=Integer.MIN_VALUE; input[1]=Integer.MAX_VALUE; before=input.clone();} List<List<Integer>> slow=threeSumBruteForce(input), fast=threeSum(input); check(new HashSet<>(slow).equals(new HashSet<>(fast))); check(fast.size()==new HashSet<>(fast).size()); check(Arrays.equals(input,before)); } invalid(()->threeSumBruteForce(null)); }"
   ],
   [
     "06.01 - Valid Anagram.md",
