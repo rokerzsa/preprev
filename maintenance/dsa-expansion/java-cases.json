@@ -1,7 +1,7 @@
 [
   [
     "01.01 - Largest and Smallest Array Values.md",
-    "check(Arrays.equals(extrema(new int[]{-4,-2,-9}), new int[]{-9,-2})); check(Arrays.equals(extrema(new int[]{7}),new int[]{7,7})); check(Arrays.equals(extrema(new int[]{2,2}),new int[]{2,2})); invalid(() -> extrema(new int[0]));"
+    "check(Arrays.equals(extrema(new int[]{-4,-2,-9}), new int[]{-9,-2})); check(Arrays.equals(extrema(new int[]{7}),new int[]{7,7})); check(Arrays.equals(extrema(new int[]{2,2}),new int[]{2,2})); invalid(() -> extrema(new int[0])); invalid(() -> extrema(null)); invalid(() -> extremaTwoPass(new int[0])); invalid(() -> extremaTwoPass(null)); int[][] cases = {{7}, {2,2,2}, {4,2,4,2}, {Integer.MAX_VALUE,0,Integer.MIN_VALUE}, {-4,-2,-9}}; for (int[] input : cases) { int[] copy = input.clone(); Arrays.sort(copy); int[] want = {copy[0], copy[copy.length-1]}; int[] original = input.clone(); check(Arrays.equals(extremaTwoPass(input), want)); check(Arrays.equals(extrema(input), want)); check(Arrays.equals(input, original)); }"
   ],
   [
     "01.02 - Second-Largest Distinct Array Value.md",
