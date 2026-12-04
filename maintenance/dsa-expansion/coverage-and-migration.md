@@ -1,7 +1,8 @@
 # DSA coverage and migration manifest
 
 Baseline commit: 83384f59e0662bf3dbc2fe6b5ca703f1346a2936.
-Preserve existing local edits in the Obsidian workspace and the three string theory notes.
+
+The detailed migration inventory records the original expansion. For the current totals and verification, see [Follow-up integration](#follow-up-integration).
 
 ## Library conventions
 
@@ -997,7 +998,7 @@ Record the canonical destination, prerequisites, contract differences, approach 
 - Baseline Docusaurus production build passed. Output reported only the known historical archive references. Captured all 83 original slugs in baseline-slugs.json.
 
 
-## Final verification
+## Initial expansion verification
 
 - **Inventory:** 184 Markdown notes in Problem Solving. These comprise 137 standalone problems, 36 guides, three independent comparisons, three transfer notes, two practice support notes, and three indexes including references. The expansion added 79 problems, 21 guides, and one reference index. Multi-contract notes count once in the cold directory.
 - **Preservation and migration:** All 83 originals resolved to their planned destinations. The 81 non-index bodies were checked against the baseline Git objects after normalizing renamed links. The two index notes retain their original entry functions and were reindexed. All 75 renamed notes retain their old public slug and an old-name alias. All 83 baseline slugs were found in final Docusaurus metadata. A vault-wide scan found zero explicit links pointing at original filenames that moved.
@@ -1005,7 +1006,7 @@ Record the canonical destination, prerequisites, contract differences, approach 
 - **Diagrams:** Chrome parsed and rendered 41 out of 41 practice and roadmap Mermaid diagrams with nonempty SVG text and bounds. Long new paths were adjusted for narrower reading panes, then rendered again.
 - **Website:** The final production build passed with strict internal link, Markdown link, anchor, and route checks in Node 24. Browser previews checked the cold directory and sidebar, the array-selection comparison table and initially collapsed walkthrough, the opened guide SVG, the new rank note's Java block, and the two Java blocks on the preserved Two Sum public route.
 - **Sources:** The four new public practice pages and four Java SE 21 API references in the references note were opened and checked against the local contracts. The previously unavailable historical audit archive still produces the website's existing notices. No new archive exception was added.
-- **Working tree:** User edits in the Obsidian workspace and the string and hash-table theory notes were respected. Git whitespace checks passed. Changes remain uncommitted.
+- **Git:** The expansion was committed as `c498929`, followed by the numbered navigation restoration in `630a78b`. Git whitespace checks passed. Local Obsidian workspace and theory edits were kept outside those commits.
 
 Reproduction commands from the workspace root:
 
@@ -1020,7 +1021,7 @@ The browser checks use the installed Mermaid dependency and the local production
 
 ## Post-expansion review against the plan
 
-The review checked all 27 scoped groups, their canonical notes and follow-ups, the exercise style, and the paths back to the original material. Every problem and follow-up from the scoped addition checklist is represented. Where the exercise combines contracts in one note, the relevant implementation or wrapper has its own checks. The cold directory still lists 137 unique exercises including 79 from the expansion.
+The review checked all 27 scoped groups, their canonical notes and follow-ups, the exercise style, and the paths back to the original material. Every problem and follow-up from the scoped addition checklist was represented. Where the exercise combines contracts in one note, the relevant implementation or wrapper has its own checks. At that checkpoint, the cold directory listed 137 unique exercises, including 79 from the expansion.
 
 | Finding | Fix |
 |---|---|
@@ -1034,3 +1035,26 @@ The review checked all 27 scoped groups, their canonical notes and follow-ups, t
 | The Java runner's general-purpose fixture imports could conceal a missing import in the published snippet. Some contract-heavy additions had only representative fixture cases. | Added a standalone compile using each new note's published imports. Added independent oracle comparisons for minimum cover, one-deletion palindrome, capped trading, fee and cooldown trading, and LRU operation sequences. All matched the existing Java implementations. |
 
 The full Java 21 run passed for all 79 new snippets and the retained regression set. All 43 Mermaid diagrams parsed and rendered. The production build and six browser previews passed, including the opened Pair Sum and LRU callouts. Migration verification confirmed direct links from all 27 main guides to each of their exercises, one cold entry per standalone problem, preservation of all 83 originals, and all 83 original public slugs. Git whitespace checks passed. The build still reports the existing unavailable historical archive.
+
+## Follow-up integration
+
+The five practice commits from `29a93ec` through `7fc1d3d` added ten standalone prompts and two guided paths. Problem Solving now has **147 standalone prompts across 29 numbered groups**. Those prompts sit within **196 Markdown notes**, which also include 38 guided paths, three independent comparisons, three transfer notes, two practice support notes, and three indexes. The 38 guided paths include the main path for each group and additional guides within groups.
+
+All 184 filenames from the preceding release (`630a78b`) remain present. The new files use available numbers, so existing notes keep their published routes.
+
+| Placement | Additions and reasoning |
+|---|---|
+| 10 and 15 | Copy List With a Random Pointer and Clone Graph cross-link by the original-to-copy identity mapping. The list has a fixed traversal chain, while the graph discovers nodes through the same edges it copies. |
+| 18 | Generate Parentheses adds prefix validity to a backtracking path and links to delimiter validation as a changed objective. |
+| 21 and 22 | Word Break uses Boolean prefix reachability with reusable words. Partition Equal Subset Sum uses Boolean amount reachability with one use per array position. |
+| 28 | Jump Game and Jump Game II change the requested result from reachable or unreachable to the minimum jump count. |
+| 29 | Spiral Matrix, Rotate Image, and Set Matrix Zeroes compare traversal, coordinate permutation, and separate marking and mutation. |
+
+The references index distinguishes public practice contracts from local variations such as the explicit unreachable result for Jump Game II. The Java fixtures include reference comparisons for greedy reachability, text segmentation, equal subset partition, and matrix zero propagation. Those checks use explicit reachable positions, recursive cut enumeration, exhaustive subsets, and an unchanged matrix snapshot, respectively.
+
+### Follow-up verification
+
+- **Inventory and routes:** The migration verifier confirmed 147 unique cold prompts, 29 numbered groups, and 196 Docusaurus titles matching their filenames. It accounted for all 83 original notes, checked the 81 retained non-index bodies, and confirmed all 83 original public slugs. All 75 explicit slug overrides match `630a78b`.
+- **Java 21:** All ten follow-up examples compiled with their published imports and passed. Across the committed release at `7fc1d3d`, 89 added-example fixtures and 58 retained fixtures passed. The worktree run stopped at the locally edited Trie example because the verifier wraps its new demo class. The committed Trie fixture and the final retained fixture both passed from a clean export of `7fc1d3d`.
+- **Diagrams:** All 45 practice and roadmap Mermaid diagrams rendered with nonempty SVG bounds and text, including both new guides.
+- **Website:** The production build passed on Node 24. The generated pages contain one cold-directory link per prompt, list all 29 numbered sidebar groups in order, and show the correct exercise order in groups 28 and 29. The build still reports the known unavailable historical audit notes.
