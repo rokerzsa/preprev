@@ -41,7 +41,7 @@
   ],
   [
     "09.02 - Lower Bound Position.md",
-    "check(lowerBound(new int[]{1,3,3,8},3)==1);check(lowerBound(new int[]{1,3,3,8},9)==4);"
+    "check(lowerBound(new int[]{1,3,3,8},3)==1);check(lowerBound(new int[]{1,3,3,8},9)==4); { int[] data={1,2,2,5}; for(int t=0;t<8;t++)check(lowerBoundByScan(data,t)==lowerBound(data,t)); check(lowerBoundByScan(new int[0],1)==0); }"
   ],
   [
     "09.08 - Minimum Processing Rate.md",
@@ -123,7 +123,7 @@
   ],
   [
     "15.03 - Fewest Edges to a Vertex.md",
-    "List<List<Integer>> a=List.of(List.of(1,2),List.of(3),List.of(3),List.of());check(fewestEdges(a,0,3)==2);check(fewestEdges(a,0,0)==0);"
+    "List<List<Integer>> a=List.of(List.of(1,2),List.of(3),List.of(3),List.of());check(fewestEdges(a,0,3)==2);check(fewestEdges(a,0,0)==0); { List<List<Integer>> g=List.of(List.of(0,1,2,1),List.of(3),List.of(3),List.of(),List.of()); for(int i=0;i<g.size();i++) for(int j=0;j<g.size();j++)check(fewestEdgesByPaths(g,i,j)==fewestEdges(g,i,j)); }\n\n{\n    int count = 20000;\n    List<List<Integer>> chain = new ArrayList<>();\n    for (int i = 0; i < count - 1; i++) chain.add(List.of(i + 1));\n    chain.add(List.of());\n    check(fewestEdgesByPaths(chain, 0, count - 1) == count - 1);\n    check(fewestEdges(chain, 0, count - 1) == count - 1);\n    check(fewestEdgesByPaths(chain, count - 1, 0) == -1);\n}"
   ],
   [
     "15.04 - Minimum-Cost Route.md",
@@ -159,7 +159,7 @@
   ],
   [
     "16.02 - Schedule Tasks with Prerequisites.md",
-    "int[] order=scheduleTasks(2,new int[][]{{0,1},{0,1}}).orElseThrow();check(Arrays.equals(order,new int[]{0,1}));check(scheduleTasks(2,new int[][]{{0,1},{1,0}}).isEmpty());check(scheduleTasks(0,new int[0][]).orElseThrow().length==0);"
+    "int[] order=scheduleTasks(2,new int[][]{{0,1},{0,1}}).orElseThrow();check(Arrays.equals(order,new int[]{0,1}));check(scheduleTasks(2,new int[][]{{0,1},{1,0}}).isEmpty());check(scheduleTasks(0,new int[0][]).orElseThrow().length==0); { check(Arrays.equals(scheduleTasksByScanning(3,new int[][]{{0,1},{0,1},{1,2}}).orElseThrow(),new int[]{0,1,2})); check(scheduleTasksByScanning(2,new int[][]{{0,1},{1,0}}).isEmpty()); check(scheduleTasksByScanning(0,new int[0][]).orElseThrow().length==0); invalid(()->scheduleTasksByScanning(2,new int[][]{{0,2}})); }"
   ],
   [
     "17.01 - Merge Closed Intervals.md",
@@ -179,7 +179,7 @@
   ],
   [
     "18.01 - Enumerate Subsets of Distinct Values.md",
-    "List<List<Integer>> a=subsetsOfDistinctValues(new int[]{3,1,2});check(a.size()==8&&a.contains(List.of(1,2,3)));check(subsetsOfDistinctValues(new int[0]).equals(List.of(List.of())));"
+    "List<List<Integer>> a=subsetsOfDistinctValues(new int[]{3,1,2});check(a.size()==8&&a.contains(List.of(1,2,3)));check(subsetsOfDistinctValues(new int[0]).equals(List.of(List.of()))); { int[] values={3,1,2}; check(new HashSet<>(subsetsByMasks(values)).equals(new HashSet<>(subsetsOfDistinctValues(values)))); check(subsetsByMasks(new int[0]).equals(List.of(List.of()))); check(Arrays.equals(values,new int[]{3,1,2})); }"
   ],
   [
     "18.02 - Enumerate Unique Subsets with Repeated Values.md",
@@ -207,7 +207,7 @@
   ],
   [
     "22.01 - Maximum Cargo Value Under a Weight Limit.md",
-    "check(maxCargoValue(new int[]{2,2,3},new int[]{3,4,5},4)==7);check(maxCargoValue(new int[]{0},new int[]{5},0)==5);"
+    "check(maxCargoValue(new int[]{2,2,3},new int[]{3,4,5},4)==7);check(maxCargoValue(new int[]{0},new int[]{5},0)==5); { int[] w={0,2,2}; int[] v={2,3,-4}; for(int c=0;c<=5;c++)check(maxCargoValueBySearch(w,v,c)==maxCargoValue(w,v,c)); }\n\n{\n    int[] manyWeights = new int[20000];\n    int[] manyValues = new int[manyWeights.length];\n    Arrays.fill(manyWeights, 1);\n    check(maxCargoValueBySearch(manyWeights, manyValues, 0) == 0);\n    check(maxCargoValue(manyWeights, manyValues, 0) == 0);\n}"
   ],
   [
     "22.02 - Maximum Cargo Value with Reusable Items Under a Weight Limit.md",
@@ -215,7 +215,7 @@
   ],
   [
     "24.02 - Longest Common Subsequence Length.md",
-    "check(longestCommonSubsequenceLength(\"ABC\",\"BAC\")==2);check(longestCommonSubsequenceLength(\"\",\"ABC\")==0);"
+    "check(longestCommonSubsequenceLength(\"ABC\",\"BAC\")==2);check(longestCommonSubsequenceLength(\"\",\"ABC\")==0); { for(String first:List.of(\"\",\"ABC\",\"AAA\"))for(String second:List.of(\"\",\"BAC\",\"AA\"))check(lcsBySearch(first,second)==longestCommonSubsequenceLength(first,second)); }\n\n{\n    String longA = \"a\".repeat(20000);\n    check(lcsBySearch(longA, \"b\") == 0);\n    check(longestCommonSubsequenceLength(longA, \"b\") == 0);\n    check(lcsBySearch(longA, \"a\") == 1);\n}"
   ],
   [
     "24.03 - Minimum Text Edits.md",
