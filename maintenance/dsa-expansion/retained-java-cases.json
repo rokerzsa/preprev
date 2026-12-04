@@ -111,7 +111,7 @@
   ],
   [
     "14.01 - Top K Frequent Values.md",
-    "check(Arrays.equals(topKFrequentValues(new int[]{4,4,-1,-1,7,2,2,2},3),new int[]{2,-1,4}));check(topKFrequentValues(new int[0],0).length==0);"
+    "check(Arrays.equals(topKFrequentValues(new int[]{4,4,-1,-1,7,2,2,2},3),new int[]{2,-1,4}));check(topKFrequentValues(new int[0],0).length==0);\n\n{\n    int[] extremes = {Integer.MAX_VALUE, 0, Integer.MIN_VALUE};\n    check(Arrays.equals(topKFrequentBySort(extremes,2),new int[]{Integer.MIN_VALUE,0}));\n    Random rng = new Random(1401);\n    for(int size=0; size<=40; size++) {\n        for(int sample=0; sample<25; sample++) {\n            int[] input = rng.ints(size,-7,8).toArray();\n            int[] original = input.clone();\n            int distinct = (int) Arrays.stream(input).distinct().count();\n            for(int k=0; k<=distinct; k++) {\n                check(Arrays.equals(topKFrequentBySort(input,k),topKFrequentValues(input,k)));\n            }\n            check(Arrays.equals(input,original));\n            int invalidRank = distinct + 1;\n            invalid(() -> topKFrequentBySort(input,invalidRank));\n        }\n    }\n    invalid(() -> topKFrequentBySort(null,0));\n    invalid(() -> topKFrequentBySort(new int[0],-1));\n}"
   ],
   [
     "14.02 - Merge K Sorted Sequences.md",
