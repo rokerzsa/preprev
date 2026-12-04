@@ -18,6 +18,13 @@ INSPECT = '''<script>
 window.addEventListener('load', () => {
     const article = document.querySelector('article');
     if (!article) return;
+    function sidebarChildren(label) {
+        const link = [...document.querySelectorAll('a.menu__link')]
+            .find(item => item.textContent.trim() === label);
+        const list = link?.closest('li')?.querySelector(':scope > ul');
+        return [...(list?.children ?? [])].map(item =>
+            item.querySelector(':scope > a.menu__link, :scope > div > a.menu__link')?.textContent.trim());
+    }
     const folds = [...article.querySelectorAll('details.obsidian-callout')];
     const defaultClosed = folds.filter(item => !item.open).length;
     let coldPrompts = 0;
@@ -48,6 +55,7 @@ window.addEventListener('load', () => {
         result.id = 'dsa-preview-result';
         result.textContent = JSON.stringify({
             heading: article.querySelector('h1')?.textContent,
+            title: document.title,
             defaultClosed,
             tables: article.querySelectorAll('table').length,
             java: article.querySelectorAll('pre.language-java').length,
@@ -55,7 +63,9 @@ window.addEventListener('load', () => {
             guideOpen: guide?.open,
             svgInGuide: guide?.querySelectorAll('svg').length,
             coldPrompts,
-            sidebar: Boolean(document.querySelector('a.menu__link'))
+            sidebar: Boolean(document.querySelector('a.menu__link')),
+            problemGroups: sidebarChildren('03 Problem Solving').map(label => label?.slice(0, 2)),
+            pairProblems: sidebarChildren('05 · Pairs and triplets')
         });
         document.body.appendChild(result);
     }
@@ -127,6 +137,19 @@ if __name__ == '__main__':
                         assert status['tables'] >= 1, status
                 if field == 'java':
                     assert status['defaultClosed'] >= 2, status
+                if name == '01.01 - Two Sum':
+                    # The URL keeps its old number while labels follow the current filename.
+                    assert status['heading'] == '05.01 - Two Sum', status
+                    assert status['title'].startswith('05.01 - Two Sum |'), status
+                    assert status['problemGroups'] == [
+                        '00', '00', *(f'{n:02}' for n in range(1, 28)), '90', '99'
+                    ], status
+                    assert status['pairProblems'] == [
+                        '05.01 - Two Sum', '05.02 - Two Sum II', '05.03 - Closest Pair Sum',
+                        '05.04 - Three Sum', '05.05 - Three Sum Closest',
+                    ], status
+                status.pop('problemGroups')
+                status.pop('pairProblems')
                 print(name, status, flush=True)
         finally:
             server.shutdown()

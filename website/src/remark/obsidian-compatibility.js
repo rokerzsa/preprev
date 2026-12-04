@@ -5,7 +5,7 @@ const { createProcessor } = require('@mdx-js/mdx');
 const { default: gfm } = require('remark-gfm');
 const { default: directive } = require('remark-directive');
 const { toString } = require('mdast-util-to-string');
-const { courseDirectories, excludedNotes, interviewIndex, isPublicNote, notePath, vaultRoot } = require('./public-notes');
+const { courseDirectories, excludedNotes, interviewIndex, isPublicNote, notePath, problemSolvingTitle, vaultRoot } = require('./public-notes');
 
 const calloutMarker = /^\[!([a-z]+)\]([+-])?[ \t]*/i;
 const calloutTypes = new Set(['abstract', 'example', 'hint', 'important', 'question', 'success', 'warning']);
@@ -286,6 +286,11 @@ function obsidianCompatibility() {
     });
     walk(tree, (node) => transformWikiLinks(node, resolve));
     walk(tree, transformCallout);
+    const title = problemSolvingTitle(currentPath);
+    const heading = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
+    if (title && heading && !/^\d{2}\.\d{2} - /.test(toString(heading))) {
+      heading.children.unshift(textNode(title.slice(0, 8)));
+    }
   };
 }
 

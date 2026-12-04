@@ -93,10 +93,14 @@ def check_routes():
         if len(absolute) >= 250 and absolute[1:3] == ':\\':
             file = Path('\\\\?\\' + absolute)
         doc = json.loads(file.read_text(encoding='utf-8'))
-        current[Path(doc['source']).stem] = unquote(doc['slug'])
+        name = Path(doc['source']).stem
+        assert doc['title'] == name, (name, doc['title'])
+        current[name] = unquote(doc['slug'])
+    assert set(current) == {p.stem for p in FOLDER.glob('*.md')}, 'Incomplete numbered title metadata'
     for old, slug in SAVED_SLUGS.items():
         assert current.get(MAPPING[old]) == slug, (old, slug, current.get(MAPPING[old]))
     print(f'{len(SAVED_SLUGS)} baseline public slugs preserved')
+    print(f'{len(current)} Docusaurus titles match their numbered filenames')
 
 
 if __name__ == '__main__':
