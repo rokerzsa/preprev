@@ -73,6 +73,7 @@ The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [
 | Data-structure contracts and sources | [[26.00 - Small Data Structure Design Interview Path]] · [[00.02 - Problem Solving References|Problem Solving References]] |
 | Greedy reachability | [[28.00 - Greedy Reachability Interview Path]] |
 | Matrix traversal and mutation | [[29.00 - Matrix Traversal and Mutation Interview Path]] |
+| Copying linked structures | [[10.12 - Copy List With a Random Pointer]] · [[15.15 - Clone Graph]] |
 
 ## High-priority gaps named by the audit
 
