@@ -50,21 +50,19 @@
   ],
   [
     "10.05 - Reverse a Linked List.md",
-    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseWithStack(a)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseIterative(c)==a&&a.next==b&&b.next==c&&c.next==null);"
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseWithStack(a)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseIterative(c)==a&&a.next==b&&b.next==c&&c.next==null);\n{for(int size=0;size<=80;size++)for(int mode=0;mode<2;mode++){Node[] entries=new Node[size];for(int idx=0;idx<size;idx++)entries[idx]=new Node(idx%4);for(int idx=1;idx<size;idx++)entries[idx-1].next=entries[idx];Node head=size==0?null:entries[0];Node result=mode==0?reverseWithStack(head):reverseIterative(head);for(int idx=size-1;idx>=0;idx--){check(result==entries[idx]);result=result.next;}check(result==null);}}\n{int size=60000;Node[] entries=new Node[size];for(int idx=0;idx<size;idx++){entries[idx]=new Node(idx);if(idx>0)entries[idx-1].next=entries[idx];}Node reversed=reverseWithStack(entries[0]);check(reversed==entries[size-1]);Node restored=reverseIterative(reversed);for(int idx=0;idx<size;idx++){check(restored==entries[idx]);restored=restored.next;}check(restored==null);}"
   ],
   [
     "10.06 - Reverse a Linked List Range.md",
-    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseRangeWithStack(a,0,3)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseRange(c,0,3)==a&&a.next==b&&b.next==c&&c.next==null);"
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(reverseRangeWithStack(a,0,3)==c&&c.next==b&&b.next==a&&a.next==null);check(reverseRange(c,0,3)==a&&a.next==b&&b.next==c&&c.next==null);\n{for(int size=0;size<=15;size++)for(int from=0;from<=size;from++)for(int to=from;to<=size;to++)for(int mode=0;mode<2;mode++){Node[] entries=new Node[size];for(int idx=0;idx<size;idx++)entries[idx]=new Node(idx%3);for(int idx=1;idx<size;idx++)entries[idx-1].next=entries[idx];Node head=size==0?null:entries[0];Node result=mode==0?reverseRangeWithStack(head,from,to):reverseRange(head,from,to);for(int idx=0;idx<size;idx++){int expected=idx<from || idx>=to?idx:to-1-(idx-from);check(result==entries[expected]);result=result.next;}check(result==null);}}"
   ],
   [
     "10.08 - Find a Linked List Cycle.md",
-    "Node a=new Node(1),b=new Node(2);a.next=b;check(!hasCycle(a)&&!hasCycleWithIdentitySet(a));b.next=a;check(hasCycle(a)&&hasCycleWithIdentitySet(a));",
-    "static final class Node { final int value; Node next; Node(int value){this.value=value;} }"
+    "Node a=new Node(1),b=new Node(2);a.next=b;check(!hasCycle(a)&&!hasCycleWithIdentitySet(a));b.next=a;check(hasCycle(a)&&hasCycleWithIdentitySet(a));\n{check(!hasCycle(null)&&!hasCycleWithIdentitySet(null));for(int size=1;size<=45;size++)for(int entry=-1;entry<size;entry++){Node[] entries=new Node[size];for(int idx=0;idx<size;idx++)entries[idx]=new Node(idx%2);for(int idx=1;idx<size;idx++)entries[idx-1].next=entries[idx];entries[size-1].next=entry<0?null:entries[entry];check(hasCycle(entries[0])==(entry>=0));check(hasCycleWithIdentitySet(entries[0])==(entry>=0));for(int idx=0;idx<size;idx++)check(entries[idx].next==(idx+1<size?entries[idx+1]:entry<0?null:entries[entry]));}}\n{check(cycleLength(null)==0 && cycleLengthWithIdentityMap(null)==0);for(int size=1;size<=50;size++)for(int entry=-1;entry<size;entry++){Node[] nodes=new Node[size];for(int idx=0;idx<size;idx++)nodes[idx]=new Node(idx%3);for(int idx=1;idx<size;idx++)nodes[idx-1].next=nodes[idx];nodes[size-1].next=entry<0?null:nodes[entry];long expected=entry<0?0:size-entry;check(cycleLength(nodes[0])==expected);check(cycleLengthWithIdentityMap(nodes[0])==expected);for(int idx=0;idx<size;idx++)check(nodes[idx].next==(idx+1<size?nodes[idx+1]:entry<0?null:nodes[entry]));}}"
   ],
   [
     "10.09 - Find the Entry of a Linked List Cycle.md",
-    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(cycleEntryConstantSpace(a)==null&&cycleEntryWithIdentitySet(a)==null);c.next=b;check(cycleEntryConstantSpace(a)==b&&cycleEntryWithIdentitySet(a)==b);",
-    "static final class Node { final int value; Node next; Node(int value){this.value=value;} }"
+    "Node a=new Node(1),b=new Node(2),c=new Node(3);a.next=b;b.next=c;check(cycleEntryConstantSpace(a)==null&&cycleEntryWithIdentitySet(a)==null);c.next=b;check(cycleEntryConstantSpace(a)==b&&cycleEntryWithIdentitySet(a)==b);\n{check(cycleEntryConstantSpace(null)==null && cycleEntryWithIdentitySet(null)==null);for(int size=1;size<=45;size++)for(int entry=-1;entry<size;entry++){Node[] entries=new Node[size];for(int idx=0;idx<size;idx++)entries[idx]=new Node(idx%2);for(int idx=1;idx<size;idx++)entries[idx-1].next=entries[idx];entries[size-1].next=entry<0?null:entries[entry];Node expected=entry<0?null:entries[entry];check(cycleEntryConstantSpace(entries[0])==expected);check(cycleEntryWithIdentitySet(entries[0])==expected);for(int idx=0;idx<size;idx++)check(entries[idx].next==(idx+1<size?entries[idx+1]:expected));}}"
   ],
   [
     "11.01 - Validate Nested Delimiters.md",
