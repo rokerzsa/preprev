@@ -199,7 +199,7 @@
   ],
   [
     "19.02 - Valid Palindrome.md",
-    "check(ValidPalindrome.isPalindrome(\"A man, a plan, a canal: Panama\"));check(ValidPalindrome.isPalindromeWithCopy(\"A man, a plan, a canal: Panama\"));check(!ValidPalindrome.isPalindrome(\"race a car\"));"
+    "check(ValidPalindrome.isPalindrome(\"A man, a plan, a canal: Panama\"));check(ValidPalindrome.isPalindromeWithCopy(\"A man, a plan, a canal: Panama\"));check(!ValidPalindrome.isPalindrome(\"race a car\"));\n\n{\n String faceReview=new String(Character.toChars(0x1F600));check(ValidPalindrome.isExactCodePointPalindrome(faceReview));check(ValidPalindrome.isExactCodePointPalindromeWithCopy(faceReview));check(!ValidPalindrome.isExactCodePointPalindrome(\"A!a\"));\n Random randomReview=new Random(1902);int[] alphabetReview={'A','a','0','!',0x10400,0x10428,0x1F600};\n for(int trialReview=0;trialReview<2000;trialReview++){StringBuilder textReview=new StringBuilder();for(int i=0,n=randomReview.nextInt(16);i<n;i++)textReview.appendCodePoint(alphabetReview[randomReview.nextInt(alphabetReview.length)]);String inputReview=textReview.toString();check(ValidPalindrome.isPalindrome(inputReview)==ValidPalindrome.isPalindromeWithCopy(inputReview));check(ValidPalindrome.isExactCodePointPalindrome(inputReview)==ValidPalindrome.isExactCodePointPalindromeWithCopy(inputReview));}\n boolean nullReview=false;try{ValidPalindrome.isExactCodePointPalindrome(null);}catch(NullPointerException e){nullReview=true;}check(nullReview);\n}\n"
   ],
   [
     "21.03 - Largest Nonadjacent Sum.md",
