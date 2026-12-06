@@ -208,5 +208,9 @@
   "33.00 - String Searching and Pattern Matching Interview Path": "guided path",
   "33.01 - Exact Pattern Search in UTF-16": "standalone prompt",
   "33.02 - Search on Unicode Code Points": "standalone prompt",
-  "33.03 - Streamed Pattern Search": "standalone prompt"
+  "33.03 - Streamed Pattern Search": "standalone prompt",
+  "34.00 - Graph Structure and Critical Connections Interview Path": "guided path",
+  "34.01 - Strongly Connected Components": "standalone prompt",
+  "34.02 - Bridges in an Undirected Multigraph": "standalone prompt",
+  "34.03 - Articulation Points in an Undirected Multigraph": "standalone prompt"
 }
