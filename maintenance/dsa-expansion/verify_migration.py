@@ -51,7 +51,7 @@ def check_navigation(present):
     cold = cold.split('## Interview practice flow', 1)[0]
     ids = [name[:5] for name in present]
     assert len(ids) == len(set(ids))
-    groups = range(1, 30)
+    groups = range(1, 31)
     assert re.findall(r'^### (\d{2}) · ', toc, re.M) == [
         *(f'{number:02}' for number in groups), '90', '99',
     ]
@@ -76,11 +76,11 @@ def check_navigation(present):
         name = Path(filename).stem
         assert name in exercise, name
         note = present[name].read_text(encoding='utf-8')
-        visible, folded = note.split('> [!question]- Clarify the contract', 1)
+        visible, folded = note.split('> [!hint]- Intermediate approach checkpoint', 1)
         assert '## Contract' in visible and 'Try first' in visible, name
-        checkpoint = folded.split('Intermediate approach checkpoint', 1)[1].split('\n\n', 1)[0]
+        checkpoint = folded.split('\n\n', 1)[0]
         assert '?' in checkpoint, (name, 'checkpoint has no question')
-        assert re.search(r'^> \[!abstract\]- Related practice\n> \[\[', note, re.M), name
+        assert re.search(r'^> \[!abstract\]- Related (?:group )?practice\n> .*\[\[', note, re.M), name
     for name in present:
         if name == '00.00 - Problem Solving':
             continue
@@ -112,5 +112,5 @@ if __name__ == '__main__':
     present = {p.stem: p for p in FOLDER.glob('*.md')}
     check_relocation(baseline, present)
     print(f'{len(MAPPING)} original notes accounted for; {len(MAPPING) - 2} retained bodies checked')
-    print(f'{check_navigation(present)} unique cold prompts across 29 groups')
+    print(f'{check_navigation(present)} unique cold prompts across 30 groups')
     check_routes()

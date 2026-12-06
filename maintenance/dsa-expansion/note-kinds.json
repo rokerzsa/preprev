@@ -194,5 +194,8 @@
   "90.02 - Text and Search Transfer": "short transfer note",
   "90.03 - Graph Ordering and Connectivity Transfer": "short transfer note",
   "99.01 - Google SWE Interview Readiness": "practice support",
-  "99.02 - Practice Quick Capture": "practice support"
+  "99.02 - Practice Quick Capture": "practice support",
+  "30.00 - Disjoint Sets and Spanning Trees Interview Path": "guided path",
+  "30.01 - Incremental Connectivity": "standalone prompt",
+  "30.02 - Minimum Spanning Tree and Forest": "standalone prompt"
 }
