@@ -51,7 +51,7 @@ def check_navigation(present):
     cold = cold.split('## Interview practice flow', 1)[0]
     ids = [name[:5] for name in present]
     assert len(ids) == len(set(ids))
-    groups = range(1, 35)
+    groups = range(1, 36)
     assert re.findall(r'^### (\d{2}) · ', toc, re.M) == [
         *(f'{number:02}' for number in groups), '90', '99',
     ]
@@ -112,5 +112,5 @@ if __name__ == '__main__':
     present = {p.stem: p for p in FOLDER.glob('*.md')}
     check_relocation(baseline, present)
     print(f'{len(MAPPING)} original notes accounted for; {len(MAPPING) - 2} retained bodies checked')
-    print(f'{check_navigation(present)} unique cold prompts across 34 groups')
+    print(f'{check_navigation(present)} unique cold prompts across 35 groups')
     check_routes()

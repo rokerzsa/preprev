@@ -212,5 +212,10 @@
   "34.00 - Graph Structure and Critical Connections Interview Path": "guided path",
   "34.01 - Strongly Connected Components": "standalone prompt",
   "34.02 - Bridges in an Undirected Multigraph": "standalone prompt",
-  "34.03 - Articulation Points in an Undirected Multigraph": "standalone prompt"
+  "34.03 - Articulation Points in an Undirected Multigraph": "standalone prompt",
+  "35.00 - Sorting and Order-Based Problems Interview Path": "guided path",
+  "35.01 - Stable Sorting of Records": "standalone prompt",
+  "35.02 - Count Array Inversions": "standalone prompt",
+  "35.03 - Sort a K-Displaced Array": "standalone prompt",
+  "35.04 - Stable Counting Sort of Records": "standalone prompt"
 }
