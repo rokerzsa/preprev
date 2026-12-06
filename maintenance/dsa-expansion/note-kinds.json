@@ -200,5 +200,9 @@
   "30.02 - Minimum Spanning Tree and Forest": "standalone prompt",
   "31.00 - Shortest Paths and Negative Cycles Interview Path": "guided path",
   "31.01 - Minimum Cost With Zero-One Edges": "standalone prompt",
-  "31.02 - Signed Shortest Routes and Negative Cycles": "standalone prompt"
+  "31.02 - Signed Shortest Routes and Negative Cycles": "standalone prompt",
+  "32.00 - Mutable Range Queries Interview Path": "guided path",
+  "32.01 - Point Updates and Range Sums": "standalone prompt",
+  "32.02 - Point Updates and Range Minimum": "standalone prompt",
+  "32.03 - Range Additions and Range Sums": "standalone prompt"
 }

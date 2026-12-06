@@ -62,7 +62,7 @@ This inventory includes evidence from both core and optional notes. Optional dee
 
 ## Current problem practice
 
-The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 31 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
+The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 32 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
 
 | New or expanded practice | Current entry points |
 |---|---|
