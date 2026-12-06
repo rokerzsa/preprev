@@ -123,7 +123,7 @@ if __name__ == '__main__':
         base = f'http://127.0.0.1:{server.server_port}' + quote(COURSE, safe='/')
         try:
             pages = [
-                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 149),
+                ('00.00 - Problem Solving', '?inspect', 'coldPrompts', 151),
                 ('01.00 - Array Scanning and Rank Selection Interview Path', '?inspect&diagram=Guided%20route', 'diagram', True),
                 ('01.03 - Kth-Largest or Kth-Smallest Array Value', '?inspect', 'java', 1),
                 ('01.01 - Two Sum', '?inspect', 'java', 2),
@@ -132,6 +132,7 @@ if __name__ == '__main__':
                 ('28.00 - Greedy Reachability Interview Path', '?inspect&diagram=Guided%20route', 'diagram', True),
                 ('29.00 - Matrix Traversal and Mutation Interview Path', '?inspect&diagram=Guided%20comparison', 'diagram', True),
                 ('30.00 - Disjoint Sets and Spanning Trees Interview Path', '?inspect&diagram=Guided%20comparison', 'diagram', True),
+                ('31.00 - Shortest Paths and Negative Cycles Interview Path', '?inspect&diagram=Guided%20comparison', 'diagram', True),
             ]
             for name, query, field, expected in pages:
                 status = browser_state(sys.argv[1], base + quote(name) + query)
@@ -147,7 +148,7 @@ if __name__ == '__main__':
                     assert status['heading'] == '05.01 - Two Sum', status
                     assert status['title'].startswith('05.01 - Two Sum |'), status
                     assert status['problemGroups'] == [
-                        '00', '00', *(f'{n:02}' for n in range(1, 31)), '90', '99'
+                        '00', '00', *(f'{n:02}' for n in range(1, 32)), '90', '99'
                     ], status
                     assert status['pairProblems'] == [
                         '05.01 - Two Sum', '05.02 - Two Sum II', '05.03 - Closest Pair Sum',

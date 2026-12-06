@@ -197,5 +197,8 @@
   "99.02 - Practice Quick Capture": "practice support",
   "30.00 - Disjoint Sets and Spanning Trees Interview Path": "guided path",
   "30.01 - Incremental Connectivity": "standalone prompt",
-  "30.02 - Minimum Spanning Tree and Forest": "standalone prompt"
+  "30.02 - Minimum Spanning Tree and Forest": "standalone prompt",
+  "31.00 - Shortest Paths and Negative Cycles Interview Path": "guided path",
+  "31.01 - Minimum Cost With Zero-One Edges": "standalone prompt",
+  "31.02 - Signed Shortest Routes and Negative Cycles": "standalone prompt"
 }
