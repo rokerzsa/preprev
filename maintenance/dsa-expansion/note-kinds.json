@@ -204,5 +204,9 @@
   "32.00 - Mutable Range Queries Interview Path": "guided path",
   "32.01 - Point Updates and Range Sums": "standalone prompt",
   "32.02 - Point Updates and Range Minimum": "standalone prompt",
-  "32.03 - Range Additions and Range Sums": "standalone prompt"
+  "32.03 - Range Additions and Range Sums": "standalone prompt",
+  "33.00 - String Searching and Pattern Matching Interview Path": "guided path",
+  "33.01 - Exact Pattern Search in UTF-16": "standalone prompt",
+  "33.02 - Search on Unicode Code Points": "standalone prompt",
+  "33.03 - Streamed Pattern Search": "standalone prompt"
 }
