@@ -62,13 +62,14 @@ This inventory includes evidence from both core and optional notes. Optional dee
 
 ## Current problem practice
 
-The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 35 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
+The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [[00.01 - Topic Practice Map#Guided group sequence|guided practice map]] cover 36 groups. The entries below retain the history of the earlier audit and point to the current evidence where the expansion addresses a gap.
 
 | New or expanded practice | Current entry points |
 |---|---|
 | Arrays and state | [[01.00 - Array Scanning and Rank Selection Interview Path]] · [[02.00 - Frequency Counting and Majority Voting Interview Path]] · [[03.00 - Hashing and Missing Values Interview Path]] · [[04.00 - In-Place Array Changes Interview Path]] |
 | Windows and searches | [[07.00 - Contiguous Range Sum Interview Path]] · [[08.00 - Sliding Windows Interview Path]] · [[09.00 - Binary Search Interview Path]] |
 | Pointer, tree, graph, and heap practice | [[10.00 - Linked-List Pointers and Mutation Interview Path]] · [[12.00 - Binary Tree and BST Interview Path]] · [[14.00 - Heaps Selection and Streams Interview Path]] · [[15.00 - Graph and Grid Traversal Interview Path]] |
+| Advanced tree and range queries | [[36.00 - Advanced Tree and Range Queries Interview Path]] · [[36.01 - Repeated Ancestor and LCA Queries]] · [[36.02 - Mutable Rooted Subtree Sums]] · [[36.03 - Mutable Tree Path Sums]] |
 | Optimization and DP | [[20.00 - Contiguous Optimization Interview Path]] · [[21.00 - One-Dimensional DP Foundations Interview Path]] · [[22.00 - Coin Choices and Knapsack Interview Path]] · [[23.00 - Grid Dynamic Programming Interview Path]] · [[24.00 - Sequences and Text DP Interview Path]] · [[25.00 - Stock Transaction States Interview Path]] |
 | Data-structure contracts and sources | [[26.00 - Small Data Structure Design Interview Path]] · [[00.02 - Problem Solving References|Problem Solving References]] |
 | Additional interview practice | [[28.00 - Greedy Reachability Interview Path]] · [[29.00 - Matrix Traversal and Mutation Interview Path]] · [[10.12 - Copy List With a Random Pointer]] · [[15.15 - Clone Graph]] · [[21.05 - Word Break]] · [[22.05 - Partition Equal Subset Sum]] |

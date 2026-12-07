@@ -18,7 +18,8 @@ def body(content):
     return re.sub(r'\A---\n.*?\n---\n', '', content, count=1, flags=re.S).strip()
 
 
-def check_relocation(baseline, present):
+def check_relocation(baseline, migration, present):
+    """Audit the original relocation at its commit; later edits are intentionally allowed."""
     for old, new in sorted(MAPPING.items()):
         assert new in present, (old, new)
         if old != new:
@@ -26,7 +27,9 @@ def check_relocation(baseline, present):
         relative = (FOLDER / f'{old}.md').relative_to(ROOT).as_posix()
         before = subprocess.check_output(['git', 'show', f'{baseline}:{relative}'], cwd=ROOT)
         before = body(before.decode('utf-8-sig').replace('\r\n', '\n'))
-        after = body(present[new].read_text(encoding='utf-8-sig'))
+        migrated_path = (FOLDER / f'{new}.md').relative_to(ROOT).as_posix()
+        migrated = subprocess.check_output(['git', 'show', f'{migration}:{migrated_path}'], cwd=ROOT)
+        after = body(migrated.decode('utf-8-sig').replace('\r\n', '\n'))
         if old.startswith('00.'):
             for heading in re.findall(r'^## .+$', before, re.M):
                 if heading in ('## Connected interview paths (17)', '## Independent comparison set'):
@@ -51,7 +54,7 @@ def check_navigation(present):
     cold = cold.split('## Interview practice flow', 1)[0]
     ids = [name[:5] for name in present]
     assert len(ids) == len(set(ids))
-    groups = range(1, 36)
+    groups = range(1, 37)
     assert re.findall(r'^### (\d{2}) · ', toc, re.M) == [
         *(f'{number:02}' for number in groups), '90', '99',
     ]
@@ -109,8 +112,9 @@ def check_routes():
 if __name__ == '__main__':
     manifest = (HERE / 'coverage-and-migration.md').read_text(encoding='utf-8')
     baseline = re.search(r'^Baseline commit: (\w+)', manifest, re.M)[1]
+    migration = re.search(r'^Migration commit: (\w+)', manifest, re.M)[1]
     present = {p.stem: p for p in FOLDER.glob('*.md')}
-    check_relocation(baseline, present)
-    print(f'{len(MAPPING)} original notes accounted for; {len(MAPPING) - 2} retained bodies checked')
-    print(f'{check_navigation(present)} unique cold prompts across 35 groups')
+    check_relocation(baseline, migration, present)
+    print(f'{len(MAPPING)} original notes accounted for; {len(MAPPING) - 2} bodies checked at the migration commit')
+    print(f'{check_navigation(present)} unique cold prompts across 36 groups')
     check_routes()

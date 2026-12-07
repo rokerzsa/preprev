@@ -1,8 +1,11 @@
 # DSA coverage and migration manifest
 
 Baseline commit: 83384f59e0662bf3dbc2fe6b5ca703f1346a2936.
+Migration commit: c498929d4b935d1ce4be57bb782ab09fcabb1d01.
 
 The detailed migration inventory records the original expansion. For the current totals and verification, see [Follow-up integration](#follow-up-integration).
+
+The migration verifier compares the original bodies with their relocated versions at the migration commit. Later reviewed edits can legitimately change those bodies; the verifier separately checks that current destinations, navigation, and original published routes still exist. Current Java behavior is checked by the Java fixtures.
 
 ## Library conventions
 
