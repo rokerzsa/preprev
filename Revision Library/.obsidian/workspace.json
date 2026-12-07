@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "212d53d53171cabf",
+        "id": "6839203501691837",
         "type": "tabs",
         "children": [
           {
-            "id": "aac78fc0804b1bf4",
+            "id": "c4f51375940e6fc8",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Data Structures and Algorithm/03 Problem Solving/01.04 - Three Sum.md",
-                "mode": "source",
+                "file": "Data Structures and Algorithm/03 Problem Solving/03.01 - Find the Missing Number.md",
+                "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01.04 - Three Sum"
+              "title": "03.01 - Find the Missing Number"
             }
           }
         ]
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 459.1000061035156
+    "width": 331.1000061035156
   },
   "right": {
     "id": "5730893577bee8aa",
@@ -185,34 +185,36 @@
       "bases:Create new base": false
     }
   },
-  "active": "aac78fc0804b1bf4",
+  "active": "eb6106f2d79da886",
   "lastOpenFiles": [
-    "Data Structures and Algorithm/03 Problem Solving/01.03 - Closest Pair Sum.md",
-    "Data Structures and Algorithm/03 Problem Solving/01.02 - Two Sum II.md",
-    "Data Structures and Algorithm/03 Problem Solving/01.01 - Two Sum.md",
-    "Data Structures and Algorithm/03 Problem Solving/01.04 - Three Sum.md",
-    "Data Structures and Algorithm/03 Problem Solving/01.00 - Pair Sum Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/35.04 - Stable Counting Sort of Records.md",
+    "Data Structures and Algorithm/03 Problem Solving/35.03 - Sort a K-Displaced Array.md",
+    "Data Structures and Algorithm/03 Problem Solving/35.02 - Count Array Inversions.md",
+    "Data Structures and Algorithm/03 Problem Solving/35.01 - Stable Sorting of Records.md",
+    "Data Structures and Algorithm/03 Problem Solving/35.00 - Sorting and Order-Based Problems Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/30.02 - Minimum Spanning Tree and Forest.md",
+    "Data Structures and Algorithm/03 Problem Solving/30.01 - Incremental Connectivity.md",
+    "Data Structures and Algorithm/03 Problem Solving/30.00 - Disjoint Sets and Spanning Trees Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/01.00 - Array Scanning and Rank Selection Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/02.01 - Find the Guaranteed Majority.md",
+    "Data Structures and Algorithm/03 Problem Solving/03.02 - Find All Missing Values.md",
+    "Data Structures and Algorithm/03 Problem Solving/03.01 - Find the Missing Number.md",
+    "Data Structures and Algorithm/03 Problem Solving/03.00 - Hashing and Missing Values Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/02.00 - Frequency Counting and Majority Voting Interview Path.md",
+    "Data Structures and Algorithm/03 Problem Solving/01.03 - Kth-Largest or Kth-Smallest Array Value.md",
+    "Data Structures and Algorithm/03 Problem Solving/01.02 - Second-Largest Distinct Array Value.md",
+    "Data Structures and Algorithm/03 Problem Solving/01.01 - Largest and Smallest Array Values.md",
+    "Data Structures and Algorithm/03 Problem Solving/02.03 - Find Values Occurring More Than One Third.md",
+    "Data Structures and Algorithm/03 Problem Solving/02.02 - Find a Majority When One May Be Absent.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.04 - Max Heap Implementation in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.05 - Priority Queue Implementation in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.03 - Binary Heap Implementation in Java.md",
+    "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.02 - PriorityQueue in Java.md",
+    "Data Structures and Algorithm/03 Problem Solving/01.04 - Return the Largest K Array Values.md",
     "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving.md",
-    "Data Structures and Algorithm/03 Problem Solving/99.02 - Practice Quick Capture.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.05 - Building Strings with StringBuilder.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.04 - String Indexing and Unicode.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.03 - Strings.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.02 - Array Mutation and Copying.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.01 - Array Indexing and Traversal.md",
-    "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.00 - Arrays.md",
-    "Data Structures and Algorithm/01 Data Structures/00 Foundations/00.07 - Estimating Auxiliary Space.md",
-    "Data Structures and Algorithm/01 Data Structures/00 Foundations/00.06 - Estimating Time Complexity.md",
-    "Matrix and Determinants/02.00 - Matrix and Determinants - Cross-Topic Revision.md",
-    "Data Structures and Algorithm/01 Data Structures/00 Foundations/00.01 - Memory and References.md",
-    "Graph Theory/01 Basics/01.01 - Graph Theory - Graph Models and Degree Sequences.md",
-    "Design Pattern and System Design/06 Mind Maps/06.00 - Design Pattern and System Design - Mind Maps.md",
-    "Design Pattern and System Design/03 Low-Level Design/03.01 - Design Pattern and System Design - Feature Design from Requirements to Objects.md",
-    "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index.md",
-    "Design Pattern and System Design/02 Design Patterns/02.01 - Design Pattern and System Design - Abstract Factory.md",
-    "Design Pattern and System Design/02 Design Patterns/02.00 - Design Pattern and System Design - Pattern Reading Index.md",
-    "Design Pattern and System Design/01 Design Foundations/01.03 - Design Pattern and System Design - Interfaces, Composition, and Contracts.md",
-    "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants.md",
-    "Design Pattern and System Design/01 Design Foundations/01.01 - Design Pattern and System Design - Requirements and Quality Goals.md",
+    "Data Structures and Algorithm/01 Data Structures/04 Stacks and Queues/04.01 - Stack and Queue Operations.md",
+    "Matrix and Determinants/eigenvector-transform.svg",
+    "Matrix and Determinants/determinant-zero-collapse.svg",
     "Graph Theory/07 Extremal Graph Theory",
     "Graph Theory/06 Matching and Domination",
     "Graph Theory/05 Coloring and Planar Graphs",
