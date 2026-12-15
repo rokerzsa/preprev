@@ -1,0 +1,432 @@
+{
+  "status": "draft",
+  "note": "Content index only; Lesson types and executable assessment are not defined here.",
+  "curriculumId": "curriculum-marketing-management",
+  "lessons": [
+    {
+      "topicId": "topic-ai-assisted-research-and-creative",
+      "objectiveIds": [
+        "objective-ai-assisted-research-and-creative"
+      ],
+      "title": "AI-Assisted Research and Creative Work",
+      "contentPath": "lesson-ai-assisted-research-and-creative-work.md"
+    },
+    {
+      "topicId": "topic-attribution-and-incrementality",
+      "objectiveIds": [
+        "objective-attribution-and-incrementality"
+      ],
+      "title": "Attribution and Incrementality",
+      "contentPath": "lesson-attribution-and-incrementality.md"
+    },
+    {
+      "topicId": "topic-b2b-demand-generation",
+      "objectiveIds": [
+        "objective-b2b-demand-generation"
+      ],
+      "title": "B2B Demand Generation",
+      "contentPath": "lesson-b2b-demand-generation.md"
+    },
+    {
+      "topicId": "topic-b2b-partners-and-customer-success",
+      "objectiveIds": [
+        "objective-b2b-partners-and-customer-success"
+      ],
+      "title": "B2B Partners and Customer Success",
+      "contentPath": "lesson-b2b-partners-and-customer-success.md"
+    },
+    {
+      "topicId": "topic-b2b-segmentation-and-icp",
+      "objectiveIds": [
+        "objective-b2b-segmentation-and-icp"
+      ],
+      "title": "B2B Segmentation and Ideal Customer Profile",
+      "contentPath": "lesson-b2b-segmentation-and-ideal-customer-profile.md"
+    },
+    {
+      "topicId": "topic-brand-identity-and-equity",
+      "objectiveIds": [
+        "objective-brand-identity-and-equity"
+      ],
+      "title": "Brand Identity and Equity",
+      "contentPath": "lesson-brand-identity-and-equity.md"
+    },
+    {
+      "topicId": "topic-brand-positioning",
+      "objectiveIds": [
+        "objective-brand-positioning"
+      ],
+      "title": "Brand Positioning",
+      "contentPath": "lesson-brand-positioning.md"
+    },
+    {
+      "topicId": "topic-budgets-and-profitability",
+      "objectiveIds": [
+        "objective-budgets-and-profitability"
+      ],
+      "title": "Budgets and Profitability",
+      "contentPath": "lesson-budgets-and-profitability.md"
+    },
+    {
+      "topicId": "topic-business-and-revenue-models",
+      "objectiveIds": [
+        "objective-business-and-revenue-models"
+      ],
+      "title": "Business and Revenue Models",
+      "contentPath": "lesson-business-and-revenue-models.md"
+    },
+    {
+      "topicId": "topic-buying-groups-and-roles",
+      "objectiveIds": [
+        "objective-buying-groups-and-roles"
+      ],
+      "title": "Buying Groups and Roles",
+      "contentPath": "lesson-buying-groups-and-roles.md"
+    },
+    {
+      "topicId": "topic-cac-ltv-and-payback",
+      "objectiveIds": [
+        "objective-cac-ltv-and-payback"
+      ],
+      "title": "CAC, Lifetime Value and Payback",
+      "contentPath": "lesson-cac-lifetime-value-and-payback.md"
+    },
+    {
+      "topicId": "topic-campaign-and-media-planning",
+      "objectiveIds": [
+        "objective-campaign-and-media-planning"
+      ],
+      "title": "Campaign and Media Planning",
+      "contentPath": "lesson-campaign-and-media-planning.md"
+    },
+    {
+      "topicId": "topic-channel-economics",
+      "objectiveIds": [
+        "objective-channel-economics"
+      ],
+      "title": "Channel Economics",
+      "contentPath": "lesson-channel-economics.md"
+    },
+    {
+      "topicId": "topic-consumer-brand-and-pricing",
+      "objectiveIds": [
+        "objective-consumer-brand-and-pricing"
+      ],
+      "title": "Consumer Brand and Pricing",
+      "contentPath": "lesson-consumer-brand-and-pricing.md"
+    },
+    {
+      "topicId": "topic-consumer-campaign-and-loyalty",
+      "objectiveIds": [
+        "objective-consumer-campaign-and-loyalty"
+      ],
+      "title": "Consumer Campaigns and Loyalty",
+      "contentPath": "lesson-consumer-campaigns-and-loyalty.md"
+    },
+    {
+      "topicId": "topic-consumer-decision-process",
+      "objectiveIds": [
+        "objective-consumer-decision-process"
+      ],
+      "title": "Consumer Decision Process",
+      "contentPath": "lesson-consumer-decision-process.md"
+    },
+    {
+      "topicId": "topic-consumer-distribution",
+      "objectiveIds": [
+        "objective-consumer-distribution"
+      ],
+      "title": "Consumer Distribution",
+      "contentPath": "lesson-consumer-distribution.md"
+    },
+    {
+      "topicId": "topic-consumer-segmentation",
+      "objectiveIds": [
+        "objective-consumer-segmentation"
+      ],
+      "title": "Consumer Segmentation",
+      "contentPath": "lesson-consumer-segmentation.md"
+    },
+    {
+      "topicId": "topic-cost-competition-and-value",
+      "objectiveIds": [
+        "objective-cost-competition-and-value"
+      ],
+      "title": "Cost, Competition and Value",
+      "contentPath": "lesson-cost-competition-and-value.md"
+    },
+    {
+      "topicId": "topic-customer-interviews",
+      "objectiveIds": [
+        "objective-customer-interviews",
+        "objective-interpret-customer-interviews"
+      ],
+      "title": "Customer Interviews",
+      "contentPath": "lesson-customer-interviews.md"
+    },
+    {
+      "topicId": "topic-value-proposition",
+      "objectiveIds": [
+        "objective-value-proposition"
+      ],
+      "title": "Customer Value Proposition",
+      "contentPath": "lesson-customer-value-proposition.md"
+    },
+    {
+      "topicId": "topic-digital-channel-selection",
+      "objectiveIds": [
+        "objective-digital-channel-selection"
+      ],
+      "title": "Digital Channel Selection",
+      "contentPath": "lesson-digital-channel-selection.md"
+    },
+    {
+      "topicId": "topic-direct-and-indirect-channels",
+      "objectiveIds": [
+        "objective-direct-and-indirect-channels"
+      ],
+      "title": "Direct and Indirect Channels",
+      "contentPath": "lesson-direct-and-indirect-channels.md"
+    },
+    {
+      "topicId": "topic-ai-evaluation-and-customer-discovery",
+      "objectiveIds": [
+        "objective-ai-evaluation-and-customer-discovery"
+      ],
+      "title": "Evaluating AI Outputs and Customer Discovery",
+      "contentPath": "lesson-evaluating-ai-outputs-and-customer-discovery.md"
+    },
+    {
+      "topicId": "topic-funnel-and-conversion",
+      "objectiveIds": [
+        "objective-funnel-and-conversion"
+      ],
+      "title": "Funnel and Conversion Analysis",
+      "contentPath": "lesson-funnel-and-conversion-analysis.md"
+    },
+    {
+      "topicId": "topic-growth-experiments",
+      "objectiveIds": [
+        "objective-growth-experiments"
+      ],
+      "title": "Growth Experiments",
+      "contentPath": "lesson-growth-experiments.md"
+    },
+    {
+      "topicId": "topic-industry-and-competitor-analysis",
+      "objectiveIds": [
+        "objective-industry-and-competitor-analysis"
+      ],
+      "title": "Industry and Competitor Analysis",
+      "contentPath": "lesson-industry-and-competitor-analysis.md"
+    },
+    {
+      "topicId": "topic-integrated-marketing-plan",
+      "objectiveIds": [
+        "objective-integrated-marketing-plan"
+      ],
+      "title": "Integrated Marketing Plan",
+      "contentPath": "lesson-integrated-marketing-plan.md"
+    },
+    {
+      "topicId": "topic-market-entry-and-gtm",
+      "objectiveIds": [
+        "objective-market-entry-and-gtm"
+      ],
+      "title": "Market Entry and Go-to-Market",
+      "contentPath": "lesson-market-entry-and-go-to-market.md"
+    },
+    {
+      "topicId": "topic-market-opportunity-diagnosis",
+      "objectiveIds": [
+        "objective-market-opportunity-diagnosis"
+      ],
+      "title": "Market Opportunity Diagnosis",
+      "contentPath": "lesson-market-opportunity-diagnosis.md"
+    },
+    {
+      "topicId": "topic-segmentation-approaches",
+      "objectiveIds": [
+        "objective-segmentation-approaches"
+      ],
+      "title": "Market Segmentation",
+      "contentPath": "lesson-market-segmentation.md"
+    },
+    {
+      "topicId": "topic-marketing-and-customer-value",
+      "objectiveIds": [
+        "objective-marketing-and-customer-value"
+      ],
+      "title": "Introduction to Marketing and Customer Value",
+      "contentPath": "lesson-marketing-and-customer-value.md"
+    },
+    {
+      "topicId": "topic-metrics-and-dashboards",
+      "objectiveIds": [
+        "objective-metrics-and-dashboards"
+      ],
+      "title": "Marketing Metrics and Dashboards",
+      "contentPath": "lesson-marketing-metrics-and-dashboards.md"
+    },
+    {
+      "topicId": "topic-marketing-mix",
+      "objectiveIds": [
+        "objective-marketing-mix"
+      ],
+      "title": "The Marketing Mix",
+      "contentPath": "lesson-marketing-mix.md"
+    },
+    {
+      "topicId": "topic-messaging-and-communication",
+      "objectiveIds": [
+        "objective-messaging-and-communication"
+      ],
+      "title": "Messaging and Communication",
+      "contentPath": "lesson-messaging-and-communication.md"
+    },
+    {
+      "topicId": "topic-organisational-purchase-process",
+      "objectiveIds": [
+        "objective-organisational-purchase-process"
+      ],
+      "title": "Organisational Purchase Process",
+      "contentPath": "lesson-organisational-purchase-process.md"
+    },
+    {
+      "topicId": "topic-organisational-value-proposition",
+      "objectiveIds": [
+        "objective-organisational-value-proposition"
+      ],
+      "title": "Organisational Value Proposition",
+      "contentPath": "lesson-organisational-value-proposition.md"
+    },
+    {
+      "topicId": "topic-partner-and-distributor-management",
+      "objectiveIds": [
+        "objective-partner-and-distributor-management"
+      ],
+      "title": "Partner and Distributor Management",
+      "contentPath": "lesson-partner-and-distributor-management.md"
+    },
+    {
+      "topicId": "topic-positioning-and-differentiation",
+      "objectiveIds": [
+        "objective-positioning-and-differentiation"
+      ],
+      "title": "Positioning and Differentiation",
+      "contentPath": "lesson-positioning-and-differentiation.md"
+    },
+    {
+      "topicId": "topic-pricing-and-packaging",
+      "objectiveIds": [
+        "objective-pricing-and-packaging"
+      ],
+      "title": "Pricing and Packaging",
+      "contentPath": "lesson-pricing-and-packaging.md"
+    },
+    {
+      "topicId": "topic-product-and-service-offerings",
+      "objectiveIds": [
+        "objective-product-and-service-offerings"
+      ],
+      "title": "Product and Service Offerings",
+      "contentPath": "lesson-product-and-service-offerings.md"
+    },
+    {
+      "topicId": "topic-product-development-and-adoption",
+      "objectiveIds": [
+        "objective-product-development-and-adoption"
+      ],
+      "title": "Product Development and Adoption",
+      "contentPath": "lesson-product-development-and-adoption.md"
+    },
+    {
+      "topicId": "topic-product-lifecycle-and-portfolio",
+      "objectiveIds": [
+        "objective-product-lifecycle-and-portfolio"
+      ],
+      "title": "Product Lifecycle and Portfolio",
+      "contentPath": "lesson-product-lifecycle-and-portfolio.md"
+    },
+    {
+      "topicId": "topic-product-market-fit",
+      "objectiveIds": [
+        "objective-product-market-fit"
+      ],
+      "title": "Product–Market Fit",
+      "contentPath": "lesson-product-market-fit.md"
+    },
+    {
+      "topicId": "topic-promotions-and-discounts",
+      "objectiveIds": [
+        "objective-promotions-and-discounts"
+      ],
+      "title": "Promotions and Discounts",
+      "contentPath": "lesson-promotions-and-discounts.md"
+    },
+    {
+      "topicId": "topic-psychological-and-social-influences",
+      "objectiveIds": [
+        "objective-psychological-and-social-influences"
+      ],
+      "title": "Psychological and Social Influences",
+      "contentPath": "lesson-psychological-and-social-influences.md"
+    },
+    {
+      "topicId": "topic-research-questions-and-methods",
+      "objectiveIds": [
+        "objective-research-questions-and-methods"
+      ],
+      "title": "Research Questions and Methods",
+      "contentPath": "lesson-research-questions-and-methods.md"
+    },
+    {
+      "topicId": "topic-retail-and-trade-marketing",
+      "objectiveIds": [
+        "objective-retail-and-trade-marketing"
+      ],
+      "title": "Retail and Trade Marketing",
+      "contentPath": "lesson-retail-and-trade-marketing.md"
+    },
+    {
+      "topicId": "topic-retention-and-loyalty",
+      "objectiveIds": [
+        "objective-retention-and-loyalty"
+      ],
+      "title": "Retention and Loyalty",
+      "contentPath": "lesson-retention-and-loyalty.md"
+    },
+    {
+      "topicId": "topic-sampling-bias-and-ethics",
+      "objectiveIds": [
+        "objective-sampling-bias-and-ethics"
+      ],
+      "title": "Sampling, Bias and Research Ethics",
+      "contentPath": "lesson-sampling-bias-and-research-ethics.md"
+    },
+    {
+      "topicId": "topic-surveys-and-analysis",
+      "objectiveIds": [
+        "objective-surveys-and-analysis"
+      ],
+      "title": "Surveys and Interpretation",
+      "contentPath": "lesson-surveys-and-interpretation.md"
+    },
+    {
+      "topicId": "topic-target-selection",
+      "objectiveIds": [
+        "objective-target-selection"
+      ],
+      "title": "Target Market Selection",
+      "contentPath": "lesson-target-market-selection.md"
+    },
+    {
+      "topicId": "topic-willingness-to-pay",
+      "objectiveIds": [
+        "objective-willingness-to-pay"
+      ],
+      "title": "Willingness to Pay and Elasticity",
+      "contentPath": "lesson-willingness-to-pay-and-elasticity.md"
+    }
+  ]
+}

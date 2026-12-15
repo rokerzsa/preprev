@@ -1,0 +1,4 @@
+scenario_id,active_accounts,contacts_per_account_per_month,hours_per_contact_including_prep,required_hours_per_month,available_selling_hours_per_month,notes
+CAP-01,20,2,1.5,60,50,60 required vs 50 available; include routine duties in available-hour figure
+CAP-02,10,2,1.5,30,50,Illustrative smaller territory
+CAP-03,14,1,1,14,40,Illustrative mixed-service territory

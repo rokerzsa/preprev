@@ -1,0 +1,577 @@
+{
+  "name": "Sales Management",
+  "documentType": "curriculum-completion-plan",
+  "date": "2026-12-13",
+  "status": "complete",
+  "firstAction": "All eight stages are complete; see completion-review.md.",
+  "sourceFiles": [
+    "discussion.md",
+    "module-review.json",
+    "final-consistency-review.md"
+  ],
+  "instructions": "Complete each stage across the whole course before starting the next. The subject order and module references identify where to work. Track topic and lesson IDs separately from review numbers. Output names are proposed.",
+  "stages": [
+    {
+      "order": 1,
+      "name": "Map topics to the 60 modules",
+      "dependsOn": [],
+      "status": "complete",
+      "outputs": [
+        "topic-map.md",
+        "topic-map.json"
+      ],
+      "work": "Use the current module title, exercise and evidence check to identify the concepts and decisions the learner needs. For each topic record a stable ID, plain title, scope, one main goal, key skills and essential prerequisites. Link it to each module that uses it and identify what later modules add.",
+      "completeWhen": "Every module points to ordered topics that prepare learners for its exercise. Record unique topics separately from the number of times modules use them."
+    },
+    {
+      "order": 2,
+      "name": "Inspect every topic in order",
+      "dependsOn": [
+        1
+      ],
+      "status": "complete",
+      "outputs": [
+        "topic-review.md",
+        "topic-review.json"
+      ],
+      "work": "Read each topic in its first teaching position. Check each later use for a new context or decision. Inspect beginner clarity, depth, prerequisites, duplication, evidence and links to the integrated plan. For each finding give an action and a way to judge the change.",
+      "completeWhen": "Every topic and use has a recorded decision. Each of the 60 module exercises is covered, or a specific finding identifies the gap."
+    },
+    {
+      "order": 3,
+      "name": "Apply the topic fixes",
+      "dependsOn": [
+        2
+      ],
+      "status": "complete",
+      "outputs": [
+        "Revised topic map",
+        "topic-fixes.md"
+      ],
+      "work": "Fix missing foundations and broken dependencies first. Then merge equivalent explanations, split overloaded topics and sharpen the remaining boundaries. Preserve references when moving or merging a topic.",
+      "completeWhen": "Reconcile every review finding with a change or a documented reason to retain the topic. Read the revised sequence again for missing skills, dangling references and circular prerequisites."
+    },
+    {
+      "order": 4,
+      "name": "Define objectives and evidence",
+      "dependsOn": [
+        3
+      ],
+      "status": "complete",
+      "outputs": [
+        "learning-objectives-and-assessment.md",
+        "objectives.json"
+      ],
+      "work": "Link each topic goal to observable objectives. Name the task, conditions, acceptable result and evidence. Connect subject and module goals to the five required curriculum goals. Mark required and optional objectives. Record priority, estimated study minutes and progress weight independently.",
+      "completeWhen": "Every selected topic has measurable objectives. Every required objective has a route to evidence and every required goal can be demonstrated. Optional depth cannot block completion."
+    },
+    {
+      "order": 5,
+      "name": "Prepare readings, cases and exercises",
+      "dependsOn": [
+        4
+      ],
+      "status": "complete",
+      "outputs": [
+        "reading-and-case-guide.md",
+        "resource-register.json",
+        "module-resource-map.json",
+        "case-materials/*",
+        "exercises/module-exercise-bank.md",
+        "source-and-case-review.md"
+      ],
+      "work": "Select accessible, credible readings for the decisions learners must make. Check links, access, dates and claims. Use public MIT and IIM material where relevant, primary company sources for documented facts and original fictional records for practice. Build worked examples, independent tasks and feedback.",
+      "completeWhen": "Every exercise has enough information to complete it, a usable source or case, and a way to check the answer. Company facts and invented case data are distinguishable. CRM tasks also work in a spreadsheet."
+    },
+    {
+      "order": 6,
+      "name": "Build assessments and AI simulations",
+      "dependsOn": [
+        5
+      ],
+      "status": "complete",
+      "outputs": [
+        "assessment-guide.md",
+        "assessment-map.json",
+        "simulation-briefs.md",
+        "capstone-rubric.md",
+        "assessment-objective-fix.md"
+      ],
+      "work": "Turn the evidence requirements into knowledge checks, live tasks, simulations and an integrated sales plan. Write scoring criteria, sample answers and retry guidance. Use the agreed all/any rules for combined and alternative evidence. Keep private buyer information out of learner instructions.",
+      "completeWhen": "Each required objective maps to an assessment or another accepted form of evidence. The five goals can all be assessed if the learner correctly declines a sale. A strong sales result cannot conceal a poor recommendation."
+    },
+    {
+      "order": 7,
+      "name": "Write and inspect the lessons",
+      "dependsOn": [
+        6
+      ],
+      "status": "complete",
+      "outputs": [
+        "lesson files",
+        "lesson-review.md"
+      ],
+      "work": "Plan one or more lessons per topic. Write ordered explanations, worked examples, guided practice, an independent decision and feedback. Estimate minutes for teaching, practice and review. Use a one-hour class as a design example and split dense material at a meaningful decision. Inspect and correct each lesson in sequence.",
+      "completeWhen": "Every selected objective is taught before independent assessment. A beginner can complete the task from the supplied materials. Check calculations, links, feedback, reading load and total effort without counting shared work twice."
+    },
+    {
+      "order": 8,
+      "name": "Assemble the syllabus and JSON, then review the whole course",
+      "dependsOn": [
+        7
+      ],
+      "status": "complete",
+      "outputs": [
+        "curriculum-outline.md",
+        "curriculum.json",
+        "lesson-content-index.json",
+        "completion-review.md",
+        "goal-development-map.md"
+      ],
+      "work": "Assemble the reader syllabus and structured files from the same topic, objective and lesson records. Include ordered selections, goals, prerequisites, cases, assessments, achievement rules, effort and content paths. Follow one successful sale and one justified refusal through the course.",
+      "completeWhen": "The syllabus and JSON agree. Every reference resolves and each lesson has one topic. The two walkthroughs reach valid evidence for all five goals. Report counts, study effort, solved issues and remaining limitations."
+    }
+  ],
+  "subjectOrder": [
+    {
+      "subjectNumber": 1,
+      "subject": "Sales Foundations and Business Value",
+      "decision": "Explain when a seller can make money while the buyer gains little. Show how advice and responsibilities change if a partner is involved.",
+      "modules": [
+        {
+          "reviewId": "M01",
+          "title": "The Role of Sales",
+          "sourcePosition": "1.1"
+        },
+        {
+          "reviewId": "M02",
+          "title": "The Sales Process",
+          "sourcePosition": "1.2"
+        },
+        {
+          "reviewId": "M03",
+          "title": "Selling Across Contexts",
+          "sourcePosition": "1.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 2,
+      "subject": "Understanding Buyers and Purchase Decisions",
+      "decision": "Separate the reason for looking from the decision to buy. Identify whose view could change the decision.",
+      "modules": [
+        {
+          "reviewId": "M04",
+          "title": "Customer Needs and Buying Triggers",
+          "sourcePosition": "2.1"
+        },
+        {
+          "reviewId": "M05",
+          "title": "The Buying Decision",
+          "sourcePosition": "2.2"
+        },
+        {
+          "reviewId": "M06",
+          "title": "People in the Buying Process",
+          "sourcePosition": "2.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 3,
+      "subject": "Prospecting and Sales Outreach",
+      "decision": "Choose whom to contact and why. Record a source, an action and any request to stop.",
+      "modules": [
+        {
+          "reviewId": "M07",
+          "title": "Identifying the Right Prospects",
+          "sourcePosition": "3.1"
+        },
+        {
+          "reviewId": "M08",
+          "title": "Prospect Research and Preparation",
+          "sourcePosition": "3.2"
+        },
+        {
+          "reviewId": "M09",
+          "title": "Inbound and Outbound Outreach",
+          "sourcePosition": "3.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 4,
+      "subject": "Sales Discovery and Qualification",
+      "decision": "Use the research sheet in a conversation, correct an assumption and justify advancing, pausing or closing the opportunity.",
+      "modules": [
+        {
+          "reviewId": "M10",
+          "title": "Preparing for Discovery",
+          "sourcePosition": "4.1"
+        },
+        {
+          "reviewId": "M11",
+          "title": "Conducting the Conversation",
+          "sourcePosition": "4.2"
+        },
+        {
+          "reviewId": "M12",
+          "title": "Qualifying the Opportunity",
+          "sourcePosition": "4.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 5,
+      "subject": "Sales Presentations and Solution Demonstrations",
+      "decision": "Demonstrate a verified capability, handle an unknown feature and give the buyer a way to compare alternatives.",
+      "modules": [
+        {
+          "reviewId": "M13",
+          "title": "Developing the Recommendation",
+          "sourcePosition": "5.1"
+        },
+        {
+          "reviewId": "M14",
+          "title": "Presenting and Demonstrating Value",
+          "sourcePosition": "5.2"
+        },
+        {
+          "reviewId": "M15",
+          "title": "Supporting the Decision",
+          "sourcePosition": "5.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 6,
+      "subject": "Handling Sales Objections and Concerns",
+      "decision": "Decide whether a concern is open, resolved or a refusal. Establish whether further contact is wanted.",
+      "modules": [
+        {
+          "reviewId": "M16",
+          "title": "Understanding Customer Concerns",
+          "sourcePosition": "6.1"
+        },
+        {
+          "reviewId": "M17",
+          "title": "Responding to Objections",
+          "sourcePosition": "6.2"
+        },
+        {
+          "reviewId": "M18",
+          "title": "Resolving Concerns and Agreeing Next Steps",
+          "sourcePosition": "6.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 7,
+      "subject": "Sales Negotiation and Closing",
+      "decision": "Trade terms within authority, show the impact on contribution and distinguish interest from an accepted order.",
+      "modules": [
+        {
+          "reviewId": "M19",
+          "title": "Preparing for Negotiation",
+          "sourcePosition": "7.1"
+        },
+        {
+          "reviewId": "M20",
+          "title": "Negotiating Terms and Trade-offs",
+          "sourcePosition": "7.2"
+        },
+        {
+          "reviewId": "M21",
+          "title": "Reaching and Confirming an Agreement",
+          "sourcePosition": "7.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 8,
+      "subject": "Account Management and Customer Growth",
+      "decision": "Transfer accepted promises, check adoption against the rollout plan and justify a renewal quantity.",
+      "modules": [
+        {
+          "reviewId": "M22",
+          "title": "Customer Handoff and Onboarding",
+          "sourcePosition": "8.1"
+        },
+        {
+          "reviewId": "M23",
+          "title": "Account Management and Customer Retention",
+          "sourcePosition": "8.2"
+        },
+        {
+          "reviewId": "M24",
+          "title": "Renewals and Account Growth",
+          "sourcePosition": "8.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 9,
+      "subject": "Sales Strategy and Planning",
+      "decision": "Make a provisional choice between acquisition and retention. Record the budget, channels and assumptions to revisit.",
+      "modules": [
+        {
+          "reviewId": "M25",
+          "title": "Setting Sales Direction and Goals",
+          "sourcePosition": "9.1"
+        },
+        {
+          "reviewId": "M26",
+          "title": "Choosing Customers and Sales Channels",
+          "sourcePosition": "9.2"
+        },
+        {
+          "reviewId": "M27",
+          "title": "Building and Reviewing the Sales Plan",
+          "sourcePosition": "9.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 10,
+      "subject": "Sales Territories, Targets and Resource Allocation",
+      "decision": "Estimate capacity before assigning accounts and quotas. Revise coverage after a departure.",
+      "modules": [
+        {
+          "reviewId": "M28",
+          "title": "Assessing Sales Opportunity and Capacity",
+          "sourcePosition": "10.1"
+        },
+        {
+          "reviewId": "M29",
+          "title": "Designing Territories and Account Coverage",
+          "sourcePosition": "10.2"
+        },
+        {
+          "reviewId": "M30",
+          "title": "Setting and Reviewing Sales Targets",
+          "sourcePosition": "10.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 11,
+      "subject": "Sales Pipeline and Forecasting",
+      "decision": "Forecast the period from buyer evidence. Preserve the initial estimate so later results can reveal its error.",
+      "modules": [
+        {
+          "reviewId": "M31",
+          "title": "Building and Maintaining a Sales Pipeline",
+          "sourcePosition": "11.1"
+        },
+        {
+          "reviewId": "M32",
+          "title": "Forecasting Sales",
+          "sourcePosition": "11.2"
+        },
+        {
+          "reviewId": "M33",
+          "title": "Reviewing Pipeline Health and Forecast Accuracy",
+          "sourcePosition": "11.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 12,
+      "subject": "Sales Team Leadership and Coaching",
+      "decision": "Distinguish a staffing problem from a skill gap. Conduct the coaching conversation and observe a second attempt.",
+      "modules": [
+        {
+          "reviewId": "M34",
+          "title": "Building and Onboarding a Sales Team",
+          "sourcePosition": "12.1"
+        },
+        {
+          "reviewId": "M35",
+          "title": "Leading and Motivating Salespeople",
+          "sourcePosition": "12.2"
+        },
+        {
+          "reviewId": "M36",
+          "title": "Coaching and Developing Sales Skills",
+          "sourcePosition": "12.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 13,
+      "subject": "Sales Performance and Compensation",
+      "decision": "Compare like work, reproduce a payout and revise an incentive that could reward unsuitable sales.",
+      "modules": [
+        {
+          "reviewId": "M37",
+          "title": "Measuring Sales Performance",
+          "sourcePosition": "13.1"
+        },
+        {
+          "reviewId": "M38",
+          "title": "Designing Compensation and Incentives",
+          "sourcePosition": "13.2"
+        },
+        {
+          "reviewId": "M39",
+          "title": "Reviewing Performance and Incentive Effects",
+          "sourcePosition": "13.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 14,
+      "subject": "Sales Operations and Enablement",
+      "decision": "Resolve a routing delay and conflicting records. Check whether a sales guide improves the next customer interaction.",
+      "modules": [
+        {
+          "reviewId": "M40",
+          "title": "Designing and Improving Sales Processes",
+          "sourcePosition": "14.1"
+        },
+        {
+          "reviewId": "M41",
+          "title": "Using CRM, Data and Automation",
+          "sourcePosition": "14.2"
+        },
+        {
+          "reviewId": "M42",
+          "title": "Enabling Sales Teams",
+          "sourcePosition": "14.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 15,
+      "subject": "Channel and Partner Sales",
+      "decision": "Run a joint buyer call, establish delivery responsibility and settle a dispute over sales credit.",
+      "modules": [
+        {
+          "reviewId": "M43",
+          "title": "Choosing a Partner Sales Model",
+          "sourcePosition": "15.1"
+        },
+        {
+          "reviewId": "M44",
+          "title": "Working With and Supporting Partners",
+          "sourcePosition": "15.2"
+        },
+        {
+          "reviewId": "M45",
+          "title": "Managing Partner Performance and Conflict",
+          "sourcePosition": "15.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 16,
+      "subject": "Sales Analytics and Economics",
+      "decision": "Explain changing conversion, calculate acquisition payback and decide if extra volume can make a discount worthwhile.",
+      "modules": [
+        {
+          "reviewId": "M46",
+          "title": "Analysing Sales Performance and Conversion",
+          "sourcePosition": "16.1"
+        },
+        {
+          "reviewId": "M47",
+          "title": "Understanding Sales and Customer Economics",
+          "sourcePosition": "16.2"
+        },
+        {
+          "reviewId": "M48",
+          "title": "Evaluating Sales Decisions",
+          "sourcePosition": "16.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 17,
+      "subject": "B2B Sales and Complex Deals",
+      "decision": "Revise the approval path after a sponsor change. Use trial evidence to decide whether to reserve scarce implementation time.",
+      "modules": [
+        {
+          "reviewId": "M49",
+          "title": "Mapping the Buying Group and Decision",
+          "sourcePosition": "17.1"
+        },
+        {
+          "reviewId": "M50",
+          "title": "Coordinating a Complex Sales Opportunity",
+          "sourcePosition": "17.2"
+        },
+        {
+          "reviewId": "M51",
+          "title": "Reaching a B2B Decision and Handoff",
+          "sourcePosition": "17.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 18,
+      "subject": "Consumer Sales and Retail Selling",
+      "decision": "Adapt the level of help to the shopper. Compare service costs under different usage assumptions and handle a return.",
+      "modules": [
+        {
+          "reviewId": "M52",
+          "title": "Understanding the Consumer Journey",
+          "sourcePosition": "18.1"
+        },
+        {
+          "reviewId": "M53",
+          "title": "Helping Consumers Choose",
+          "sourcePosition": "18.2"
+        },
+        {
+          "reviewId": "M54",
+          "title": "Supporting Consumers After Purchase",
+          "sourcePosition": "18.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 19,
+      "subject": "AI in Sales and Sales Simulations",
+      "decision": "Trace an AI error into a forecast, conduct an unfamiliar buyer conversation and challenge an unsupported AI score.",
+      "modules": [
+        {
+          "reviewId": "M55",
+          "title": "Using AI Across Sales Work",
+          "sourcePosition": "19.1"
+        },
+        {
+          "reviewId": "M56",
+          "title": "Practising With AI Customer Simulations",
+          "sourcePosition": "19.2"
+        },
+        {
+          "reviewId": "M57",
+          "title": "Evaluating AI Outputs and Assessments",
+          "sourcePosition": "19.3"
+        }
+      ]
+    },
+    {
+      "subjectNumber": 20,
+      "subject": "Integrated Sales Management",
+      "decision": "Connect the seller’s opportunity record to one team plan. Defend a revision after new information changes the decision.",
+      "modules": [
+        {
+          "reviewId": "M58",
+          "title": "Preparing the Salesperson's Opportunity Plan",
+          "sourcePosition": "20.1"
+        },
+        {
+          "reviewId": "M59",
+          "title": "Developing the Sales Management Plan",
+          "sourcePosition": "20.2"
+        },
+        {
+          "reviewId": "M60",
+          "title": "Presenting and Adapting the Integrated Plan",
+          "sourcePosition": "20.3"
+        }
+      ]
+    }
+  ]
+}

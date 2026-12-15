@@ -1,0 +1,5 @@
+quarter,opening_partner_stock_units,manufacturer_shipments_units,sold_to_end_customers_units,consumer_returns_added_back_to_stock_units,closing_partner_stock_units,shipment_bonus_paid,notes
+Q1,20,100,60,4,64,Yes,Training data; closing stock equals opening plus shipments minus sell-through plus returns
+Q2,64,80,55,8,97,Yes,Training data; shipments remain high while ending stock rises
+Q3,97,30,70,5,62,No,Training data; partner sells down inventory
+Q4,62,20,65,3,20,No,Training data; sell-through exceeds new shipments

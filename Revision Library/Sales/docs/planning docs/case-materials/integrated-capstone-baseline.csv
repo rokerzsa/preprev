@@ -1,0 +1,13 @@
+period,record_type,record_id,owner,value,unit,amount_basis,notes
+2026-Q2,team_target,CAP-TEAM,,120000,INR,Annual subscription value; one-time setup excluded,Single Q2 target for the integrated capstone
+2026-Q2,seller_quota,CAP-AMAN,Aman,30000,INR,Annual subscription value; one-time setup excluded,Equal illustrative quota split; revise only with stated evidence and approval
+2026-Q2,seller_quota,CAP-NEHA,Neha,30000,INR,Annual subscription value; one-time setup excluded,Equal illustrative quota split; revise only with stated evidence and approval
+2026-Q2,seller_quota,CAP-FARAH,Farah,30000,INR,Annual subscription value; one-time setup excluded,Equal illustrative quota split; revise only with stated evidence and approval
+2026-Q2,seller_quota,CAP-ARJUN,Arjun,30000,INR,Annual subscription value; one-time setup excluded,Equal illustrative quota split; revise only with stated evidence and approval
+2026-Q2,monthly_capacity,CAP-AMAN,Aman,50,hours,Available selling hours after routine duties,150 hours for the quarter
+2026-Q2,monthly_capacity,CAP-NEHA,Neha,50,hours,Available selling hours after routine duties,150 hours for the quarter
+2026-Q2,monthly_capacity,CAP-FARAH,Farah,50,hours,Available selling hours after routine duties,150 hours for the quarter
+2026-Q2,monthly_capacity,CAP-ARJUN,Arjun,50,hours,Available selling hours after routine duties,150 hours for the quarter
+2026-Q2,team_capacity,CAP-TEAM,,600,hours,Available selling hours after routine duties,Four sellers times 150 hours each for Q2
+2026-Q2,discretionary_budget,CAP-BUDGET,,35000,INR,Quarterly team investment ceiling,Select a feasible mix from investment-register.csv; do not add duplicate subcomponents
+2026-Q2,forecast_basis,CAP-BASIS,,1,rule,Annual subscription value; one-time setup excluded,Keep forecast period and amount basis fixed across snapshots and capstone revisions
