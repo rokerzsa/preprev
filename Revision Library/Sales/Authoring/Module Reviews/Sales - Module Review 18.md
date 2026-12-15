@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M52 · Understanding the Consumer Journey
 
-[[18.00 - Sales - Consumer Sales and Retail Selling#M52 · Understanding the Consumer Journey|Learner overview]] · [[00.04 - Sales - Syllabus#M52 · Understanding the Consumer Journey|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M52 · Understanding the Consumer Journey|Exercise specification]]
+[[18.00 - Sales - Consumer Sales and Retail Selling#M52 · Understanding the Consumer Journey|Learner overview]] · [[00.04 - Sales - Syllabus#M52 · Understanding the Consumer Journey|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -34,7 +34,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 
 - [x] **Module completion** — Map the three journeys and respect the narrow handoff. Use the changed route to revise a question without inventing stock or fit.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Bicycle shopper case
 
 ### M52 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M53 · Helping Consumers Choose
 
-[[18.00 - Sales - Consumer Sales and Retail Selling#M53 · Helping Consumers Choose|Learner overview]] · [[00.04 - Sales - Syllabus#M53 · Helping Consumers Choose|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M53 · Helping Consumers Choose|Exercise specification]]
+[[18.00 - Sales - Consumer Sales and Retail Selling#M53 · Helping Consumers Choose|Learner overview]] · [[00.04 - Sales - Syllabus#M53 · Helping Consumers Choose|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -77,7 +77,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 
 - [x] **Module completion** — Compare the fictional products and terms on realistic use and cost. Adapt to test evidence and attendance, then judge staffing with a bounded service trial.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/gym-service-case.md|Peakline service case]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]] · [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M53 · Consumer sales manager service capacity|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Peakline service case · Bicycle shopper case · Manager exhibit
 
 ### M53 common-check evidence
 
@@ -98,7 +98,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M54 · Supporting Consumers After Purchase
 
-[[18.00 - Sales - Consumer Sales and Retail Selling#M54 · Supporting Consumers After Purchase|Learner overview]] · [[00.04 - Sales - Syllabus#M54 · Supporting Consumers After Purchase|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M54 · Supporting Consumers After Purchase|Exercise specification]]
+[[18.00 - Sales - Consumer Sales and Retail Selling#M54 · Supporting Consumers After Purchase|Learner overview]] · [[00.04 - Sales - Syllabus#M54 · Supporting Consumers After Purchase|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -121,7 +121,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 
 - [x] **Module completion** — Apply the fictional inspection route without promising a remedy. Keep one accountable owner and demonstrate what happens to the service and promotional tasks separately.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Bicycle shopper case
 
 ### M54 common-check evidence
 

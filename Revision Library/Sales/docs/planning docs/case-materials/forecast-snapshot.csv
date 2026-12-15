@@ -1,8 +1,0 @@
-scenario,opportunity_id,amount_basis,amount_inr,probability,forecast_component_inr,scenario_total_forecast_inr,period_target_inr,buyer_evidence
-base,OP-101,Annual subscription value; one-time setup excluded,60000,1.00,60000,100000,120000,Accepted order in the base snapshot
-base,OP-102,Annual subscription value; one-time setup excluded,80000,0.50,40000,100000,120000,Open proposal; 50 percent is a management estimate; buyer has not committed or confirmed a date
-new-50000-order,OP-101,Annual subscription value; one-time setup excluded,60000,1.00,60000,110000,120000,Accepted order in the base snapshot
-new-50000-order,OP-102,Annual subscription value; one-time setup excluded,80000,0.00,0,110000,120000,Delayed to next period before this revised scenario; do not count this quarter
-new-50000-order,OP-109,Annual subscription value; one-time setup excluded,50000,1.00,50000,110000,120000,Separate order accepted after base snapshot; count only after confirmation
-proposal-delayed,OP-101,Annual subscription value; one-time setup excluded,60000,1.00,60000,60000,120000,Accepted order in the base snapshot
-proposal-delayed,OP-102,Annual subscription value; one-time setup excluded,80000,0.00,0,60000,120000,Buyer moves decision to next quarter; remove proposal from this period

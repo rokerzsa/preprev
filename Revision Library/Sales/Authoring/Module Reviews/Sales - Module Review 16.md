@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M46 · Analysing Sales Performance and Conversion
 
-[[16.00 - Sales - Sales Analytics and Economics#M46 · Analysing Sales Performance and Conversion|Learner overview]] · [[00.04 - Sales - Syllabus#M46 · Analysing Sales Performance and Conversion|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M46 · Analysing Sales Performance and Conversion|Exercise specification]]
+[[16.00 - Sales - Sales Analytics and Economics#M46 · Analysing Sales Performance and Conversion|Learner overview]] · [[00.04 - Sales - Syllabus#M46 · Analysing Sales Performance and Conversion|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -36,7 +36,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Rebuild the two-period counts, rates, value and timing comparisons. Separate mix from within-source changes and defend the limits of the revised conclusion.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M46 · Source-mix shift across two periods|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M46 common-check evidence
 
@@ -57,7 +57,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M47 · Understanding Sales and Customer Economics
 
-[[16.00 - Sales - Sales Analytics and Economics#M47 · Understanding Sales and Customer Economics|Learner overview]] · [[00.04 - Sales - Syllabus#M47 · Understanding Sales and Customer Economics|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M47 · Understanding Sales and Customer Economics|Exercise specification]]
+[[16.00 - Sales - Sales Analytics and Economics#M47 · Understanding Sales and Customer Economics|Learner overview]] · [[00.04 - Sales - Syllabus#M47 · Understanding Sales and Customer Economics|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -81,7 +81,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Match campaign and customers and identify the cost basis. Locate recovery and explain the shortfall under both denominators without assuming a guaranteed relationship.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M47 · Acquisition payback and relationship value|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M47 common-check evidence
 
@@ -102,7 +102,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M48 · Evaluating Sales Decisions
 
-[[16.00 - Sales - Sales Analytics and Economics#M48 · Evaluating Sales Decisions|Learner overview]] · [[00.04 - Sales - Syllabus#M48 · Evaluating Sales Decisions|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M48 · Evaluating Sales Decisions|Exercise specification]]
+[[16.00 - Sales - Sales Analytics and Economics#M48 · Evaluating Sales Decisions|Learner overview]] · [[00.04 - Sales - Syllabus#M48 · Evaluating Sales Decisions|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -126,7 +126,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Compare prices and contribution at two orders with and without the fee. Recalculate whole orders, extra demand and deliverable contribution under the fee change.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M48 · Discount, contribution and capacity|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M48 common-check evidence
 

@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M58 · Preparing the Salesperson's Opportunity Plan
 
-[[20.00 - Sales - Integrated Sales Management#M58 · Preparing the Salesperson’s Opportunity Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M58 · Preparing the Salesperson's Opportunity Plan|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M58 · Preparing the Salesperson's Opportunity Plan|Exercise specification]]
+[[20.00 - Sales - Integrated Sales Management#M58 · Preparing the Salesperson’s Opportunity Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M58 · Preparing the Salesperson's Opportunity Plan|Syllabus]] · Exercise specification
 
 This module develops G1, G2, G3, G4, and G5. Its task supplies course evidence for G1 and G5.
 
@@ -34,7 +34,7 @@ This module develops G1, G2, G3, G4, and G5. Its task supplies course evidence f
 
 - [x] **Module completion** — Trace one deal from buyer evidence to an open seller recommendation. Preserve the management join, contact boundary and both later outcomes.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [Q2 baseline](<../../docs/planning docs/case-materials/integrated-capstone-baseline.csv>)
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Opportunity records · Q2 baseline
 
 ### M58 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M59 · Developing the Sales Management Plan
 
-[[20.00 - Sales - Integrated Sales Management#M59 · Developing the Sales Management Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M59 · Developing the Sales Management Plan|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M59 · Developing the Sales Management Plan|Exercise specification]]
+[[20.00 - Sales - Integrated Sales Management#M59 · Developing the Sales Management Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M59 · Developing the Sales Management Plan|Syllabus]] · Exercise specification
 
 This module develops G3, G4, and G5. Its task supplies course evidence for G3 and G5.
 
@@ -79,7 +79,7 @@ This module develops G3, G4, and G5. Its task supplies course evidence for G3 an
 
 - [x] **Module completion** — Reconcile the seller and team versions before the new condition. Defend the resources, payout eligibility and action without inventing sales or changing the baseline.
 
-Compare the teaching and answer with these exhibits. [Q2 baseline](<../../docs/planning docs/case-materials/integrated-capstone-baseline.csv>) · [Dated forecast snapshots](<../../docs/planning docs/case-materials/forecast-snapshot.csv>) · [Investment register](<../../docs/planning docs/case-materials/investment-register.csv>)
+Compare the teaching and answer with these exhibits. Q2 baseline · Dated forecast snapshots · Investment register
 
 ### M59 common-check evidence
 
@@ -100,7 +100,7 @@ Compare the teaching and answer with these exhibits. [Q2 baseline](<../../docs/p
 
 ## M60 · Presenting and Adapting the Integrated Plan
 
-[[20.00 - Sales - Integrated Sales Management#M60 · Presenting and Adapting the Integrated Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M60 · Presenting and Adapting the Integrated Plan|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M60 · Presenting and Adapting the Integrated Plan|Exercise specification]]
+[[20.00 - Sales - Integrated Sales Management#M60 · Presenting and Adapting the Integrated Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M60 · Presenting and Adapting the Integrated Plan|Syllabus]] · Exercise specification
 
 This module develops G1, G2, G3, G4, and G5. Its task supplies course evidence for G2, G3, G4, and G5.
 
@@ -124,7 +124,7 @@ This module develops G1, G2, G3, G4, and G5. Its task supplies course evidence f
 
 - [x] **Module completion** — Verify the original submission precedes the new evidence and the dated revision reconciles across both plans. Present inspectable evidence for all five goals with a consistent buyer outcome and an authorised handoff.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/simulation-learner-prompts.md|Learner prompts]] · [Q2 baseline](<../../docs/planning docs/case-materials/integrated-capstone-baseline.csv>)
+Compare the teaching and answer with these exhibits. Learner prompts · Q2 baseline
 
 ### M60 common-check evidence
 

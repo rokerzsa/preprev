@@ -1,3 +1,0 @@
-record_id,account_id,account,contact,owner,source,recorded_at,contact_permission_scope,last_verified_at,duplicate_candidate_of,review_action
-REC-441-A,ACC-441,Northwind Imaging,Rekha Shah,Leena,2024 event list,2024-08-12,Old note says marketing allowed; source not checked,2024-08-12,REC-441-B,Do not send; retain as possible duplicate until identity and source are verified
-REC-441-B,ACC-441,Northwind Imaging,Rekha Shah,Dev,Buyer call,2026-06-12,Reply only to buyer-requested technical documents; no promotional follow-up,2026-06-12,REC-441-A,Preserve newer dated restriction; human owner verifies identity and keeps audit trail

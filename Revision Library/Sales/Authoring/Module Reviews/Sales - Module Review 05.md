@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M13 · Developing the Recommendation
 
-[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M13 · Developing the Recommendation|Learner overview]] · [[00.04 - Sales - Syllabus#M13 · Developing the Recommendation|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M13 · Developing the Recommendation|Exercise specification]]
+[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M13 · Developing the Recommendation|Learner overview]] · [[00.04 - Sales - Syllabus#M13 · Developing the Recommendation|Syllabus]] · Exercise specification
 
 This module develops G1 and G4 through practice.
 
@@ -47,11 +47,11 @@ This module develops G1 and G4 through practice.
 | Timing and usable alternatives | Each lesson and learner note is 35 minutes; M13 context application is 30 minutes, totaling 100 minutes. A spreadsheet equivalent is permitted, and a justified pause, process alternative or no purchase can meet the decision objective. |
 | Navigation and further reading | The Reading Index’s subject 05 recall question now links to M13 note 05.02. From there, follow its prerequisite to 05.01 and return to the subject route 05.00 → 05.01 → 05.02 → 05.03. Case and product facts are linked at point of use; the reading guide separates sales-process study from product-claim verification. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Supplied product facts
 
 ## M14 · Presenting and Demonstrating Value
 
-[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M14 · Presenting and Demonstrating Value|Learner overview]] · [[00.04 - Sales - Syllabus#M14 · Presenting and Demonstrating Value|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M14 · Presenting and Demonstrating Value|Exercise specification]]
+[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M14 · Presenting and Demonstrating Value|Learner overview]] · [[00.04 - Sales - Syllabus#M14 · Presenting and Demonstrating Value|Syllabus]] · Exercise specification
 
 This module develops G1 and G4. Its task supplies course evidence for G1.
 
@@ -89,13 +89,13 @@ This module develops G1 and G4. Its task supplies course evidence for G1.
 | Navigation and further reading | The Reading Index now has separate M13 and M14 recall links; M14 links to 05.04’s effect-transfer questions. Notes navigate 05.03 → 05.04 → M15. Point-of-use links distinguish case facts, product facts, exercise and reading guide. |
 | Assessment and usable alternatives | The exercise and assessment map require separate demo and effect artifacts; required topic criteria are distinct, and the optional extension remains optional. Assessment uses fictional/synthetic evidence, has no assessor-only files, permits conceptual spreadsheet work and accepts a justified pause where evidence is insufficient. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]] · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Supplied product facts · Asterline case and Greengrid order
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]] · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Supplied product facts · Asterline case and Greengrid order
 
 ## M15 · Supporting the Decision
 
-[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M15 · Supporting the Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M15 · Supporting the Decision|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M15 · Supporting the Decision|Exercise specification]]
+[[05.00 - Sales - Sales Presentations and Solution Demonstrations#M15 · Supporting the Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M15 · Supporting the Decision|Syllabus]] · Exercise specification
 
 This module develops G1, G2, and G4. Its task supplies course evidence for G2.
 
@@ -132,9 +132,9 @@ This module develops G1, G2, and G4. Its task supplies course evidence for G2.
 | Navigation and further reading | Reading Index now links M15 to 05.06 recall. 05.05 links from M14 05.04, continues to 05.06; 05.06 routes to Subject 06. The shared 02.03 note and M04 recheck are linked. Case and activity links identify what each source helps verify. |
 | Assessment and usable alternatives | Exercise and assessment map require a proposal ledger, options matrix and shared evidence labels. They allow a buyer-approved written/spreadsheet route, include Asterline and Mira, have no assessor-only files, and preserve no purchase or a justified wait. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
 ## Findings and rechecks
 

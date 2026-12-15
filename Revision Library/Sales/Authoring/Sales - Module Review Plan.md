@@ -16,7 +16,7 @@ A beginner should be able to read a buyer’s words or a sales record, explain t
 | G4 · Use evidence and AI responsibly | Trace a claim to a dated source or transcript. Follow a correction into the record, outgoing task and forecast. Inspect the learner’s independent judgement before feedback. |
 | G5 · Integrate seller and manager decisions | Follow one opportunity into a feasible team plan. Preserve the original, explain the revision and support the final outcome across all five goals. |
 
-The review sheets identify which goals a module develops and where its task contributes formal course evidence. They cover 20 subjects, 60 modules and 122 distinct topics in 131 teaching positions. The nine revisits ask for a fresh application of an existing note. All 18 extensions remain optional. The expected route comes from the [[00.04 - Sales - Syllabus|syllabus]] and the [curriculum](<../docs/planning docs/curriculum.json>).
+The review sheets identify which goals a module develops and where its task contributes formal course evidence. They cover 20 subjects, 60 modules and 122 distinct topics in 131 teaching positions. The nine revisits ask for a fresh application of an existing note. All 18 extensions remain optional. The expected route comes from the [[00.04 - Sales - Syllabus|syllabus]] and the curriculum.
 
 ## Run one module review
 
@@ -42,7 +42,7 @@ The review sheets identify which goals a module develops and where its task cont
 | Navigation and further reading | Travel from overview or revision question to the exact topic, example, task and debrief, then to the next topic or relevant prerequisite. Follow the actual links, including their destinations’ other visible material. A further reading should say what question it helps answer. |
 | Assessment and usable alternatives | Look for a blank prompt, enough inputs and an inspectable submission. In a simulation, save the first attempt or score before releasing feedback. Check the human, AI and written routes use the same observable criteria, and that a spreadsheet suffices for CRM work. Inspect linked files for private briefs, pre-scored titles and early reveals. |
 
-For formal learner scoring, use the course’s 0–3 scale. Each required and critical criterion needs at least 2. The editorial states above describe the **material** and stay separate from the **learner’s score**. Optional extensions carry no pass requirement. [Assessment guide](<../docs/planning docs/assessment-guide.md>)
+For formal learner scoring, use the course’s 0–3 scale. Each required and critical criterion needs at least 2. The editorial states above describe the **material** and stay separate from the **learner’s score**. Optional extensions carry no pass requirement. Assessment guide
 
 ## Record and close a gap
 
@@ -97,4 +97,4 @@ For shared topics, trace 02.03 from M04 into M08, M15, M31, M32, M33, M55 and M5
 
 ## Sources for disputed cases
 
-Use the discussion for intent, curriculum selections for topic order, objectives for the required conditions and criteria, and the exercise evidence and original exhibits for the decision. The earlier module review assessed the outline. This plan inspects the learner’s finished reading and practice route. [Sales discussion](<../docs/planning docs/discussion.md>) · [Original outline review](<../docs/planning docs/module-review.md>) · [Objectives](<../docs/planning docs/objectives.json>) · [Required coverage and resources](<../docs/planning docs/module-resource-map.json>) · [Assessment map](<../docs/planning docs/assessment-map.json>) · [Exercise bank](<../docs/planning docs/exercises/module-exercise-bank.md>)
+Use the discussion for intent, curriculum selections for topic order, objectives for the required conditions and criteria, and the exercise evidence and original exhibits for the decision. The earlier module review assessed the outline. This plan inspects the learner’s finished reading and practice route. Sales discussion · Original outline review · Objectives · Required coverage and resources · Assessment map · Exercise bank

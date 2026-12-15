@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M34 · Building and Onboarding a Sales Team
 
-[[12.00 - Sales - Sales Team Leadership and Coaching#M34 · Building and Onboarding a Sales Team|Learner overview]] · [[00.04 - Sales - Syllabus#M34 · Building and Onboarding a Sales Team|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M34 · Building and Onboarding a Sales Team|Exercise specification]]
+[[12.00 - Sales - Sales Team Leadership and Coaching#M34 · Building and Onboarding a Sales Team|Learner overview]] · [[00.04 - Sales - Syllabus#M34 · Building and Onboarding a Sales Team|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -34,7 +34,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Reconstruct CAP-01 and compare both replies using the same four criteria. Separate selection from documented readiness and specify a supervised retry.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M34 · Compare candidates using one observed task|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M34 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M35 · Leading and Motivating Salespeople
 
-[[12.00 - Sales - Sales Team Leadership and Coaching#M35 · Leading and Motivating Salespeople|Learner overview]] · [[00.04 - Sales - Syllabus#M35 · Leading and Motivating Salespeople|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M35 · Leading and Motivating Salespeople|Exercise specification]]
+[[12.00 - Sales - Sales Team Leadership and Coaching#M35 · Leading and Motivating Salespeople|Learner overview]] · [[00.04 - Sales - Syllabus#M35 · Leading and Motivating Salespeople|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -77,7 +77,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Account for all 12 enquiries and test competing explanations. Document the conversation and trial, then distinguish process compliance from response speed.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M35 · Diagnose slow follow-up before choosing an intervention|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M35 common-check evidence
 
@@ -98,7 +98,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M36 · Coaching and Developing Sales Skills
 
-[[12.00 - Sales - Sales Team Leadership and Coaching#M36 · Coaching and Developing Sales Skills|Learner overview]] · [[00.04 - Sales - Syllabus#M36 · Coaching and Developing Sales Skills|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M36 · Coaching and Developing Sales Skills|Exercise specification]]
+[[12.00 - Sales - Sales Team Leadership and Coaching#M36 · Coaching and Developing Sales Skills|Learner overview]] · [[00.04 - Sales - Syllabus#M36 · Coaching and Developing Sales Skills|Syllabus]] · Exercise specification
 
 This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
@@ -120,7 +120,7 @@ This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
 - [x] **Module completion** — Preserve the initial critique, reflection and retry before AI feedback. Use separate accuracy and permission evidence and require both at least 2 in two consecutive weekly observations.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M36 · Coach one observable conversation skill|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M36 common-check evidence
 

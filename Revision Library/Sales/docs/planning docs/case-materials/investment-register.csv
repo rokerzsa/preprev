@@ -1,9 +1,0 @@
-option_id,initiative,amount_inr,owner,measurement,stop_condition,overlap_rule
-ACQ-01,Acquisition campaign,30000,Farah,Qualified customer acquisition and first-year contribution after variable cost,Stop new spend if contact eligibility or permission is unverified; review qualified opportunities at the stated campaign end,Includes ACQ-02; do not add its amount again
-ACQ-02,Self-service campaign component,12000,Farah,Eligible visits and qualified enquiries,Stop if audience or contact permission is not established,Included within ACQ-01; not additive
-RET-01,Deep retention reviews for four at-risk renewals,12000,Aman,Renewal decisions and retained contribution against documented baseline,Stop expansion if the four renewal risks are not confirmed by account owners,"Alternative to the acquisition campaign unless total remains within the ₹35,000 envelope"
-DATA-01,Customer and source-data cleanup,3000,Sales Operations,Duplicate rate and records with verified source and owner,Stop merge or automation when identity or permission conflicts remain,Separate spend option
-FIELD-01,"Four field visits at ₹3,000 each",12000,Neha,Buyer-confirmed meetings and qualified next steps,Stop if the buyer has not agreed to a visit or route cost exceeds the approved amount,Separate spend option
-PARTNER-01,Partner enablement,8000,Arjun,Partner-qualified opportunities with verified role and handoff,"Stop if partner scope, customer ownership or delivery capacity is unresolved",Separate spend option
-SUPPORT-01,"Ten extra implementation hours at ₹1,600 each",16000,Implementation lead,Hours delivered against the approved scope and customer outcome,Do not commit before capacity and customer approval are confirmed,Separate spend option
-

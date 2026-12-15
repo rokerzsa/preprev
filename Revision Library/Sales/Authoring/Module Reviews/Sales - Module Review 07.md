@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M19 · Preparing for Negotiation
 
-[[07.00 - Sales - Sales Negotiation and Closing#M19 · Preparing for Negotiation|Learner overview]] · [[00.04 - Sales - Syllabus#M19 · Preparing for Negotiation|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M19 · Preparing for Negotiation|Exercise specification]]
+[[07.00 - Sales - Sales Negotiation and Closing#M19 · Preparing for Negotiation|Learner overview]] · [[00.04 - Sales - Syllabus#M19 · Preparing for Negotiation|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -49,11 +49,11 @@ This module develops G1 through practice.
 | Navigation and further reading | The Reading Index now links directly to the 07.01 quick check and 07.02 recall question; each route reaches its folded answer and next note. The notes link to the overview, syllabus, case files, exercise bank and further reading. The NPTEL cue identifies optional strategic-sales background; OpenStax is for locating preparation and buyer-role questions within the wider selling process. |
 | Assessment, timing and usable alternatives | M19 is a written `case_decision` with two inspectable artifacts and six coverage checks; it has no assessor-only file or roleplay dependency. A blank table or spreadsheet is an explicit route; no live CRM or real buyer data is required. Lesson estimates are 35 + 35 minutes and contextual application is 30 minutes, for 100 minutes total. Folded feedback follows an attempt. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/gym-service-case.md|Peakline service case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Peakline service case
 
 ## M20 · Negotiating Terms and Trade-offs
 
-[[07.00 - Sales - Sales Negotiation and Closing#M20 · Negotiating Terms and Trade-offs|Learner overview]] · [[00.04 - Sales - Syllabus#M20 · Negotiating Terms and Trade-offs|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M20 · Negotiating Terms and Trade-offs|Exercise specification]]
+[[07.00 - Sales - Sales Negotiation and Closing#M20 · Negotiating Terms and Trade-offs|Learner overview]] · [[00.04 - Sales - Syllabus#M20 · Negotiating Terms and Trade-offs|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -92,11 +92,11 @@ This module develops G1 through practice.
 | Navigation and further reading | The Reading Index links directly to the 07.03 Quick check and 07.04 Recall and transfer; each note links to the overview, syllabus, role cards, case/exercise and next topic. NPTEL is identified as optional strategic-sales background and OpenStax as context for negotiation in the wider selling process. A local link/anchor pass checked 510 references in 13 affected notes and planning files; 0 broken targets. |
 | Assessment, timing and usable alternatives | Assessment remains a roleplay simulation with assigned buyer/seller cards, saved first attempt, inspectable role-play record and side-by-side table; written/spreadsheet work is accepted and no CRM is required. All four required objective criteria are scored 0–3. The two lessons are 40 minutes each and contextual application is 40 minutes, totaling 120 minutes. The optional extension remains excluded from the required completion rule. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/partner-channel-case.md|BridgeLoop partner case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · BridgeLoop partner case
 
 ## M21 · Reaching and Confirming an Agreement
 
-[[07.00 - Sales - Sales Negotiation and Closing#M21 · Reaching and Confirming an Agreement|Learner overview]] · [[00.04 - Sales - Syllabus#M21 · Reaching and Confirming an Agreement|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M21 · Reaching and Confirming an Agreement|Exercise specification]]
+[[07.00 - Sales - Sales Negotiation and Closing#M21 · Reaching and Confirming an Agreement|Learner overview]] · [[00.04 - Sales - Syllabus#M21 · Reaching and Confirming an Agreement|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1.
 
@@ -133,7 +133,7 @@ This module develops G1. Its task supplies course evidence for G1.
 | Navigation and further reading | From the Reading Index, direct M21 links open 07.05 Quick check and 07.06 Recall and transfer. Each note links to the overview, syllabus, exercise, case and pipeline data, next topic, and NPTEL/OpenStax with a stated reading purpose. |
 | Assessment, timing and usable alternatives | M21 is a written `case_decision` with two inspectable artifacts and required coverage checks; it has no roleplay or assessor-only dependency. Written table/spreadsheet work is sufficient, and no live CRM is required. Lesson time is 35 + 35 minutes; context application is 30 minutes, 100 minutes total. First attempt precedes feedback. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [Pipeline records](<../../docs/planning docs/case-materials/pipeline-data.csv>)
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Pipeline records
 
 ## Findings and rechecks
 
@@ -141,7 +141,7 @@ Record one actionable gap per row. Cite the exact note and heading, quote the cl
 
 | Module, topic and check | What the reviewer found and where | Impact | Smallest correction and how to recheck it | State |
 |---|---|---|---|---|
-| M19 · 07.01/07.02 · Topic coverage and evidence | In `docs/planning docs/exercises/module-exercise-bank.md#M19`, one generic task/submission/check served both topics; `objectives.json#/moduleTopicSelections` and curriculum selections repeated it. | Learning gap: one generic sheet could omit approval limits or stakeholder information handling. | Split into an Asterline/Peakline offer-preparation sheet and a source-labelled priority-and-information map. Recheck M19 selections/routes in objectives, curriculum, assessment and resource maps; each now has a distinct artifact and success criteria. | Closed — rechecked 2026-12-14 |
+| M19 · 07.01/07.02 · Topic coverage and evidence | In the M19 exercise-bank entry, one generic task/submission/check served both topics; `objectives.json#/moduleTopicSelections` and curriculum selections repeated it. | Learning gap: one generic sheet could omit approval limits or stakeholder information handling. | Split into an Asterline/Peakline offer-preparation sheet and a source-labelled priority-and-information map. Recheck M19 selections/routes in objectives, curriculum, assessment and resource maps; each now has a distinct artifact and success criteria. | Closed — rechecked 2026-12-14 |
 | M19 · Both topics · Proper definition and assessment criteria | In `topic-sales-07-01-negotiation-preparation.md#Skills to practise`/`#Check your work` and the matching buyer-priorities guide, both objectives used generic plan/artifact criteria instead of observable behavior. | Learning gap: learners could not tell which evidence demonstrates each required skill. | Add topic-specific limits/alternatives and source-attributed priorities/information boundaries. Recheck both guides against `objectives.json#/learningObjectives` and assessment routes; criteria now align while preserving IDs. | Closed — rechecked 2026-12-14 |
 | M19 · Both topics · Worked example and independent prompt | `topic-sales-07-01-negotiation-preparation.md#Worked example`/`#Guided practice` and the matching buyer-priorities guide reused a generic example/task and showed a visible `Answer key` at `#Quick check`. | Learning gap: repeated prompts did not model either decision, and the answer appeared before the quick check. | Add Asterline approval and Peakline calculation examples, a stakeholder/source map and separate tasks; fold quick-check answers. Recheck the 24-visit transfer and synthetic-sandbox variation for changed decisions, not copied examples. | Closed — rechecked 2026-12-14 |
 | M19 · 07.02 · Recall and module check | `07.02 - Sales - Buyer priorities and information.md` had one module check before “Do not miss” plus a second after recall, with overlapping but different criteria. | Polish: repeated check language obscured the single completion rule. | Consolidate to one `## M19 module check` and one folded response after recall. Recheck the note for one module-check heading and one answer callout. | Closed — rechecked 2026-12-14 |

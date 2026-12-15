@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M31 · Building and Maintaining a Sales Pipeline
 
-[[11.00 - Sales - Sales Pipeline and Forecasting#M31 · Building and Maintaining a Sales Pipeline|Learner overview]] · [[00.04 - Sales - Syllabus#M31 · Building and Maintaining a Sales Pipeline|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M31 · Building and Maintaining a Sales Pipeline|Exercise specification]]
+[[11.00 - Sales - Sales Pipeline and Forecasting#M31 · Building and Maintaining a Sales Pipeline|Learner overview]] · [[00.04 - Sales - Syllabus#M31 · Building and Maintaining a Sales Pipeline|Syllabus]] · Exercise specification
 
 This module develops G3 and G4. Its task supplies course evidence for G3.
 
@@ -35,7 +35,7 @@ This module develops G3 and G4. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Trace stage, ownership and value to one decision per row. Preserve disputed evidence and show how the delay affects Q2. Defend the date source and calculate the historical share with the correct denominator.
 
-Compare the teaching and answer with these exhibits. [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [Duplicate-record exhibit](<../../docs/planning docs/case-materials/pipeline-deduplication.csv>) · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Opportunity records · Duplicate-record exhibit · Asterline case and Greengrid order
 
 ### M31 common-check evidence
 
@@ -56,7 +56,7 @@ Compare the teaching and answer with these exhibits. [Opportunity records](<../.
 
 ## M32 · Forecasting Sales
 
-[[11.00 - Sales - Sales Pipeline and Forecasting#M32 · Forecasting Sales|Learner overview]] · [[00.04 - Sales - Syllabus#M32 · Forecasting Sales|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M32 · Forecasting Sales|Exercise specification]]
+[[11.00 - Sales - Sales Pipeline and Forecasting#M32 · Forecasting Sales|Learner overview]] · [[00.04 - Sales - Syllabus#M32 · Forecasting Sales|Syllabus]] · Exercise specification
 
 This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
@@ -81,7 +81,7 @@ This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
 - [x] **Module completion** — Reconcile the three Q2 versions on subscription value alone. Explain evidence, weights, uncertainty, double counting and each target gap. Separate observed store sales from a conditional estimate.
 
-Compare the teaching and answer with these exhibits. [Dated forecast snapshots](<../../docs/planning docs/case-materials/forecast-snapshot.csv>) · [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [Retail forecast data](<../../docs/planning docs/case-materials/retail-forecast-snapshot.csv>) · [[../../docs/planning docs/case-materials/ai-error-trace.md|AI error evidence]]
+Compare the teaching and answer with these exhibits. Dated forecast snapshots · Opportunity records · Retail forecast data · AI error evidence
 
 ### M32 common-check evidence
 
@@ -102,7 +102,7 @@ Compare the teaching and answer with these exhibits. [Dated forecast snapshots](
 
 ## M33 · Reviewing Pipeline Health and Forecast Accuracy
 
-[[11.00 - Sales - Sales Pipeline and Forecasting#M33 · Reviewing Pipeline Health and Forecast Accuracy|Learner overview]] · [[00.04 - Sales - Syllabus#M33 · Reviewing Pipeline Health and Forecast Accuracy|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M33 · Reviewing Pipeline Health and Forecast Accuracy|Exercise specification]]
+[[11.00 - Sales - Sales Pipeline and Forecasting#M33 · Reviewing Pipeline Health and Forecast Accuracy|Learner overview]] · [[00.04 - Sales - Syllabus#M33 · Reviewing Pipeline Health and Forecast Accuracy|Syllabus]] · Exercise specification
 
 This module develops G3 and G4. Its task supplies course evidence for G3.
 
@@ -127,7 +127,7 @@ This module develops G3 and G4. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Compare like periods and calculate both original errors. Separate later facts from known risks and reconcile each movement. Recommend one evidence-based review change without importing this history into M60.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M33 · Saved forecast and actual result|Manager exhibit]] · [Dated forecast snapshots](<../../docs/planning docs/case-materials/forecast-snapshot.csv>)
+Compare the teaching and answer with these exhibits. Manager exhibit · Dated forecast snapshots
 
 ### M33 common-check evidence
 

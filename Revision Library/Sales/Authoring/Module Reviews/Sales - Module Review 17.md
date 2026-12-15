@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M49 · Mapping the Buying Group and Decision
 
-[[17.00 - Sales - B2B Sales and Complex Deals#M49 · Mapping the Buying Group and Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M49 · Mapping the Buying Group and Decision|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M49 · Mapping the Buying Group and Decision|Exercise specification]]
+[[17.00 - Sales - B2B Sales and Complex Deals#M49 · Mapping the Buying Group and Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M49 · Mapping the Buying Group and Decision|Syllabus]] · Exercise specification
 
 This module develops G1, G2, and G3. Its task supplies course evidence for G2.
 
@@ -34,7 +34,7 @@ This module develops G1, G2, and G3. Its task supplies course evidence for G2.
 
 - [x] **Module completion** — Trace the changed authority map and address missing decision access. Compare the offers on stated scope and protect mandatory evidence and capacity requirements.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M49 · Sponsor change and competing bid|Manager exhibit]] · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Manager exhibit · Asterline case and Greengrid order
 
 ### M49 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M50 · Coordinating a Complex Sales Opportunity
 
-[[17.00 - Sales - B2B Sales and Complex Deals#M50 · Coordinating a Complex Sales Opportunity|Learner overview]] · [[00.04 - Sales - Syllabus#M50 · Coordinating a Complex Sales Opportunity|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M50 · Coordinating a Complex Sales Opportunity|Exercise specification]]
+[[17.00 - Sales - B2B Sales and Complex Deals#M50 · Coordinating a Complex Sales Opportunity|Learner overview]] · [[00.04 - Sales - Syllabus#M50 · Coordinating a Complex Sales Opportunity|Syllabus]] · Exercise specification
 
 This module develops G1, G2, and G3. Its task supplies course evidence for G2.
 
@@ -79,7 +79,7 @@ This module develops G1, G2, and G3. Its task supplies course evidence for G2.
 
 - [x] **Module completion** — Save the decision rule before opening the report. Apply the same rule to the trial and changed approval, with a specific response to uncertainty.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M50 · Bounded pilot with a stop condition|Manager exhibit]] · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Manager exhibit · Asterline case and Greengrid order
 
 ### M50 common-check evidence
 
@@ -100,7 +100,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M51 · Reaching a B2B Decision and Handoff
 
-[[17.00 - Sales - B2B Sales and Complex Deals#M51 · Reaching a B2B Decision and Handoff|Learner overview]] · [[00.04 - Sales - Syllabus#M51 · Reaching a B2B Decision and Handoff|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M51 · Reaching a B2B Decision and Handoff|Exercise specification]]
+[[17.00 - Sales - B2B Sales and Complex Deals#M51 · Reaching a B2B Decision and Handoff|Learner overview]] · [[00.04 - Sales - Syllabus#M51 · Reaching a B2B Decision and Handoff|Syllabus]] · Exercise specification
 
 This module develops G1, G2, and G3. Its task supplies course evidence for G2 and G3.
 
@@ -122,7 +122,7 @@ This module develops G1, G2, and G3. Its task supplies course evidence for G2 an
 
 - [x] **Module completion** — Maintain a branch-specific offer and approval record. Allocate without double booking, prepare two bounded drafts and preserve the dated update.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M51 · Conditional approval and scarce implementation capacity|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M51 common-check evidence
 

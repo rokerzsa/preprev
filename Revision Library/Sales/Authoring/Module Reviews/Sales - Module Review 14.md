@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M40 · Designing and Improving Sales Processes
 
-[[14.00 - Sales - Sales Operations and Enablement#M40 · Designing and Improving Sales Processes|Learner overview]] · [[00.04 - Sales - Syllabus#M40 · Designing and Improving Sales Processes|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M40 · Designing and Improving Sales Processes|Exercise specification]]
+[[14.00 - Sales - Sales Operations and Enablement#M40 · Designing and Improving Sales Processes|Learner overview]] · [[00.04 - Sales - Syllabus#M40 · Designing and Improving Sales Processes|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -34,7 +34,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Trace the historic delay without inventing an acceptance time. Test rejection, silence and a stop while preserving the original eligible response deadline.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M40 · Intake and routing timestamps|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M40 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M41 · Using CRM, Data and Automation
 
-[[14.00 - Sales - Sales Operations and Enablement#M41 · Using CRM, Data and Automation|Learner overview]] · [[00.04 - Sales - Syllabus#M41 · Using CRM, Data and Automation|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M41 · Using CRM, Data and Automation|Exercise specification]]
+[[14.00 - Sales - Sales Operations and Enablement#M41 · Using CRM, Data and Automation|Learner overview]] · [[00.04 - Sales - Syllabus#M41 · Using CRM, Data and Automation|Syllabus]] · Exercise specification
 
 This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
@@ -78,7 +78,7 @@ This module develops G3 and G4. Its task supplies course evidence for G3 and G4.
 
 - [x] **Module completion** — Keep dated history and a human decision trail through identity and owner review. Verify the AI changes and demonstrate suppression across duplicates, replay and a later stop.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M41 · Duplicate contact and conflicting permission|Manager exhibit]] · [[../../docs/planning docs/case-materials/ai-error-trace.md|AI error evidence]] · [Duplicate records](<../../docs/planning docs/case-materials/pipeline-deduplication.csv>) · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Bounded product facts]]
+Compare the teaching and answer with these exhibits. Manager exhibit · AI error evidence · Duplicate records · Bounded product facts
 
 ### M41 common-check evidence
 
@@ -99,7 +99,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M42 · Enabling Sales Teams
 
-[[14.00 - Sales - Sales Operations and Enablement#M42 · Enabling Sales Teams|Learner overview]] · [[00.04 - Sales - Syllabus#M42 · Enabling Sales Teams|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M42 · Enabling Sales Teams|Exercise specification]]
+[[14.00 - Sales - Sales Operations and Enablement#M42 · Enabling Sales Teams|Learner overview]] · [[00.04 - Sales - Syllabus#M42 · Enabling Sales Teams|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -121,7 +121,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Write a bounded guide with ownership and review timing. Compare the trial and retry with no unsupported claims and a clear escalation route.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M42 · A small enablement guide and its limits|Manager exhibit]] · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]]
+Compare the teaching and answer with these exhibits. Manager exhibit · Supplied product facts
 
 ### M42 common-check evidence
 

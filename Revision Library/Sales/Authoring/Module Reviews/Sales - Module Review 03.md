@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M07 · Identifying the Right Prospects
 
-[[03.00 - Sales - Prospecting and Sales Outreach#M07 · Identifying the Right Prospects|Learner overview]] · [[00.04 - Sales - Syllabus#M07 · Identifying the Right Prospects|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M07 · Identifying the Right Prospects|Exercise specification]]
+[[03.00 - Sales - Prospecting and Sales Outreach#M07 · Identifying the Right Prospects|Learner overview]] · [[00.04 - Sales - Syllabus#M07 · Identifying the Right Prospects|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -36,11 +36,11 @@ This module develops G1 through practice.
 - [x] **Assessment routes and feedback** — Both required objectives have fit/source-specific criteria and the shared artifact requires the linked chain. A targeted retry can change one evidence fact while preserving source, permission and record links.
 - [x] **Assessment timing, navigation and privacy** — Two 35-minute topics plus 30 minutes of context practice total 100 minutes, with no separate timed exam. Overview/syllabus links reach both notes, the example, task and answer. Only fictional case records are used; no real customer data is requested.
 
-Compare the teaching and answer with these exhibits. [Prospect directory](<../../docs/planning docs/case-materials/prospect-directory.csv>) · [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>)
+Compare the teaching and answer with these exhibits. Prospect directory · Opportunity records
 
 ## M08 · Prospect Research and Preparation
 
-[[03.00 - Sales - Prospecting and Sales Outreach#M08 · Prospect Research and Preparation|Learner overview]] · [[00.04 - Sales - Syllabus#M08 · Prospect Research and Preparation|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M08 · Prospect Research and Preparation|Exercise specification]]
+[[03.00 - Sales - Prospecting and Sales Outreach#M08 · Prospect Research and Preparation|Learner overview]] · [[00.04 - Sales - Syllabus#M08 · Prospect Research and Preparation|Syllabus]] · Exercise specification
 
 This module develops G1 and G4. Its task supplies course evidence for G4. **Status: Ready.** The check below covers the independent task in the syllabus, the source records and the revised learner notes.
 
@@ -76,13 +76,13 @@ This module develops G1 and G4. Its task supplies course evidence for G4. **Stat
 | The notes showed 30 minutes, but both linked lesson drafts and objective records showed 35. | Study timing and course estimates could disagree. | Corrected both learner-facing note headers to 35 minutes and checked the 40-minute module practice estimate and 25-minute shared-topic estimate. | Compare both note headers, lesson estimates and M08 outline before reusing the course total. |
 | The 2024 source behind the older claim is not supplied separately. | Learners could present an attributed AI claim as verified historical fact or call it false without evidence. | The note says the source date and wording are reported by the current directory row; it labels the earlier claim as unverified history and does not state that it was false when recorded. | Locate the 2024 source link/file: if still absent, preserve the attribution and uncertainty in future edits. |
 
-Compare the teaching and answer with these exhibits. [Prospect directory](<../../docs/planning docs/case-materials/prospect-directory.csv>) · [Pipeline data](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and permission scope]] · [[../../docs/planning docs/case-materials/ai-error-trace.md|Separate AI error evidence]]
+Compare the teaching and answer with these exhibits. Prospect directory · Pipeline data · Asterline case and permission scope · Separate AI error evidence
 
 **Repeatable recheck** — (1) Open P-01 in `prospect-directory.csv`; confirm source date 2026-06-01, 12 salespeople, 180 enquiries, 72 unlogged responses, and “reply to the enquiry only.” (2) Open OP-102 in `pipeline-data.csv`; confirm Neha, Proposal, no buyer-confirmed date, same-thread requested-document reply and stop condition. (3) Walk both note tasks with the answer folded: the 2024 claim stays attributed/unverified; P-01 and OP-102 stay distinct; the practice-only exact-name candidate remains unmerged; the changed-fact table changes the hypothesis but not permission/stage. (4) Confirm each required objective and assessment route points to the dated sheet/record audit, and the source-triangulation objective remains optional. (5) Compare note, lesson and module estimates: 35 + 35 topic minutes, plus the 25-minute shared revisit and 40-minute context practice estimate.
 
 ## M09 · Inbound and Outbound Outreach
 
-[[03.00 - Sales - Prospecting and Sales Outreach#M09 · Inbound and Outbound Outreach|Learner overview]] · [[00.04 - Sales - Syllabus#M09 · Inbound and Outbound Outreach|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M09 · Inbound and Outbound Outreach|Exercise specification]]
+[[03.00 - Sales - Prospecting and Sales Outreach#M09 · Inbound and Outbound Outreach|Learner overview]] · [[00.04 - Sales - Syllabus#M09 · Inbound and Outbound Outreach|Syllabus]] · Exercise specification
 
 This module develops G1 and G4. Its task supplies course evidence for G1 and G4. **Status: Ready.** The three required topic positions teach the first contact, its permission record and the contact record/follow-up decision.
 
@@ -108,7 +108,7 @@ This module develops G1 and G4. Its task supplies course evidence for G1 and G4.
 - [x] **Navigation and further reading** — The overview and syllabus link to all three notes and the exercise. Notes link through the sequence and to the Asterline, directory and pipeline exhibits; the last topic points to M10. The CRM source is linked for further study.
 - [x] **Timing and assessment scope** — Note headers now match the lesson/objective estimates: 40 + 25 + 40 = 105 topic minutes. The integrated context task is estimated at 50 minutes, for 155 minutes total. No separate timed exam is added.
 
-Compare the teaching and answer with these exhibits. [Prospect directory](<../../docs/planning docs/case-materials/prospect-directory.csv>) · [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and permission scope]] · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|CRM product facts]]
+Compare the teaching and answer with these exhibits. Prospect directory · Opportunity records · Asterline case and permission scope · CRM product facts
 
 **Closed findings**
 

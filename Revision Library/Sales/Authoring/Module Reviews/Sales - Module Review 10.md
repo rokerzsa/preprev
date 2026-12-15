@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M28 · Assessing Sales Opportunity and Capacity
 
-[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M28 · Assessing Sales Opportunity and Capacity|Learner overview]] · [[00.04 - Sales - Syllabus#M28 · Assessing Sales Opportunity and Capacity|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M28 · Assessing Sales Opportunity and Capacity|Exercise specification]]
+[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M28 · Assessing Sales Opportunity and Capacity|Learner overview]] · [[00.04 - Sales - Syllabus#M28 · Assessing Sales Opportunity and Capacity|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -36,7 +36,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Separate annual demand from monthly contact hours. Calculate the service shortfall and defend a feasible response. Preserve the first decision and revise only the affected figures after the time change.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M28 · Standalone territory potential and workload scenario|Manager exhibit]] · [Team operations data](<../../docs/planning docs/case-materials/team-operations-data.csv>)
+Compare the teaching and answer with these exhibits. Manager exhibit · Team operations data
 
 ### M28 common-check evidence
 
@@ -57,7 +57,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M29 · Designing Territories and Account Coverage
 
-[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M29 · Designing Territories and Account Coverage|Learner overview]] · [[00.04 - Sales - Syllabus#M29 · Designing Territories and Account Coverage|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M29 · Designing Territories and Account Coverage|Exercise specification]]
+[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M29 · Designing Territories and Account Coverage|Learner overview]] · [[00.04 - Sales - Syllabus#M29 · Designing Territories and Account Coverage|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -79,7 +79,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Classify all seven rows and cancel stopped activity. Reconcile personal limits, customer promises and backup arrangements. Show the revised shortfall and a feasible escalation after the Atlas change.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M29 · Standalone coverage scenario after a seller leaves|Manager exhibit]] · [Team operations data](<../../docs/planning docs/case-materials/team-operations-data.csv>)
+Compare the teaching and answer with these exhibits. Manager exhibit · Team operations data
 
 ### M29 common-check evidence
 
@@ -100,7 +100,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M30 · Setting and Reviewing Sales Targets
 
-[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M30 · Setting and Reviewing Sales Targets|Learner overview]] · [[00.04 - Sales - Syllabus#M30 · Setting and Reviewing Sales Targets|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M30 · Setting and Reviewing Sales Targets|Exercise specification]]
+[[10.00 - Sales - Sales Territories, Targets and Resource Allocation#M30 · Setting and Reviewing Sales Targets|Learner overview]] · [[00.04 - Sales - Syllabus#M30 · Setting and Reviewing Sales Targets|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -122,7 +122,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Reproduce and reconcile both monthly splits. Explain capacity and experience trade-offs and revisit South after the hours change. Separate the four Q2 shares from this monthly decision.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M30 · Target alternatives by territory|Manager exhibit]] · [Q2 baseline](<../../docs/planning docs/case-materials/integrated-capstone-baseline.csv>)
+Compare the teaching and answer with these exhibits. Manager exhibit · Q2 baseline
 
 ### M30 common-check evidence
 

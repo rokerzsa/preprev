@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M16 · Understanding Customer Concerns
 
-[[06.00 - Sales - Handling Sales Objections and Concerns#M16 · Understanding Customer Concerns|Learner overview]] · [[00.04 - Sales - Syllabus#M16 · Understanding Customer Concerns|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M16 · Understanding Customer Concerns|Exercise specification]]
+[[06.00 - Sales - Handling Sales Objections and Concerns#M16 · Understanding Customer Concerns|Learner overview]] · [[00.04 - Sales - Syllabus#M16 · Understanding Customer Concerns|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -49,13 +49,13 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 | Navigation and further reading | The Reading Index links to both M16 recall sections and M18’s status check. The route is 06.00 → 06.01 → 06.02 → M17; each topic links to its case, exercise and relevant readings. |
 | Assessment, timing and usable alternatives | Lesson and note estimates are 30 minutes per topic; M16 context application is 30 minutes, so the module route is 90 minutes. The roleplay can be submitted as a written ledger/matrix under the course’s written alternative with the same criteria; a spreadsheet is allowed, no assessor-only file is linked, and the exercise is fictional. |
 
-[[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and separate Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Asterline case and separate Greengrid order · Bicycle shopper case
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
 ## M17 · Responding to Objections
 
-[[06.00 - Sales - Handling Sales Objections and Concerns#M17 · Responding to Objections|Learner overview]] · [[00.04 - Sales - Syllabus#M17 · Responding to Objections|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M17 · Responding to Objections|Exercise specification]]
+[[06.00 - Sales - Handling Sales Objections and Concerns#M17 · Responding to Objections|Learner overview]] · [[00.04 - Sales - Syllabus#M17 · Responding to Objections|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -75,7 +75,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 - [x] **Short revision, common error and recall** — Both notes have five concise revision cues and folded recall answers. 06.03 asks what Lead conversion documentation proves about duplicate prevention; 06.04 asks what 108/180 measures and when ₹9,600 applies.  
   *Expected reasoning* — Explain the supported facts and the open requirement, then agree a permitted way to return the verified answer.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]] · [[../../docs/planning docs/case-materials/gym-service-case.md|Peakline service case]]
+Compare the teaching and answer with these exhibits. Supplied product facts · Peakline service case
 
 ### M17 common-check evidence
 
@@ -96,7 +96,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M18 · Resolving Concerns and Agreeing Next Steps
 
-[[06.00 - Sales - Handling Sales Objections and Concerns#M18 · Resolving Concerns and Agreeing Next Steps|Learner overview]] · [[00.04 - Sales - Syllabus#M18 · Resolving Concerns and Agreeing Next Steps|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M18 · Resolving Concerns and Agreeing Next Steps|Exercise specification]]
+[[06.00 - Sales - Handling Sales Objections and Concerns#M18 · Resolving Concerns and Agreeing Next Steps|Learner overview]] · [[00.04 - Sales - Syllabus#M18 · Resolving Concerns and Agreeing Next Steps|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -116,7 +116,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 - [x] **Short revision, common error and recall** — Both notes have five short-revision cues and folded recall answers. 06.05 asks which states are known from “I understand” and what contact is permitted; 06.06 asks what changes when an agreed review becomes no contact.  
   *Expected reasoning* — Use the buyer’s response and remaining conditions. A clear explanation alone leaves resolution open.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
 ### M18 common-check evidence
 

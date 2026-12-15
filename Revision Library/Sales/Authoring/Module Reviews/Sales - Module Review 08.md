@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M22 · Customer Handoff and Onboarding
 
-[[08.00 - Sales - Account Management and Customer Growth#M22 · Customer Handoff and Onboarding|Learner overview]] · [[00.04 - Sales - Syllabus#M22 · Customer Handoff and Onboarding|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M22 · Customer Handoff and Onboarding|Exercise specification]]
+[[08.00 - Sales - Account Management and Customer Growth#M22 · Customer Handoff and Onboarding|Learner overview]] · [[00.04 - Sales - Syllabus#M22 · Customer Handoff and Onboarding|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1.
 
@@ -49,11 +49,11 @@ This module develops G1. Its task supplies course evidence for G1.
 | Navigation and further reading | From the Reading Index, direct M22 links open 08.01 Quick check and 08.02 Recall and transfer. Notes link to M21, the syllabus, case, pipeline data, activity and next topic. NPTEL/OpenStax support handoff context; Zoho help is for current product/account concepts, with configuration caveats in the case-facts sheet. |
 | Assessment, timing and usable alternatives | M22 remains written `case_decision` with two artifacts and three coverage checks. A spreadsheet or text plan is sufficient; no live product, CRM, external message or assessor-only file is needed. Two lessons are 30 minutes each and context application is 30 minutes, 90 minutes total. First attempt precedes feedback. |
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [Opportunity and permission records](<../../docs/planning docs/case-materials/pipeline-data.csv>) · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Bounded product facts]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Opportunity and permission records · Bounded product facts
 
 ## M23 · Account Management and Customer Retention
 
-[[08.00 - Sales - Account Management and Customer Growth#M23 · Account Management and Customer Retention|Learner overview]] · [[00.04 - Sales - Syllabus#M23 · Account Management and Customer Retention|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M23 · Account Management and Customer Retention|Exercise specification]]
+[[08.00 - Sales - Account Management and Customer Growth#M23 · Account Management and Customer Retention|Learner overview]] · [[00.04 - Sales - Syllabus#M23 · Account Management and Customer Retention|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1.
 
@@ -90,10 +90,10 @@ This module develops G1. Its task supplies course evidence for G1.
 | Navigation and further reading | The Reading Index opens the direct 08.03 Quick check and 08.04 Recall sections. Topic links connect overview, syllabus, preceding topic, case, exercise, worked answer and next topic. The NPTEL lesson asks how customer goals and rollout evidence shape account follow-up; OpenStax asks what activity and response-time measures reveal and what customer outcome still needs checking. Case decisions remain grounded in the supplied fictional records. |
 | Assessment and usable alternatives | M23 remains a written case_decision with two distinct artifacts and four module coverage checks. A text table or spreadsheet is sufficient. The two topics are 30 minutes each and context application is 30 minutes, 90 minutes total; the baseline attempt precedes feedback. |
 
-Compare the teaching and answer with the supplied fictional exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline M23 rollout records]] · [[../../docs/planning docs/case-materials/worked-answers.md|Worked answers]]
+Compare the teaching and answer with the supplied fictional exhibits. Asterline M23 rollout records · Worked answers
 ## M24 · Renewals and Account Growth
 
-[[08.00 - Sales - Account Management and Customer Growth#M24 · Renewals and Account Growth|Learner overview]] · [[00.04 - Sales - Syllabus#M24 · Renewals and Account Growth|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M24 · Renewals and Account Growth|Exercise specification]]
+[[08.00 - Sales - Account Management and Customer Growth#M24 · Renewals and Account Growth|Learner overview]] · [[00.04 - Sales - Syllabus#M24 · Renewals and Account Growth|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1. Both required topics are first taught in this module; the second objective retains its canonical topic ID and prerequisite links.
 
@@ -130,7 +130,7 @@ This module develops G1. Its task supplies course evidence for G1. Both required
 | Navigation and further reading | The Reading Index opens the direct 08.05 Quick check and 08.06 Recall and transfer. Notes connect overview, syllabus, prior topic, Asterline/Greengrid case, exercise, worked answer and next module. NPTEL’s account-management lesson asks how customer goals shape follow-up; OpenStax 15.4 asks what activity/response measures reveal and what outcome still needs checking. |
 | Assessment and usable alternatives | M24 remains written case_decision with two distinct artifacts and five coverage checks. A text table or spreadsheet is sufficient. Lessons are 35 minutes each and context application is 30 minutes, 100 minutes total. The baseline attempt precedes feedback; no assessor-only file is needed. |
 
-Compare the lesson and answer with the supplied fictional source. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline and Greengrid case records]] · [[../../docs/planning docs/case-materials/worked-answers.md|Worked answers]]
+Compare the lesson and answer with the supplied fictional source. Asterline and Greengrid case records · Worked answers
 ## Findings and rechecks
 
 Record one actionable gap per row. Cite the exact note and heading, quote the claim or identify the missing step, and give the result that would close the finding.

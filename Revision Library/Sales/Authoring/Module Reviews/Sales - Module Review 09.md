@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M25 · Setting Sales Direction and Goals
 
-[[09.00 - Sales - Sales Strategy and Planning#M25 · Setting Sales Direction and Goals|Learner overview]] · [[00.04 - Sales - Syllabus#M25 · Setting Sales Direction and Goals|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M25 · Setting Sales Direction and Goals|Exercise specification]]
+[[09.00 - Sales - Sales Strategy and Planning#M25 · Setting Sales Direction and Goals|Learner overview]] · [[00.04 - Sales - Syllabus#M25 · Setting Sales Direction and Goals|Syllabus]] · Exercise specification
 
 This module develops G3 and supplies course evidence for G3. Review followed both required topics in order and checked the baseline and changed-fact artifacts against the manager exhibit, investment register and Q2 capstone baseline.
 
@@ -49,11 +49,11 @@ This module develops G3 and supplies course evidence for G3. Review followed bot
 | Navigation and further reading | The Reading Index links directly to the 09.01 Quick check and 09.02 Recall and transfer. Topic notes connect the overview, syllabus, case exhibit, investment register, baseline, exercise, worked answer and next topic. NPTEL and OpenStax links each state a learning question. |
 | Assessment and usable alternatives | The assessment keeps data_analysis, uses two distinct artifacts and five coverage checks; objective routes preserve their case-decision criteria. Two 30-minute lessons plus 30 minutes of context application total 90 minutes. A text table or spreadsheet is sufficient, baseline precedes feedback, and no assessor-only file is needed. |
 
-Compare the lesson and answer with the supplied fictional records. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M25 · Choose a sales priority|M25 manager exhibit]] · [Investment register](<../../docs/planning docs/case-materials/investment-register.csv>) · [Q2 capstone baseline](<../../docs/planning docs/case-materials/integrated-capstone-baseline.csv>) · [Worked answers](<../../docs/planning docs/case-materials/worked-answers.md>)
+Compare the lesson and answer with the supplied fictional records. M25 manager exhibit · Investment register · Q2 capstone baseline · Worked answers
 
 ## M26 · Choosing Customers and Sales Channels
 
-[[09.00 - Sales - Sales Strategy and Planning#M26 · Choosing Customers and Sales Channels|Learner overview]] · [[00.04 - Sales - Syllabus#M26 · Choosing Customers and Sales Channels|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M26 · Choosing Customers and Sales Channels|Exercise specification]]
+[[09.00 - Sales - Sales Strategy and Planning#M26 · Choosing Customers and Sales Channels|Learner overview]] · [[00.04 - Sales - Syllabus#M26 · Choosing Customers and Sales Channels|Syllabus]] · Exercise specification
 
 This module develops G2 and G3 and supplies course evidence for both. Review followed the segment-screening artifact with a separate eight-row channel comparison and one buyer-level changed fact.
 
@@ -90,11 +90,11 @@ This module develops G2 and G3 and supplies course evidence for both. Review fol
 | Navigation and further reading | The Reading Index opens the direct 09.03 Recall and transfer and 09.04 Recall and transfer questions. Notes link the overview, syllabus, manager exhibit, exercise, worked answers, next topic and assessment map. NPTEL, MIT and OpenStax references include a purpose question. |
 | Assessment and usable alternatives | The assessment remains data_analysis with two distinct artifacts and five checks; each objective route has specific criteria. Two 30-minute lessons plus 30 minutes of context application total 90 minutes. A text table or spreadsheet suffices; no assessor-only file or live CRM is required. |
 
-Compare the lesson and answer with the M26 manager exhibit. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M26 · Match route to customer need|M26 route exhibit]] · [Worked answers](<../../docs/planning docs/case-materials/worked-answers.md>)
+Compare the lesson and answer with the M26 manager exhibit. M26 route exhibit · Worked answers
 
 ## M27 · Building and Reviewing the Sales Plan
 
-[[09.00 - Sales - Sales Strategy and Planning#M27 · Building and Reviewing the Sales Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M27 · Building and Reviewing the Sales Plan|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M27 · Building and Reviewing the Sales Plan|Exercise specification]]
+[[09.00 - Sales - Sales Strategy and Planning#M27 · Building and Reviewing the Sales Plan|Learner overview]] · [[00.04 - Sales - Syllabus#M27 · Building and Reviewing the Sales Plan|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -116,7 +116,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Reconcile a dated Q2 ledger within ₹35,000 including overlap, owners, measures and stop rules. Preserve routine service and save V1 for comparison. Revise the visit decision with a named owner, release evidence and reconciled V2 balance.
 
-Compare the teaching and answer with these exhibits. [Investment register](<../../docs/planning docs/case-materials/investment-register.csv>) · [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M27 · Make and retain a provisional plan|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Investment register · Manager exhibit
 
 ### M27 common-check evidence
 

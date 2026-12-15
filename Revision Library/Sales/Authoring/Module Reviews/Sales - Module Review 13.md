@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M37 · Measuring Sales Performance
 
-[[13.00 - Sales - Sales Performance and Compensation#M37 · Measuring Sales Performance|Learner overview]] · [[00.04 - Sales - Syllabus#M37 · Measuring Sales Performance|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M37 · Measuring Sales Performance|Exercise specification]]
+[[13.00 - Sales - Sales Performance and Compensation#M37 · Measuring Sales Performance|Learner overview]] · [[00.04 - Sales - Syllabus#M37 · Measuring Sales Performance|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -34,7 +34,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Reconcile source and overall rates, exposure, bookings and open counts. Label the payout assumption, identify missing outcomes and distinguish an investigation from targeted coaching.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M37 · Compare performance with context|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M37 common-check evidence
 
@@ -55,7 +55,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M38 · Designing Compensation and Incentives
 
-[[13.00 - Sales - Sales Performance and Compensation#M38 · Designing Compensation and Incentives|Learner overview]] · [[00.04 - Sales - Syllabus#M38 · Designing Compensation and Incentives|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M38 · Designing Compensation and Incentives|Exercise specification]]
+[[13.00 - Sales - Sales Performance and Compensation#M38 · Designing Compensation and Incentives|Learner overview]] · [[00.04 - Sales - Syllabus#M38 · Designing Compensation and Incentives|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -79,7 +79,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Trace the payslip to a receipt date and keep setup and salary out of variable pay. Reproduce six totals and balances and explain how each plan could affect customer fit.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M38 · Reproducible pay rules|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M38 common-check evidence
 
@@ -100,7 +100,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M39 · Reviewing Performance and Incentive Effects
 
-[[13.00 - Sales - Sales Performance and Compensation#M39 · Reviewing Performance and Incentive Effects|Learner overview]] · [[00.04 - Sales - Syllabus#M39 · Reviewing Performance and Incentive Effects|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M39 · Reviewing Performance and Incentive Effects|Exercise specification]]
+[[13.00 - Sales - Sales Performance and Compensation#M39 · Reviewing Performance and Incentive Effects|Learner overview]] · [[00.04 - Sales - Syllabus#M39 · Reviewing Performance and Incentive Effects|Syllabus]] · Exercise specification
 
 This module develops G3. Its task supplies course evidence for G3.
 
@@ -122,7 +122,7 @@ This module develops G3. Its task supplies course evidence for G3.
 
 - [x] **Module completion** — Apply the original rule and distinguish controllable conduct from external loss. Test a prospective rule against all three outcomes and a disputed reason with evidence, ownership and costs.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/manager-case-exhibits.md#M39 · Outcome differences and uncontrollable events|Manager exhibit]]
+Compare the teaching and answer with these exhibits. Manager exhibit
 
 ### M39 common-check evidence
 

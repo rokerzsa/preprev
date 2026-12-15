@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M04 · Customer Needs and Buying Triggers
 
-[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M04 · Customer Needs and Buying Triggers|Learner overview]] · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M04 · Customer Needs and Buying Triggers|Exercise specification]]
+[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M04 · Customer Needs and Buying Triggers|Learner overview]] · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Syllabus]] · Exercise specification
 
 This module develops G1 and G4 through practice.
 
@@ -38,11 +38,11 @@ This module develops G1 and G4 through practice.
 - [x] **Recall, feedback and retry** — Recall answers show why a blank entry is limited evidence; the changed-source task and module table require an updated interpretation. The lesson drafts link missing criterion feedback to a focused retry with one changed case fact.
 - [x] **Assessment timing, navigation and privacy** — 02.01, 02.02 and 02.03 total 85 study minutes; the M04 context practice is estimated at 40 minutes, for 125 minutes altogether. The assessment is formative case work with no separate timed exam. Syllabus and overview links reach the three notes, examples, task/debrief and next module. Both supplied cases are fictional; learners are not asked to submit real customer or CRM data.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
 ## M05 · The Buying Decision
 
-[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M05 · The Buying Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M05 · The Buying Decision|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M05 · The Buying Decision|Exercise specification]]
+[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M05 · The Buying Decision|Learner overview]] · [[00.04 - Sales - Syllabus#M05 · The Buying Decision|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -68,11 +68,11 @@ This module develops G1 through practice.
 - [x] **Recall, feedback and retry** — The notes give answers that distinguish buyer constraints from seller pressure. The assessment map preserves observable option-comparison and changed/retained-choice criteria for a focused retry with one changed fact.
 - [x] **Assessment timing, navigation and privacy** — Two 30-minute topics plus 30 minutes of context practice total 90 minutes. The case-decision task has no separate timed exam. Overview/syllabus links reach both notes, the example, task and answer, then M06. Only the supplied fictional Asterline case is used; no real buyer data is requested.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order
 
 ## M06 · People in the Buying Process
 
-[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M06 · People in the Buying Process|Learner overview]] · [[00.04 - Sales - Syllabus#M06 · People in the Buying Process|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M06 · People in the Buying Process|Exercise specification]]
+[[02.00 - Sales - Understanding Buyers and Purchase Decisions#M06 · People in the Buying Process|Learner overview]] · [[00.04 - Sales - Syllabus#M06 · People in the Buying Process|Syllabus]] · Exercise specification
 
 This module develops G1 and G2 through practice.
 
@@ -96,7 +96,7 @@ This module develops G1 and G2 through practice.
 - [x] **Assessment route and optional status** — Both required objectives have role-map/question evidence. The conflicting-group extension remains `required: false` and is not a completion condition. The role route now evaluates a map, not chronological events or handoffs.
 - [x] **Assessment timing, navigation and privacy** — Two 30-minute topics plus 30 minutes of context practice total 90 minutes, with no separate timed exam. The overview and syllabus link to both notes, examples, task and answers. Only the supplied fictional Asterline and consumer cases are used; no real buyer data is requested.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]] · [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Bicycle shopper case · Asterline case and Greengrid order
 
 ## Findings and rechecks
 

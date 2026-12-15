@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M01 · The Role of Sales
 
-[[01.00 - Sales - Sales Foundations and Business Value#M01 · The Role of Sales|Learner overview]] · [[00.04 - Sales - Syllabus#M01 · The Role of Sales|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M01 · The Role of Sales|Exercise specification]]
+[[01.00 - Sales - Sales Foundations and Business Value#M01 · The Role of Sales|Learner overview]] · [[00.04 - Sales - Syllabus#M01 · The Role of Sales|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -32,11 +32,11 @@ This module develops G1 through practice.
 - [x] **Short revision, common error and recall** — The revision notes keep the ₹16,000 variable-cost example separate from the unitemized estimate. Ask from memory, “Can ₹53,000 establish buyer value?”  
   *Expected reasoning* — It is a supplier estimate before acquisition and overhead. Ask for the buyer’s baseline and a measured change.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order
 
 ## M02 · The Sales Process
 
-[[01.00 - Sales - Sales Foundations and Business Value#M02 · The Sales Process|Learner overview]] · [[00.04 - Sales - Syllabus#M02 · The Sales Process|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M02 · The Sales Process|Exercise specification]]
+[[01.00 - Sales - Sales Foundations and Business Value#M02 · The Sales Process|Learner overview]] · [[00.04 - Sales - Syllabus#M02 · The Sales Process|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -55,11 +55,11 @@ This module develops G1 through practice.
 - [x] **Diagram, table or text** — 01.03 has a journey flowchart plus a stage/evidence table. 01.04 has a path-choice table and a case action/owner table. Both support the two-map submission.
 - [x] **Short revision, common error and recall** — Both notes warn against moving an opportunity based on seller optimism or reusing an unsuitable recommendation. Each ends with recall questions and answers about acceptance, timing, permission, evidence and no-sale.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case
 
 ## M03 · Selling Across Contexts
 
-[[01.00 - Sales - Sales Foundations and Business Value#M03 · Selling Across Contexts|Learner overview]] · [[00.04 - Sales - Syllabus#M03 · Selling Across Contexts|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M03 · Selling Across Contexts|Exercise specification]]
+[[01.00 - Sales - Sales Foundations and Business Value#M03 · Selling Across Contexts|Learner overview]] · [[00.04 - Sales - Syllabus#M03 · Selling Across Contexts|Syllabus]] · Exercise specification
 
 This module develops G1 and G2. Its task supplies course evidence for G2.
 
@@ -78,7 +78,7 @@ This module develops G1 and G2. Its task supplies course evidence for G2.
 - [x] **Diagram, table or text** — 01.05 uses a four-case comparison and three-question sort. 01.06 uses a three-route contract/claim/handoff table plus a responsibility-owner table.
 - [x] **Short revision, common error and recall** — Both notes warn against assuming a buyer, route or partner capability. Recall asks who contracts the software and training and whether a migration claim proves scope; answers require evidence, owner and capacity.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [[../../docs/planning docs/case-materials/consumer-retail-case.md|Bicycle shopper case]] · [[../../docs/planning docs/case-materials/gym-service-case.md|Peakline service case]] · [[../../docs/planning docs/case-materials/partner-channel-case.md|BridgeLoop partner case]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Bicycle shopper case · Peakline service case · BridgeLoop partner case
 
 ## Findings and rechecks
 

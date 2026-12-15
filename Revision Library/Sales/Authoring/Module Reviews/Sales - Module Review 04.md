@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M10 · Preparing for Discovery
 
-[[04.00 - Sales - Sales Discovery and Qualification#M10 · Preparing for Discovery|Learner overview]] · [[00.04 - Sales - Syllabus#M10 · Preparing for Discovery|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M10 · Preparing for Discovery|Exercise specification]]
+[[04.00 - Sales - Sales Discovery and Qualification#M10 · Preparing for Discovery|Learner overview]] · [[00.04 - Sales - Syllabus#M10 · Preparing for Discovery|Syllabus]] · Exercise specification
 
 This module develops G1 through practice.
 
@@ -31,11 +31,11 @@ This module develops G1 through practice.
 - [x] **Diagram, table or text** — `04.01` uses an ordered agenda table; `04.02` uses a timed sequence. The times fit, the buyer-role can correct the purpose, and the simulated next-step response stays separate from case facts.
 - [x] **Short revision, common error and recall** — Both notes explicitly separate the matching 60% response-entry rate from the reported combined owner-and-response baseline, test the 72-entry inference and unsupported waiting cost, and require explicit simulated buyer-role response status without case-fact attribution.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order
 
 ## M11 · Conducting the Conversation
 
-[[04.00 - Sales - Sales Discovery and Qualification#M11 · Conducting the Conversation|Learner overview]] · [[00.04 - Sales - Syllabus#M11 · Conducting the Conversation|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M11 · Conducting the Conversation|Exercise specification]]
+[[04.00 - Sales - Sales Discovery and Qualification#M11 · Conducting the Conversation|Learner overview]] · [[00.04 - Sales - Syllabus#M11 · Conducting the Conversation|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1.
 
@@ -56,11 +56,11 @@ This module develops G1. Its task supplies course evidence for G1.
 - [x] **Practice boundary and privacy** — The task is a fictional role-play or written branch; it disallows real contact, messages and customer data, labels simulated answers, and does not extend OP-102 beyond its requested-document reply in the same thread.
 - [x] **Timing and navigation** — Both note headers and lesson-index entries show 40 minutes. M11 has 80 topic-study minutes plus 40 context-application minutes (120 total); the 20+20 selector overrides partition application time. Navigation is 04.03 → 04.04 → 04.05.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]]
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order
 
 ## M12 · Qualifying the Opportunity
 
-[[04.00 - Sales - Sales Discovery and Qualification#M12 · Qualifying the Opportunity|Learner overview]] · [[00.04 - Sales - Syllabus#M12 · Qualifying the Opportunity|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M12 · Qualifying the Opportunity|Exercise specification]]
+[[04.00 - Sales - Sales Discovery and Qualification#M12 · Qualifying the Opportunity|Learner overview]] · [[00.04 - Sales - Syllabus#M12 · Qualifying the Opportunity|Syllabus]] · Exercise specification
 
 This module develops G1. Its task supplies course evidence for G1.
 
@@ -81,7 +81,7 @@ This module develops G1. Its task supplies course evidence for G1.
 - [x] **Practice boundary and privacy** — Use fictional, separate branches only; make no real contact, send no message and use no real customer data. Respect OP-102's document-only reply and do not move the approved-sale outcome into the open capstone baseline.
 - [x] **Timing and navigation** — Both learner-note headers and lesson-index entries show 35 minutes. M12 totals 70 topic-study minutes plus 30 context-application minutes (100 total); the 15+15 selector overrides partition application time. Navigation is 04.05 → 04.06 → the subject checkpoint.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/asterline-field-services.md|Asterline case and Greengrid order]] · [Opportunity records](<../../docs/planning docs/case-materials/pipeline-data.csv>)
+Compare the teaching and answer with these exhibits. Asterline case and Greengrid order · Opportunity records
 
 ## Findings and rechecks
 

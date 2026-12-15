@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M43 · Choosing a Partner Sales Model
 
-[[15.00 - Sales - Channel and Partner Sales#M43 · Choosing a Partner Sales Model|Learner overview]] · [[00.04 - Sales - Syllabus#M43 · Choosing a Partner Sales Model|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M43 · Choosing a Partner Sales Model|Exercise specification]]
+[[15.00 - Sales - Channel and Partner Sales#M43 · Choosing a Partner Sales Model|Learner overview]] · [[00.04 - Sales - Syllabus#M43 · Choosing a Partner Sales Model|Syllabus]] · Exercise specification
 
 This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
@@ -36,7 +36,7 @@ This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
 - [x] **Module completion** — Trace each contract and handoff and distinguish distribution from implementation. Reconcile the amounts and test the proposed delivery against buyer needs and capacity.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/partner-channel-case.md|BridgeLoop partner case]]
+Compare the teaching and answer with these exhibits. BridgeLoop partner case
 
 ### M43 common-check evidence
 
@@ -57,7 +57,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M44 · Working With and Supporting Partners
 
-[[15.00 - Sales - Channel and Partner Sales#M44 · Working With and Supporting Partners|Learner overview]] · [[00.04 - Sales - Syllabus#M44 · Working With and Supporting Partners|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M44 · Working With and Supporting Partners|Exercise specification]]
+[[15.00 - Sales - Channel and Partner Sales#M44 · Working With and Supporting Partners|Learner overview]] · [[00.04 - Sales - Syllabus#M44 · Working With and Supporting Partners|Syllabus]] · Exercise specification
 
 This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
@@ -79,7 +79,7 @@ This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
 - [x] **Module completion** — Prepare a partner for verified work only and protect buyer records. Use three voices, correct competing promises and assign the changed handoff by evidence and date.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/partner-channel-case.md|BridgeLoop partner case]]
+Compare the teaching and answer with these exhibits. BridgeLoop partner case
 
 ### M44 common-check evidence
 
@@ -100,7 +100,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M45 · Managing Partner Performance and Conflict
 
-[[15.00 - Sales - Channel and Partner Sales#M45 · Managing Partner Performance and Conflict|Learner overview]] · [[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M45 · Managing Partner Performance and Conflict|Exercise specification]]
+[[15.00 - Sales - Channel and Partner Sales#M45 · Managing Partner Performance and Conflict|Learner overview]] · [[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Syllabus]] · Exercise specification
 
 This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
@@ -122,7 +122,7 @@ This module develops G2 and G3. Its task supplies course evidence for G2 and G3.
 
 - [x] **Module completion** — Reconcile the four inventory movements and separate consumer demand from shipments. Apply the dated credit rule twice as separate scenarios and preserve service continuity.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/partner-channel-case.md|BridgeLoop partner case]] · [Channel stock records](<../../docs/planning docs/case-materials/channel-sell-through.csv>)
+Compare the teaching and answer with these exhibits. BridgeLoop partner case · Channel stock records
 
 ### M45 common-check evidence
 

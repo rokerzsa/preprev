@@ -51,7 +51,6 @@ Sales/
 │   └── 01.06 - Sales - Contextualising a sales approach.md
 ├── 02 through 20/                                     (see queue)
 ├── Authoring/                                         (plan and queue)
-└── docs/                                              (supplied sources)
 ~~~
 
 The proposed result is **20 subject overviews, 60 module sections and 122 topic notes**, in addition to the five entry pages. A topic can take several teaching sessions. Its short revision note remains the place to return to. Add depth with a worked section or a focused companion only when the learner needs it. Keep the numbered route stable.
@@ -94,23 +93,23 @@ Use `SS.00` for the subject overview and `SS.NN` for the new topics in that subj
 
 ## Source order and case checks
 
-Use the [Sales discussion](<../docs/planning docs/discussion.md>) for intent and the [learning model](<../docs/discussion docs/curriculum-model-discussion.md>) for the hierarchy. Marketing choices and example timetables in the shared discussion stay outside this course.
+Use the Sales discussion for intent and the learning model for the hierarchy. Marketing choices and example timetables in the shared discussion stay outside this course.
 
-1. Follow [curriculum.json](<../docs/planning docs/curriculum.json>) through `subjects[].moduleReferences` and each module’s ordered `topicSelections`. Join on `topicId` for scope, prerequisites and objectives. Some identifiers retain old positions. For example, renewal has an ID beginning `topic-sales-09-01` but belongs to M24 in Subject 08. Earlier files under `lessons/topics/` are drafts. Do not copy their order, generic instructions or answers into the revision notes.
-2. Check each selected objective in [objectives.json](<../docs/planning docs/objectives.json>). Use its required flag, conditions and observable criteria. The [goal map](<../docs/planning docs/goal-development-map.md>) and [assessment map](<../docs/planning docs/assessment-map.json>) distinguish practice from required evidence. Preserve the accepted-sale or justified-stop alternatives.
-3. Use the [module and resource map](<../docs/planning docs/module-resource-map.json>), [exercise bank](<../docs/planning docs/exercises/module-exercise-bank.md>) and [case index](<../docs/planning docs/case-materials/case-index.md>) to select facts. Check all `requiredCoverageChecks`. Some source files mix inputs and worked answers. Extract only the facts available at the decision point. Verify arithmetic independently before using the [worked answers](<../docs/planning docs/case-materials/worked-answers.md>).
-4. Use the [reading guide](<../docs/planning docs/reading-and-case-guide.md>) and [resource register](<../docs/planning docs/resource-register.json>) for focused reading. Match OpenStax or NPTEL to the decision. Treat MIT and IIM material as benchmarks or enrichment. Recheck current product facts and access restrictions before teaching live claims. Keep fictional prices and policies clearly labelled.
-5. Give learners only the [learner prompts](<../docs/planning docs/simulation-learner-prompts.md>) at the appropriate time. Keep the assessor briefs, later evidence and critiques separate. Apply the [assessment guide](<../docs/planning docs/assessment-guide.md>) after an attempt. A folded answer is suitable for ordinary recall. Private simulation facts stay out of the learner note entirely.
+1. Follow curriculum.json through `subjects[].moduleReferences` and each module’s ordered `topicSelections`. Join on `topicId` for scope, prerequisites and objectives. Some identifiers retain old positions. For example, renewal has an ID beginning `topic-sales-09-01` but belongs to M24 in Subject 08. Earlier files under `lessons/topics/` are drafts. Do not copy their order, generic instructions or answers into the revision notes.
+2. Check each selected objective in objectives.json. Use its required flag, conditions and observable criteria. The goal map and assessment map distinguish practice from required evidence. Preserve the accepted-sale or justified-stop alternatives.
+3. Use the module and resource map, exercise bank and case index to select facts. Check all `requiredCoverageChecks`. Some source files mix inputs and worked answers. Extract only the facts available at the decision point. Verify arithmetic independently before using the worked answers.
+4. Use the reading guide and resource register for focused reading. Match OpenStax or NPTEL to the decision. Treat MIT and IIM material as benchmarks or enrichment. Recheck current product facts and access restrictions before teaching live claims. Keep fictional prices and policies clearly labelled.
+5. Give learners only the learner prompts at the appropriate time. Keep the assessor briefs, later evidence and critiques separate. Apply the assessment guide after an attempt. A folded answer is suitable for ordinary recall. Private simulation facts stay out of the learner note entirely.
 
 ### Reuse and continuity
 
 - **02.03 · Facts, evidence and assumptions** begins in M04. Reapply it in M08, M15, M31, M32, M33, M55 and M57. Each later use has a different decision in the queue.
 - **03.06 · Customer contact preferences** is second in M09, before follow-up. Reapply it third in M41 and M54. Distinguish a requested document or service update from permission to send promotions.
-- **M23** uses dated observations of 13 of 15 and 6 of 50 in the [rollout exhibits](<../docs/planning docs/case-materials/asterline-field-services.md>). The general check mentions equal usage. If illustrating equal usage, label it as a separate variation. Never attribute a later observation to an earlier review.
-- **M30 and M33** have standalone targets or outcomes. **M49** has its own competing offers and onboarding scope. Preserve each branch’s terms. In M58–M60, use the [Q2 baseline](<../docs/planning docs/case-materials/integrated-capstone-baseline.csv>) and [opportunity records](<../docs/planning docs/case-materials/pipeline-data.csv>). Keep OP-102 open through the first submission. If it ends without a sale, use OP-101 for handoff practice.
+- **M23** uses dated observations of 13 of 15 and 6 of 50 in the rollout exhibits. The general check mentions equal usage. If illustrating equal usage, label it as a separate variation. Never attribute a later observation to an earlier review.
+- **M30 and M33** have standalone targets or outcomes. **M49** has its own competing offers and onboarding scope. Preserve each branch’s terms. In M58–M60, use the Q2 baseline and opportunity records. Keep OP-102 open through the first submission. If it ends without a sale, use OP-101 for handoff practice.
 
 ## Goal for a future writing session
 
 > Follow the Sales syllabus and writing queue in order. Start at the first unchecked row. Prepare the current subject overview and module section as needed, then write and verify one complete topic note. Connect the reading and revision paths, complete any checks due on that row, and mark it done before starting the next. Continue in order through 122, reusing existing notes for revisits. Finish by checking all five goals, all 60 module tasks, both capstone routes, the revision shortcuts and all links. Keep the source documents unchanged.
 
-The writing run is complete when all 122 required topics have one home, all 131 uses are covered, the 18 extensions remain optional, and the learner can navigate from the index to an explanation, an independent attempt and a targeted retry. Publication is separate. If the site later includes Sales, exclude `docs/` and `Authoring/` from public navigation and search before building.
+The writing run is complete when all 122 required topics have one home, all 131 uses are covered, the 18 extensions remain optional, and the learner can navigate from the index to an explanation, an independent attempt and a targeted retry. Publication is separate. If the site later includes Sales, exclude `Authoring/` from public navigation and search before building.

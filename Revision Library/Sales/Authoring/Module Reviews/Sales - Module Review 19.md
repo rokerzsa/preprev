@@ -12,7 +12,7 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 ## M55 · Using AI Across Sales Work
 
-[[19.00 - Sales - AI in Sales and Sales Simulations#M55 · Using AI Across Sales Work|Learner overview]] · [[00.04 - Sales - Syllabus#M55 · Using AI Across Sales Work|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M55 · Using AI Across Sales Work|Exercise specification]]
+[[19.00 - Sales - AI in Sales and Sales Simulations#M55 · Using AI Across Sales Work|Learner overview]] · [[00.04 - Sales - Syllabus#M55 · Using AI Across Sales Work|Syllabus]] · Exercise specification
 
 This module develops G4. Its task supplies course evidence for G4.
 
@@ -37,7 +37,7 @@ This module develops G4. Its task supplies course evidence for G4.
 
 - [x] **Module completion** — Preserve source and decision evidence for both audits. Correct dependent actions and management totals and verify that replay cannot reinstate the promotion.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/case-materials/ai-error-trace.md|AI error evidence]] · [Dated forecast snapshots](<../../docs/planning docs/case-materials/forecast-snapshot.csv>) · [[../../docs/planning docs/case-materials/zoho-crm-product-facts.md|Supplied product facts]]
+Compare the teaching and answer with these exhibits. AI error evidence · Dated forecast snapshots · Supplied product facts
 
 ### M55 common-check evidence
 
@@ -58,7 +58,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M56 · Practising With AI Customer Simulations
 
-[[19.00 - Sales - AI in Sales and Sales Simulations#M56 · Practising With AI Customer Simulations|Learner overview]] · [[00.04 - Sales - Syllabus#M56 · Practising With AI Customer Simulations|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M56 · Practising With AI Customer Simulations|Exercise specification]]
+[[19.00 - Sales - AI in Sales and Sales Simulations#M56 · Practising With AI Customer Simulations|Learner overview]] · [[00.04 - Sales - Syllabus#M56 · Practising With AI Customer Simulations|Syllabus]] · Exercise specification
 
 This module develops G1, G2, and G4. Its task supplies course evidence for G4.
 
@@ -82,7 +82,7 @@ This module develops G1, G2, and G4. Its task supplies course evidence for G4.
 
 - [x] **Module completion** — Protect the unfamiliar assessment and discover the decision constraint through questioning. Save the initial transcript and recommendation before evidence-based feedback and retry.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/simulation-learner-prompts.md|Learner prompts]] · [[../../docs/planning docs/case-materials/gym-service-case.md|Peakline service case]]
+Compare the teaching and answer with these exhibits. Learner prompts · Peakline service case
 
 ### M56 common-check evidence
 
@@ -103,7 +103,7 @@ Compare the teaching and answer with these exhibits. [[../../docs/planning docs/
 
 ## M57 · Evaluating AI Outputs and Assessments
 
-[[19.00 - Sales - AI in Sales and Sales Simulations#M57 · Evaluating AI Outputs and Assessments|Learner overview]] · [[00.04 - Sales - Syllabus#M57 · Evaluating AI Outputs and Assessments|Syllabus]] · [[../../docs/planning docs/exercises/module-exercise-bank.md#M57 · Evaluating AI Outputs and Assessments|Exercise specification]]
+[[19.00 - Sales - AI in Sales and Sales Simulations#M57 · Evaluating AI Outputs and Assessments|Learner overview]] · [[00.04 - Sales - Syllabus#M57 · Evaluating AI Outputs and Assessments|Syllabus]] · Exercise specification
 
 This module develops G4. Its task supplies course evidence for G4.
 
@@ -128,7 +128,7 @@ This module develops G4. Its task supplies course evidence for G4.
 
 - [x] **Module completion** — Preserve two independent score sheets before any critique. Challenge one inference, state the limits of the evidence and compare a targeted retry with the original.
 
-Compare the teaching and answer with these exhibits. [[../../docs/planning docs/simulation-learner-prompts.md|Learner prompts]] · [[../../docs/planning docs/case-materials/simulation-transcripts.md|Paired transcripts]]
+Compare the teaching and answer with these exhibits. Learner prompts · Paired transcripts
 
 ### M57 common-check evidence
 
