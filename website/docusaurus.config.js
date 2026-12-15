@@ -4,7 +4,7 @@ const { parseNoteFrontMatter, vaultPath } = require('./src/remark/public-notes')
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Revision Library',
-  tagline: 'A structured library for technical interview preparation.',
+  tagline: 'Study computing, mathematics, marketing, sales and interview preparation.',
   url: 'https://rokerzsa.github.io',
   baseUrl: '/preprev/',
   organizationName: 'rokerzsa',
@@ -33,7 +33,6 @@ const config = {
         indexBlog: false,
         indexPages: false,
         hashed: 'filename',
-        ignoreCssSelectors: ['details.obsidian-callout .obsidian-callout-body'],
       },
     ],
   ],

@@ -8,7 +8,7 @@ const { toString } = require('mdast-util-to-string');
 const { courseDirectories, excludedNotes, interviewIndex, isPublicNote, notePath, problemSolvingTitle, vaultRoot } = require('./public-notes');
 
 const calloutMarker = /^\[!([a-z]+)\]([+-])?[ \t]*/i;
-const calloutTypes = new Set(['abstract', 'example', 'hint', 'important', 'question', 'success', 'warning']);
+const calloutTypes = new Set(['abstract', 'example', 'hint', 'important', 'info', 'note', 'question', 'success', 'warning']);
 // These notes refer to a historical archive absent from the current vault.
 const archivedAuditReferences = new Map([
   ['Data Structures and Algorithm/Overall Roadmap.md', new Set(['Audit Index'])],
@@ -109,6 +109,7 @@ function findNote(index, from, target) {
   if (name.includes('/')) {
     const candidates = name.startsWith('/') ? [name.slice(1)] : [
       path.posix.join(path.posix.dirname(from), name),
+      path.posix.join(from.split('/')[0], name),
       name,
     ];
     for (const candidate of candidates) {
@@ -155,8 +156,7 @@ function resolveWiki(index, from, reference) {
   return relative.split('/').map(encodeURIComponent).join('/') + fragment;
 }
 
-// Join adjacent phrasing nodes so a link label can contain inline code. A
-// placeholder keeps the code opaque to the wiki tokenizer.
+// Preserve inline formatting within wiki labels, including bold topic numbers.
 function transformWikiLinks(parent, resolve) {
   if (!parent.children || parent.type === 'link' || parent.type === 'linkReference') return;
   const children = [];
@@ -192,7 +192,7 @@ function transformWikiLinks(parent, resolve) {
     pending = [];
   }
   for (const child of parent.children) {
-    if (child.type === 'text' || child.type === 'inlineCode') {
+    if (['text', 'inlineCode', 'strong', 'emphasis'].includes(child.type)) {
       pending.push(child);
     } else {
       flush();
@@ -283,6 +283,13 @@ function obsidianCompatibility() {
     walk(tree, (node) => {
       omitFacilitatorItem(node, currentPath);
       restoreLiteralText(node, String(file.value));
+      // Obsidian can link to a full heading using a URL-encoded fragment.
+      if (node.type === 'link' && node.url.startsWith('#') && node.url.includes('%20')) {
+        const heading = decodeURIComponent(node.url);
+        if (indexHeadings(index.notes.get(key(currentPath))).has(key(heading.slice(1)))) {
+          node.url = resolve(heading, node.url, node);
+        }
+      }
     });
     walk(tree, (node) => transformWikiLinks(node, resolve));
     walk(tree, transformCallout);

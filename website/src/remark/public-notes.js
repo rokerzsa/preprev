@@ -4,6 +4,7 @@ const courses = require('../courses.json');
 const vaultPath = '../Revision Library';
 const vaultRoot = path.resolve(__dirname, '../..', vaultPath);
 const courseDirectories = courses.map((course) => course.directory);
+const authoringDirectory = 'Sales/Authoring/';
 const problemSolvingDirectory = 'Data Structures and Algorithm/03 Problem Solving';
 const problemSolvingEntry = '00.00 - Problem Solving.md';
 const interviewIndex = 'Interview Preparation/00.00 - Interview Preparation Index.md';
@@ -18,6 +19,7 @@ function notePath(filePath) {
 function isPublicNote(relativePath) {
   return relativePath.endsWith('.md') &&
     courseDirectories.includes(relativePath.split('/')[0]) &&
+    !relativePath.startsWith(authoringDirectory) &&
     !excludedNotes.includes(relativePath);
 }
 
@@ -42,6 +44,7 @@ async function parseNoteFrontMatter(params) {
 }
 
 module.exports = {
+  authoringDirectory,
   vaultPath, vaultRoot, courseDirectories, interviewIndex, excludedNotes, notePath, isPublicNote, parseNoteFrontMatter,
   problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle,
 };

@@ -20,7 +20,7 @@
 }
 
 .libraryHome {
-  padding: clamp(2.5rem, 7vw, 6rem) 0;
+  padding: clamp(2rem, 4vw, 4rem) 0;
 }
 
 .libraryHome .container {
@@ -28,11 +28,12 @@
 }
 
 .libraryIntro {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 .libraryIntro h1 {
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  margin-bottom: 0.4rem;
   letter-spacing: -0.04em;
 }
 
@@ -44,17 +45,19 @@
 
 .libraryCourses {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   gap: 1rem;
   padding: 0;
   list-style: none;
 }
 
 .libraryCourseCard {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 1rem;
   height: 100%;
-  min-height: 12rem;
+  min-height: 10rem;
   padding: 1.25rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 0.75rem;
@@ -69,7 +72,17 @@
   text-decoration: none;
 }
 
+.libraryCourseCard svg {
+  grid-row: 1 / 4;
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  color: var(--ifm-color-primary);
+}
+
 .libraryCourseCard h2 {
+  margin-bottom: 0.4rem;
   font-size: 1.25rem;
 }
 
@@ -78,9 +91,31 @@
 }
 
 .libraryCourseCard span {
-  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--ifm-color-primary);
+}
+
+.libraryCourseCard b {
   font-size: 1.25rem;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.markdown table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.markdown img[src*=".svg"] {
+  background: white;
+  border-radius: 0.5rem;
 }
 
 .obsidian-callout {

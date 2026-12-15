@@ -24,6 +24,24 @@
     "description": "Study graph models, traversals, connectivity, and the reasoning behind graph algorithms."
   },
   {
+    "label": "Matrix and Determinants",
+    "directory": "Matrix and Determinants",
+    "entry": "00.00 - Matrix and Determinants - Reading Index.md",
+    "description": "Visualise transformations, solve linear systems and explore eigenvectors and singular values."
+  },
+  {
+    "label": "Marketing",
+    "directory": "Marketing",
+    "entry": "00.01 - Marketing - Start Here.md",
+    "description": "Study buyer behaviour, choose a market and build a pricing and launch strategy."
+  },
+  {
+    "label": "Sales",
+    "directory": "Sales",
+    "entry": "00.01 - Sales - Start Here.md",
+    "description": "Practise discovery calls, handle objections and manage a sales pipeline."
+  },
+  {
     "label": "Interview Preparation",
     "directory": "Interview Preparation",
     "entry": "00.00 - Interview Preparation Index.md",

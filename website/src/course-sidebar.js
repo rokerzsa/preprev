@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const courses = require('./courses.json');
-const { problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle, vaultRoot } = require('./remark/public-notes');
+const { courseDirectories, isPublicNote, problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle, vaultRoot } = require('./remark/public-notes');
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -54,19 +54,15 @@ function buildItems(notes, directory) {
     const chapterDirectory = directory + '/' + chapter;
     const isProblemSolving = chapterDirectory === problemSolvingDirectory;
     const children = isProblemSolving ? buildProblemGroups(chapterNotes) : buildItems(chapterNotes, chapterDirectory);
-    const entry = isProblemSolving
-      ? chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc
-      : children.find((item) => item.type === 'doc');
+    const entry = isProblemSolving && chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc;
     if (isProblemSolving && !entry) throw new Error('Missing Problem Solving reading index');
     items.push({
       source: chapter,
       item: {
         type: 'category',
         label: chapter,
-        // Classic otherwise shows an implicit first-lesson link during SSR.
-        link: entry && { type: 'doc', id: entry.id },
-        collapsible: Boolean(entry),
-        items: children.filter((item) => item !== entry),
+        ...(entry ? { link: { type: 'doc', id: entry.id } } : {}),
+        items: children,
       },
     });
   }
@@ -74,6 +70,16 @@ function buildItems(notes, directory) {
 }
 
 function courseSidebar({ docs }) {
+  const sources = new Set(docs.map(doc => doc.source.split('/Revision Library/').at(-1)));
+  const missing = new Set();
+  for (const file of fs.readdirSync(vaultRoot, { recursive: true })) {
+    const relative = file.split(path.sep).join('/');
+    if (!relative.endsWith('.md') || relative.startsWith('.') || !relative.includes('/')) continue;
+    const directory = relative.split('/')[0];
+    if (!courseDirectories.includes(directory)) missing.add(directory + ' (register in courses.json)');
+    else if (isPublicNote(relative) && !sources.has(relative)) missing.add(relative);
+  }
+  if (missing.size) throw new Error('Missing from the course library:\n' + [...missing].join('\n'));
   return courses.map((course) => {
     const prefix = '/' + course.directory + '/';
     const notes = docs.flatMap((doc) => {

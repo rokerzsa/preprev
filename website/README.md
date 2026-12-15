@@ -25,3 +25,9 @@ npm run serve
 ~~~
 
 Open the URL printed by Docusaurus under the /preprev/ base path. The build clears the Docusaurus cache before compiling, and GitHub Pages serves the resulting files from website/build/.
+
+## Adding a course
+
+Add an entry to [courses.json](src/courses.json) with the exact vault directory name, entry filename, display label and a short description. Its position controls the order on the homepage and in the sidebar. The entry opens from the course heading. Each ordinary chapter lists every note, including its first lesson.
+
+The build reports unregistered course folders and missing public Markdown files. Keep private material out of both the docs preset and the Obsidian link resolver. The Sales authoring folder and the interview facilitator guide are already excluded. Review the generated homepage counts and search results with the production preview before pushing to `master`.
