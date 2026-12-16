@@ -18,7 +18,7 @@ Current section · [[12.01 - Sales - Role design and hiring evidence#Opening bli
 
 **Implemented** — Added an anonymized A/B response challenge to the identical reporting, privacy and no-promotion prompt; candidate names are revealed only in the folded debrief.
 
-**Recheck** — Confirm Reply B/Asha is selected for observed clarification, claim boundaries, permission and recording behavior. Selection remains provisional and does not imply independent readiness. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm Reply B/Asha is selected for observed clarification, claim boundaries, permission and recording behavior. Save M34-WS-01 with one exact line and a situation the sample did not test. Selection remains provisional and does not imply independent readiness. **Editorial check passed. Learner pilot pending.**
 
 ### 12.02 · Readiness and onboarding
 
@@ -26,9 +26,9 @@ Current section · [[12.02 - Sales - Readiness and onboarding#Opening account ha
 
 **Proposed activity** — Give the chosen candidate a first account request. Ask what they may handle alone and what observation would change that boundary.
 
-**Implemented** — Added a practice-only first-account decision with an unapproved privacy review and an explicit no-promotion instruction.
+**Implemented** — Added a practice-only first-account decision with an unapproved privacy review and an explicit no-promotion instruction. The staged trial then reveals a passed first call and a second call missing the open-review owner; the learner records a targeted retry and carries the same evidence card forward.
 
-**Recheck** — Confirm the answer stays supervised through shadowing and two practice calls, with every safety-critical behavior documented before independent ownership. The instruction and product/security uncertainty remain intact. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the later owner omission is not backdated into Asha’s interview sample. Keep her supervised, specify the focused owner-recording practice, name the coach/review date only when supplied, and carry M34-WS-01 to M36 and M59. The instruction and product/security uncertainty remain intact. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Cover the example. Ask for a first choice, then a reason to change or keep it after the new information. Listen for the specific fact that mattered.
 
@@ -42,13 +42,13 @@ Current section · [[12.02 - Sales - Readiness and onboarding#Opening account ha
 
 ### 12.03 · Diagnosing team obstacles
 
-Current section · [[12.03 - Sales - Diagnosing team obstacles#Try it · State a testable diagnosis|Try it · State a testable diagnosis]] · About 620 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[12.03 - Sales - Diagnosing team obstacles#A team total can fall without proving a seller decline|M46 source-mix preview]] · Use this preview after the first diagnosis; keep the full source analysis in M46.
 
-**Proposed activity** — Offer one inspection of a queue, log or conversation. Ask which competing cause the result could eliminate.
+**Proposed activity** — Offer one inspection of a queue, log or conversation. Ask which competing cause the result could eliminate, then predict whether a team total can move while source rates stay fixed.
 
-**Implemented** — Added a first-source choice before the 12-case evidence reveal. Learners state a hypothesis, a result that would weaken it and a remaining alternative; the debrief shows what a queue, shared-log or approved-conversation finding can and cannot rule out.
+**Implemented** — Added a first-source choice and disconfirming evidence before the 12-case reveal, then a source-mix prediction before the folded M46 example. The learner changes the disputed count only after verifying the same-enquiry approved reply, and requires a directly observed missed step before making a person-level skill hypothesis.
 
-**Recheck** — Confirm a learner commits before opening the evidence, distinguishes a verified reply from a missing record, and limits each inference to the case/source checked. Keep the selected sample separate from a team-wide rate and do not infer motivation. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the reply changes the count to 5 + 3 + 2 + 2 + 0 only after verification. Keep the selected sample distinct from the later consecutive 12, and intake compliance separate from response speed. In the separate 100-enquiry preview, Source A stays at 20% and Source B at 5% while their shares change and the aggregate moves from 17% to 8%; do not turn this toy example into an individual or causal claim. **Editorial check passed. Learner pilot pending.**
 
 ### 12.04 · Motivation and team follow-up
 
@@ -72,23 +72,23 @@ Current section · [[12.04 - Sales - Motivation and team follow-up#Try it · Rev
 
 ### 12.05 · Coaching from a transcript
 
-Current section · [[12.05 - Sales - Coaching from a transcript#Compare the retry|Compare the retry]] · About 420 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[12.05 - Sales - Coaching from a transcript#Compare the retry|Compare the retry]] · Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Pause the transcript at a missed cue. Let learners replace one seller line and compare the buyer’s possible response.
+**Proposed activity** — Pause the transcript at a missed cue. Let learners replace one seller line and compare the buyer’s possible response. Then bring in the same M34-WS-01 card used for Asha’s hiring and readiness decision, keeping it separate from Kavya’s fictional roleplay.
 
-**Implemented** — Added a one-line retry at the unsupported security assurance. Learners write a replacement and predict a possible buyer response before opening the case retry.
+**Implemented** — Added a one-line retry at the unsupported security assurance. Learners write a replacement and predict a possible buyer response before opening the case retry. A separate addendum carries Asha’s exact M34 interview line, the later call-two owner omission and a focused owner-recording retry forward under the same card ID. The coach, retry date, observations and scores remain blank until supplied or observed.
 
-**Recheck** — Confirm the replacement keeps security unverified, respects the no-promotion instruction and labels the buyer response as a prediction. The immediate retry remains practice evidence; the two-week readiness gate is unchanged. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the replacement keeps security unverified, respects the no-promotion instruction and labels the buyer response as a prediction. For Asha, ensure the original line and later owner omission stay separate, the retry addresses owner recording, Kavya’s scores are not transferred, and the M34 owner pass remains distinct from M36’s two-week accuracy/permission gate. Asha remains supervised while either gate lacks evidence. **Editorial check passed. Learner pilot pending.**
 
 ### 12.06 · AI advice and observed change
 
-Current section · [[12.06 - Sales - AI advice and observed change#Observe the retry, then the sustained behavior|Observe the retry, then the sustained behavior]] · About 290 words before this heading. Keep the first choice within easy reach.
+Current section · [[12.06 - Sales - AI advice and observed change#Observe the retry, then the sustained behavior|Observe the retry, then the sustained behavior]] · The transcript case and M34-WS-01 handoff now feed this separate AI audit; keep the first choice within easy reach.
 
 **Proposed activity** — Reveal AI advice only after the first critique. Ask which words support it and what two weekly observations could establish.
 
 **Implemented** — Before revealing the AI note, ask learners to cite the buyer’s exact constraints and predict the evidence required from each of two consecutive weekly observations. The suggestion and case comparison remain folded until that first judgment is recorded.
 
-**Recheck** — Confirm learners reject the unrequested meeting using the absent buyer-confirmed date and the no-promotions instruction. Each weekly observation must separately show accuracy and permission at 2 or above; the predicted rule is not a pass, and a failing week resets the consecutive run. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm learners reject the unrequested meeting using the absent buyer-confirmed date and the no-promotions instruction. Each weekly observation must separately show accuracy and permission at 2 or above; the predicted rule is not a pass, and a failing week resets the consecutive run. Do not copy the fictional four-week table into Asha’s card; her actual observations stay pending until dated and observed. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Keep the first response. After the reveal, ask the learner to point to the exact change in the response or record and explain the consequence.
 

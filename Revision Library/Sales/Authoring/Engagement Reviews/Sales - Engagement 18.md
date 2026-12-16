@@ -12,17 +12,17 @@ Use the linked sections to inspect the current version. Each entry pairs the pro
 
 ### 18.01 · Consumer journey and channel continuity
 
-Current section · [[18.01 - Sales - Consumer journey and channel continuity#Try it · Run the same greeting with two shoppers|Try it · Run the same greeting with two shoppers]] · About 420 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[18.01 - Sales - Consumer journey and channel continuity#Try it · Run the same greeting with two shoppers|Try it · Run the same greeting with two shoppers]] · About 550 words before this heading. Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Run the same greeting past a repeat shopper and Mira. Ask where extra help becomes intrusive and what the next channel should remember.
+**Proposed activity** — Run the same greeting past a repeat shopper and Mira. Ask what context can be reused with permission, what needs a fresh check and whether another participant matters. Compare the scale of a consumer request with a B2B buyer map.
 
-**Implemented** — Added a two-role greeting rehearsal for the repeat online shopper and Mira’s online-to-store fit visit, with a solo script option and a permission-limited handoff.
+**Implemented** — Added a two-role greeting rehearsal for the repeat online shopper and Mira’s online-to-store fit visit, with a solo script option and a permission-limited handoff. Clarified the long Mira case versus the two-field short-consent variation, and added an explicit contrast between a simple consumer request and a formal B2B buying-group map.
 
-**Recheck** — Confirm the repeat shopper can finish without extra discovery, Mira’s next channel receives only the details she permits, and helmet availability is checked live rather than guessed. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the repeat shopper can finish without extra discovery, Mira’s next channel receives only the details she permits, helmet availability is checked live, and another participant is included only when relevant to the choice. No new time is added. **Editorial check passed. Learner pilot pending.**
 
 ### 18.02 · Consumer needs and usage
 
-Current section · [[18.02 - Sales - Consumer needs and usage#Try it · Change one question when the route changes|Try it · Change one question when the route changes]] · About 390 words before this heading. Keep the first choice within easy reach.
+Current section · [[18.02 - Sales - Consumer needs and usage#Try it · Change one question when the route changes|Try it · Change one question when the route changes]] · About 400 words before this heading. Keep the first choice within easy reach.
 
 **Proposed activity** — Let Mira reveal the steep bridge after an initial suggestion. Replace one generic question with a question about everyday use.
 
@@ -54,11 +54,11 @@ Current section · [[18.03 - Sales - Comparing consumer options and total cost#T
 
 Current section · [[18.04 - Sales - Recommending for the consumer’s actual use#Try it · Let the shopper challenge, then change roles|Try it · Let the shopper challenge, then change roles]] · About 550 words before this heading. Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Invite a shopper to challenge the recommendation. Switch to store manager and identify what evidence would justify another trained fitter.
+**Proposed activity** — Save the tentative annual recommendation for a member expecting 144 visits. Reveal that the same fictional member now expects 24 visits over three months and plans to cancel before month four; recalculate and decide whether to reverse. After the consumer decisions, switch to store manager and identify what evidence would justify another trained fitter.
 
-**Implemented** — Added a shopper’s bridge-versus-carrying objection, then switched the learner to store manager to set evidence for the ₹800 second-associate decision.
+**Implemented** — Added a shopper’s bridge-versus-carrying objection, staged the saved 144-visit recommendation before the same practice member’s 24-visit change, and then switched the learner to store manager to set evidence for the ₹800 second-associate decision.
 
-**Recheck** — Confirm the trade-off remains conditional on Mira’s experience and test, and the staffing decision uses service measures from an appropriate comparison period rather than assuming more sales. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the learner can reverse to month-to-month at ₹9,000 for 24 visits over three months, conditional on available bookings and cancellation before month four. Mira’s fit remains conditional on her test; the staffing decision uses service measures from an appropriate comparison period rather than assuming more sales. The activity remains within the existing 40-minute practice allocation. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Ask a beginner to explain the decision in their own words before filling the remaining fields. Record the first point where they lose track of the purpose.
 

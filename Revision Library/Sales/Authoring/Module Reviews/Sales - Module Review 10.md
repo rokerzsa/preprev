@@ -6,9 +6,9 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 | Module | Review status | Evidence for closure or open finding |
 |---|---|---|
-| [[#M28 · Assessing Sales Opportunity and Capacity\|M28]] | Ready | 12 checks and 5 corrections rechecked 2026-12-14. |
-| [[#M29 · Designing Territories and Account Coverage\|M29]] | Ready | 12 checks and 5 corrections rechecked 2026-12-14. |
-| [[#M30 · Setting and Reviewing Sales Targets\|M30]] | Ready | 12 checks and 5 corrections rechecked 2026-12-14. |
+| [[#M28 · Assessing Sales Opportunity and Capacity\|M28]] | Ready | Separate potential/workload and target-to-capacity records, ramp math, conversion retry, close-window limit, links and timing rechecked 2026-12-16. |
+| [[#M29 · Designing Territories and Account Coverage\|M29]] | Ready | Seven-account base map, travel/peak/partial-capacity variant, service protection and Tuesday-absence handoff retry rechecked across lessons, syllabus and routes on 2026-12-16. |
+| [[#M30 · Setting and Reviewing Sales Targets\|M30]] | Ready | Baseline splits, fixed-potential ₹3,60,000 sensitivity, separate 20-hour retry, task links and 150-minute total rechecked 2026-12-16. |
 
 ## M28 · Assessing Sales Opportunity and Capacity
 
@@ -18,23 +18,23 @@ This module develops G3. Its task supplies course evidence for G3.
 
 | Topic in teaching order | What the learner should be able to do here | Teaching and practice evidence |
 |---|---|---|
-| [[10.01 - Sales - Opportunity and workload estimation\|10.01 · Opportunity and workload estimation]] | Estimate customer potential separately from the hours needed to serve it.<br>*Skill checks* · Estimate demand · Calculate hours | **Meets** — “Estimate annual opportunity separately” and the two-row exercise distinguish potential from CAP-01 workload. |
-| [[10.02 - Sales - Capacity gaps and staffing\|10.02 · Capacity gaps and staffing]] | Identify the difference between required and available selling time.<br>*Skill checks* · Calculate a gap · Suggest a response | **Meets** — “What would close the gap?” quantifies a transfer. “Change one input after scoring” revisits the decision. |
+| [[10.01 - Sales - Opportunity and workload estimation\|10.01 · Opportunity and workload estimation]] | Estimate potential and service hours separately, then translate a target into expected wins, qualified opportunities and productive seller-months.<br>*Skill checks* · Estimate demand · Calculate hours · Convert target to volume | **Meets** — “A separate quarter · turn a target into required capacity” calculates 4 expected wins, 16 in-period qualified opportunities and 4 full-production seller-months without blending the quarter into CAP-01 or the annual desk study. |
+| [[10.02 - Sales - Capacity gaps and staffing\|10.02 · Capacity gaps and staffing]] | Identify required versus available service hours and compare opportunity volume with ramped seller capacity and the close window.<br>*Skill checks* · Calculate a gap · Apply ramp · Suggest a feasible response | **Meets** — The ramp table supplies 2 + 3 + 4 = 9 opportunities, making the seven-opportunity gap visible; the retry recalculates at 20% and after the 12-opportunity close-window screen. |
 
 **Optional extension in 10.01** — Stress-test capacity assumptions. Check that the learner can skip this and still complete the required task.
 
-**Independent task in the syllabus** — Use standalone CAP-01 and the M28 desk study. Cover the result columns and work from 20 accounts, two contacts per month, 90 minutes including preparation, and 50 available hours. Estimate annual potential separately for 40 businesses at 25% estimated need and ₹80,000 each. Save and score both decisions. In a practice retry change only contact time to 75 minutes including preparation. Recalculate and revisit the staffing decision.
+**Independent task in the syllabus** — Submit two records. For CAP-01, cover the result columns, calculate 20 accounts × two monthly contacts × 90 minutes including preparation against 50 available hours, and estimate annual potential from 40 businesses, 25% estimated need and ₹80,000 per customer. For the separate practice quarter, convert ₹1,20,000 at ₹30,000 per win and 25% estimated conversion into expected wins, eligible qualified opportunities and seller-months; compare with a three-month 50%/75%/100% hire ramp. Save and score both baselines. Change only the contact duration to 75 minutes for the workload retry. Then lower quarter conversion to 20% and apply the dated close-window fact that only 12 opportunities can decide by quarter-end. Finish with the fresh independent variation in 10.02 using its separate target, conversion and ten-deal close-window inputs.
 
-**Expected submission** — Opportunity and workload table and Staffing decision and retry
+**Expected submission** — Opportunity/workload table and a separate target-to-capacity bridge with ramp, conversion, close-window decision log and answer to a fresh numeric variation.
 
-- [x] **Definitions and distinctions** — Check definitions and units for annual territory potential, monthly workload and available selling capacity. A reader should be able to explain which inputs are estimates.
-- [x] **Worked example** — Reproduce 40 × 25% × ₹80,000 = ₹8,00,000 of estimated annual potential. Separately, 20 accounts × 2 contacts × 1.5 hours = 60 hours a month, against 50 available.
-- [x] **Scenario and changed fact** — Change the time per contact or the service frequency. A satisfactory answer recalculates the hours, explains the 10-hour base gap and weighs a staffing or service adjustment against customer obligations.
-- [x] **Diagram, table or text** — Use two visibly labelled calculations or a small table for rupees and hours. A capacity bar helps only when required and available hours cover the same period.
-- [x] **Short revision, common error and recall** — Ask from memory, “Does a large annual potential establish that a new hire is warranted?”  
-  *Expected reasoning* — Check actual demand, the monthly service gap and alternatives for covering the work.
+- [x] **Definitions and distinctions** — Distinguish annual potential, booked subscription target, expected wins, qualified opportunities eligible in-period, estimated win rate, productive seller-months, ramp, recurring monthly workload and available selling capacity. Label the basis and period for each.
+- [x] **Worked example** — Reproduce 40 × 25% × ₹80,000 = ₹8,00,000 estimated annual potential; 20 × 2 × 1.5 = 60 monthly hours against 50; and the separate quarter chain ₹1,20,000 ÷ ₹30,000 = 4 expected wins, ÷25% = 16 opportunities, ÷4 = 4 full-production seller-months.
+- [x] **Scenario and changed fact** — Save each baseline. Change CAP-01 contact duration alone to 75 minutes. In the separate quarter, change conversion to 20% (20 required opportunities; 11 beyond the ramped hire), then screen by cutoff: only 12 eligible opportunities mean ₹72,000 expected at 20% or ₹90,000 at 25%. State that these are expected results, not actual wins.
+- [x] **Diagram, table or text** — Use labelled tables for value, hours, target volume, monthly productivity and ramp. Keep their units/periods visible. A text chain is sufficient because no geographic or process branching is involved.
+- [x] **Short revision, common error and recall** — Ask from memory, “Does one hired person equal one full seller-month in every ramp month?”  
+  *Expected reasoning* — Apply 50%, 75% and 100% to the output rate; headcount alone is not productive opportunity volume.
 
-- [x] **Module completion** — Separate annual demand from monthly contact hours. Calculate the service shortfall and defend a feasible response. Preserve the first decision and revise only the affected figures after the time change.
+- [x] **Module completion** — Submit distinct potential/workload and target-capacity records. Reproduce the monthly service shortfall, reverse-calculate the quarterly target, compare required opportunities with ramped output, apply conversion and close-window changes, and defend a response or explicit target/timing revision without weakening customer commitments.
 
 Compare the teaching and answer with these exhibits. Manager exhibit · Team operations data
 
@@ -42,18 +42,18 @@ Compare the teaching and answer with these exhibits. Manager exhibit · Team ope
 
 | Check | Evidence and recheck |
 |---|---|
-| Topic coverage and order | 10.01 estimates value and hours before 10.02 calculates the shortage and chooses a response. The separate two-hour stress test remains optional. |
-| Definitions | The first headings distinguish annual potential, recurring workload and time available after duties. Positive required less available means a shortage. |
-| Worked examples | 40 × 25% × ₹80,000 gives ₹8,00,000 per year. CAP-01 uses 20 × 2 × 1.5 = 60 hours per month. Subtract 50 to get ten hours over capacity. |
-| Independent transfer | After scoring change duration alone. 40 × 75 ÷ 60 = 50 hours. The gap closes without any buffer. Keep the annual estimate. |
-| Visual or text support | The 10.01 table labels periods and units. The calendar question translates hours into minutes per contact. |
-| Case accuracy | Check active accounts against CAP-01 and the eligible population against the standalone M28 exhibit. Preparation is included once. Exclude Q2 team hours. |
-| Customer and team consequences | Transfer four accounts only after confirming 12 hours with a qualified recipient. Otherwise check ten productive hours of approved cover after onboarding. |
-| Short revision | Use the two Short revision sections to retrieve the formula and decision alternatives. |
-| Easy-to-miss point | Annual opportunity alone cannot justify recruitment. Check observed work and available time. |
-| Recall and retry | Cover the two-row conclusion, then open the folded retry after recording the staffing response. The optional two-input example stays separate. |
-| Navigation and reading | Both index links open Recall and transfer. NPTEL asks about demand assumptions and OpenStax prompts territory design. |
-| Assessment and privacy | 45 + 45 + 50 = 140 minutes. Written or spreadsheet analysis uses fictional CAP-01 and the desk study. First decision precedes feedback. |
+| Topic coverage and order | 10.01 estimates annual potential and CAP-01 workload, then reverses a separate target into opportunities and seller-months; 10.02 calculates the service-hour gap, applies the ramp and screens the close window before choosing a response. |
+| Definitions | Notes distinguish annual potential, desired subscription target, expected wins, eligible qualified opportunities, conversion estimate, productive seller-month, ramp, monthly workload and available time. |
+| Worked examples | 40 × 25% × ₹80,000 = ₹8,00,000/year; 20 × 2 × 1.5 = 60 hours/month, ten over capacity; ₹1,20,000 ÷ ₹30,000 = 4 wins, ÷25% = 16 opportunities, ÷4 = 4 seller-months. Ramp output is 2 + 3 + 4 = 9, seven short. |
+| Independent transfer | Save baselines, then change CAP-01 contact duration to 75 minutes (50 hours). In the separate quarter, reduce conversion to 20% (20 needed, 11 short after the same hire) and apply the 12-opportunity close-window limit. Then solve the fresh ₹90,000 variation: 15 required, 9 from the hire, 10 date-eligible; estimate ₹60,000 if all ten can be staffed or ₹54,000 at hire-only capacity. |
+| Visual or text support | Labelled annual-value, monthly-hour, opportunity-volume and ramp tables state their units and periods. The text chain is usable without a diagram. |
+| Case accuracy | CAP-01, the 40-business annual desk study and the separate quarter exercise remain distinct. Preparation is included once; quarter opportunities must satisfy the qualification rule and decision cutoff. No Q2 team hours are imported. |
+| Customer and team consequences | Capacity responses require qualified people, approval, cost, customer continuity and a sales cycle that fits. The learner can defer work or revise target/timing when no feasible response is evidenced. |
+| Short revision | The notes recover potential vs target, value vs hours, required volume vs ramped output, and the difference between a target and an expected result. |
+| Easy-to-miss point | One hire is not one full seller-month throughout ramp. Four expected wins are not guaranteed. A close-window demand ceiling is not the same as the ramped seller’s capacity ceiling. Qualified pipeline outside the window cannot fill this quarter’s target. |
+| Recall and retry | The 10.01 chain table and 10.02 ramp/cycle questions keep answers covered until a first response is recorded. Both changed facts specify the recalculation. |
+| Navigation and reading | The Reading Index links directly to the new target chain and the ramped-capacity recall. Notes connect the separate exhibit, module task and worked reasoning. NPTEL and OpenStax questions remain relevant. |
+| Assessment and privacy | 60 + 60 + 65 = 185 minutes. Two written/spreadsheet records use fictional inputs, including a fresh target/capacity variant; score each baseline before the controlled retries. No live accounts or hiring action is required. |
 
 ## M29 · Designing Territories and Account Coverage
 
@@ -63,21 +63,21 @@ This module develops G3. Its task supplies course evidence for G3.
 
 | Topic in teaching order | What the learner should be able to do here | Teaching and practice evidence |
 |---|---|---|
-| [[10.03 - Sales - Territory design and account coverage\|10.03 · Territory design and account coverage]] | Assign accounts using geography, customer type or service need.<br>*Skill checks* · Group accounts · Balance coverage | **Meets** — “Would two accounts each be fair?” compares Atlas and Grove before the seven-row coverage exercise. |
-| [[10.04 - Sales - Coverage continuity after a departure\|10.04 · Coverage continuity after a departure]] | Reassign owners and backup coverage when a salesperson leaves.<br>*Skill checks* · Reassign ownership · Preserve commitments | **Meets** — “Reconcile the departure case” assigns six reservations. The Friday retry tests personal limits and escalation. |
+| [[10.03 - Sales - Territory design and account coverage\|10.03 · Territory design and account coverage]] | Assign accounts by need, travel, seasonal work and capacity after protecting service; adjust for partial productivity.<br>*Skill checks* · Group accounts · Balance work · Add travel once | **Meets** — The seven-row manager case is followed by a separate peak-month card. It adds excluded travel, retains travel already included, reserves service time and calculates a permitted peak-visit move from a 50%-productive seller. |
+| [[10.04 - Sales - Coverage continuity after a departure\|10.04 · Coverage continuity after a departure]] | Reassign owners after a departure and preserve dated obligations when the receiving seller is absent.<br>*Skill checks* · Reassign ownership · Preserve commitments · Surface uncovered work | **Meets** — The 36-hour V1 is followed by the Atlas +2 change and a Tuesday absence retry. With no qualified cover or buyer-approved new date, Mosaic remains explicitly uncovered and escalates. |
 
-**Independent task in the syllabus** — Use the standalone M29 departure exhibit. Group the seven accounts and transfer only permissible work. Save and score your allocation. Then assume Atlas preparation requires two more hours within the same planning window. Keep other reservations fixed. Show the pressure on your chosen owner and the team, and propose a fallback.
+**Independent task in the syllabus** — Save the seven-account V1 first. Complete the separate peak-month card with travel included/excluded, service reserves and the part-time seller; transfer the permitted visit and reconcile each territory. Then change Atlas preparation by two hours and keep other reservations fixed. Finally apply the Tuesday-absence retry. Show a feasible second allocation or explicitly name Mosaic’s uncovered due date, the missing qualified capacity and the customer/manager action required. Keep each practice fact separate from the base exhibit.
 
-**Expected submission** — Account coverage map and Handover and contingency log
+**Expected submission** — Base and peak-month coverage map plus a dated handover/contingency log with a feasible revised map or explicit uncovered-obligation record.
 
-- [x] **Definitions and distinctions** — Define territory ownership, account obligation, backup, slack and contact suppression. Check how sales coordination differs from support delivery.
-- [x] **Worked example** — Rework Leena, Dev and Aman’s 14, 8 and 14 spare hours. Removing Pinecrest’s four stopped hours from the departing seller’s 40 leaves 36 hours. Check each receiving owner’s individual limit and Eastern’s requested timing.
-- [x] **Scenario and changed fact** — Extend one genuine obligation by two hours. The learner should identify the shortfall, name a backup or revised service arrangement, and keep stopped outreach out of the reassignment.
-- [x] **Diagram, table or text** — Use an account-by-owner coverage table with hours, due dates, customer permission and backup. Totals must reconcile by owner as well as across the team.
-- [x] **Short revision, common error and recall** — Ask from memory, “Is a plan with exactly 36 hours of work and 36 free hours resilient?”  
-  *Expected reasoning* — It uses all available time. Record what happens if an obligation expands.
+- [x] **Definitions and distinctions** — Define territory ownership, obligation, backup, slack, suppression, travel included versus excluded, peak load, protected service reserve and the capacity stated for a 50%-productive seller. Keep monthly hours separate from a due-window conflict.
+- [x] **Worked example** — Rework Leena/Dev/Aman’s 14/8/14 slack and 36-hour legitimate case workload. In the separate card, net capacity is 32/32/12; peak work is 34.5/20.5/12. Move the approved 2.5-hour visit to produce 32/23/12 without double-counting B’s included travel.
+- [x] **Scenario and changed fact** — Preserve the Atlas +2 variation, then remove Aman’s Tuesday five-hour Mosaic window. With all V1 slack allocated, no qualified cover and no buyer-approved date supplied, mark Mosaic explicitly uncovered and escalate. Do not convert monthly totals into proof of deadline capacity.
+- [x] **Diagram, table or text** — Use account-owner and peak-month tables with travel boundaries, due dates, service reserve, permission and owner. Reconcile each seller’s hours and show the absent owner’s unavailable time window.
+- [x] **Short revision, common error and recall** — Ask from memory, “If monthly totals balance, is a Tuesday promise covered after the only qualified owner is absent?”  
+  *Expected reasoning* — No. The due-window owner and qualified hours still need to exist; escalate or record the commitment as uncovered.
 
-- [x] **Module completion** — Classify all seven rows and cancel stopped activity. Reconcile personal limits, customer promises and backup arrangements. Show the revised shortfall and a feasible escalation after the Atlas change.
+- [x] **Module completion** — Classify all seven rows, suppress stopped activity, reconcile the base map, solve the peak-month travel/ramp card with service protected, revise for Atlas +2, then handle the absence retry with a second feasible map or a precisely stated uncovered commitment and release condition.
 
 Compare the teaching and answer with these exhibits. Manager exhibit · Team operations data
 
@@ -85,18 +85,18 @@ Compare the teaching and answer with these exhibits. Manager exhibit · Team ope
 
 | Check | Evidence and recheck |
 |---|---|
-| Topic coverage and order | Group the seven accounts in 10.03 before assigning work in 10.04. Both required G3 skills have their own submission. |
-| Definitions | 10.03 defines ownership, obligation and suppression. 10.04 distinguishes slack, backup and escalation. |
-| Worked examples | Leena 50 − 36 = 14, Dev 50 − 42 = 8, Aman 40 − 26 = 14. The sample assignments use 8 + 6, 8 and 5 + 5 + 4. |
-| Independent transfer | Keep V1, increase Atlas by two hours. Leena needs 16 against 14. Total 38 exceeds 36. Seek two verified hours or agree a change. |
-| Visual or text support | Use the account table for timing and permission and the owner table for hours. Connect them by account name. |
-| Case accuracy | The standalone exhibit supplies 40 hours. Remove four for Pinecrest. Eastern stays next month and Grove stays conditional in the remaining 36 reserved hours. |
-| Customer and team consequences | Preserve Friday demo, Tuesday proposal and three-week review. Coordinate Jade until Support receipt. Sam is a fictional escalation example with no assumed hours. |
-| Short revision | The two short lists recover grouping by service and checking personal availability. |
-| Easy-to-miss point | A fully allocated team has no buffer. Never reassign stopped sales activity. |
-| Recall and retry | Try the map before opening the example and the Atlas revision before the folded calculation. |
-| Navigation and reading | Index links both recall sections. The exhibit supplies account evidence. Further reading asks how service needs and account counts affect design. |
-| Assessment and privacy | 45 + 45 + 50 = 140 minutes. Use fictional account tables in writing or spreadsheet, save and score before feedback. No outreach. |
+| Topic coverage and order | 10.03 groups the seven real case rows, then separately tests travel, peak month and ramp. 10.04 transfers the departure case, checks Atlas +2 and applies the due-window absence fact. |
+| Definitions | Notes distinguish ownership, obligation, suppressed contact, travel counted once, service reserve, ramp-adjusted capacity and day-specific coverage from monthly slack. |
+| Worked examples | Base slack is 14/8/14 and legitimate work 36. The peak card gives net 32/32/12 and, after one permitted visit transfer, loads 32/23/12. |
+| Independent transfer | Save V1, apply Atlas +2, then the Tuesday absence. Holding conditional Grove work does not produce qualified Tuesday cover for Mosaic; explicitly record the uncovered obligation unless evidence changes. |
+| Visual or text support | Account and peak-load tables label travel, period, service reserve, permission and seller capacity. The handover table makes due dates and receipt ownership visible. |
+| Case accuracy | Base Leena/Dev/Aman and seven account facts remain untouched. Travel/ramp inputs and the absence are clearly marked practice-only; no Q2 or other-territory hours are imported. |
+| Customer and team consequences | Preserve Atlas Friday, Mosaic Tuesday, Kite’s review, Eastern’s next-month timing, Jade’s Support handoff and Pinecrest suppression. The absence retry can earn full credit by exposing the unmet commitment and escalating. |
+| Short revision | Learner retrieves workload by need, travel boundaries, protected service, zero-slack escalation and dated exceptions. |
+| Easy-to-miss point | Equal counts and balanced monthly totals do not guarantee seasonal or date-specific feasibility. An absent qualified owner creates an exception even if another seller has hours in a different window. |
+| Recall and retry | Peak-card arithmetic and the Tuesday absence prompt precede collapsed answers. V1, Atlas change and absence remain separate steps. |
+| Navigation and reading | Index links both lesson recalls and new travel/absence sections. Notes connect the module task and recheck. NPTEL/OpenStax prompts remain tied to coverage design. |
+| Assessment and privacy | 60 + 55 + 60 = 175 minutes. Written/spreadsheet work uses fictional inputs; preserve first maps before changed facts. No outreach or real staff reassignment is required. |
 
 ## M30 · Setting and Reviewing Sales Targets
 
@@ -106,21 +106,21 @@ This module develops G3. Its task supplies course evidence for G3.
 
 | Topic in teaching order | What the learner should be able to do here | Teaching and practice evidence |
 |---|---|---|
-| [[10.05 - Sales - Target setting from opportunity\|10.05 · Target setting from opportunity]] | Set individual goals using territory potential, capacity and experience.<br>*Skill checks* · Allocate quota · Reconcile totals | **Meets** — “Reconcile the two proposals” and the quota table exercise show the equal and weighted routes. |
-| [[10.06 - Sales - Fairness and target revision\|10.06 · Fairness and target revision]] | Identify when a target needs more resources or a revised expectation.<br>*Skill checks* · Assess fairness · Justify revision | **Meets** — “Speak for South” tests a changed workload. “Which target travels forward?” restores the Q2 roster. |
+| [[10.05 - Sales - Target setting from opportunity\|10.05 · Target setting from opportunity]] | Set individual goals using territory potential, capacity and experience.<br>*Skill checks* · Allocate quota · Reconcile totals | **Meets** — “Reconcile the two proposals” shows equal and weighted routes; the fixed-potential ₹3,60,000 sensitivity shows that a lower assigned goal does not rewrite the opportunity estimate. |
+| [[10.06 - Sales - Fairness and target revision\|10.06 · Fairness and target revision]] | Identify when a target needs more resources or a revised expectation.<br>*Skill checks* · Assess fairness · Justify revision | **Meets** — “Speak for South” tests a changed workload and separates it from the lower-goal variation. “Which target travels forward?” restores the Q2 roster. |
 
-**Independent task in the syllabus** — Use M30’s standalone ₹4,00,000 monthly goal in annual subscription value excluding setup. Submit and score both splits and your recommendation. For a practice change, South now has 20 hours instead of 30. Keep other inputs fixed. Reconcile a revised allocation or show the gap and request a decision. Identify the separate Q2 capstone target and quota shares.
+**Independent task in the syllabus** — Use M30’s standalone ₹4,00,000 monthly goal in annual subscription value excluding setup. Save and score the equal and potential-weighted baseline splits. Next change only the monthly goal to ₹3,60,000; keep the ₹4,00,000 total potential, hours, recent sales and experience fixed and recalculate both splits. Restore the baseline before the separate retry changes South from 30 to 20 hours. Reconcile any revised allocation or report the gap. Identify the separate Q2 capstone target and quota shares.
 
-**Expected submission** — Monthly quota table and Capacity review and revision
+**Expected submission** — Baseline and changed-target quota tables, plus a separate South capacity review and revision; each table has a labelled period and a reconciled total.
 
 - [x] **Definitions and distinctions** — Define team target, individual quota, territory potential, recent actuals and available hours. Check that the unit and period travel with every number.
 - [x] **Worked example** — Reproduce both allocations of the standalone ₹4,00,000 monthly target. In the weighted example North and South each get ₹1,20,000, with 50 and 30 hours respectively. A reconciled total still needs a capacity explanation.
-- [x] **Scenario and changed fact** — Reduce available time in one territory. Ask the learner to defend a revised share or resources and add the shares back to the team target. Use the separate Q2 baseline when returning to the capstone.
+- [x] **Scenario and changed fact** — First reduce only the standalone target to ₹3,60,000 while holding total potential at ₹4,00,000: equal shares become ₹90,000 each; weighted shares become ₹1,08,000/₹81,000/₹63,000/₹1,08,000. Restore the baseline, then reduce South’s hours from 30 to 20; keep each retry independent and report any gap.
 - [x] **Diagram, table or text** — An allocation table with equal and weighted columns, hours and totals shows which territory has the difficult share. Put periods in the headings.
 - [x] **Short revision, common error and recall** — Ask from memory, “Which target belongs to the integrated plan?”  
   *Expected reasoning* — Use the separate Q2 target of ₹1,20,000 and four ₹30,000 shares.
 
-- [x] **Module completion** — Reproduce and reconcile both monthly splits. Explain capacity and experience trade-offs and revisit South after the hours change. Separate the four Q2 shares from this monthly decision.
+- [x] **Module completion** — Reproduce and reconcile both baseline splits and both ₹3,60,000 sensitivity splits without changing potential. Restore the baseline before the South hours change, explain the capacity evidence still needed and keep the four Q2 shares separate.
 
 Compare the teaching and answer with these exhibits. Manager exhibit · Q2 baseline
 
@@ -128,18 +128,18 @@ Compare the teaching and answer with these exhibits. Manager exhibit · Q2 basel
 
 | Check | Evidence and recheck |
 |---|---|
-| Topic coverage and order | 10.05 produces two monthly allocations. 10.06 challenges the proposed quotas and accounts for any gap. |
+| Topic coverage and order | 10.05 produces the two ₹4,00,000 baseline allocations and then recalculates each for a ₹3,60,000 target with potential fixed. 10.06 challenges the quota and tests the separate South-hours change. |
 | Definitions | The opening separates target, quota, estimated potential, historical sales and capacity. The table labels monthly hours and targets. |
-| Worked examples | Four times ₹1,00,000 and the 30%, 22.5%, 17.5%, 30% split each give ₹4,00,000. North and South require ₹2,400 and ₹4,000 per available hour. |
-| Independent transfer | Change South alone from 30 to 20 hours. At the original quota it needs ₹6,000 per hour. A revised ₹1,00,000 leaves ₹20,000 to explain if other shares stay fixed. |
+| Worked examples | Four times ₹1,00,000 and the 30%, 22.5%, 17.5%, 30% split each give ₹4,00,000. At ₹3,60,000, the equal split is ₹90,000 each and the weighted split is ₹1,08,000/₹81,000/₹63,000/₹1,08,000; total potential stays ₹4,00,000. North and South require ₹2,400 and ₹4,000 per available hour at the original weighted quota. |
+| Independent transfer | Change only the target for the sensitivity, then restore ₹4,00,000 before changing South’s hours from 30 to 20. At the original quota South needs ₹6,000 per hour. A revised ₹1,00,000 leaves ₹20,000 to explain if other shares stay fixed. |
 | Visual or text support | The territory table compares both allocations with hours, recent sales and experience. The retry adds a text reconciliation. |
 | Case accuracy | Monthly case excludes setup. West’s recent ₹1,10,000 exceeds its estimated ₹90,000 potential. Check current conditions before shifting work. CAP-AMAN, CAP-NEHA, CAP-FARAH and CAP-ARJUN each show ₹30,000 in Q2. |
-| Customer and team consequences | Manager checks local workload, experience and support before changing a quota. The illustrative reallocation requires verification. |
+| Customer and team consequences | A lower assigned goal does not change customer opportunity. Manager checks local workload, experience and support before changing a quota; the illustrative reallocation requires verification. |
 | Short revision | Short revision restores the common target and the capacity challenge. Read both lists before defending South. |
-| Easy-to-miss point | Required value per hour is a planning comparison. It supplies no measured conversion or productivity rate. |
-| Recall and retry | Cover both model answers, save a provisional decision and retry with reduced hours. Then retrieve the separate quarterly shares. |
-| Navigation and reading | Both recall routes and all M25–M30 learner note wiki destinations resolved. OpenStax prompts the seller-time comparison. |
-| Assessment and privacy | 45 + 45 + 50 = 140 minutes. Fictional written or spreadsheet work uses the same criteria. Score before revealing the revision. |
+| Easy-to-miss point | A reduced quota does not reduce estimated potential. Required value per hour is only a planning comparison and supplies no measured conversion or productivity rate. |
+| Recall and retry | Cover both model answers, calculate target sensitivity without changing potential, restore the baseline, retry with reduced hours and retrieve the separate quarterly shares. |
+| Navigation and reading | Both recall routes, the new direct index link to the target-sensitivity card and all M25–M30 learner note destinations resolve. OpenStax prompts the seller-time comparison. |
+| Assessment and privacy | 55 + 45 + 50 = 150 minutes. Fictional written or spreadsheet work uses the same criteria. Score before revealing the revision. |
 
 ## Findings and rechecks
 
@@ -152,16 +152,19 @@ Record one actionable gap per row. Cite the exact note and heading, quote the cl
 | M28 · 10.02 · Transfer | A numerical stress test changed two inputs in optional material. | Learning gap — no controlled required retry. | Recompute at 75 minutes only and verify the zero gap and unchanged annual potential. | Closed — rechecked 2026-12-14 |
 | M28 · Exercise, guides and maps | One shared calculation doubled as both submissions. | Learning gap — staffing judgment could disappear. | Compare the two required IDs and separate table and decision log. Confirm the optional objective stays outside the required route. | Closed — rechecked 2026-12-14 |
 | M28 · Reading Index · Subject 10 | Only the target question was linked. | Polish — no direct access to capacity recall. | Open 10.01 and 10.02 and check their folded reasoning. | Closed — rechecked 2026-12-14 |
+| M28 · C25 M2.U1 · Target to ramped seller-months | The separate annual-potential and monthly-hour tasks did not show how a target becomes wins, qualified opportunities and ramped seller capacity. | A manager could divide quotas evenly without knowing whether enough in-period demand and productive time exist. | Added the separately labelled quarter bridge, 50%/75%/100% ramp, seven-opportunity gap, 20% conversion retry, 12-opportunity cutoff and fresh independent variation. Recalculate expected value and distinguish demand, capacity and cycle limits from hours. M59 Q2 application remains pending. | M28 closed; M59 transfer pending — rechecked 2026-12-16 |
 | M29 · 10.03 · Account grouping | Example answer exposed beside task. | Learning gap — easy to copy. | Folded the example. Contrast Atlas and Grove before opening it. | Closed — rechecked 2026-12-14 |
 | M29 · 10.04 · Handover | The draft left backup escalation generic. | Learning gap — unclear who acts. | Follow fictional manager Sam through transfer acceptance and check no hours are presumed. | Closed — rechecked 2026-12-14 |
 | M29 · 10.04 · Transfer | No quantified increase in a real obligation. | Learning gap — an exact fit could appear resilient. | Increase Atlas to ten hours. Reconcile 16 versus 14 and 38 versus 36 with all other reservations held. | Closed — rechecked 2026-12-14 |
 | M29 · Exercise and guides | Both objectives shared one broad handover task. | Learning gap — account classification could be missed. | Compare separate account map and contingency log in both guides, exercise and maps. | Closed — rechecked 2026-12-14 |
 | M29 · Case files and index | CAP rows describe different territories. | Learning gap — hours could be imported from M28. | Follow the M29 manager exhibit and both recall links. Confirm only Leena, Dev and Aman provide receiving hours. | Closed — rechecked 2026-12-14 |
+| M29 · C25 M2.U2 · Territory fairness under travel and seasonality | The base case did not jointly test travel, peak-month load, partial productivity, protected service and due-window absence. | A learner could balance monthly totals while double-counting travel or leaving a dated promise without qualified cover. | Added a separate peak-month card and Tuesday absence retry. Reconciled 32/32/12 net capacity, 34.5/20.5/12 before transfer and 32/23/12 after the permitted visit move; explicitly left Mosaic uncovered absent qualified cover or buyer-approved date. Rechecked lesson notes, task, syllabus, index, review, engagement and beginner routes. | M29 closed; learner pilot pending — rechecked 2026-12-16 |
 | M30 · Worked answers · M30 | The answer referred to a departure in M29. | Blocking — wrong case and no monthly reconciliation. | Replaced with both splits and separate quarterly shares. Recompute all totals. | Closed — rechecked 2026-12-14 |
 | M30 · 10.05 · Allocation table | Period was implicit in the last columns and the sample was visible. | Learning gap — comparison could be copied across periods. | Label monthly columns and attempt the split before opening the answer. | Closed — rechecked 2026-12-14 |
 | M30 · 10.06 · Fairness | No numerical time reduction was supplied. | Learning gap — feasibility went unchallenged. | Reduce South to 20 hours. Verify the ₹6,000 ratio and the possible ₹20,000 gap. | Closed — rechecked 2026-12-14 |
 | M30 · Exercise and guides | One broad quota task covered two objectives. | Learning gap — no independent defence. | Compare the monthly table and revision task in the guides, curriculum and assessment. | Closed — rechecked 2026-12-14 |
 | M30 · Case route and index | The CAP workload file lacked the four Q2 quotas. | Learning gap — incorrect carryover. | Open the integrated baseline through 10.06 and reconcile four ₹30,000 shares to ₹1,20,000. | Closed — rechecked 2026-12-14 |
+| M30 · 10.05 · Target sensitivity | The baseline potential equalled the goal, so the weighted example could be mistaken for a quota copied directly from potential. | Learning gap — learner may not distinguish a revised goal from a revised market estimate. | Keep potential fixed at ₹4,00,000, change only the target to ₹3,60,000 and independently reconcile equal ₹90,000 shares and weighted ₹1,08,000/₹81,000/₹63,000/₹1,08,000. Restore baseline before the separate South-hours retry; confirm 150-minute timing and all routes. | Closed — rechecked 2026-12-16 |
 
 
 [[Sales - Module Review 09|← Previous subject]] · [[Sales - Module Review Plan|All modules]] · [[Sales - Module Review 11|Next subject →]]

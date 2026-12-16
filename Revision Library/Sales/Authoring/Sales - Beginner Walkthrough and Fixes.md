@@ -562,16 +562,16 @@ Linked directly to the two transcripts from the critique.
 
 [[20.03 - Sales - Team plan and reconciliation|20.03]] → [[20.04 - Sales - Resource and performance decisions|20.04]] → [[20.00 - Sales - Integrated Sales Management#Apply M59|Practice]]
 
-**Where I hesitated** — The seller’s handover and pipeline can appear to represent two sales.
+**Where I hesitated** — The duplicate is easy to remove, but 600 rostered hours still do not tell me whether enough qualified opportunities can close by the cutoff.
 
-**What helps** — Match the opportunity IDs before adding values. Keep the forecast, first-year contribution and payment evidence in separate columns.
+**What helps** — Match opportunity IDs, save the official ₹1,00,000 forecast and ₹20,000 gap, then mark missing Q2 capacity inputs unknown. The separate rehearsal lets me compare 12 opportunities by time with eight by demand; its ₹40,000 is expected value only. Keep setup, seller contribution, payout and budget separate. Add a sourced dashboard row and an evidence-bounded M34-WS-01 manager decision; keep Asha supervised until her missing retry and weekly observations exist.
 
 ### M60 · Presenting and Adapting the Integrated Plan
 
 [[20.05 - Sales - Adapting the integrated plan to new evidence|20.05]] → [[20.06 - Sales - Presenting evidence across the five goals|20.06]] → [[20.00 - Sales - Integrated Sales Management#Apply M60|Practice]]
 
-**Where I hesitated** — A solo learner reaches a request for evidence only an assessor can release.
+**Where I hesitated** — A solo learner reaches a request for evidence only an assessor can release, and a single combined goal row makes it slow to find the right artifact.
 
-**What helps** — Save the original seller and team records together. Choose the rehearsal or assessed route in 20.05. Label the later evidence and keep the two versions for your presentation.
+**What helps** — Save the original seller and team records together. Practise with the public July case, then use five goal-specific locators and a row for the rejected alternative, consequence and reopen evidence/owner. The private budget-pause variation is released only after the assessed baseline is saved.
 
-A solo Q2 change now links the dated plan to the rehearsal presentation. The assigned assessment remains separate.
+**Author walkthrough** — M58 seller record → M59 team baseline → M60 July revision → five-goal defence. OP-102 leaves Q2; the forecast falls to ₹60,000 and the gap grows to ₹60,000. Target, price and same-thread document permission stay fixed. The eight-opportunity practice remains separate; its ₹40,000 expected value leaves ₹20,000 of the revised gap in expectation and creates no order. This desk simulation does not claim observed learner feedback or timing.

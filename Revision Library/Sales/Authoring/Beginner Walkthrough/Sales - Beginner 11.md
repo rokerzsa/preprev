@@ -6,7 +6,7 @@
 
 ## M31 · Building and Maintaining a Sales Pipeline
 
-[[00.04 - Sales - Syllabus#M31 · Building and Maintaining a Sales Pipeline|Module task]] · **Putting it together** — I can correct a total yet merge the wrong people. Require two different reasons for linking a proposal and for linking a contact.
+[[00.04 - Sales - Syllabus#M31 · Building and Maintaining a Sales Pipeline|Module task]] · **Putting it together** — I can clean the table but accidentally use later information. Freeze the source view first; practise dates on the separate LAB card and reveal case outcomes only in M32.
 
 ### 11.01 · Pipeline records and stages
 
@@ -21,6 +21,18 @@
 **Implemented** — Label the initial figure as distinct proposal value and defer weighted forecast until M32.
 
 **Recheck** — Check that a learner does not treat two rows as two deals without evidence, and keeps proposal value separate from weighted forecast.
+
+**P2 · Confusion** · [[11.01 - Sales - Pipeline records and stages#Practice-only stage-age card · Dates through 15 June|Stage-age card]]
+
+*First attempt* — “The last email is dated 17 June, so I’ll use it to calculate age in the 15 June snapshot.”
+
+**Where I hesitate** — The later message was not available at the first cutoff, and it may not be the date the current stage began.
+
+**Change to try** — Save the 15 June version. Calculate only from a supported stage-entry date at or before that cutoff. If either date is unknown, write “not calculable.”
+
+**Implemented** — A separate LAB card supplies stage-entry dates and a 15 June snapshot; the later buyer update is dated 17 June and remains a new version.
+
+**Recheck** — Calculate 13/3/1 elapsed days for LAB-01–03 at the original snapshot. Do not backfill 17 June into the first view; OP-102’s stage-entry timestamp remains unknown.
 
 ### 11.02 · Timing, duplicates and delays
 
@@ -48,11 +60,11 @@
 
 ## M32 · Forecasting Sales
 
-[[00.04 - Sales - Syllabus#M32 · Forecasting Sales|Module task]] · **Putting it together** — I can reproduce the arithmetic while using the wrong rule for eligibility. Ask who supplied the date, probability and inclusion decision before calculating.
+[[00.04 - Sales - Syllabus#M32 · Forecasting Sales|Module task]] · **Putting it together** — I can multiply a probability and get a number without checking its unit or the group behind it. Ask whether I mean rupees, expected deals or actual wins before I compare anything.
 
-**Implemented** — Add the two-field status/period decision and ask what the Q3 review commits the buyer to.
+**Implemented** — Added a required frozen cohort after the Q2 baseline and a separate count/value table. The prompt asks for a prediction before revealing six wins, four slips and ten losses.
 
-**Recheck** — Check that the review supports timing only and does not create a promised purchase or exact date.
+**Recheck** — Check that I can say “10 expected wins, 6 in-period wins, 4 slipped, 10 lost,” keep slips separate from losses and leave OP-102 at its supplied 50% estimate.
 
 ### 11.03 · Forecast inputs and method
 
@@ -68,6 +80,16 @@
 
 **Recheck** — Check that decision-period and authority evidence support inclusion and that the 25% seller-entered estimate does not decide eligibility.
 
+**P2 · Confusion** · [[11.03 - Sales - Forecast inputs and method#Required small historical check · Did the group meet its forecast?|Required small historical check]]
+
+*First attempt* — “The 20 deals were 50%, so exactly ten should win. The other ten are losses.”
+
+**Where I hesitate** — A probability gives an expectation across a group. It does not promise the exact count, and four cases only slipped beyond the period.
+
+**Change to try** — Have me fill expected wins first. Then reveal the three outcomes and make me label the period and denominator.
+
+**Recheck** — Say ten expected, six of 20 in-period wins, four slips and ten losses. Do not relabel a slip as a loss or apply the 30% result to OP-102.
+
 ### 11.04 · Targets and uncertain forecasts
 
 **P2 · Explanation** · [[11.04 - Sales - Targets and uncertain forecasts#Audit the AI double count|Audit the AI double count]]
@@ -82,6 +104,16 @@
 
 **Recheck** — Check that the learner calculates OP-102 at ₹40,000 once and reaches ₹1,00,000 without counting setup.
 
+**P2 · Confusion** · [[11.04 - Sales - Targets and uncertain forecasts#Keep expected value and expected wins in separate columns|Expected value and expected wins]]
+
+*First attempt* — “50% means ₹40,000 and half a deal, so the target is almost met.”
+
+**Where I hesitate** — The same probability produces a rupee estimate on one deal and a count expectation across many comparable deals. A forecast total cannot be compared with an expected count.
+
+**Change to try** — Put a unit label beside each calculation before adding rows.
+
+**Recheck** — Keep ₹40,000 expected value, 0.50 expected OP-102 wins and the ₹1,00,000 total in separate fields.
+
 ### 02.03 · Facts, evidence and assumptions · Revisit in M32
 
 **P2 · Confusion** · [[11.04 - Sales - Targets and uncertain forecasts#M32 reviewer challenge · What supports OP-107’s date?|M32 reviewer challenge · What supports OP-107’s date?]] · [[02.03 - Sales - Facts, evidence and assumptions|Shared lesson]]
@@ -94,11 +126,11 @@
 
 ## M33 · Reviewing Pipeline Health and Forecast Accuracy
 
-[[00.04 - Sales - Syllabus#M33 · Reviewing Pipeline Health and Forecast Accuracy|Module task]] · **Putting it together** — The historical quarter and the practice quarter have different dates and numbers. Put their names on every column so I cannot move evidence between them.
+[[00.04 - Sales - Syllabus#M33 · Reviewing Pipeline Health and Forecast Accuracy|Module task]] · **Putting it together** — The Asterline error is in rupees; CAL-20 counts wins, slips and losses and shows the same cohort grouped in several ways; the June and July exercises have their own dates. Keep their columns and decisions separate.
 
-**Implemented** — Separate the source of OP-107’s date, its weight, and missing buyer evidence.
+**Implemented** — Added CAL-20 profile cells and one-field summaries, then a candidate 30% test on CAL-HO20 after the original forecast error and the dated June practice.
 
-**Recheck** — Check that a seller date or management weight cannot substitute for buyer eligibility evidence.
+**Recheck** — Check that I calculate the cohort gap without assigning 0% from 0/5, avoid treating the same 20 deals as new evidence when grouped in another way, compare six versus seven wins on the holdout, and keep a closer result labelled as one small test.
 
 ### 11.05 · Forecast accuracy over time
 
@@ -114,6 +146,26 @@
 
 **Recheck** — Check that the learner reads −₹3,000 as a forecast ₹3,000 above actual, and reports absolute error without direction.
 
+**P2 · Confusion** · [[11.05 - Sales - Forecast accuracy over time#Required CAL-20 review · Compare the small profile cells|Required CAL-20 review]]
+
+*First attempt* — “Rep B’s retail group had no wins, so the rate must be zero.”
+
+**Where I hesitate** — There are only five records in that cell; one moved to Q3. Several profile fields also differ between cells.
+
+**Change to try** — Keep the denominator and all three outcomes beside the rate. Ask what additional matched periods would be needed before changing a weight.
+
+**Recheck** — State 0 wins, 1 slip and 4 losses from 5 at 50%; do not infer a 0% probability or a seller cause from this cell.
+
+**P2 · Confusion** · [[11.05 - Sales - Forecast accuracy over time#CAL-20 by one field · Four descriptive cuts|CAL-20 by one field]]
+
+*First attempt* — “Rep A’s rate is 40% and Rep B’s is 20%, so Rep A must be better.”
+
+**Where I hesitate** — The same deals appear again in the segment, amount and age cuts. Most groups have five records, and Rep A and Rep B have different profile mixes.
+
+**Change to try** — Read each cut as a separate description of the same cohort. Name the denominator and outcomes, then ask what else would need to match before explaining a difference.
+
+**Recheck** — Report 4/10 versus 2/10 as observed results only. Do not add the tables together or attribute the gap to seller performance.
+
 ### 11.06 · Forecast revision from evidence
 
 **P3 · Interest** · [[11.06 - Sales - Forecast revision from evidence#Opening error diagnosis · Timing, value or outcome?|Opening error diagnosis · Timing, value or outcome?]]
@@ -127,6 +179,18 @@
 **Implemented** — Replace the prefilled diagnosis with a blank evidence table for timing, value and outcome causes.
 
 **Recheck** — Check that the learner asks what evidence distinguishes each cause before using the later buyer update.
+
+**P2 · Confusion** · [[11.06 - Sales - Forecast revision from evidence#Holdout test · Keep 30% as a candidate|CAL-HO20 holdout test]]
+
+*First attempt* — “30% was closer than 50%, so we should use it for all these deals now.”
+
+**Where I hesitate** — The candidate predicts six and the holdout records seven, but the group is small and only five records sit in each profile cell.
+
+**Change to try** — Compare both predictions against the same saved cohort, write the difference in wins and percentage points, then list what further evidence would be needed to adopt a new rule.
+
+**Implemented** — Added the unseen 20-deal CAL-HO20, with the same profile mix and a folded 7/20 outcome after the 30% and 50% predictions.
+
+**Recheck** — Keep 30% as a test; report 35% observed, +1 win/+5 percentage points against 30%, and three fewer than the 50% expectation. Do not adopt from one period.
 
 ### 02.03 · Facts, evidence and assumptions · Revisit in M33
 

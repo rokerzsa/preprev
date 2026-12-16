@@ -14,11 +14,11 @@ Use the linked sections to inspect the current version. The activities below put
 
 Current section · [[20.01 - Sales - Seller opportunity record#Try it · Explain one change of mind|Try it · Explain one change of mind]] · About 530 words before this heading. Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Start with an incomplete proposal record. Let a reviewer request one missing source and ask how it changes the seller’s view.
+**Proposed activity** — Start with an incomplete proposal record. Let a reviewer request one missing source and ask how it changes the seller’s view. Then show ₹80,000 subscription, ₹25,000 setup, a 50% management weight and ₹52,000 estimated cost; ask which of ₹40,000 or ₹53,000 enters the Q2 forecast.
 
-**Implemented** — Added a draft with missing contact and source fields. The reviewer asks for the dated case record and its effect on the first recommendation. The learner separates confirmed same-thread document permission from unsupported inferences and unchanged opportunity facts.
+**Implemented** — Added a draft with missing contact and source fields. The reviewer asks for the dated case record and its effect on the first recommendation. A blank four-lane table separates ₹80,000 subscription, ₹25,000 setup, ₹40,000 weighted forecast and ₹53,000 seller contribution before its folded check.
 
-**Recheck** — Confirm the supplied buyer source permits only the requested official document in the same thread; no broader outreach is inferred. The 72 missing logs remain inconclusive, and OP-102 remains an open Proposal with an unconfirmed close date and 50% management scenario. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the supplied buyer source permits only the requested official document in the same thread; no broader outreach is inferred. The 72 missing logs remain inconclusive, and OP-102 remains an open Proposal with an unconfirmed close date. Check ₹80,000 × 50% = ₹40,000 weighted Q2 value; ₹80,000 + ₹25,000 − the bundled, unitemized ₹52,000 estimate = ₹53,000 illustrative contribution. **Editorial check passed. No time added; learner pilot pending.**
 
 ### 20.02 · Seller recommendation and handoff
 
@@ -42,23 +42,23 @@ Current section · [[20.02 - Sales - Seller recommendation and handoff#Try it ·
 
 ### 20.03 · Team plan and reconciliation
 
-Current section · [[20.03 - Sales - Team plan and reconciliation#Try it · Build the one-table plan|Try it · Build the one-table plan]] · About 310 words before this heading. Keep the first choice within easy reach.
+Current section · [[20.03 - Sales - Team plan and reconciliation#Try it · Build the one-table plan|Try it · Build the one-table plan]]. Keep the first choice within easy reach.
 
-**Proposed activity** — Invite a colleague to find OP-102 twice in a practice copy. Reconcile the corrected amount with all four quotas and the Q2 target.
+**Proposed activity** — Invite a colleague to find OP-102 twice in a practice copy. Reconcile the corrected amount with all four quotas and the Q2 target. Then reveal a capacity card and ask whether time or qualified demand is the tighter limit.
 
 **Implemented** — Added a scratch-copy duplicate hunt before the full reconciliation: the learner records the claimed total, flags the repeated stable ID, then builds the one-table Q2 plan.
 
-**Recheck** — Confirm the duplicate does not create a second opportunity: OP-102 contributes ₹40,000 at the 50% scenario once, OP-101 contributes ₹60,000, base forecast is ₹1,00,000, and the gap against the ₹1,20,000 target is ₹20,000. The practice copy shows a ₹20,000 surplus before correction. Retain four ₹30,000 quotas, 600 hours and separate setup. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the duplicate does not create a second opportunity: OP-102 contributes ₹40,000 at the 50% scenario once, OP-101 contributes ₹60,000, base forecast is ₹1,00,000 and the gap against the ₹1,20,000 target is ₹20,000. The practice copy shows a ₹20,000 surplus before correction. Then distinguish the official unknowns from the fiction: 120 hours permit 12 opportunities, demand supplies eight, 80 hours are used, and ₹40,000 is only expected value. Keep the scenario out of forecast. **Editorial check passed. Learner pilot pending.**
 
 ### 20.04 · Resource and performance decisions
 
-Current section · [[20.04 - Sales - Resource and performance decisions#Try it · Defend the manager action|Try it · Defend the manager action]] · About 340 words before this heading. Keep the first choice within easy reach.
+Current section · [[20.04 - Sales - Resource and performance decisions#Try it · Defend the manager action|Try it · Defend the manager action]]. Keep the first choice within easy reach.
 
-**Proposed activity** — Let the manager challenge one resource choice. Show how it fits 600 hours, ₹35,000 and payout limits while preserving the saved plan.
+**Proposed activity** — Let the manager challenge one resource choice. Show how it fits 600 hours, ₹35,000 and payout limits while preserving the saved plan. Ask for one dashboard warning and a separate M34-WS-01 readiness decision.
 
 **Implemented** — Added a manager challenge to justify the uncommitted budget and reject treating weighted OP-102 as earned payout; a supported change must be saved as a new dated version.
 
-**Recheck** — Confirm hours stay within 600, discretionary commitments stay within ₹35,000 and named spend conditions/stop rules apply. The ₹40,000 weighted forecast is not earned payout; any payout uses a separately stated rule and receipt evidence. Keep the baseline snapshot intact. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm hours stay within 600, discretionary commitments stay within ₹35,000 and named spend conditions/stop rules apply. The dashboard row cites source, cutoff, eligible unit, owner, warning and action. The ₹40,000 weighted forecast is not earned payout; any payout uses a separately stated rule and receipt evidence. The manager’s work-sample score is separate from Asha’s actual status; keep her supervised while the owner retry and weekly observations are missing. Preserve the baseline. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Ask a beginner to explain the decision in their own words before filling the remaining fields. Record the first point where they lose track of the purpose.
 
@@ -72,23 +72,23 @@ Current section · [[20.04 - Sales - Resource and performance decisions#Try it �
 
 ### 20.05 · Adapting the integrated plan to new evidence
 
-Current section · [[20.05 - Sales - Adapting the integrated plan to new evidence#Try it · Present both versions|Try it · Present both versions]] · About 790 words before this heading. Try the decision near the opening and compare it with this section.
+Current section · [[20.05 - Sales - Adapting the integrated plan to new evidence#Try it · Present both versions|Try it · Present both versions]] · About 980 words before this heading. Try the decision near the opening and compare it with this section.
 
 **Proposed activity** — After the first submission is saved, reveal only the assigned change. Ask for the first affected record and trace each dependent update.
 
 **Implemented** — Added a freeze-and-reveal sequence: learners date the initial plan, wait for the assigned fact, identify the first affected record and trace only supported downstream changes.
 
-**Recheck** — Confirm the first version is preserved; the assigned fact has source/date; only affected fields are revised; unchanged assumptions remain visible; calculations retain consistent bases; requests do not become orders. The workshop example stays a separate fictional rehearsal. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the first version is preserved; the assigned fact has source/date; only affected fields are revised; unchanged assumptions remain visible; calculations retain consistent bases; requests do not become orders. The public July branch moves ₹40,000 out of Q2, leaves a ₹60,000 gap, and keeps the capacity rehearsal separate. The distinct budget-pause reveal remains private until the baseline is saved. **Editorial check passed. Learner pilot pending.**
 
 ### 20.06 · Presenting evidence across the five goals
 
-Current section · [[20.06 - Sales - Presenting evidence across the five goals#Try it · Present the integrated plan|Try it · Present the integrated plan]] · About 520 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[20.06 - Sales - Presenting evidence across the five goals#Try it · Present the integrated plan|Try it · Present the integrated plan]] · About 900 words before this heading. Use this section for a second decision after the opening choice.
 
 **Proposed activity** — Draw one of the five goals for a challenge question. Defend it from both versions, using the signed order for a sale or the separate Greengrid handoff after no sale.
 
-**Implemented** — Added a one-minute random-goal challenge that asks for an exact artifact/detail, its consequence, one remaining uncertainty and a version comparison where relevant.
+**Implemented** — Added one locator row for each of G1–G5 and a one-minute random-goal challenge. The learner must identify the exact artifact/detail, its consequence, one remaining uncertainty, a rejected alternative and the evidence/owner needed to reopen it.
 
-**Recheck** — Confirm a drawn goal maps to inspectable G1–G5 evidence and the buyer outcome is consistent. Asterline is handed off as won only with its signed authorized order; during a pause or after a no-sale, preserve that decision and use only the separate Greengrid OP-101 terms for handoff practice. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm a drawn goal maps to one inspectable G1–G5 row and the buyer outcome is consistent. The learner states the cost/customer consequence of one rejected option and identifies dated evidence and an owner for reopening. Asterline is handed off as won only with its signed authorized order; during a pause or after a no-sale, preserve that decision and use only the separate Greengrid OP-101 terms for handoff practice. This is an author simulation; no observed learner timing or reaction is claimed. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Keep the first response. After the reveal, ask the learner to point to the exact change in the response or record and explain the consequence.
 

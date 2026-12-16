@@ -12,23 +12,23 @@ Use the linked sections to inspect the current version. Each entry pairs the pro
 
 ### 14.01 · Sales process and handoff design
 
-Current section · [[14.01 - Sales - Sales process and handoff design#Try it · Walk the handoff and freeze the clock|Try it · Walk the handoff and freeze the clock]] · About 600 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[14.01 - Sales - Sales process and handoff design#Agree what counts as an accepted lead|Agree what counts as an accepted lead]] · Then freeze the historical handoff at [[14.01 - Sales - Sales process and handoff design#Try it · Walk the handoff and freeze the clock|the E-2 decision]].
 
-**Proposed activity** — Walk an enquiry through the roles. Stop where neither side can show acceptance and mark the missing timestamp.
+**Proposed activity** — Start with M09’s saved P-02 referral and P-03 directory record. Choose the next permitted route for each, then agree what qualifies as a complete lead before walking E-2 through the roles and marking its missing timestamp.
 
-**Implemented** — Added a queue-owner/seller/backup handoff simulation that freezes at E-2’s rejection. Learners challenge the ambiguous 24 h/26 h sequence and name the timestamp evidence needed without repairing the historical record.
+**Implemented** — Carry P-02’s one-introduction limit and P-03’s no-contact deferral under their original IDs, separate from E-1–E-3 and H-101–H-106. Add a clearly labelled draft minimum record, acceptance test, three return codes, repair owners and proposed correction deadline, then the queue-owner/seller/backup simulation that freezes at E-2’s return. Learners challenge the ambiguous 24 h/26 h sequence without repairing the historical record.
 
-**Recheck** — Confirm E-2’s 39 h response is 31 h beyond target, rejection lacked backup, and the 26 h entry cannot establish a precise reassignment interval. E-3 remains suppressed. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm P-02 permits only one introduction, P-03 stays no-contact, and neither is silently treated as a qualified opportunity or included in timing rates. E-2’s 39 h response is 31 h beyond target, its return lacked a backup, and the 26 h entry cannot establish a precise reassignment interval. The proposed agreement is not current policy; E-3 remains suppressed. **Editorial check passed. Learner pilot pending.**
 
 ### 14.02 · Routing rules and service response
 
-Current section · [[14.02 - Sales - Routing rules and service response#Try it · Leave E-2 unattended, then start the backup|Try it · Leave E-2 unattended, then start the backup]] · About 600 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[14.02 - Sales - Routing rules and service response#Try it · Reconcile returned leads at cutoff|Try it · Reconcile returned leads at cutoff]].
 
-**Proposed activity** — Leave E-2 unattended in the simulation. Ask when the backup takes over and which clock still measures the customer response.
+**Proposed activity** — First leave E-2 unattended and identify the two clocks. Then sort a new cutoff batch into accepted, returned by reason, pending and suppressed before calculating service rates.
 
-**Implemented** — Added a separate silent-seller scenario with hour 0 intake, hour 1 assignment and a two-hour decision window. Learners mark the hour 3 internal fallback and hour 8 permitted-response deadline, then rerun with a stop at hour 2.
+**Implemented** — Kept the separate silent-seller scenario with hour 0 intake, hour 1 assignment, hour 3 internal fallback and hour 8 permitted-response deadline. Added a folded six-record reconciliation; return codes, repair owners, one-day proposed correction time, stable IDs and separate denominators are visible before the answer.
 
-**Recheck** — Confirm the two clocks remain separate; a stop cancels outreach immediately and limits the backup to internal ownership/status correction. The simulation does not resolve the historic 24 h/26 h ambiguity. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the cutoff totals (1 accepted, 3 returned, 1 pending, 1 suppressed), 4/5 on-time assignment decisions and 1/5 eligible responses. Keep the batch distinct from P-02/P-03. A stop is separate, a correction does not reset the intake clock, and the simulation does not resolve the historic 24 h/26 h ambiguity. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Cover the example. Ask for a first choice, then a reason to change or keep it after the new information. Listen for the specific fact that mattered.
 
@@ -42,13 +42,13 @@ Current section · [[14.02 - Sales - Routing rules and service response#Try it �
 
 ### 14.03 · CRM records and data quality
 
-Current section · [[14.03 - Sales - CRM records and data quality#Try it · Make a correction log|Try it · Make a correction log]] · About 480 words before this heading. Use this section for a second decision after the opening choice.
+Current section · [[14.03 - Sales - CRM records and data quality#Try it · Make a dated correction log and queue report|Try it · Make a dated correction log and queue report]] · About 480 words before this heading. Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Show two records with conflicting instructions. Ask which change can safely be made now and what history must stay.
+**Proposed activity** — Show two records with conflicting instructions. Ask which change can safely be made now and what history must stay. Then ask learners to distinguish the instruction’s source date from the action date in their correction log.
 
-**Implemented** — Put a reversible first choice before the folded Northwind source cards, then ask learners to separate immediate task suppression from identity/owner verification and historical preservation.
+**Implemented** — Put a reversible first choice before the folded Northwind source cards, then ask learners to separate immediate task suppression from identity/owner verification and historical preservation. The correction log has separate source-date and simulated-action-time fields, and its queue report shows two open tasks becoming zero, two cancellations and delivery unknown.
 
-**Recheck** — Confirm both promotions can be stopped now, merge waits for identity evidence, the owner conflict stays unresolved pending a manager and both dated sources remain visible. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm both promotions can be stopped now, merge waits for identity evidence, the owner conflict stays unresolved pending a manager, both dated sources remain visible, and cancellation is not described as evidence of delivery outcome. **Editorial check passed. Learner pilot pending.**
 
 ### 14.04 · Automation and AI safeguards in sales workflows
 
@@ -66,7 +66,7 @@ Current section · [[14.04 - Sales - Automation and AI safeguards in sales workf
 
 **Proposed activity** — Read the latest permission from the customer’s perspective. Challenge one queued action using purpose, channel and date.
 
-**Implemented** — Added a local M41 replay of the shared 03.06 preference check using the queued Tuesday promotion. Learners assess its purpose, note the channel is unstated, and distinguish an AI relative date from buyer-confirmed timing; the shared 03.06 note is unchanged.
+**Implemented** — Added a local M41 replay of the shared 03.06 preference check using the queued Tuesday promotion. Learners assess its purpose, note the channel is unstated, distinguish an AI relative date from buyer-confirmed timing, and verify that an old imported flag creates no replacement task; the shared 03.06 note is unchanged.
 
 **Recheck** — Confirm the promotional purpose conflicts with the 12 June no-promotion/no-other-messages instruction, unknown channel/date do not create permission, the task is removed and no document is sent before a request. **Editorial check passed. Learner pilot pending.**
 
@@ -94,11 +94,11 @@ Current section · [[14.05 - Sales - Sales training and practical guidance#Try i
 
 Current section · [[14.06 - Sales - Testing enablement and escalation#Try it · Route the surprise second enquiry|Try it · Route the surprise second enquiry]] · About 410 words before this heading. Use this section for a second decision after the opening choice.
 
-**Proposed activity** — Use the second enquiry as a surprise. Route the unknown to an authorised owner and rewrite the exact line that failed.
+**Proposed activity** — Use the second enquiry as a surprise. Route the unknown to an authorised owner, rewrite the exact line that failed and choose one coaching action if the reader cannot escalate safely.
 
-**Implemented** — Framed the edition-specific branch-reporting/SSO question as an unannounced second reader enquiry after the supported Deal-field question. Learners replace the unsupported “yes” and set a verified escalation.
+**Implemented** — Framed the edition-specific branch-reporting/SSO question as an unannounced second reader enquiry after the supported Deal-field question. Learners replace the unsupported “yes”, practise stating the source limit and routing the setup check, then retry a fresh retention question.
 
-**Recheck** — Confirm the unsupported claim is replaced with an explicit unverified statement, the customer’s edition/setup go to an authorized reviewer, and the guide remains draft until both test cases pass without unsupported claims. **Editorial check passed. Learner pilot pending.**
+**Recheck** — Confirm the unsupported claim is replaced with an explicit unverified statement, the customer’s edition/setup go to an authorized reviewer, and a failed route produces one focused practice step plus a fresh retry. Keep the guide draft until the test passes; solo rehearsal is not an independent reader result. **Editorial check passed. Learner pilot pending.**
 
 **Pilot check** — Keep the first response. After the reveal, ask the learner to point to the exact change in the response or record and explain the consequence.
 

@@ -6,7 +6,7 @@
 
 ## M55 · Using AI Across Sales Work
 
-[[00.04 - Sales - Syllabus#M55 · Using AI Across Sales Work|Module task]] · **Putting it together** — Two different AI mistakes lead to one management decision. Have me trace one false claim all the way to a cancelled task before opening the separate forecast exercise.
+[[00.04 - Sales - Syllabus#M55 · Using AI Across Sales Work|Module task]] · **Putting it together** — Make your own source-based reading first. Then trace the false approval and wrong date through the task, forecast group and manager’s action, keeping the faulty version visible for review.
 
 ### 19.01 · AI assistance across sales work
 
@@ -14,13 +14,13 @@
 
 *First attempt* — “I chose a manual summary, so I skipped the review.”
 
-**Where I hesitate** — The choice of drafting method can feel like the whole exercise. The human still has to justify every approval or contact change.
+**Where I hesitate** — The choice of drafting method can feel like the whole exercise. I need to record my own reading before seeing either draft; a human still has to justify every approval or contact change.
 
-**Change to try** — Show two drafts with the same unsupported sentence and hide how they were written. Ask what source would let either pass.
+**Change to try** — Ask me to save the buyer’s approval, permission, unknowns and next action before revealing either draft. Then compare both with the same source.
 
-**Implemented** — Add two differently sourced drafts with the same unsupported approval/permission claims for source-based comparison.
+**Implemented** — Require a human-only first reading, then reveal the two drafts and keep the AI/manual choice separate from the source check.
 
-**Recheck** — Check that both drafts are reviewed against the same buyer evidence and choosing manual drafting does not remove human review.
+**Recheck** — Check that I save the source-based decision before the drafts and still review either output if I choose manual work.
 
 ### 19.02 · AI error propagation
 
@@ -28,13 +28,13 @@
 
 *First attempt* — “I opened the audit table to find the two outputs and saw the corrections.”
 
-**Where I hesitate** — The first task asks for two saved logs. The worked corrections come before the source links at the bottom, so finding the raw evidence risks seeing the answer.
+**Where I hesitate** — One wrong date can look like a small edit even though it changes stage age, the forecast group and a reserved manager review.
 
-**Change to try** — Place direct links to the two raw inputs and an empty log above the task. Fold both model corrections until the learner saves a response.
+**Change to try** — Keep both source logs blank until the learner saves an attempt. Add a separate practice card where the wrong stage date changes the group and review decision.
 
-**Implemented** — Place the raw transcript and model outputs, separate M32 input and blank correction log before two folded worked audits.
+**Implemented** — Place the raw transcript, M32 input and blank correction log before folded audits. Add LAB-AI-17 with a source date, wrong AI date, explicit age threshold and a separate manager action.
 
-**Recheck** — Check that the learner can save both correction logs before seeing any correction or answer key.
+**Recheck** — Check that I save the logs first, calculate 5 versus 12 elapsed days, restore Current rather than At Risk, remove only the unsupported 30-minute review and preserve the faulty copy.
 
 ### 02.03 · Facts, evidence and assumptions · Revisit in M55
 
@@ -48,11 +48,11 @@
 
 ## M56 · Practising With AI Customer Simulations
 
-[[00.04 - Sales - Syllabus#M56 · Practising With AI Customer Simulations|Module task]] · **Putting it together** — I can practise both sides alone but cannot surprise myself with a private buyer constraint. Offer a clearly labelled rehearsal route and a separate route for an unfamiliar attempt.
+[[00.04 - Sales - Syllabus#M56 · Practising With AI Customer Simulations|Module task]] · **Putting it together** — I need to tell three routes apart: Peakline consumer practice, Cedarline written rehearsal and Westhaven observed business discovery. Only the public prompt is for me; the facilitator keeps the role-player brief. The written route helps me practise but cannot prove observed behaviour.
 
-**Implemented** — Separate the explicit no-purchase approval from the unconfirmed date in the fluent AI claim.
+**Implemented** — 19.04 now places the Westhaven public prompt beside a written Cedarline rehearsal, identifies who supplies each reply, keeps the Westhaven role-player facts in an authoring-only brief and states that only a live or recorded exchange counts as observed performance.
 
-**Recheck** — Check that approval is contradicted while the date remains unknown, with each claim traced to its speaker/source.
+**Recheck** — Check that a beginner can choose the written rehearsal without inventing a reply, can describe how a facilitator supplies the Westhaven buyer, and can state what must be saved before feedback. Learner pilot pending.
 
 ### 19.03 · Simulation scenario design
 
@@ -72,19 +72,19 @@
 
 **P1 · Explanation** · [[19.04 - Sales - Sales conversation simulation#Try it · Replay one difficult moment from the unseen case|Try it · Replay one difficult moment from the unseen case]]
 
-*First attempt* — “I have my first Peakline question. Where does the buyer’s answer come from?”
+*First attempt* — “I have my first Peakline question. Where does the buyer’s answer come from, and does my written reply count as observed?”
 
 **Where I hesitate** — The task asks for a complete unseen exchange. The written route is down in Sources and a solo learner may start inventing the assessed answer.
 
-**Change to try** — Put the learner prompt and written-route links beside the first instruction. Explain when to pause for a staged reply and what a solo rehearsal can demonstrate.
+**Change to try** — Put the public Westhaven prompt, written Cedarline branch and reply-source instructions beside the first task. State which route is rehearsal and what live or recorded evidence is required for observed performance.
 
-**Implemented** — Link the M56 learner prompt and written route beside the task and define the solo question-only route.
+**Implemented** — Put the Westhaven learner prompt and Cedarline staged written route directly in 19.04. The facilitator uses a private role-player brief; a solo learner can practise with Cedarline but cannot turn it into observed evidence.
 
-**Recheck** — Check that a solo learner knows who supplies the staged reply and does not invent an assessed buyer answer.
+**Recheck** — Check that the learner identifies the correct reply source, does not invent Westhaven’s answer, preserves the first attempt and understands that Cedarline is rehearsal only. Learner pilot pending.
 
 ## M57 · Evaluating AI Outputs and Assessments
 
-[[00.04 - Sales - Syllabus#M57 · Evaluating AI Outputs and Assessments|Module task]] · **Putting it together** — The critique is engaging once I have a score to defend. Make the change visible by keeping my original mark, the quoted challenge and my final mark together.
+[[00.04 - Sales - Syllabus#M57 · Evaluating AI Outputs and Assessments|Module task]] · **Putting it together** — The critique is engaging once I have a score to defend. Keep my original A/B marks and quoted challenge, then transfer the same 0–3 scale to M56 before opening the critique. If I use the written Cedarline branch, I score only its text and label it rehearsal, not observed behavior.
 
 ### 19.05 · Evidence-based conversation scoring
 
@@ -96,9 +96,9 @@
 
 **Change to try** — Use a second short desk exchange showing a reply that ignores the limit versus one that adapts. Let me score it before the A/B task.
 
-**Implemented** — Add a second short exchange contrasting a response that ignores the 100 cm limit with one that checks it.
+**Implemented** — Added a second short exchange contrasting a response that ignores the 100 cm limit with one that checks it.
 
-**Recheck** — Check that the learner quotes the behavior affecting fit/listening and accuracy before scoring the A/B transcripts.
+**Recheck** — Check that the learner quotes the behavior affecting fit/listening and accuracy before scoring the A/B transcripts, then applies the 0–3 scale to a separate M56 record before critique. Written Cedarline work must remain labelled rehearsal.
 
 ### 19.06 · AI assessment limitations
 

@@ -2,7 +2,7 @@
 
 [[00.01 - Sales - Start Here|Start Here]] · [[00.04 - Sales - Syllabus|Syllabus]] · [[Sales - Engagement Review Plan|Engagement plan and learner pilot record]]
 
-**Simulated first pass · 15 December 2026**  
+**Simulated first pass · 16 December 2026**  
 20 subjects · 60 modules · 122 lessons · 9 return visits · 131 decisions reviewed
 
 A beginner can get the arithmetic right and still recommend the wrong action. In M59, both ₹40,000 and ₹53,000 are defensible figures for the same proposal. One is its weighted subscription forecast. The other is projected first-year contribution. The plan asks for “eligible contribution”, leaving room to put the right number in the wrong column.
@@ -36,10 +36,10 @@ Each subject sheet gives a module observation, a possible first answer for each 
 | Editorial priority | Positions | How to use it |
 |---|---:|---|
 | P1 | 20 | Check first. The issue could change a decision, block independent practice or reveal an answer too early. |
-| P2 | 92 | Clarify a distinction, missing step or transition that could slow a beginner down. |
+| P2 | 96 | Clarify a distinction, missing step or transition that could slow a beginner down. |
 | P3 | 19 | Try a fresher decision where a repeated question or visible clue makes guessing easy. |
 
-Each position has one primary concern. **Confusion** covers 62 possible misinterpretations, **Explanation** covers 49 places where a worked step could help, and **Interest** covers 20 risks to attention. Priority describes potential impact. The counts describe the review and cannot predict learner error rates. The four entry observations are separate.
+Each position has one primary concern. **Confusion** covers 63 possible misinterpretations, **Explanation** covers 49 places where a worked step could help, and **Interest** covers 20 risks to attention. Priority describes potential impact. The counts describe the review and cannot predict learner error rates. The four entry observations are separate.
 
 ## Twenty decisions to check first
 
@@ -56,7 +56,7 @@ Ask the question after the learner has saved a first response. Open the linked u
 | [[Sales - Beginner 07#07.04 · Multi-issue agreements\|M20 · 07.04]] | Compare one year with two using only a setup saving | What is still unpriced over the same period? |
 | [[Sales - Beginner 11#11.03 · Forecast inputs and method\|M32 · 11.03]] | Choose a forecast row using a seller-entered date | What buyer evidence would change this inclusion decision? |
 | [[Sales - Beginner 12#12.04 · Motivation and team follow-up\|M35 · 12.04]] | Read two samples of twelve as a before-and-after result | Who entered each sample and what did each count measure? |
-| [[Sales - Beginner 14#14.02 · Routing rules and service response\|M40 · 14.02]] | Confuse assignment with acceptance | Which two timestamps would show the acceptance interval? |
+| [[Sales - Beginner 14#14.02 · Routing rules and service response\|M40 · 14.02]] | Confuse assignment decisions with buyer responses and mix stopped leads into the denominator | Which records count for each clock, and what are their separate denominators? |
 | [[Sales - Beginner 14#14.06 · Testing enablement and escalation\|M42 · 14.06]] | See the surprise enquiry and expected answer first | Can the reader handle a fresh edition question with only the guide? |
 | [[Sales - Beginner 15#15.06 · Channel conflict resolution\|M45 · 15.06]] | See the credit ruling before deciding | Can the learner defend a split from the dated record before feedback? |
 | [[Sales - Beginner 16#16.02 · Explaining performance changes\|M46 · 16.02]] | Read equal sample sizes as the same people | What does the source mix show about the two groups? |

@@ -6,7 +6,7 @@
 
 ## M52 · Understanding the Consumer Journey
 
-[[00.04 - Sales - Syllabus#M52 · Understanding the Consumer Journey|Module task]] · **Putting it together** — The exercise grows from two conversations to three journeys. Make the short stock check a deliberate contrast with a fitting conversation.
+[[00.04 - Sales - Syllabus#M52 · Understanding the Consumer Journey|Module task]] · **Putting it together** — The exercise grows from two conversations to three journeys. Make the short stock check a deliberate contrast with a fitting conversation and say which previous details can travel.
 
 ### 18.01 · Consumer journey and channel continuity
 
@@ -22,6 +22,18 @@
 
 **Recheck** — Check that height and stairs from the longer variation do not leak into the limited two-field handoff.
 
+**P2 · Confusion** — I used the whole B2B buyer-role map for every shopper.
+
+*First attempt* — “Who is the sponsor, budget owner and procurement approver for this helmet lookup?”
+
+**Where I hesitate** — I know some purchases involve more than one person, so I may ask about a committee even when the shopper only wants a stock check or to finish a repeat order.
+
+**Change to try** — Compare the three requests. Mark which context can be reused with permission, what needs a fresh check and whether another person could change the fit choice.
+
+**Implemented** — Add a direct explanation that a formal B2B map is excessive for simple requests, while another user or decision participant can matter for a product-fit choice.
+
+**Recheck** — Keep the repeat order brief, verify stock live and ask about another participant only if the answer could change advice. No learner pilot has been run.
+
 ### 18.02 · Consumer needs and usage
 
 **P3 · Interest** · [[18.02 - Sales - Consumer needs and usage#Try it · Change one question when the route changes|Try it · Change one question when the route changes]]
@@ -36,9 +48,9 @@
 
 [[00.04 - Sales - Syllabus#M53 · Helping Consumers Choose|Module task]] · **Putting it together** — The module shifts from choosing a bike, to membership arithmetic, to staffing a shop. Give me a clear end point for each decision before changing roles.
 
-**Implemented** — Keep the changed-route variation as a question-writing task even though the bridge fact was introduced earlier.
+**Implemented** — Keep the bicycle purchase, membership choice and manager staffing decision separate. Save the same fictional member’s tentative annual choice at 144 visits before revealing the 24-visit change.
 
-**Recheck** — Check that the learner changes the discovery question based on how often the route is used rather than treating the familiar bridge as the answer.
+**Recheck** — Check that the learner recalculates at 24 visits over three paid months and reverses to month-to-month at ₹9,000 when booking access and cancellation terms support it. Keep the staffing decision separate and do not claim extra sales.
 
 ### 18.03 · Comparing consumer options and total cost
 
@@ -60,17 +72,17 @@
 
 *First attempt* — “I was advising Mira. Why am I hiring someone now?”
 
-**Where I hesitate** — The move to 18 fitting requests and an ₹800 shift changes the decision maker and unit of analysis mid-lesson.
+**Where I hesitate** — The move from one member’s 144-visit annual assumption to the same member’s 24-visit change can feel like a second case unless the first recommendation is saved. The later move to 18 fitting requests also changes the decision maker and unit of analysis.
 
-**Change to try** — Introduce the store manager’s question about waiting customers. Ask which evidence would justify another shift before asking about sales.
+**Change to try** — Reveal the 24-visit practice change only after the learner saves the 144-visit choice; ask them to recalculate and reverse if warranted. Then introduce the store manager’s question about waiting customers and ask which evidence would justify another shift.
 
 ## M54 · Supporting Consumers After Purchase
 
-[[00.04 - Sales - Syllabus#M54 · Supporting Consumers After Purchase|Module task]] · **Putting it together** — I can preserve the receipt number and still lose the contact instruction at a channel change. Ask a second reader to reconstruct the next authorised update.
+[[00.04 - Sales - Syllabus#M54 · Supporting Consumers After Purchase|Module task]] · **Putting it together** — I can preserve PCH-884 and still lose Mira’s contact instruction at a channel change. Ask a second reader to reconstruct the one allowed update and check both promotional queues.
 
-**Implemented** — Add a clear role switch to the store manager’s 18-request staffing decision before the capacity table.
+**Implemented** — Carry PCH-884 as one service record with one named owner, then separate the permitted service update from the two promotional copies across both queues.
 
-**Recheck** — Check that a staffing choice uses wait/capacity evidence and does not carry an individual shopper recommendation into the shift decision.
+**Recheck** — Check that one original-chat update is sent by the agreed time, both promotional copies are cancelled and verified absent, and the pending inspection is not turned into a diagnosis or remedy promise.
 
 ### 18.05 · Consumer support options and returns
 

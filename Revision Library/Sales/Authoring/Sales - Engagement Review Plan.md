@@ -12,16 +12,28 @@ The review covers 20 subjects, 60 modules and 122 notes across 131 teaching posi
 
 **131 of 131 teaching positions are implemented, through M60 in syllabus order.** Subject sheets 01–20 record each lesson change and an editorial recheck, including the nine shared-topic revisits. The learner pilot markers remain open; no pilot results are claimed. Internal course-link and position-coverage checks are recorded at completion.
 
-### Final sanity review · 15 December 2026
+### Final sanity review · 16 December 2026
 
 | Check | Result |
 |---|---|
 | Course order | The curriculum, syllabus, reading index and 20 engagement sheets agree on all 131 positions in M01–M60. Each position has an implementation entry and a repeatable check. All nine revisit entries point to the exercise in the returning module. |
-| Study time and prerequisites | Corrected 18 lesson times in Subjects 17–19 that added 110 minutes. The 122 lessons now total 75 h 50 min. Module practice adds 40 h 10 min for 116 required hours. Optional work adds up to 7 h 30 min. Required prerequisites match the curriculum. Earlier reading suggestions are labelled separately. |
-| Revision and assessment | All 122 notes have short revision, a do-not-miss section, recall, folded feedback and sources. The 122 required and 18 optional objectives match across the curriculum and objectives files. All nine CSV exhibits have consistent row lengths. |
+| Study time and prerequisites | The earlier 18 lesson-time corrections in Subjects 17–19 added 110 minutes. M23 added 10 practice minutes, M26 added 10 concept minutes, M28 added 30 concept minutes and its fresh transfer added 15 practice minutes, M29 adds 25 concept and 10 practice minutes, M30 adds 10 concept minutes, M31 adds 20 concept and 10 practice minutes, M32 adds 15 concept and 10 practice minutes, M33 adds 35 concept and 20 practice minutes for its one-field calibration views and holdout decision, M34 adds 10 concept and 10 practice minutes for its hiring-to-coaching evidence card, M35 adds 10 concept minutes for its source-mix preview and skill-evidence boundary, M36 adds 20 practice minutes for carrying the same work-sample evidence through a coached retry and readiness gates, M38 adds 20 practice minutes for the separate threshold-order comparison, and M39 adds 20 practice minutes for the cancellation-rule and discount-monitor transfer. M40 adds 30 practice minutes for the saved-prospect routing and lead-return cutoff reconciliation. M41 adds 15 practice minutes for the dated correction log and downstream queue report. M42 adds 10 practice minutes for a focused coaching action and fresh retry after a failed escalation. M43 adds 20 practice minutes for the same-scope reseller comparison, transfer-cancelled contribution reconciliation and support-capacity reversal. M44 adds 10 concept and 10 practice minutes for carrying the remaining candidate into readiness checks and marking the separate BridgeLoop case switch. M59 adds 20 concept and 10 applied minutes for the public capacity worksheet, dashboard row and scored readiness decision. The 122 lessons total 79 h 50 min; module practice adds 44 h 35 min, for 124 h 25 min required. Optional work adds up to 7 h 30 min. Pilot these estimates with beginners. Required prerequisites match the curriculum. Earlier reading suggestions are labelled separately. |
+| Revision and assessment | All 122 notes have short revision, a do-not-miss section, recall, folded feedback and sources. The 122 required and 18 optional objectives match across the curriculum and objectives files. The current workspace contains no CSV exhibits; rely on the linked source notes and keep unavailable inputs marked unknown. |
 | Learner decisions | Start 01.01 and follow the link to 01.02. In M57 save both scores before opening the critique and distinguish a promise to cancel from evidence of cancellation. In M58 use the dated contact record. In M59 reconcile the practice surplus to the real shortfall. In M60 preserve a pause and practise handoff on the separate won account. |
-| Local navigation | Scanned 350 Sales Markdown files against the whole library. All 3,407 wiki links and 1,857 local Markdown links resolved, including 2,024 heading references and the nine examples from other courses. Neither private simulation brief nor the capstone rubric was reachable from the learner notes. |
+| Local navigation | The earlier scan covered 350 Sales Markdown files against the whole library: 3,407 wiki links and 1,857 local Markdown links resolved, including 2,024 heading references and nine examples from other courses. Links added later for M32–M52 were manually matched: M32–33 cohorts/holdout, M34 evidence/readiness cards, M35 mix-preview and index headings, M36’s M34-WS-01 coaching handoff, M37’s like-source/observation prompts, M38’s borderline-order answer, M39’s Plan B cancellation and control sections, M40’s saved P-02/P-03 route, shared-lead agreement and cutoff reconciliation, M41’s dated correction log and queue report, and M42’s failed-escalation coaching prompt; M43’s same-scope reseller comparison, contribution reconciliation and capacity-gate prompt; M44’s candidate-readiness gates, unpriced-service repeat-back and separate BridgeLoop case-switch link; M45’s stock/service separation, Candidate A pending registration card and M27 version handoff; M46’s separate case boundaries, missing comparison fields, M35 coaching limit and M48 handoff; M47’s dated acquisition cohort and P1 ledger with M24’s unchanged Greengrid opening reference; M48’s trial heading, M40 permission/eligibility and M46 source-mix links, and changed-mix transfer; M49's role-play map, eligible-bid economics, M50 handoff and index recall target; M50's M15 metric-definition link, saved-result heading and separate-branch boundary; M51's shared-schedule heading, opportunity-and-schedule activity, dependent-date review and index prompts; M52's reusable-context/fresh-check distinction, consumer buyer-map scope and module recall targets. Neither private simulation brief nor the capstone rubric was reachable from the learner notes. |
 | Limits | The archived seed review names an unavailable cross-curriculum report. It now identifies that gap and points separately to the available Sales review. External websites and learner reactions were outside this check. All 60 pilot tasks remain open. |
+
+**M47 timing** — The 50-minute practice allocation is split into a 25-minute CAC/payback attempt and a 25-minute recurring-revenue attempt; the latter uses 20 minutes for P1 and five for the fresh expansion-removal transfer. Subject 16 remains 7 hours and course time is 124 hours 25 minutes after M59's 30-minute extension; learner pilots will confirm whether the splits are workable.
+
+**M48 timing** — Keep the existing 50-minute practice allocation: 25 minutes for contribution/capacity (20-minute base task plus five-minute ₹250-fee transfer), then 25 minutes for the follow-up experiment (20-minute comparison and complaint decision plus five-minute changed-mix transfer). No study time was added; learner pilots remain pending.
+
+**M49 timing** — Keep the existing 40-minute practice allocation: 10 minutes for the dated authority/access map, 10 for matched scope and the mandatory-proof no-bid, 15 for the separate eligible bid’s expected value and scarce-slot calculation, and five for the final evidence/capacity condition. No study time was added; learner pilots remain pending.
+
+**M50 timing** — Keep the existing 40-minute practice allocation: 15 minutes to save the trial rule, 15 to review staged results and save the disposition, and 10 to test the privacy-only change against unresolved owner/data gates. No study time was added; learner pilots remain pending.
+
+**M51 timing** — Keep the existing 40-minute module practice allocation: 15 minutes for the shared approval schedule, 10 for the seven-day delay and dependent-checkpoint update, and 15 for the scarce-slot decision and handoff drafts. No study time was added; learner pilots remain pending.
+
+**M52 timing** — Keep the existing 40-minute module practice allocation. Add the reusable-context/fresh-check distinction and proportional buyer-map prompt to the three existing journey maps; no study time was added, and the learner pilot remains pending.
 
 ## Where to start
 
@@ -33,9 +45,9 @@ Start a focused learner pilot with these six modules. Each one asks learners to 
 |---|---|---|
 | M15 | Let the buyer challenge the proposal before showing the break-even calculation. | Can the learner name a missing switching cost and explain how it affects the choice? |
 | M31 | Show a disputed pipeline total before the cleanup instructions. | Can the learner trace the change in the total to one record? |
-| M38 | Ask which plan will change behaviour before calculating all six outcomes. | Can the learner connect a payout rule to a likely seller action? |
-| M45 | Separate the stock puzzle from the dispute over credit. | Can the learner distinguish a shipment, a consumer purchase and entitlement to credit? |
-| M53 | Keep one question across bicycle, membership and staffing cases. What changes with actual use? | Does the learner revise advice when use changes and identify the staffing evidence still missing? |
+| M38 | Save a prediction, calculate all six plan outcomes, then compare a discounted order with no order. | Can the learner separate the team bonus from company contribution and identify which buyer protections remain unknown? |
+| M45 | Separate the dealer's stock and service records from BridgeLoop's dated credit dispute, then return to Candidate A's pending record and M27 plan. | Can the learner avoid cross-case assumptions, keep customer support continuous, and update only the partner line in a new version while preserving V1 and leaving an unsupplied review date pending? |
+| M53 | Save one membership recommendation at 144 visits, reveal the same member’s change to 24 visits over three months, then move to fit and staffing decisions. | Does the learner recalculate and reverse advice when warranted, then name the service evidence still missing? |
 | M59 | Let a reviewer challenge one duplicated opportunity in a practice copy. | Can the learner repair the total and defend the resulting allocation? |
 
 ## How to read the judgments
@@ -128,26 +140,26 @@ Ask “What did you want to find out?” before asking whether the activity was 
 ### 10 · Sales Territories, Targets and Resource Allocation
 
 - [[Sales - Engagement 10#M28 · Assessing Sales Opportunity and Capacity|M28 · Assessing Sales Opportunity and Capacity]] — **Bring the choice forward**. The time shortage is concrete. Starting with formulas can hide who loses service.
-- [[Sales - Engagement 10#M29 · Designing Territories and Account Coverage|M29 · Designing Territories and Account Coverage]] — **Keep the tension**. A seller’s departure creates urgency. Equal account counts can look deceptively fair.
+- [[Sales - Engagement 10#M29 · Designing Territories and Account Coverage|M29 · Designing Territories and Account Coverage]] — **Keep the tension**. A seller’s departure creates urgency. Equal account counts can look deceptively fair; a peak-month card and a due-window absence test whether the map is executable.
 - [[Sales - Engagement 10#M30 · Setting and Reviewing Sales Targets|M30 · Setting and Reviewing Sales Targets]] — **Bring the choice forward**. Equal and weighted allocations can feel like parallel arithmetic until someone has to defend a quota.
 
 ### 11 · Sales Pipeline and Forecasting
 
 - [[Sales - Engagement 11#M31 · Building and Maintaining a Sales Pipeline|M31 · Building and Maintaining a Sales Pipeline]] — **Redesign first**. A long cleanup task mixes identity, stage and timing. The effect of a single error can be hard to see.
-- [[Sales - Engagement 11#M32 · Forecasting Sales|M32 · Forecasting Sales]] — **Bring the choice forward**. Two opportunities and a store example offer contrast, but weighted figures can feel automatic.
+- [[Sales - Engagement 11#M32 · Forecasting Sales|M32 · Forecasting Sales]] — **Keep the forecast honest**. A target gap invites optimism; require a saved baseline, distinct value/count units and a held-back cohort result with slips kept separate.
 - [[Sales - Engagement 11#M33 · Reviewing Pipeline Health and Forecast Accuracy|M33 · Reviewing Pipeline Health and Forecast Accuracy]] — **Keep the tension**. A reveal of actual results can reward curiosity. Viewing all three numbers together removes the guessing stage.
 
 ### 12 · Sales Team Leadership and Coaching
 
-- [[Sales - Engagement 12#M34 · Building and Onboarding a Sales Team|M34 · Building and Onboarding a Sales Team]] — **Bring the choice forward**. Hiring feels personal, but the job description can delay the comparison.
-- [[Sales - Engagement 12#M35 · Leading and Motivating Salespeople|M35 · Leading and Motivating Salespeople]] — **Keep the tension**. Twelve missing logs create a genuine mystery. The manager’s first theory can crowd out alternatives.
-- [[Sales - Engagement 12#M36 · Coaching and Developing Sales Skills|M36 · Coaching and Developing Sales Skills]] — **Keep the tension**. The immediate retry creates a visible difference. A polished AI suggestion can still anchor the learner.
+- [[Sales - Engagement 12#M34 · Building and Onboarding a Sales Team|M34 · Building and Onboarding a Sales Team]] — **Bring the choice forward**. Compare the blind work sample first, then reveal the separate two-call evidence; carry Asha’s exact line and later owner omission into a focused, supervised coaching handoff.
+- [[Sales - Engagement 12#M35 · Leading and Motivating Salespeople|M35 · Leading and Motivating Salespeople]] — **Keep the tension**. Verify the disputed inbox reply, then use the separate source-mix reveal to challenge an aggregate conclusion before naming an individual cause.
+- [[Sales - Engagement 12#M36 · Coaching and Developing Sales Skills|M36 · Coaching and Developing Sales Skills]] — **Keep the tension**. The immediate retry creates a visible difference. A polished AI suggestion can still anchor the learner. Carry Asha’s M34 evidence into coaching without transferring Kavya’s scores or combining the separate readiness gates.
 
 ### 13 · Sales Performance and Compensation
 
 - [[Sales - Engagement 13#M37 · Measuring Sales Performance|M37 · Measuring Sales Performance]] — **Bring the choice forward**. Seller rankings invite debate. Different lead sources can make the conclusion feel arbitrary.
-- [[Sales - Engagement 13#M38 · Designing Compensation and Incentives|M38 · Designing Compensation and Incentives]] — **Redesign first**. Repeating six payout calculations risks losing the behaviour the plans encourage.
-- [[Sales - Engagement 13#M39 · Reviewing Performance and Incentive Effects|M39 · Reviewing Performance and Incentive Effects]] — **Keep the tension**. Two cancellations invite a fairness debate. Seeing their causes immediately weakens the contrast.
+- [[Sales - Engagement 13#M38 · Designing Compensation and Incentives|M38 · Designing Compensation and Incentives]] — **Redesign first**. Repeating six payout calculations risks losing the behaviour the plans encourage. The separate borderline order shows how a target bonus can change when a discount reduces contribution.
+- [[Sales - Engagement 13#M39 · Reviewing Performance and Incentive Effects|M39 · Reviewing Performance and Incentive Effects]] — **Keep the tension**. Calculate the three Plan A outcomes before revealing their causes, then ask what the separate Plan B case cannot establish about a post-cancellation team payout.
 
 ### 14 · Sales Operations and Enablement
 
@@ -163,26 +175,26 @@ Ask “What did you want to find out?” before asking whether the activity was 
 
 ### 16 · Sales Analytics and Economics
 
-- [[Sales - Engagement 16#M46 · Analysing Sales Performance and Conversion|M46 · Analysing Sales Performance and Conversion]] — **Keep the tension**. The aggregate rate hides a useful surprise. A full table can expose the explanation too soon.
-- [[Sales - Engagement 16#M47 · Understanding Sales and Customer Economics|M47 · Understanding Sales and Customer Economics]] — **Bring the choice forward**. Payback becomes meaningful when the customer leaves. The cohort definition can feel like bookkeeping.
-- [[Sales - Engagement 16#M48 · Evaluating Sales Decisions|M48 · Evaluating Sales Decisions]] — **Keep the tension**. The discount creates a believable conflict between volume and capacity. The result can arrive before the learner takes a side.
+- [[Sales - Engagement 16#M46 · Analysing Sales Performance and Conversion|M46 · Analysing Sales Performance and Conversion]] — **Keep the tension**. The aggregate rate hides a useful surprise; delay the reveal and ask for the dates, eligibility, win definition and cutoff before treating the mix explanation as a performance conclusion.
+- [[Sales - Engagement 16#M47 · Understanding Sales and Customer Economics|M47 · Understanding Sales and Customer Economics]] — **Bring the choice forward**. Payback becomes meaningful when the customer leaves; new revenue can also hide a shrinking opening cohort. Let the learner sort both denominators before showing the answers.
+- [[Sales - Engagement 16#M48 · Evaluating Sales Decisions|M48 · Evaluating Sales Decisions]] — **Keep the tension**. Save a choice on the discount before revealing capacity, then save a separate trial decision before revealing the comparison and complaint results. A positive estimate must not override a breached guardrail.
 
 ### 17 · B2B Sales and Complex Deals
 
-- [[Sales - Engagement 17#M49 · Mapping the Buying Group and Decision|M49 · Mapping the Buying Group and Decision]] — **Bring the choice forward**. The missing decision maker gives the map tension. A list of titles can make authority seem obvious.
-- [[Sales - Engagement 17#M50 · Coordinating a Complex Sales Opportunity|M50 · Coordinating a Complex Sales Opportunity]] — **Keep the tension**. Trial results create anticipation if the success rule comes first. A strong headline may hide weak records.
-- [[Sales - Engagement 17#M51 · Reaching a B2B Decision and Handoff|M51 · Reaching a B2B Decision and Handoff]] — **Keep the tension**. One onboarding slot makes the conflict immediate. Learners may focus on deal size alone.
+- [[Sales - Engagement 17#M49 · Mapping the Buying Group and Decision|M49 · Mapping the Buying Group and Decision]] — **Bring the choice forward**. A list of titles can make authority seem obvious; a separate eligible-bid calculation adds a second decision after the proof gate. Learners predict the authority map first, then decide whether expected value covers pursuit cost and scarce capacity. The fictional map, bid probabilities and alternative-slot value remain practice-only.
+- [[Sales - Engagement 17#M50 · Coordinating a Complex Sales Opportunity|M50 · Coordinating a Complex Sales Opportunity]] — **Keep the tension**. Trial results create anticipation if the success rule comes first. A strong headline may hide weak records. Learners save a response-only rule and disposition before the reveal, then compare it with the distinct M15 combined measure and preserve the M49/M50/M51 decision boundaries.
+- [[Sales - Engagement 17#M51 · Reaching a B2B Decision and Handoff|M51 · Reaching a B2B Decision and Handoff]] — **Keep the tension**. One onboarding slot makes the conflict immediate. Learners build a shared approval schedule, move procurement seven days, and decide which forecast checkpoints follow while the signed customer’s reservation remains protected.
 
 ### 18 · Consumer Sales and Retail Selling
 
-- [[Sales - Engagement 18#M52 · Understanding the Consumer Journey|M52 · Understanding the Consumer Journey]] — **Bring the choice forward**. Shopping feels familiar, but mapping every step can make advice sound scripted.
-- [[Sales - Engagement 18#M53 · Helping Consumers Choose|M53 · Helping Consumers Choose]] — **Redesign first**. Bicycles, memberships and staffing each deserve attention. Switching between them can obscure the common choice.
-- [[Sales - Engagement 18#M54 · Supporting Consumers After Purchase|M54 · Supporting Consumers After Purchase]] — **Keep the tension**. A return request creates empathy. An early policy answer can short-circuit the investigation.
+- [[Sales - Engagement 18#M52 · Understanding the Consumer Journey|M52 · Understanding the Consumer Journey]] — **Bring the choice forward**. A repeat order, stock lookup and fitting request need different amounts of help. Learners mark what can travel, what needs a fresh check and whether another decision participant matters, without forcing a B2B committee map.
+- [[Sales - Engagement 18#M53 · Helping Consumers Choose|M53 · Helping Consumers Choose]] — **Redesign first**. Bicycles, memberships and staffing each deserve attention. Stage the same member’s saved 144-visit choice and changed 24-visit use before the later manager role switch.
+- [[Sales - Engagement 18#M54 · Supporting Consumers After Purchase|M54 · Supporting Consumers After Purchase]] — **Keep the tension**. A return request creates empathy. Let the learner preserve one permitted service update while stopping both promotional copies.
 
 ### 19 · AI in Sales and Sales Simulations
 
-- [[Sales - Engagement 19#M55 · Using AI Across Sales Work|M55 · Using AI Across Sales Work]] — **Bring the choice forward**. Error tracing is consequential, though an annotated AI example can make mistakes too easy to spot.
-- [[Sales - Engagement 19#M56 · Practising With AI Customer Simulations|M56 · Practising With AI Customer Simulations]] — **Keep the tension**. An unfamiliar conversation already creates uncertainty. Seeing the buyer brief would remove it.
+- [[Sales - Engagement 19#M55 · Using AI Across Sales Work|M55 · Using AI Across Sales Work]] — **Bring the choice forward**. Save the source-based human reading before showing either draft, then let one wrong stage date change a forecast group and manager action.
+- [[Sales - Engagement 19#M56 · Practising With AI Customer Simulations|M56 · Practising With AI Customer Simulations]] — **Keep the reveal fair**. Let a neutral question uncover the Westhaven workaround; keep the written Cedarline branch available for rehearsal without presenting it as observed evidence.
 - [[Sales - Engagement 19#M57 · Evaluating AI Outputs and Assessments|M57 · Evaluating AI Outputs and Assessments]] — **Keep the tension**. Disagreeing with an AI reviewer gives the learner agency. Early critique could shape the first judgment.
 
 ### 20 · Integrated Sales Management

@@ -6,9 +6,9 @@ Review each topic using the common checks. In its evidence cell, record the teac
 
 | Module | Review status | Evidence for closure or open finding |
 |---|---|---|
-| [[#M25 · Setting Sales Direction and Goals\|M25]] | Ready | Both topic rows, two separate artifacts, changed forecast, case/data routes and 12 common checks rechecked on 2026-12-14. |
-| [[#M26 · Choosing Customers and Sales Channels\|M26]] | Ready | Both topic artifacts, changed buyer fact, objective/resource/assessment routes, calculations, local links and 12 common checks rechecked on 2026-12-14. |
-| [[#M27 · Building and Reviewing the Sales Plan\|M27]] | Ready | 12 checks and 5 corrections rechecked 2026-12-14. |
+| [[#M25 · Setting Sales Direction and Goals\|M25]] | Ready | Priority table, measure card, changed forecast and M59 service-floor transfer rechecked across lesson, syllabus, dashboard requirements and routes on 2026-12-16. |
+| [[#M26 · Choosing Customers and Sales Channels\|M26]] | Ready | Segment profile, eight route rows, authority/role card, changed buyer fact and M43 requirements rechecked across lesson, syllabus and routes on 2026-12-16. |
+| [[#M27 · Building and Reviewing the Sales Plan\|M27]] | Ready | Dated frozen V1, separate Neha practice copy and M43–45 partner recheck/revision boundary rechecked on 2026-12-16. |
 
 ## M25 · Setting Sales Direction and Goals
 
@@ -21,9 +21,9 @@ This module develops G3 and supplies course evidence for G3. Review followed bot
 | [[09.01 - Sales - Conflicting business goals\|09.01 · Conflicting business goals]] | Set a primary sales goal when growth, profit and retention compete for team capacity.<br>*Skill checks* · Set a priority · Explain opportunity cost | **Meets** — “Compare the two investments” reproduces ₹60,000 − ₹30,000 = ₹30,000 and ₹30,000 − ₹12,000 = ₹18,000, compares them with the ₹35,000 ceiling and names the deferred reviews. It keeps routine checks and the ACQ-01/02 overlap visible. |
 | [[09.02 - Sales - Measures for the sales plan\|09.02 · Measures for the sales plan]] | Define a primary goal, a time period and a minimum acceptable result for other goals.<br>*Skill checks* · Specify a measure · Set a review condition | **Meets** — “Set a measure before work begins” separates measure, unit, forecast, floor, owner, period and review; it requires a manager-approved definition of what counts as a qualified new customer. The saved baseline is followed by the two-customer variation and a −₹6,000 recalculation. |
 
-**Independent task in the syllabus** — Produce two artifacts: a Q2 priority comparison and a separate measure/review card. Save and score the baseline before the changed forecast. Keep the ASV target separate from spend and contribution, count ACQ-02 once, and preserve the 4/4 routine renewal checks.
+**Independent task in the syllabus** — Produce two artifacts: a Q2 priority comparison and a separate measure/review card. Save and score the baseline before the changed forecast. Keep the ASV target separate from spend and contribution, count ACQ-02 once, preserve 4/4 routine renewal status/next-step coverage, and carry that dated service measure (owner, period and source) into M59 without treating it as a renewal outcome.
 
-**Expected submission** — Priority decision table plus a dated measure/review card and its changed-fact revision. A pause remains valid if a spending gate is not met.
+**Expected submission** — Priority decision table plus a dated measure/review card and its changed-fact revision, with a reusable 4/4 service-floor row for M59. A pause remains valid if a spending gate is not met.
 
 - [x] **Definitions and distinctions** — 09.01 defines primary goal, measure, target, opportunity cost and minimum service; 09.02 separates forecast, approved target/floor, actual and review condition. The notes distinguish ₹120,000 Q2 ASV, annual contribution estimates and ₹35,000 Q2 spend.
 - [x] **Worked example** — Both calculations, cost basis, combined-budget overrun and owner/stop conditions are shown. The 09.02 worked card identifies the missing end date, numeric floor and initiative-hour evidence.
@@ -62,9 +62,9 @@ This module develops G2 and G3 and supplies course evidence for both. Review fol
 | [[09.03 - Sales - Segment and customer selection\|09.03 · Segment and customer selection]] | Choose customer groups using potential, needs and ability to serve.<br>*Skill checks* · Compare groups · Name criteria | **Meets** — “Worked example · hold the route constant” compares self-service estimates: small teams 4 expected customers and ₹40,000 after stated route cost; multi-branch teams 1 and ₹10,000. It distinguishes group boundary, case input, estimate and unknown. |
 | [[09.04 - Sales - Choosing a sales channel\|09.04 · Choosing a sales channel]] | Compare self-service, remote, field and partner routes for two customer groups.<br>*Skill checks* · Compare channels · Estimate route costs | **Meets** — “Work the M26 estimate” uses all eight segment/route combinations and states the conversion, expected-count, route-cost and contribution formulas. Partner amounts remain before service cost. The changed-fact practice rules out remote for one confirmed three-hour buyer and makes field/partner conditional on checks. |
 
-**Independent task in the syllabus** — Submit a two-group segment-screening profile and a separate eight-row route economics table. Save and score the baseline before revising for one multi-branch buyer who confirms a three-hour configuration need. Do not generalise that need to the full segment.
+**Independent task in the syllabus** — Submit a two-group segment-screening profile and a separate eight-row route economics table with a clearly labelled partner-role card. Save and score the baseline before revising for one multi-branch buyer who confirms a three-hour configuration need. Distinguish referrer, authorised agent and reseller; record authority, contract/payment recipient, support owner, service capacity and missing cost. Do not generalise the buyer’s need to the full segment. Pass the selected segment, assisted-service trigger and unresolved partner facts to M43.
 
-**Expected submission** — Comparable group profile plus route table with estimated demand, after-route contribution, service limits, missing costs/capacity and a conditional recommendation.
+**Expected submission** — Comparable group profile plus route table with estimated demand, after-route contribution, service limits, missing costs/capacity, partner authority/ownership card and a conditional recommendation; save the M43 handoff questions.
 
 - [x] **Definitions and distinctions** — The notes define segment, channel, conversion rate, expected customers, route cost, contribution after stated route cost, potential and ability to serve. They distinguish a group from its individuals, prospect count from market size, estimated rate from actual conversion and stated acquisition cost from full economics.
 - [x] **Worked example** — 09.03 holds self-service constant and calculates four small-team wins/₹40,000 versus one multi-branch win/₹10,000. 09.04 calculates all eight route rows using the same ten-prospect denominator and ₹12,000 first-year contribution basis.
@@ -88,7 +88,7 @@ This module develops G2 and G3 and supplies course evidence for both. Review fol
 | Easy-to-miss point | Ten qualified prospects are not a market census; “may need support” is not a confirmed multi-branch need; the best estimated contribution can still be unserviceable; partner fee excludes service; field time is not proof of configuration skill or schedule capacity. |
 | Recall, feedback and retry | Both learner notes and lesson guides use specific folded answers. The exercise saves/scores before a changed fact and asks for a focused route revision, while retaining the original group and baseline estimates. |
 | Navigation and further reading | The Reading Index opens the direct 09.03 Recall and transfer and 09.04 Recall and transfer questions. Notes link the overview, syllabus, manager exhibit, exercise, worked answers, next topic and assessment map. NPTEL, MIT and OpenStax references include a purpose question. |
-| Assessment and usable alternatives | The assessment remains data_analysis with two distinct artifacts and five checks; each objective route has specific criteria. Two 30-minute lessons plus 30 minutes of context application total 90 minutes. A text table or spreadsheet suffices; no assessor-only file or live CRM is required. |
+| Assessment and usable alternatives | The assessment remains data_analysis with two distinct artifacts and five checks; each objective route has specific criteria. The 09.03 30-minute lesson, 09.04 40-minute lesson and 30 minutes of context application total 100 minutes. A text table or spreadsheet suffices; no assessor-only file or live CRM is required. |
 
 Compare the lesson and answer with the M26 manager exhibit. M26 route exhibit · Worked answers
 
@@ -103,9 +103,9 @@ This module develops G3. Its task supplies course evidence for G3.
 | [[09.05 - Sales - Provisional plan and budget\|09.05 · Provisional plan and budget]] | Turn priorities into a provisional plan under a simple spending limit.<br>*Skill checks* · Set a provisional plan · Record assumptions | **Meets** — “Work a feasible first version” and exercise 09.05 connect the dated ledger to owners, assumptions and measures. |
 | [[09.06 - Sales - When to delay a commitment\|09.06 · When to delay a commitment]] | Identify decisions that require workload, forecast or cost evidence first.<br>*Skill checks* · Defer decisions · Specify missing evidence | **Meets** — “A visit that fits the budget” and exercise 09.06 require a V2 hold, proof and owner. |
 
-**Independent task in the syllabus** — Use the Q2 manager case. Save and score a dated V1 for the capstone. Then try a separate practice change. Neha proposes four visits within a ₹12,000 allowance, but no buyer has agreed. Show the revised allocation, balance and next evidence needed, even if the total stays unchanged.
+**Independent task in the syllabus** — Use the Q2 manager case. Save and score a dated V1 for the M59 capstone baseline. Then make a separate practice copy for Neha’s four proposed visits within a ₹12,000 allowance; no buyer has agreed. Show the revised allocation, balance and evidence needed, even if the total stays unchanged. After M43–45 verifies the partner model, capacity, scope, payment and support responsibility, create a new dated version and update only the affected partner line.
 
-**Expected submission** — Dated V1 ledger and V2 decision log
+**Expected submission** — Frozen dated V1 ledger, separate V2 practice decision log, and (after M45) a dated partner-line revision that preserves V1 and states its evidence.
 
 - [x] **Definitions and distinctions** — Define a provisional plan, committed spend, included component, uncommitted balance and stop condition. The first version should have a date and owners.
 - [x] **Worked example** — Use the investment register to trace the ₹12,000 self-service component inside the ₹30,000 acquisition initiative. Adding ₹3,000 for distinct data work gives ₹33,000 and leaves ₹2,000.
@@ -114,7 +114,7 @@ This module develops G3. Its task supplies course evidence for G3.
 - [x] **Short revision, common error and recall** — Ask from memory, “Can unused headroom pay for an activity before its stop condition clears?”  
   *Expected reasoning* — Check permission, scope and capacity as well as the available money.
 
-- [x] **Module completion** — Reconcile a dated Q2 ledger within ₹35,000 including overlap, owners, measures and stop rules. Preserve routine service and save V1 for comparison. Revise the visit decision with a named owner, release evidence and reconciled V2 balance.
+- [x] **Module completion** — Reconcile a dated Q2 ledger within ₹35,000 including overlap, owners, measures and stop rules. Preserve routine service and save V1 for M59. Revise the visit decision in a separate practice copy with a named owner, release evidence and reconciled balance. Following M45, update only the verified partner line in a new dated version.
 
 Compare the teaching and answer with these exhibits. Investment register · Manager exhibit
 
@@ -169,6 +169,9 @@ Record one actionable gap per row. Cite the exact note and heading, quote the cl
 | M27 · 09.06 · Try it | The visible partner answer and absent visit change weakened independent practice. | Learning gap — permission could be skipped. | Fold the reasoning and attempt FIELD-01 with available budget and missing buyer agreement. | Closed — rechecked 2026-12-14 |
 | M27 · Exercise and both lesson guides | Both routes reused a generic plan and visible answers. | Learning gap — the hold decision could be omitted. | Compare both objective IDs across maps and guides. Rebuild V1 and V2 from the register. | Closed — rechecked 2026-12-14 |
 | M27 · Reading Index and sources | Only a general delay link and unrelated case routes were available. | Polish — revision required searching. | Follow both recall links, then open the manager exhibit and register from the exercise. | Closed — rechecked 2026-12-14 |
+| M25 · M59 service-measure transfer | The 4/4 renewal check-ins were a useful service guardrail but lacked a defined service numerator/source row at the later dashboard destination. | A later dashboard could mislabel completed checks as renewal success or lose the period and owner. | Carry 4/4 dated renewal-status/next-step coverage, its denominator, owner, period and source into M59; label it as minimum service coverage, separate from renewal value/outcome. Recheck 09.02, M25 task, M59 specification and syllabus. | Closed — rechecked 2026-12-16 |
+| M26 · Partner role and delegated authority · C25 M1.U1 | The base implementation-partner exhibit did not define contracting, payment, support, capacity, service cost or authority; route comparison could conflate a referrer, agent and reseller. | The learner might treat an introduction or partner title as permission to quote, accept terms or promise delivery. | Keep unsupplied exhibit facts unknown; add a clearly labelled practice card that distinguishes referrer, authorised agent and reseller and states the agent’s written limits. Carry segment requirements and open partner questions to M43. Recheck 09.04, M26 task, syllabus and C25 M1.U1. | Closed — rechecked 2026-12-16 |
+| M27 · Frozen baseline and partner evidence | The plan task did not tell learners to preserve the original dated Q2 plan while Neha’s practice variation and later partner details were resolved. | A later edit could overwrite the capstone baseline or silently treat unagreed visits and unverified partner economics as commitments. | Save dated V1 for M59, keep Neha in a separate practice copy, then after M43–45 verify role, scope, capacity, payment and support before updating only the partner line in a new dated version. Recheck 09.05–09.06, subject task, syllabus and M59. | Closed — rechecked 2026-12-16 |
 
 
 [[Sales - Module Review 08|← Previous subject]] · [[Sales - Module Review Plan|All modules]] · [[Sales - Module Review 10|Next subject →]]

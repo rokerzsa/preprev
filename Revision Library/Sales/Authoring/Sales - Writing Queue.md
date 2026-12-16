@@ -326,20 +326,20 @@ Folder `10 Sales Territories, Targets and Resource Allocation/` · Overview `10.
 
 [[00.04 - Sales - Syllabus#M28 · Assessing Sales Opportunity and Capacity|Syllabus and task]] · G3 · Team operations
 
-- [x] **057** [[10 Sales Territories, Targets and Resource Allocation/10.01 - Sales - Opportunity and workload estimation|10.01 - Sales - Opportunity and workload estimation]] — Estimate demand · Calculate hours
+- [x] **057** [[10 Sales Territories, Targets and Resource Allocation/10.01 - Sales - Opportunity and workload estimation|10.01 - Sales - Opportunity and workload estimation]] — Estimate demand · Calculate service hours · Translate target to required volume
   - *Optional* — Stress-test capacity assumptions.
-- [x] **058** [[10 Sales Territories, Targets and Resource Allocation/10.02 - Sales - Capacity gaps and staffing|10.02 - Sales - Capacity gaps and staffing]] · After 10.01 — Calculate a gap · Suggest a response
+- [x] **058** [[10 Sales Territories, Targets and Resource Allocation/10.02 - Sales - Capacity gaps and staffing|10.02 - Sales - Capacity gaps and staffing]] · After 10.01 — Calculate hour and opportunity gaps · Apply ramp and close-window checks · Suggest a feasible response
 
 **Module check** — Keep rupees of potential separate from hours of work. Ask for a staffing response to the gap after preparation time is included.
 
 ### M29 · Designing Territories and Account Coverage
 
-[[00.04 - Sales - Syllabus#M29 · Designing Territories and Account Coverage|Syllabus and task]] · G3 · Departure scenario
+[[00.04 - Sales - Syllabus#M29 · Designing Territories and Account Coverage|Syllabus and task]] · G3 · Base map, travel/peak/ramp card and departure/absence scenario
 
 - [x] **059** [[10 Sales Territories, Targets and Resource Allocation/10.03 - Sales - Territory design and account coverage|10.03 - Sales - Territory design and account coverage]] — Group accounts · Balance coverage
 - [x] **060** [[10 Sales Territories, Targets and Resource Allocation/10.04 - Sales - Coverage continuity after a departure|10.04 - Sales - Coverage continuity after a departure]] · After 10.03 — Reassign ownership · Preserve commitments
 
-**Module check** — Remove a prohibited contact before reallocating work. Check each remaining obligation, backup and hour against capacity.
+**Module check** — Preserve the seven-row base map; add excluded travel once, retain already-included travel, reserve service hours and calculate the half-productive seller’s peak load. Transfer only the permitted visit. Then remove a prohibited contact, preserve each dated obligation, and mark Mosaic uncovered in the Tuesday absence retry unless qualified cover or a buyer-approved date is evidenced.
 
 ### M30 · Setting and Reviewing Sales Targets
 
@@ -348,7 +348,7 @@ Folder `10 Sales Territories, Targets and Resource Allocation/` · Overview `10.
 - [x] **061** [[10 Sales Territories, Targets and Resource Allocation/10.05 - Sales - Target setting from opportunity|10.05 - Sales - Target setting from opportunity]] — Allocate quota · Reconcile totals
 - [x] **062** [[10 Sales Territories, Targets and Resource Allocation/10.06 - Sales - Fairness and target revision|10.06 - Sales - Fairness and target revision]] · After 10.05 — Assess fairness · Justify revision
 
-**Module check** — Reconcile equal and weighted targets separately. Test the same potential with fewer hours. Keep this monthly case outside Q2.
+**Module check** — Reconcile equal and weighted baselines; change only the standalone goal to ₹3,60,000 and calculate equal/weighted shares while potential stays at ₹4,00,000. Restore the baseline before testing South at 20 hours. Explain why neither a lower quota nor a balanced total proves capacity. Keep this monthly case outside Q2.
 
 **Subject review** — Check that target, potential and available hours have different meanings and units. [[#Jump to a subject|↑ Subjects]]
 
@@ -364,18 +364,18 @@ Folder `11 Sales Pipeline and Forecasting/` · Overview `11.00 - Sales - Sales P
 - [x] **064** [[11 Sales Pipeline and Forecasting/11.02 - Sales - Timing, duplicates and delays|11.02 - Sales - Timing, duplicates and delays]] · After 11.01 — Detect duplicates · Represent delay
 - **Revisit 02.03** · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Facts, evidence and assumptions]] — Distinguish a customer-confirmed date from a seller estimate when cleaning the pipeline.
 
-**Module check** — Require evidence of identity before merging. Preserve a history of the correction and practise conversion before M32.
+**Module check** — Freeze the supplied snapshot and preserve all source fields. Add seller, segment, exact amount/basis and band, stage-entry evidence/date, close period/date source, snapshot and exclusion reason; mark missing facts unknown. Reconcile the verified OP-102 copy and hold REC contacts for human review. Calculate LAB-01–03 age at 15 June, then move only LAB-01 in a separate 17 June practice version. Keep real OP-102/OP-109 outcomes for M32 and M33.
 
 ### M32 · Forecasting Sales
 
 [[00.04 - Sales - Syllabus#M32 · Forecasting Sales|Syllabus and task]] · G3 / G4 · Pipeline + forecast snapshots
 
-- [x] **065** [[11 Sales Pipeline and Forecasting/11.03 - Sales - Forecast inputs and method|11.03 - Sales - Forecast inputs and method]] — Calculate forecast · State assumptions
-  - *Optional* — Calibrate a forecast from history.
-- [x] **066** [[11 Sales Pipeline and Forecasting/11.04 - Sales - Targets and uncertain forecasts|11.04 - Sales - Targets and uncertain forecasts]] · After 11.03 — Compare values · Audit calculation
+- [x] **065** [[11 Sales Pipeline and Forecasting/11.03 - Sales - Forecast inputs and method|11.03 - Sales - Forecast inputs and method]] — Calculate forecast · State assumptions · Required 20-deal history check
+  - *Optional extension* — Compare several periods by seller, segment, size and stage age; test changes on a later cohort.
+- [x] **066** [[11 Sales Pipeline and Forecasting/11.04 - Sales - Targets and uncertain forecasts|11.04 - Sales - Targets and uncertain forecasts]] · After 11.03 — Compare values and expected counts · Audit calculation
 - **Revisit 02.03** · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Facts, evidence and assumptions]] — Check who supplied each probability and inspect the AI estimate for double counting.
 
-**Module check** — Compare OP-102 with OP-107. Check the AI double count and teach the separate retail method. Keep setup out of the subscription forecast.
+**Module check** — Save the ₹1,00,000 baseline after comparing OP-102 with OP-107. Keep expected rupees and expected wins separate. Check the AI double count, complete the separate 20-deal history check (10 predicted wins; 6 wins, 4 slips, 10 losses) without changing OP-102’s weight, and teach the separate retail method. Keep setup out of the subscription forecast.
 
 ### M33 · Reviewing Pipeline Health and Forecast Accuracy
 
@@ -386,7 +386,7 @@ Folder `11 Sales Pipeline and Forecasting/` · Overview `11.00 - Sales - Sales P
 - [x] **068** [[11 Sales Pipeline and Forecasting/11.06 - Sales - Forecast revision from evidence|11.06 - Sales - Forecast revision from evidence]] · After 11.05 — Evaluate evidence · Recommend adjustment
 - **Revisit 02.03** · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Facts, evidence and assumptions]] — Separate information available at forecast time from what only became clear later.
 
-**Module check** — Retain three dated columns. Distinguish an error in the original method from genuinely new information. Keep this actual outside M60.
+**Module check** — Reconcile the −₹40,000 signed and ₹40,000 absolute error; label the revised ₹60,000 view a reconstruction without a saved timestamp. Calculate CAL-20’s four profile cells and one-field summaries by seller, segment, size and stage age with expected wins, wins, slips, losses and denominators. State why the small, overlapping groups do not isolate causes or justify new weights. Compare 30% and 50% predictions with CAL-HO20’s 7/20 result; retain 30% as a test, not policy. Keep this actual outside M60.
 
 **Subject review** — Keep the dated forecast and the later actual available for review, with each case labelled. [[#Jump to a subject|↑ Subjects]]
 
@@ -401,7 +401,7 @@ Folder `12 Sales Team Leadership and Coaching/` · Overview [[12 Sales Team Lead
 - [x] **069** [[12 Sales Team Leadership and Coaching/12.01 - Sales - Role design and hiring evidence|12.01 - Sales - Role design and hiring evidence]] — Define role · Compare candidates
 - [x] **070** [[12 Sales Team Leadership and Coaching/12.02 - Sales - Readiness and onboarding|12.02 - Sales - Readiness and onboarding]] · After 12.01 — Set readiness · Evaluate performance
 
-**Module check** — Use one equivalent task and scoring rule for both candidates. Give the new seller a supervised task before independent work.
+**Module check** — Define the CAP-01 role and compare both candidates on one equivalent task/rubric. Save M34-WS-01 with Asha’s exact line, demonstrated behavior and an untested situation. Keep the later call-two owner omission as separate evidence, assign a supervised retry and leave coach/date unknown if unsupplied. Maintain current account ownership and withhold independent work until the safety gate passes. Carry the same ID to M36 and M59; leave C25 M2.U4 partial until both records are complete.
 
 ### M35 · Leading and Motivating Salespeople
 
@@ -516,12 +516,12 @@ Folder `15 Channel and Partner Sales/` · Overview [[15 Channel and Partner Sale
 
 ### M45 · Managing Partner Performance and Conflict
 
-[[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Syllabus and task]] · G2 / G3 · Registration + channel stock
+[[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Syllabus and task]] · G2 / G3 · Registration, separate stock/service evidence and M27 plan handoff
 
 - [x] **091** [[15 Channel and Partner Sales/15.05 - Sales - Partner measures and agreements|15.05 - Sales - Partner measures and agreements]] — Measure results · Apply rules
 - [x] **092** [[15 Channel and Partner Sales/15.06 - Sales - Channel conflict resolution|15.06 - Sales - Channel conflict resolution]] · After 15.05 — Diagnose conflict · Choose response
 
-**Module check** — Award credit once from the agreement. Reconcile returns and stock and use end-customer demand to review the channel.
+**Module check** — Resolve BridgeLoop's dated credit without moving support; keep the dealer stock and service records separate; leave Candidate A's missing lead evidence pending; preserve M27 V1 and update only the partner line in a new dated version.
 
 **Subject review** — Trace one partner sale into the correct contract, service and sales-credit records. [[#Jump to a subject|↑ Subjects]]
 
@@ -537,7 +537,7 @@ Folder `16 Sales Analytics and Economics/` · Overview `16.00 - Sales - Sales An
   - *Optional* — Standardize conversion to a fixed source mix.
 - [x] **094** [[16 Sales Analytics and Economics/16.02 - Sales - Explaining performance changes\|16.02 - Sales - Explaining performance changes]] · After 16.01 — Decompose mix · State limits
 
-**Module check** — Keep overall and within-source conversion in the required task. Check open deals and time to close. Fixed-mix analysis is optional.
+**Module check** — Rebuild the supplied overall and within-source conversion, check open deals and time to close, name missing dates, eligibility, win definition and outcome cutoff, and keep the result descriptive until confirmed. Do not add individual coaching to M35 from this aggregate; carry the basis check into M48. Fixed-mix analysis is optional.
 
 ### M47 · Understanding Sales and Customer Economics
 
@@ -545,9 +545,9 @@ Folder `16 Sales Analytics and Economics/` · Overview `16.00 - Sales - Sales An
 
 - [x] **095** [[16 Sales Analytics and Economics/16.03 - Sales - Customer acquisition cost\|16.03 - Sales - Customer acquisition cost]] — Calculate CAC · Classify costs
   - *Optional* — Compare customer cohorts.
-- [x] **096** [[16 Sales Analytics and Economics/16.04 - Sales - Payback and customer contribution\|16.04 - Sales - Payback and customer contribution]] · After 16.03 — Calculate payback · Model retention
+- [x] **096** [[16 Sales Analytics and Economics/16.04 - Sales - Payback and customer contribution\|16.04 - Sales - Payback and customer contribution]] · After 16.03 — Calculate payback · Reconcile recurring revenue retention
 
-**Module check** — Keep the customer group and period consistent. Test departure before payback using monthly contribution after service costs.
+**Module check** — Keep dated acquisitions and CAC in the same campaign, then test departure before payback using monthly contribution after service costs. Separately reconcile the P1 opening cohort to 113 closing ARR, 85% gross retention and 93% net retention; exclude the 20 new ARR from both rates. In the fresh variant, remove expansion and recover 105 closing ARR/85% NRR while GRR stays 85%.
 
 ### M48 · Evaluating Sales Decisions
 
@@ -555,9 +555,9 @@ Folder `16 Sales Analytics and Economics/` · Overview `16.00 - Sales - Sales An
 
 - [x] **097** [[16 Sales Analytics and Economics/16.05 - Sales - Contribution and discount effects\|16.05 - Sales - Contribution and discount effects]] — Calculate contribution · Compare offers
   - *Optional* — Stress-test price and volume assumptions.
-- [x] **098** [[16 Sales Analytics and Economics/16.06 - Sales - Volume and capacity sensitivity\|16.06 - Sales - Volume and capacity sensitivity]] · After 16.05 — Calculate break-even volume · Check feasibility
+- [x] **098** [[16 Sales Analytics and Economics/16.06 - Sales - Volume and capacity sensitivity\|16.06 - Sales - Volume and capacity sensitivity]] · After 16.05 — Calculate break-even volume · Check feasibility · Test follow-up with a complaint guardrail
 
-**Module check** — Recalculate break-even units after the channel fee, then cap actual sales at what can be delivered.
+**Module check · Two 25-minute attempts** — Attempt A rejects the infeasible fourth order, then recalculates the ₹250-fee variation against three slots. Attempt B uses the separate M40-permitted trial: estimate +3 percentage points after subtracting the comparison change, pause at 3 complaints per 100 against the limit of 2, and withhold adoption on the changed-mix retest until source-level outcomes and a comparable basis are available.
 
 **Subject review** — Check the manager route. Stress-test one plan against customer fit, available hours, channel costs and a missed target. [[#Jump to a subject|↑ Subjects]]
 
@@ -572,7 +572,7 @@ Folder `17 B2B Sales and Complex Deals/` · Overview `17.00 - Sales - B2B Sales 
 - [x] **099** [[17 B2B Sales and Complex Deals/17.01 - Sales - Buying group roles and authority\|17.01 - Sales - Buying group roles and authority]] — Map stakeholders · Check authority
 - [x] **100** [[17 B2B Sales and Complex Deals/17.02 - Sales - Decision sequence and change\|17.02 - Sales - Decision sequence and change]] · After 17.01 — Sequence decisions · Adapt to change
 
-**Module check** — Change the sponsor and trace decision authority again. Compare each bid’s own service scope and explain when to decline.
+**Module check** — Change the sponsor and trace decision authority again. Use a labeled role-play map for buyer-confirmed priority, the uncontacted blocker, permitted introduction and refusal fallback. Preserve the Asterline no-bid at the missing-proof deadline; then calculate the separate eligible bid’s −₹1,000 at 35%, 37.5% break-even and capacity-adjusted threshold of 42.5% with the supplied ₹2,000 alternative slot.
 
 ### M50 · Coordinating a Complex Sales Opportunity
 
@@ -582,7 +582,7 @@ Folder `17 B2B Sales and Complex Deals/` · Overview `17.00 - Sales - B2B Sales 
   - *Optional* — Improve a trial decision rule.
 - [x] **102** [[17 B2B Sales and Complex Deals/17.04 - Sales - Trial results and decision\|17.04 - Sales - Trial results and decision]] · After 17.03 — Assess result · Recommend disposition
 
-**Module check** — Keep the predeclared thresholds. Test whether data problems or missing approval can outweigh encouraging averages.
+**Module check** — Save the six-week rule before results; distinguish M15’s combined owner-and-response goal from M50’s response-only 85%; record provisional and revised verdicts before the debrief; pause for unclear owners, duplicated data and missing privacy clearance; and keep the trial separate from M49’s no-bid and M51’s purchase approval.
 
 ### M51 · Reaching a B2B Decision and Handoff
 
@@ -591,7 +591,7 @@ Folder `17 B2B Sales and Complex Deals/` · Overview `17.00 - Sales - B2B Sales 
 - [x] **103** [[17 B2B Sales and Complex Deals/17.05 - Sales - Procurement approval and offer\|17.05 - Sales - Procurement approval and offer]] — Check approval · Record terms
 - [x] **104** [[17 B2B Sales and Complex Deals/17.06 - Sales - Resource-aware B2B handoff\|17.06 - Sales - Resource-aware B2B handoff]] · After 17.05 — Allocate support · Prepare handoff
 
-**Module check** — Use competing requests for one slot. Ask who has accepted terms and which promises are authorised.
+**Module check** — Build the buyer/seller action schedule with dependencies, evidence, buyer confirmation and pending fields. In the separate M51 practice variation, move procurement from Day 4 to Day 11, update only dependent forecast checkpoints and retain the signed customer’s slot. Ask who has accepted terms and which promises are authorised; do not transfer the variation into base OP-102.
 
 **Subject review** — Compare a business purchase requiring multiple approvals with a single shopper’s decision. [[#Jump to a subject|↑ Subjects]]
 
@@ -606,7 +606,7 @@ Folder `18 Consumer Sales and Retail Selling/` · Overview `18.00 - Sales - Cons
 - [x] **105** [[18 Consumer Sales and Retail Selling/18.01 - Sales - Consumer journey and channel continuity\|18.01 - Sales - Consumer journey and channel continuity]] — Map journey · Preserve continuity
 - [x] **106** [[18 Consumer Sales and Retail Selling/18.02 - Sales - Consumer needs and usage\|18.02 - Sales - Consumer needs and usage]] · After 18.01 — Explore use · Estimate need
 
-**Module check** — Minimise questions for a repeat order and preserve context across a store visit. Respect a request for less help.
+**Module check** — For the repeat order, stock question and fitting visit, mark known context, permissioned reuse, fresh checks and a stopping point. Explain why a B2B buying-group map is excessive for the first two; ask about another participant only if it could change the fit decision. Keep the two-field Mira handoff and revise one question after the bridge reveal.
 
 ### M53 · Helping Consumers Choose
 
@@ -615,7 +615,7 @@ Folder `18 Consumer Sales and Retail Selling/` · Overview `18.00 - Sales - Cons
 - [x] **107** [[18 Consumer Sales and Retail Selling/18.03 - Sales - Comparing consumer options and total cost\|18.03 - Sales - Comparing consumer options and total cost]] · After 18.02 — Compare options against stated priorities · Calculate cost under realistic use · Explain flexibility and trade-offs
 - [x] **108** [[18 Consumer Sales and Retail Selling/18.04 - Sales - Recommending for the consumer’s actual use\|18.04 - Sales - Recommending for the consumer’s actual use]] · After 18.03 — Confirm intended use and constraints · Check suitability through a practical test · Justify an alternative or no-sale decision
 
-**Module check** — Compare all three plans under two usage patterns. Check fit directly and test whether extra staffing helps without assuming extra sales.
+**Module check** — Save the annual recommendation at 144 visits, then reveal the same member’s 24-visit, three-month change and recalculate all plans. Reverse to month-to-month at ₹9,000 if bookings and cancellation terms hold. Check fit directly and test staffing without assuming extra sales.
 
 ### M54 · Supporting Consumers After Purchase
 
@@ -625,7 +625,7 @@ Folder `18 Consumer Sales and Retail Selling/` · Overview `18.00 - Sales - Cons
 - [x] **110** [[18 Consumer Sales and Retail Selling/18.06 - Sales - Cross-channel after-sale care\|18.06 - Sales - Cross-channel after-sale care]] · After 18.05 — Carry case context across channels · Name the support owner and update · Separate support contact from promotion
 - **Revisit 03.06** · [[00.04 - Sales - Syllabus#M09 · Inbound and Outbound Outreach|Customer contact preferences]] — Separate permission for a service update from permission for future offers.
 
-**Module check** — Apply the supplied policy to the actual usage record. Separate inspection from an assured remedy and service from marketing.
+**Module check** — Produce one service-intake record and one separate contact/queue audit. Keep cause and remedy pending inspection, retain one owner, send only the single original-chat update allowed by noon 9 July, and verify both promotional copies are cancelled.
 
 **Subject review** — Retain one retail and one service comparison for the integrated submission. Use fresh material for M56. [[#Jump to a subject|↑ Subjects]]
 
@@ -642,7 +642,7 @@ Folder `19 AI in Sales and Sales Simulations/` · Overview `19.00 - Sales - AI i
 - [x] **112** [[19 AI in Sales and Sales Simulations/19.02 - Sales - AI error propagation\|19.02 - Sales - AI error propagation]] · After 19.01 and 02.03 — Trace impact · Correct records
 - **Revisit 02.03** · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Facts, evidence and assumptions]] — Trace every assertion back to its original source, including any limit on future contact.
 
-**Module check** — Trace each error to every affected record, message, task, forecast and management action. Preserve sources and human review.
+**Module check** — Save a human-only first reading, then trace each error to every affected record, message, task, forecast group and management action. Keep M32’s base unchanged, restore LAB-AI-17 to 5 days/Current from the source, retain the faulty copy and require human review before action.
 
 ### M56 · Practising With AI Customer Simulations
 
@@ -652,7 +652,7 @@ Folder `19 AI in Sales and Sales Simulations/` · Overview `19.00 - Sales - AI i
   - *Optional* — Create a second simulation scenario.
 - [x] **114** [[19 AI in Sales and Sales Simulations/19.04 - Sales - Sales conversation simulation\|19.04 - Sales - Sales conversation simulation]] · After 19.03 — Conduct simulation · Reflect and retry
 
-**Module check** — Keep rehearsal apart from the unfamiliar case. Save the first attempt before feedback and use the same standard for every role-play format.
+**Module check** — Keep Peakline consumer practice, Cedarline written rehearsal and Westhaven business assessment distinct. Save the first attempt before feedback; assess neutral discovery, frequency/consequence, correction, summary, permission and next step. Only live or recorded Westhaven behaviour counts as observed performance.
 
 ### M57 · Evaluating AI Outputs and Assessments
 
@@ -663,7 +663,7 @@ Folder `19 AI in Sales and Sales Simulations/` · Overview `19.00 - Sales - AI i
 - [x] **116** [[19 AI in Sales and Sales Simulations/19.06 - Sales - AI assessment limitations\|19.06 - Sales - AI assessment limitations]] · After 19.05 and 02.03 — Audit critique · Explain limits
 - **Revisit 02.03** · [[00.04 - Sales - Syllabus#M04 · Customer Needs and Buying Triggers|Facts, evidence and assumptions]] — Demand a transcript line for each judgment and mark anything the exchange leaves open.
 
-**Module check** — Require independent scoring with quoted evidence before the separate critique is available. Check the learner can challenge the score.
+**Module check** — Require independent A/B scoring and transfer the 0–3 scale to the first M56 business record before the separate critique. Quote evidence and label live/recorded, rehearsal or not supplied. The critique applies only to A/B; check the learner can challenge its score without inferring observed behavior from written work.
 
 **Subject review** — Check that learner prompts, private facts and critiques remain separate throughout the route. [[#Jump to a subject|↑ Subjects]]
 
@@ -678,17 +678,17 @@ Folder `20 Integrated Sales Management/` · Overview `20.00 - Sales - Integrated
 - [x] **117** [[20 Integrated Sales Management/20.01 - Sales - Seller opportunity record\|20.01 - Sales - Seller opportunity record]] — Assemble evidence · Explain decision
 - [x] **118** [[20 Integrated Sales Management/20.02 - Sales - Seller recommendation and handoff\|20.02 - Sales - Seller recommendation and handoff]] · After 20.01 and 02.03 — Defend recommendation · Transfer status
 
-**Module check** — Start with the open proposal. Connect the buyer evidence to the recommendation and carry the same identity, amount and status to M59.
+**Module check** — Start with the open proposal. Connect buyer evidence to the recommendation. Keep ₹80,000 subscription, ₹25,000 setup, ₹40,000 weighted forecast and ₹53,000 illustrative seller contribution after the bundled, unitemized ₹52,000 estimate in separate lanes. Carry the same identity, amount basis and status to M59.
 
 ### M59 · Developing the Sales Management Plan
 
-[[00.04 - Sales - Syllabus#M59 · Developing the Sales Management Plan|Syllabus and task]] · G3 / G4 / G5 · Q2 baseline + investment register
+[[00.04 - Sales - Syllabus#M59 · Developing the Sales Management Plan|Syllabus and task]] · G3 / G4 / G5 · Q2 baseline + capacity worksheet + investment register + dashboard + M34-WS-01
 
 - [x] **119** [[20 Integrated Sales Management/20.03 - Sales - Team plan and reconciliation\|20.03 - Sales - Team plan and reconciliation]] — Build plan · Reconcile data
   - *Optional* — Test an alternative resource plan.
 - [x] **120** [[20 Integrated Sales Management/20.04 - Sales - Resource and performance decisions\|20.04 - Sales - Resource and performance decisions]] · After 20.03 — Assess resources · Defend action
 
-**Module check** — Reconcile four quotas, capacity, budget and payout costs. Count the deal once. Save the initial submission before the next step.
+**Module check** — Reconcile four quotas, the ₹1,00,000 baseline forecast, the ₹20,000 gap, budget and payout basis. Mark official Q2 capacity unknown where unsupported. Solve the separate 120-hour/eight-opportunity rehearsal, specify one dashboard warning/action and carry a separately scored C25-S-GAP-21.4.1 recommendation from M34-WS-01. Keep Asha supervised while the owner retry and two dated weekly observations remain unavailable. Save the initial submission before M60.
 
 ### M60 · Presenting and Adapting the Integrated Plan
 

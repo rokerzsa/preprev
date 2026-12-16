@@ -26,19 +26,25 @@
 
 **P2 · Confusion** · [[12.02 - Sales - Readiness and onboarding#Opening account handoff · Supervise or assign alone?|Opening account handoff · Supervise or assign alone?]]
 
-*First attempt* — “I assigned Asha the account because she won the comparison.”
+*First attempt* — “Asha demonstrated the owner field in her sample, so the later miss must not count—or I should assign her alone because she passed the interview.”
 
-**Where I hesitate** — Selection and permission to work alone are different decisions, yet the exercise carries the same enquiry forward.
+**Where I hesitate** — The first call passed, but the second call omitted an owner. I might erase one of those observations, assume the interview predicted consistent performance, or skip the coach and retry decision.
 
-**Change to try** — Give me a readiness record with one supervised attempt and an empty second observation. Ask who owns the live account meanwhile.
+**Change to try** — Give me one M34-WS-01 card. Keep Asha’s exact sample line separate from the later call-two omission. Ask for the focused practice, named coach/date or “not supplied,” current account owner and M36/M59 handoff.
+
+**Implemented** — M34-WS-01 now carries Asha’s quote, an untested situation, the later missed owner, a supervised retry and the readiness decision forward.
+
+**Recheck** — Confirm the call-two miss is not backdated into the interview sample, Asha remains supervised, and coach/date unknowns stay explicit until the manager supplies them. Carry the same ID into M36 and M59.
 
 ## M35 · Leading and Motivating Salespeople
 
-[[00.04 - Sales - Syllabus#M35 · Leading and Motivating Salespeople|Module task]] · **Putting it together** — The number twelve recurs in two samples. Make me say who entered each sample before I claim that the team improved.
+[[00.04 - Sales - Syllabus#M35 · Leading and Motivating Salespeople|Module task]] · **Putting it together** — Both samples contain twelve records. Make me identify who was counted and what was measured before I compare them.
 
-**Implemented** — Add a readiness record with the missing second practice visible and an explicit current-owner check for any live enquiry.
+**P2 · Confusion** — The first twelve were selected because a log was missing; the later twelve are consecutive enquiries. I might call 10/12 versus 5/12 an improvement even though one is intake compliance and neither establishes response speed.
 
-**Recheck** — Check that interview selection is not treated as an independent-work pass and the live customer record has a named accountable owner.
+**Implemented** — Added the verified-count change, a direct-observation boundary for skill coaching and a short source-mix preview before the full M46 analysis.
+
+**Recheck** — Keep the selected and consecutive samples separate. The 10/12 result measures intake checks, not response speed. Do not infer a person-level skill gap without a directly observed missed step after route, owner, permission, priorities, capacity and instruction are checked. In the M46 preview, source-specific rates stay fixed as the mix changes; this supports inspection, not a causal claim.
 
 ### 12.03 · Diagnosing team obstacles
 
@@ -71,6 +77,16 @@
 ## M36 · Coaching and Developing Sales Skills
 
 [[00.04 - Sales - Syllabus#M36 · Coaching and Developing Sales Skills|Module task]] · **Putting it together** — A good retry feels like the finish. Ask me to defend the supervision decision separately from the coaching conversation.
+
+**P2 · Confusion** — I may mix Kavya’s fictional coaching scores with Asha’s M34 hiring evidence, or treat Asha’s later owner omission as if it were her interview quote.
+
+**Where I hesitate** — The lesson already has a worked coaching example, so I may not see why a prior module’s work-sample record needs to follow the same person into coaching.
+
+**Change to try** — Give me the unchanged M34-WS-01 card. Ask me to keep Asha’s exact line, later owner omission, retry and weekly observations in separate fields, and to tell which evidence supports each supervision gate.
+
+**Implemented** — Added a separate Asha coaching addendum that carries M34-WS-01 forward while keeping Kavya’s fictional exchange and scores separate.
+
+**Recheck** — Check that the later omission is not quoted as interview speech; coach, retry date, actual observations and scores remain pending until supplied. Keep the M34 owner criterion separate from the two-week M36 accuracy/permission rule, and leave Asha supervised until both have evidence.
 
 ### 12.05 · Coaching from a transcript
 

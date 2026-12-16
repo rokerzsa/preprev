@@ -6,7 +6,7 @@
 
 ## M43 · Choosing a Partner Sales Model
 
-[[00.04 - Sales - Syllabus#M43 · Choosing a Partner Sales Model|Module task]] · **Putting it together** — I need to answer two buyer questions and do a partner calculation. Have me draw the money and support paths separately, then test whether either changes my choice.
+[[00.04 - Sales - Syllabus#M43 · Choosing a Partner Sales Model|Module task]] · **Putting it together** — I need to answer two buyer questions, compare partners and do a calculation. Have me draw money and support paths separately, then test whether the numbers or a capacity change alter my choice.
 
 ### 15.01 · Partner routes and customer coverage
 
@@ -32,15 +32,39 @@
 
 **Change to try** — Show three columns for billed amount, amount paid out and amount left. Leave service cost unknown and ask which total I can defend.
 
-## M44 · Working With and Supporting Partners
-
-[[00.04 - Sales - Syllabus#M44 · Working With and Supporting Partners|Module task]] · **Putting it together** — The promises sound helpful until the buyer repeats them. Let Narmada state who will do what and when, then correct one misunderstanding at a time.
-
-**Implemented** — Add a billed / paid out / amount before own costs table for resale and service revenue.
+**Implemented** — Added the billed / paid out / amount before own costs table for resale and separate service revenue.
 
 **Recheck** — Check that ₹12,000 is gross resale margin, ₹40,000 is service revenue, and service delivery cost remains unknown.
 
+**P2 · Confusion** · [[15.02 - Sales - Partner economics and choice#Compare two resellers for one buyer|Compare two resellers for one buyer]]
+
+*First attempt* — “A sends the supplier more money, so A must create more value for everyone.”
+
+**Where I hesitate** — The buyer’s payment, the reseller’s transfer to the supplier and each party’s own cost are all amounts in rupees. I may count the transfer twice or treat the supplier’s preference as the whole channel’s result.
+
+**Change to try** — Keep the buyer’s scope and ₹1,20,000 payment fixed. Calculate supplier contribution and reseller contribution in separate rows, add them, and check again after the internal transfer cancels. Reveal the capacity change only after I choose.
+
+**Implemented** — Added the two same-scope reseller candidates with separate party contributions, a combined-value check and a later loss of B’s required service availability.
+
+**Recheck** — Recover A as ₹30,000 + ₹6,000 = ₹36,000 and B as ₹26,000 + ₹15,000 = ₹41,000. The supplier alone prefers A; combined contribution favours B. Once B loses required availability, remove B from the eligible set and choose A only if its fit and buyer acceptance are supported.
+
+## M44 · Working With and Supporting Partners
+
+[[00.04 - Sales - Syllabus#M44 · Working With and Supporting Partners|Module task]] · **Putting it together** — Carry the remaining M43 candidate into a readiness check, then switch to the separate Narmada/BridgeLoop call. A surviving candidate is not automatically authorised or ready.
+
 ### 15.03 · Partner onboarding and sales support
+
+**P2 · Confusion** · [[15.03 - Sales - Partner onboarding and sales support#Carry the M43 candidate into readiness|Carry the M43 candidate into readiness]]
+
+*First attempt* — “A is the only candidate left, so I can let the partner demonstrate and start the service.”
+
+**Where I hesitate** — I confuse surviving a capacity screen with approved product knowledge, written authority, a scoped service and permission to access customer data.
+
+**Change to try** — Keep the M43 evidence beside the candidate. Ask me to mark each readiness gate as known, unknown or verified and assign an evidence owner and date before any buyer-facing promise.
+
+**Implemented** — Added a candidate A readiness record for demonstration, written resale/referral and representation limits, service scope, references, data handling and a named escalation path.
+
+**Recheck** — Candidate A remains for assessment after B loses availability, but the economic exhibit does not prove onboarding readiness. Check that unknown gates stay open and that BridgeLoop’s separate 20-hour fact is not copied onto A.
 
 **P3 · Interest** · [[15.03 - Sales - Partner onboarding and sales support#Prepare for the first buyer question|Prepare for the first buyer question]]
 
@@ -64,13 +88,17 @@
 
 **Change to try** — Separate “who updates on day 3” from “who can confirm launch”. Ask the buyer to repeat both, then introduce the day-5 request.
 
+**Implemented** — Added a case switch before the joint call: this dialogue returns to Narmada and BridgeLoop, separate from candidate A.
+
+**Recheck** — Confirm BridgeLoop’s consultant availability and migration statements stay within that case, while the buyer hears one day-3 status owner, identifies migration as unscoped/unpriced with payer terms open, and makes no launch promise.
+
 ## M45 · Managing Partner Performance and Conflict
 
-[[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Module task]] · **Putting it together** — The stock puzzle and credit dispute belong to different businesses. Put a clear case switch between the units and ask which customer obligation survives a change in credit.
+[[00.04 - Sales - Syllabus#M45 · Managing Partner Performance and Conflict|Module task]] · **Putting it together** — The dealer stock puzzle and BridgeLoop credit dispute are different cases. After resolving each, switch back to Candidate A and preserve the M27 baseline while carrying only verified facts.
 
-**Implemented** — Keep the day-3 status update separate from launch and require one named update owner.
+**Implemented** — Stage BridgeLoop's credit decision, the dealer's stock/service evidence and Candidate A's pending lead card as three separate records; then return only Candidate A's supported status to a new M27 version.
 
-**Recheck** — Check that the buyer can repeat who sends the status and that the later day-5 request is not a launch commitment.
+**Recheck** — Check that the day +1 change affects BridgeLoop credit only, the dealer's missing service log remains unknown, Candidate A receives no unsupported credit award, and M27 V1 remains frozen. Use an actual review date for the successor; if absent, leave it pending instead of backdating Q2. Editorial check passed; learner pilot pending.
 
 ### 15.05 · Partner measures and agreements
 
@@ -99,3 +127,15 @@
 **Implemented** — Move the two-ruling task ahead of the collapsed dated-evidence reveal.
 
 **Recheck** — Check that the learner cites the dated agreement after saving a first ruling and keeps customer-support ownership separate.
+
+**P2 · Confusion** · [[15.06 - Sales - Channel conflict resolution#Candidate A lead-registration record · Evidence not supplied|Candidate A lead-registration record]]
+
+*First attempt* — “BridgeLoop registered early, so Candidate A gets the same 30% credit.”
+
+**Where I hesitate** — The lesson switches back to the M43 partner after using BridgeLoop’s dates. I might treat the same label “partner” as proof that the rule and buyer are shared.
+
+**Change to try** — Add a visible case-switch card. Ask me to list which Candidate A facts are actually known, fill the missing lead fields as pending, then update M27 in a new version without editing V1.
+
+**Implemented** — Separate Candidate A’s blank registration/readiness record from BridgeLoop’s dated decision, mark its lead terms and owner unknown, and carry only the verified reseller status to the M27 partner line.
+
+**Recheck** — Check that I do not award Candidate A a percentage, preserve M27 V1 at ₹33,000 with ₹2,000 uncommitted, leave the successor date pending if none was supplied, and keep the existing support owner in place. **Editorial check passed; learner pilot pending.**
