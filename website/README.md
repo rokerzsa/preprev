@@ -30,4 +30,10 @@ Open the URL printed by Docusaurus under the /preprev/ base path. The build clea
 
 Add an entry to [courses.json](src/courses.json) with the exact vault directory name, entry filename, display label and a short description. Its position controls the order on the homepage and in the sidebar. The entry opens from the course heading. Each ordinary chapter lists every note, including its first lesson.
 
-The build reports unregistered course folders and missing public Markdown files. Keep private material out of both the docs preset and the Obsidian link resolver. The Sales authoring folder and the interview facilitator guide are already excluded. Review the generated homepage counts and search results with the production preview before pushing to `master`.
+The build reports unregistered course folders and missing public Markdown files. Keep editorial material out of both the docs preset and the Obsidian link resolver. The shared exclusions in [public-notes.js](src/remark/public-notes.js) cover Sales authoring notes, the interview facilitator guide and `Marketing/docs/revision plan/`. Review the generated homepage counts and search results with the production preview before pushing to `master`.
+
+## Marketing navigation
+
+The Marketing course opens at **Start Here**. Each module ends with a **Continue** link to a decision heading in its subject overview. The website reads the link label (for example, `M01 decision`) and destination to build the same **Next** button. Keep the heading and link in sync when editing a module. Overviews have separate routes for each decision and the project checkpoint, so they use their own links. The reading index also offers several routes.
+
+After changing this sequence, run `npm run build` to regenerate the pages and local search index. Check that **Next** after 01.02 opens the M01 decision and after 13.04 opens the M26 decision. The public practice record should appear in search. The editorial evidence register should stay out of the learner site.

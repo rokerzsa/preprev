@@ -1,10 +1,11 @@
 const path = require('node:path');
+const { createSlugger } = require('@docusaurus/utils');
 const courses = require('../courses.json');
 
 const vaultPath = '../Revision Library';
 const vaultRoot = path.resolve(__dirname, '../..', vaultPath);
 const courseDirectories = courses.map((course) => course.directory);
-const authoringDirectory = 'Sales/Authoring/';
+const authoringDirectories = ['Sales/Authoring/', 'Marketing/docs/revision plan/'];
 const problemSolvingDirectory = 'Data Structures and Algorithm/03 Problem Solving';
 const problemSolvingEntry = '00.00 - Problem Solving.md';
 const interviewIndex = 'Interview Preparation/00.00 - Interview Preparation Index.md';
@@ -19,7 +20,7 @@ function notePath(filePath) {
 function isPublicNote(relativePath) {
   return relativePath.endsWith('.md') &&
     courseDirectories.includes(relativePath.split('/')[0]) &&
-    !relativePath.startsWith(authoringDirectory) &&
+    !authoringDirectories.some((directory) => relativePath.startsWith(directory)) &&
     !excludedNotes.includes(relativePath);
 }
 
@@ -29,11 +30,29 @@ function problemSolvingTitle(relativePath) {
   return /^\d{2}\.\d{2} - .+/.test(stem) ? stem : undefined;
 }
 
+// Module decisions live inside the subject overview. The next file in the
+// sidebar would skip the decision, including the final Marketing assessment.
+function setMarketingNavigation(relativePath, content, frontMatter) {
+  if (!relativePath.startsWith('Marketing/') || frontMatter.pagination_next !== undefined) return;
+  const routes = [...content.matchAll(/^\*\*Continue\*\* → \[\[([^\]|#]+)(?:#([^\]|]+))?\|([^\]]+)\]\]/gm)];
+  if (routes.length > 1) {
+    // A subject has separate paths out of its two decisions and checkpoint.
+    // A single Next button here would send returning learners back to lesson 1.
+    frontMatter.pagination_next = null;
+    return;
+  }
+  const [, note, heading, title] = routes[0] ?? [];
+  if (!heading || !/^M\d{2} decision$/.test(title)) return;
+  frontMatter.pagination_next = path.posix.join(path.posix.dirname(relativePath), note);
+  frontMatter.marketingDecision = { title, anchor: createSlugger().slug(heading) };
+}
+
 async function parseNoteFrontMatter(params) {
   const parsed = await params.defaultParseFrontMatter(params);
   const relativePath = notePath(params.filePath);
   if (!isPublicNote(relativePath)) return parsed;
   const frontMatter = { ...parsed.frontMatter };
+  setMarketingNavigation(relativePath, parsed.content, frontMatter);
   const title = problemSolvingTitle(relativePath);
   if (title) frontMatter.title = title;
   // Parentheses in a filename otherwise become route syntax during SSR.
@@ -44,7 +63,7 @@ async function parseNoteFrontMatter(params) {
 }
 
 module.exports = {
-  authoringDirectory,
+  authoringDirectories,
   vaultPath, vaultRoot, courseDirectories, interviewIndex, excludedNotes, notePath, isPublicNote, parseNoteFrontMatter,
   problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle,
 };

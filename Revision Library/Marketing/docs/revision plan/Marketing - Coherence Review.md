@@ -18,10 +18,10 @@ The subject shortcuts also lead back to revision. In subjects 08–13, the lesso
 
 ### M01 · Marketing Fundamentals
 
-[[01.00 - Marketing - Foundations#M01 module check — from a missed pickup to a starter herb kit|M01 decision]] — The exercise needed a return to the project before [[01.00 - Marketing - Foundations#M02 · Business Models and Competition|M02 · Business Models and Competition]]. The herb kit tests whether the customer can actually start. Back at the paint counter, who pays for the missing help?
+[[01.00 - Marketing - Foundations#M01 module check — make one believable promise|M01 decision]] — The exercise needed a return to the project before [[01.00 - Marketing - Foundations#M02 · Business Models and Competition|M02 · Business Models and Competition]]. The herb kit tests whether the customer can actually start. Back at the paint counter, who pays for the missing help?
 
 - [[01.01 - Marketing - Customer Value|01.01 · Marketing and Customer Value]] — The opening guess disappeared when the café case began. The family has delayed the repaint. Before recommending the guide, choose one person and finish “This would help me because …” Keep that guess beside the café example.  → [[01.02 - Marketing - The Marketing Mix|01.02 · The Marketing Mix]]
-- [[01.02 - Marketing - The Marketing Mix|01.02 · The Marketing Mix]] — The four choices needed one shared service deadline. If the household wants an easier start, when must the guide arrive? Use that deadline to judge the price, where people get the guide and what the advert can promise.  → [[01.00 - Marketing - Foundations#M01 module check — from a missed pickup to a starter herb kit|M01 decision]]
+- [[01.02 - Marketing - The Marketing Mix|01.02 · The Marketing Mix]] — The four choices needed one shared service deadline. If the household wants an easier start, when must the guide arrive? Use that deadline to judge the price, where people get the guide and what the advert can promise.  → [[01.00 - Marketing - Foundations#M01 module check — make one believable promise|M01 decision]]
 
 ### M02 · Business Models and Competition
 

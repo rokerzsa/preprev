@@ -1,6 +1,6 @@
 # Marketing · Fresh beginner walkthrough
 
-15 December 2026 · Simulated first pass using the fictional family. The questions below record what I tried to answer at each stop. The examples in the subject pages show one possible note after the decision. No learner interviews were conducted.
+16 December 2026 · Simulated editorial first pass using the fictional family, with a final check of the new M24–M26 material. The questions below record what I tried to answer at each stop. The examples in the subject pages show one possible note after the decision. No learner interviews or timed study sessions were conducted.
 
 ## First visit
 
@@ -14,7 +14,7 @@
 
 ### M01 · Marketing Fundamentals
 
-[[01.00 - Marketing - Foundations#M01 module check — from a missed pickup to a starter herb kit|Decision]] — Returned to the payer and furniture mover at the first handoff.
+[[01.00 - Marketing - Foundations#M01 module check — make one believable promise|Decision]] — Returned to the payer and furniture mover at the first handoff.
 
 - [[01.01 - Marketing - Customer Value|01.01 · Marketing and Customer Value]] — Whose work changes if the guide arrives?
 - [[01.02 - Marketing - The Marketing Mix|01.02 · The Marketing Mix]] — When must the guide arrive for that person?
@@ -209,7 +209,7 @@
 
 ### M24 · B2B Demand and Relationships
 
-[[12.00 - Marketing - Business Marketing#M24 · Mixed decision|Decision]] — Checked the move from contacts to firms to completed work.
+[[12.00 - Marketing - Business Marketing#M24 · Mixed decision|Decision]] — Followed one account from contact through onboarding to a completed workflow, then compared eligible-cohort renewal, churn and support costs. The nonrandom route groups are descriptive; they do not show that the route caused the difference.
 
 - [[12.03 - Marketing - B2B Demand Generation|12.03 · B2B Demand Generation]] — Are two contacts one account?
 - [[12.04 - Marketing - B2B Partners and Customer Success|12.04 · B2B Partners and Customer Success]] — What task proves adoption after signature?
@@ -219,14 +219,24 @@
 
 ### M25 · AI in Marketing
 
-[[13.00 - Marketing - Go-to-Market and AI#M25 · Mixed decision|Decision]] — Checked the boundary between verifying advice and observing buyer behaviour.
+[[13.00 - Marketing - Go-to-Market and AI#M25 · Mixed decision|Decision]] — Corrected a clearly labelled static AI sample: 360 is total treatment purchases, while the 2-point comparison implies 60 additional purchases and a −₹96,000 result after spend. A recyclable component does not establish “zero waste.” The separate no-tracking path preserves guide and quote service while leaving unmatched sources unknown.
 
 - [[13.01 - Marketing - AI-Assisted Research and Creative Work|13.01 · AI-Assisted Research and Creative Work]] — Which claims are only suggestions?
 - [[13.02 - Marketing - Evaluating AI Outputs and Customer Discovery|13.02 · Evaluating AI Outputs and Customer Discovery]] — What does the cited source actually establish?
 
 ### M26 · Integrated Go-to-Market Strategy
 
-[[13.00 - Marketing - Go-to-Market and AI#M26 · Mixed decision|Decision]] — Restored the uncapped forecast explicitly and postponed submission until after M26.
+[[13.00 - Marketing - Go-to-Market and AI#M26 · Mixed decision|Decision]] — Attempted the unfamiliar food-route case before the worked paint recommendation, changed the vote when distributor return cost rose from ₹6 to ₹12, then returned to the separate paint campaign and its adverse comparison result. No calendar start date is supplied for Nadi, so launch owners use Day 0 and relative due points.
 
 - [[13.03 - Marketing - Market Entry and Go-to-Market|13.03 · Market Entry and Go-to-Market]] — Can Nadi deliver in time?
 - [[13.04 - Marketing - Integrated Marketing Plan|13.04 · Integrated Marketing Plan]] — Does the separate Group B campaign pay for itself?
+
+## Simulated pass findings
+
+- **Entry and direction:** The index gives a first-visit path, a return route and five stages that explain how opportunity, evidence, target, offer, route, economics and final plan connect. The repeated paint decision gives the learner a reason to carry work forward instead of treating modules as isolated chapters.
+- **Terms and inputs:** Day 0 is used where the Nadi case supplies no calendar start date. The food-route case defines a completed order, contribution basis, return cost and one-month period before asking for a vote. Its stated-choice counts and interviews are explicitly not paid demand or a volume forecast.
+- **Likely friction:** 13.02 carries source verification, observation limits, a buyer-level test and a tracking-refusal route in one lesson. A beginner may need to revisit its decision table; the index now links to the lesson from both AI review and final-transfer routes. 13.04 also contains two distinct calculations, so the paint and food cases must remain visibly separate.
+- **Repetition with progression:** Total-versus-incremental reasoning recurs in M20, M25 and M26. The repeated distinction becomes harder each time: calculate it, challenge an AI claim, then apply it beside a new route-economics case. The recurrence is purposeful provided the learner keeps the cases and budgets separate.
+- **Change points:** M24 changes the reading of outcomes when renewal eligibility and support cost are made explicit; M25 changes the budget recommendation when the comparator is applied; M26 changes the route vote when return cost changes. These are designed editorial checks, not observed learner responses.
+
+This walkthrough is a simulated editorial review of the written sequence, not an independent beginner pilot. No live learner interviews, completion times or task success rates are available. The evidence-register rows remain **Not started** until actual learner attempts are reviewed.

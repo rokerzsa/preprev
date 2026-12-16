@@ -153,3 +153,12 @@ summary.obsidian-callout-title {
 .obsidian-callout-body > :last-child {
   margin-bottom: 0;
 }
+
+/* Keep Marketing diagrams legible on phones. Only the diagram scrolls. */
+html[class*='docs-doc-id-Marketing/'] .docusaurus-mermaid-container {
+  overflow-x: auto;
+}
+
+html[class*='docs-doc-id-Marketing/'] .docusaurus-mermaid-container > svg {
+  width: max(100%, 36rem);
+}
