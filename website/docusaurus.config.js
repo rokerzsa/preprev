@@ -3,7 +3,8 @@ const { parseNoteFrontMatter, vaultPath } = require('./src/remark/public-notes')
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-  title: 'Revision Library',
+  title: 'preprev',
+  favicon: 'mark.svg',
   tagline: 'Study computing, mathematics, marketing, sales and interview preparation.',
   url: 'https://rokerzsa.github.io',
   baseUrl: '/preprev/',
@@ -39,16 +40,14 @@ const config = {
   presets: ['./src/remark/library-preset.js'],
   themeConfig: {
     navbar: {
-      title: 'Revision Library',
+      title: 'preprev',
+      logo: {alt: '', src: 'mark.svg', width: 34, height: 34},
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'librarySidebar',
-          position: 'left',
-          label: 'Reading',
-        },
+        {to: '/', label: 'Library', exact: true, position: 'left'},
+        {type: 'custom-subjects', label: 'Subjects', position: 'left'},
       ],
     },
+    docs: {sidebar: {autoCollapseCategories: true, hideable: true}},
   },
 };
 

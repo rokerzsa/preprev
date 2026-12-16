@@ -80,7 +80,7 @@ function courseSidebar({ docs }) {
     else if (isPublicNote(relative) && !sources.has(relative)) missing.add(relative);
   }
   if (missing.size) throw new Error('Missing from the course library:\n' + [...missing].join('\n'));
-  return courses.map((course) => {
+  return courses.flatMap((course, index) => {
     const prefix = '/' + course.directory + '/';
     const notes = docs.flatMap((doc) => {
       if (doc.sourceDirName !== course.directory &&
@@ -91,12 +91,15 @@ function courseSidebar({ docs }) {
     });
     const entry = notes.find((note) => note.source === course.entry);
     if (!entry) throw new Error('Missing course entry: ' + course.directory + '/' + course.entry);
-    return {
+    const heading = courses[index - 1]?.area === course.area ? [] : [
+      {type: 'html', value: course.area, className: 'subjectArea'},
+    ];
+    return [...heading, {
       type: 'category',
       label: course.label,
       link: { type: 'doc', id: entry.doc.id },
       items: buildItems(notes.filter((note) => note !== entry), course.directory),
-    };
+    }];
   });
 }
 

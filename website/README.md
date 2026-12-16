@@ -1,6 +1,6 @@
-# Revision Library website
+# preprev website
 
-The Markdown files in [Revision Library](../Revision%20Library/) are the source for both Obsidian and Docusaurus. Edit the notes there. Docusaurus reads them directly, processes Obsidian syntax during the build, and publishes the included courses as [Revision Library on GitHub Pages](https://rokerzsa.github.io/preprev/).
+The Markdown files in [Revision Library](../Revision%20Library/) are the source for both Obsidian and Docusaurus. Edit the notes there. Docusaurus reads them directly, processes Obsidian syntax during the build, and publishes the included courses as [preprev on GitHub Pages](https://rokerzsa.github.io/preprev/).
 
 Use Node.js 24 and npm. From the repository root, run:
 
@@ -28,7 +28,7 @@ Open the URL printed by Docusaurus under the /preprev/ base path. The build clea
 
 ## Adding a course
 
-Add an entry to [courses.json](src/courses.json) with the exact vault directory name, entry filename, display label and a short description. Its position controls the order on the homepage and in the sidebar. The entry opens from the course heading. Each ordinary chapter lists every note, including its first lesson.
+Add an entry to [courses.json](src/courses.json) with the exact vault directory name, entry filename, display label, subject `area` and a short description. Keep subjects in the same area together. Their order controls the homepage, Subjects menu and reading sidebar. A new area automatically gets a filter and group heading. The homepage stores the selected area and layout in the URL so readers can bookmark a filtered view. The entry opens from the course heading. Each ordinary chapter lists every note, including its first lesson.
 
 The build reports unregistered course folders and missing public Markdown files. Keep editorial material out of both the docs preset and the Obsidian link resolver. The shared exclusions in [public-notes.js](src/remark/public-notes.js) cover Sales authoring notes, the interview facilitator guide and `Marketing/docs/revision plan/`. Review the generated homepage counts and search results with the production preview before pushing to `master`.
 

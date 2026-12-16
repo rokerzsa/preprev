@@ -1,9 +1,10 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import { useLatestVersion } from '@docusaurus/plugin-content-docs/client';
+import {useHistory, useLocation} from '@docusaurus/router';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import courses from '../courses.json';
+import useCourses, {areas} from '../useCourses';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const icons = {
   'Data Structures and Algorithms': 'M9 3h6v5H9z M12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z',
@@ -16,42 +17,72 @@ const icons = {
   'Interview Preparation': 'M3 4h18v13H10l-6 4v-4H3zM7 9h10M7 13h6',
 };
 
+function Icon({path}) {
+  return (
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+      <path d={path} />
+    </svg>
+  );
+}
+
 export default function Home() {
-  const { docs } = useLatestVersion();
-  const docPaths = new Map(docs.map((doc) => [doc.id, doc.path]));
+  const courses = useCourses();
+  const history = useHistory();
+  const {pathname, search} = useLocation();
+  const params = new URLSearchParams(search);
+  const area = areas.find(item => item === params.get('area'));
+  const list = params.get('view') === 'list';
+  const visible = courses.filter(course => !area || course.area === area);
+  const count = visible.reduce((total, course) => total + course.count, 0);
+
+  function select(key, value) {
+    if (value) params.set(key, value);
+    else params.delete(key);
+    history.replace({pathname, search: params.toString()});
+  }
 
   return (
-    <Layout
-      title="Revision Library"
-      description="Explore revision notes on computing, mathematics, business and interview preparation."
-    >
+    <Layout title="Revision library" description="Browse computing, mathematics, business and interview preparation notes.">
       <main className="libraryHome">
-        <div className="container">
-          <header className="libraryIntro">
-            <Heading as="h1">Revision Library</Heading>
-            <p>{courses.length} courses · {docs.length} notes</p>
-          </header>
-          <ul className="libraryCourses">
-            {courses.map((course) => {
-              const entryId = course.directory + '/' + course.entry.replace(/\.md$/, '');
-              const to = docPaths.get(entryId);
-              if (!to) throw new Error('Missing course entry document: ' + entryId);
-              const count = docs.filter(doc => doc.id.startsWith(course.directory + '/')).length;
-              return (
-                <li key={course.directory}>
-                  <Link className="libraryCourseCard" to={to}>
-                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
-                      <path d={icons[course.label] ?? 'M4 3h16v18H4zM8 8h8M8 12h8'} />
-                    </svg>
-                    <Heading as="h2">{course.label}</Heading>
-                    <p>{course.description}</p>
-                    <span>{count} {count === 1 ? 'note' : 'notes'} <b aria-hidden="true">→</b></span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <header className="libraryIntro">
+          <div>
+            <Heading as="h1">Revision library<span>.</span></Heading>
+            <p>Choose a subject to explore concepts, worked examples and practice questions.</p>
+          </div>
+          <img src={useBaseUrl('/books.svg')} alt="" width="360" height="190" />
+        </header>
+        <div className="libraryControls">
+          <div role="group" aria-label="Filter by subject area" className="areaFilters">
+            {[undefined, ...areas].map(item => (
+              <button key={item || 'all'} aria-pressed={area === item} onClick={() => select('area', item)}>
+                {item || 'All subjects'}
+              </button>
+            ))}
+          </div>
+          <div role="group" aria-label="Layout" className="viewModes">
+            <button aria-label="Grid view" title="Grid view" aria-pressed={!list} onClick={() => select('view')}>
+              <Icon path="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+            </button>
+            <button aria-label="List view" title="List view" aria-pressed={list} onClick={() => select('view','list')}>
+              <Icon path="M3 5h1m5 0h12M3 12h1m5 0h12M3 19h1m5 0h12" />
+            </button>
+          </div>
         </div>
+        <p className="resultCount" aria-live="polite">{visible.length} {visible.length === 1 ? 'subject' : 'subjects'} · {count.toLocaleString('en-US')} notes</p>
+        <ul className={list ? 'libraryCourses compact' : 'libraryCourses'}>
+          {visible.map(course => (
+            <li key={course.directory}>
+              <Link className="libraryCourseCard" data-field={course.area} to={course.to}>
+                <span className="courseIcon"><Icon path={icons[course.label] || 'M4 3h16v18H4zM8 8h8M8 12h8'} /></span>
+                <span className="courseMeta">{course.area} · {course.count} {course.count === 1 ? 'note' : 'notes'}</span>
+                <Heading as="h2">{course.label}</Heading>
+                <p>{course.description}</p>
+                <Icon path="M4 12h16m-7-7 7 7-7 7" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </main>
     </Layout>
   );
