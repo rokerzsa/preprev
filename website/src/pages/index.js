@@ -7,6 +7,7 @@ import useCourses, {areas} from '../useCourses';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 const icons = {
+  'Cloud Infrastructure and Platform Engineering': 'M6 16a4 4 0 1 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 1 1 18 16M12 12v8M8 20h8M9 15l3-3 3 3',
   'Data Structures and Algorithms': 'M9 3h6v5H9z M12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z',
   'Core Java': 'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',
   'Design Patterns and System Design': 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',

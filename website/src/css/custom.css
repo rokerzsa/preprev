@@ -231,21 +231,27 @@ html[class*='docs-doc-id-Marketing/'] .docusaurus-mermaid-container > svg {
 }
 
 /* Keep labels legible on phones and confine wide timelines to their own scroller. */
-html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/']) .docusaurus-mermaid-container {
+html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/'], [class*='docs-doc-id-Cloud Infrastructure and Platform Engineering/']) .docusaurus-mermaid-container {
   overflow-x: auto;
   max-width: 100%;
   padding-block: 0.25rem;
 }
 
-html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/']) .docusaurus-mermaid-container > svg {
+html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/'], [class*='docs-doc-id-Cloud Infrastructure and Platform Engineering/']) .docusaurus-mermaid-container > svg {
   display: block;
   width: max(100%, 41rem);
   height: auto;
   margin-inline: auto;
 }
 
+/* Mermaid caps each SVG at its natural width. Let longer sequences use
+   that space inside the diagram scroller instead of shrinking the labels. */
+html[class*='docs-doc-id-Cloud Infrastructure and Platform Engineering/'] .docusaurus-mermaid-container > svg {
+  width: max(100%, 80rem);
+}
+
 /* Separate message text from the vertical lifelines that pass behind it. */
-html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/']) .docusaurus-mermaid-container svg text.messageText {
+html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Microservices Architecture/'], [class*='docs-doc-id-Cloud Infrastructure and Platform Engineering/']) .docusaurus-mermaid-container svg text.messageText {
   paint-order: stroke fill;
   stroke: var(--ifm-background-color) !important;
   stroke-width: 3px !important;

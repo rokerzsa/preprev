@@ -53,7 +53,8 @@ function buildItems(notes, directory) {
   for (const [chapter, chapterNotes] of chapters) {
     const chapterDirectory = directory + '/' + chapter;
     const isProblemSolving = chapterDirectory === problemSolvingDirectory;
-    const numberedCourse = directory === 'Microservices Architecture' || directory === 'Distributed Systems';
+    const numberedCourse = ['Microservices Architecture', 'Distributed Systems',
+      'Cloud Infrastructure and Platform Engineering'].includes(directory);
     const entry = isProblemSolving
       ? chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc
       : numberedCourse
