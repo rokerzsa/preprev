@@ -53,9 +53,16 @@ function buildItems(notes, directory) {
   for (const [chapter, chapterNotes] of chapters) {
     const chapterDirectory = directory + '/' + chapter;
     const isProblemSolving = chapterDirectory === problemSolvingDirectory;
-    const children = isProblemSolving ? buildProblemGroups(chapterNotes) : buildItems(chapterNotes, chapterDirectory);
-    const entry = isProblemSolving && chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc;
+    const numberedCourse = directory === 'Microservices Architecture' || directory === 'Distributed Systems';
+    const entry = isProblemSolving
+      ? chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc
+      : numberedCourse
+        ? chapterNotes.find(({ source }) => source.startsWith(chapter.slice(0, 2) + '.00 - '))?.doc
+        : undefined;
     if (isProblemSolving && !entry) throw new Error('Missing Problem Solving reading index');
+    const children = isProblemSolving
+      ? buildProblemGroups(chapterNotes)
+      : buildItems(chapterNotes.filter(({ doc }) => doc !== entry), chapterDirectory);
     items.push({
       source: chapter,
       item: {

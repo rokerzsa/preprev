@@ -21,6 +21,20 @@
     "area": "Computing"
   },
   {
+    "label": "Distributed Systems",
+    "directory": "Distributed Systems",
+    "entry": "00.01 - Distributed Systems - Start Here.md",
+    "description": "Trace requests, find bottlenecks and explain how cloud services recover from real failures.",
+    "area": "Computing"
+  },
+  {
+    "label": "Microservices Architecture",
+    "directory": "Microservices Architecture",
+    "entry": "00.01 - Microservices Architecture - Start Here.md",
+    "description": "Choose service boundaries, design contracts and test what happens when a deployment or a request fails.",
+    "area": "Computing"
+  },
+  {
     "label": "Graph Theory",
     "directory": "Graph Theory",
     "entry": "00.00 - Graph Theory - Reading Index.md",

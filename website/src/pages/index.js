@@ -10,6 +10,8 @@ const icons = {
   'Data Structures and Algorithms': 'M9 3h6v5H9z M12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z',
   'Core Java': 'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',
   'Design Patterns and System Design': 'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  'Distributed Systems': 'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM10 8l-5 8M14 8l5 8M8 18h8',
+  'Microservices Architecture': 'M2 9h6v6H2zM16 3h6v6h-6zM16 15h6v6h-6zM8 12h4M12 6v12M12 6h4M12 18h4',
   'Graph Theory': 'M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 6l8 2M6 8l2 8M11 17l6-6',
   'Matrix and Determinants': 'M6 3H3v18h3M18 3h3v18h-3M8 8h1m6 0h1M8 16h1m6 0h1',
   Marketing: 'M3 10v5h5l12 5V4L8 10zM8 10v5M5 15l2 6h3l-2-6',

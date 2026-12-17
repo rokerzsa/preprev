@@ -10,6 +10,7 @@ const problemSolvingDirectory = 'Data Structures and Algorithm/03 Problem Solvin
 const problemSolvingEntry = '00.00 - Problem Solving.md';
 const interviewIndex = 'Interview Preparation/00.00 - Interview Preparation Index.md';
 const excludedNotes = [
+  'Distributed Systems/syllabus.md',
   'Interview Preparation/02.02 - Interview Preparation - Coding Mock Facilitator Guide.md',
 ];
 
