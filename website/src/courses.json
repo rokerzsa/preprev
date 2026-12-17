@@ -38,7 +38,7 @@
     "label": "Cloud Infrastructure and Platform Engineering",
     "directory": "Cloud Infrastructure and Platform Engineering",
     "entry": "00.01 - Cloud Infrastructure and Platform Engineering - Start Here.md",
-    "description": "Trace a Java service from a Linux process to Docker, then reason about resource limits and cluster capacity.",
+    "description": "Follow a Java service from Linux and Docker to Kubernetes and Amazon EKS. Plan autoscaling, fleet rollouts and recovery after a zone failure.",
     "area": "Computing"
   },
   {
