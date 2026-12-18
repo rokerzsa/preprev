@@ -56,7 +56,16 @@ function checkInstallation(root) {
       }
     }
   }
-  assert.equal(combinations.size, 15);
+  const expected = {
+    google: ['coding/default', 'system-design/general', 'system-design/microservices',
+      'system-design/platform', 'googleyness-leadership/default'],
+    amazon: ['coding/default', 'low-level-design/default', 'system-design/general',
+      'leadership/default', 'project/default', 'design-assessment/default',
+      'work-style/default', 'work-simulation/default'],
+  };
+  const routes = Object.entries(expected).flatMap(([company, rounds]) =>
+    rounds.flatMap(round => [1, 2, 3].map(level => company + '/' + round + '/software-engineer/sde-' + level)));
+  assert.deepEqual(combinations, new Set(routes));
   assert.deepEqual(routed, new Set(Object.keys(sources).filter(key => key !== 'Catalog')));
 }
 

@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "defaultRegion": "India",
+  "modes": [
+    "full",
+    "interview",
+    "drill"
+  ],
+  "reviewed": "2026-12-18",
+  "routes": {
+    "sde-1": {
+      "before": {
+        "id": "oa",
+        "minutes": 145,
+        "segments": [
+          {
+            "round": "coding",
+            "minutes": 35,
+            "focus": "problem one"
+          },
+          {
+            "round": "coding",
+            "minutes": 35,
+            "focus": "problem two"
+          },
+          {
+            "round": "work-style",
+            "minutes": 15,
+            "focus": "preferences"
+          },
+          {
+            "round": "work-simulation",
+            "minutes": 60,
+            "focus": "workplace decisions"
+          }
+        ]
+      },
+      "loop": [
+        {
+          "id": "loop-1",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 12,
+              "focus": "learning"
+            },
+            {
+              "round": "coding",
+              "minutes": 35,
+              "focus": "data structures"
+            }
+          ]
+        },
+        {
+          "id": "loop-2",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 12,
+              "focus": "ownership"
+            },
+            {
+              "round": "coding",
+              "minutes": 35,
+              "focus": "debugging and quality"
+            }
+          ]
+        },
+        {
+          "id": "loop-3",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 22,
+              "focus": "customer impact"
+            },
+            {
+              "round": "project",
+              "minutes": 25,
+              "focus": "project and small change"
+            }
+          ]
+        }
+      ]
+    },
+    "sde-2": {
+      "before": {
+        "id": "oa",
+        "minutes": 115,
+        "segments": [
+          {
+            "round": "coding",
+            "minutes": 45,
+            "focus": "problem one"
+          },
+          {
+            "round": "coding",
+            "minutes": 45,
+            "focus": "problem two"
+          },
+          {
+            "round": "design-assessment",
+            "minutes": 15,
+            "focus": "design choices"
+          },
+          {
+            "round": "work-style",
+            "minutes": 10,
+            "focus": "preferences"
+          }
+        ]
+      },
+      "loop": [
+        {
+          "id": "loop-1",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 17,
+              "focus": "ownership"
+            },
+            {
+              "round": "coding",
+              "minutes": 30,
+              "focus": "algorithms"
+            }
+          ]
+        },
+        {
+          "id": "loop-2",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 15,
+              "focus": "quality"
+            },
+            {
+              "round": "low-level-design",
+              "minutes": 32,
+              "focus": "API and implementation"
+            }
+          ]
+        },
+        {
+          "id": "loop-3",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 15,
+              "focus": "customer impact"
+            },
+            {
+              "round": "system-design",
+              "minutes": 32,
+              "focus": "scale and recovery"
+            }
+          ]
+        },
+        {
+          "id": "loop-4",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 27,
+              "focus": "delivery and dissent"
+            },
+            {
+              "round": "project",
+              "minutes": 20,
+              "focus": "engineering trade-offs"
+            }
+          ]
+        }
+      ]
+    },
+    "sde-3": {
+      "before": {
+        "id": "screen",
+        "minutes": 60,
+        "segments": [
+          {
+            "round": "leadership",
+            "minutes": 30,
+            "focus": "judgment and influence"
+          },
+          {
+            "round": "coding",
+            "minutes": 15,
+            "focus": "compact implementation"
+          },
+          {
+            "round": "system-design",
+            "minutes": 15,
+            "focus": "design extension"
+          }
+        ]
+      },
+      "loop": [
+        {
+          "id": "loop-1",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 15,
+              "focus": "judgment"
+            },
+            {
+              "round": "coding",
+              "minutes": 32,
+              "focus": "production code"
+            }
+          ]
+        },
+        {
+          "id": "loop-2",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 15,
+              "focus": "influence"
+            },
+            {
+              "round": "low-level-design",
+              "minutes": 32,
+              "focus": "concurrency and compatibility"
+            }
+          ]
+        },
+        {
+          "id": "loop-3",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 15,
+              "focus": "direction"
+            },
+            {
+              "round": "system-design",
+              "minutes": 32,
+              "focus": "capacity and architecture"
+            }
+          ]
+        },
+        {
+          "id": "loop-4",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 17,
+              "focus": "ownership"
+            },
+            {
+              "round": "system-design",
+              "minutes": 30,
+              "focus": "migration and rollback"
+            }
+          ]
+        },
+        {
+          "id": "loop-5",
+          "minutes": 55,
+          "segments": [
+            {
+              "round": "leadership",
+              "minutes": 28,
+              "focus": "influence and consequences"
+            },
+            {
+              "round": "project",
+              "minutes": 19,
+              "focus": "technical strategy"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

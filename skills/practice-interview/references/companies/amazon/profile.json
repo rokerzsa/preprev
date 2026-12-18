@@ -1,0 +1,162 @@
+{
+  "schema": "practice-interview.profile.v2",
+  "roles": [
+    {
+      "id": "software-engineer",
+      "name": "Software Development Engineer"
+    }
+  ],
+  "levels": [
+    {
+      "label": "SDE I",
+      "tier": 1,
+      "id": "sde-1"
+    },
+    {
+      "label": "SDE II",
+      "tier": 2,
+      "id": "sde-2"
+    },
+    {
+      "label": "SDE III",
+      "tier": 3,
+      "id": "sde-3"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "coding",
+      "name": "Coding",
+      "summary": "Implement, test and adapt a solution",
+      "guide": "coding",
+      "playbook": "coding",
+      "practiceTool": "coding-editor",
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "low-level-design",
+      "name": "Low-level design / Machine coding",
+      "summary": "Model a feature and implement its critical path",
+      "guide": "low-level-design",
+      "playbook": "low-level-design",
+      "practiceTool": "coding-editor",
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "system-design",
+      "name": "System design",
+      "summary": "Design for scale and failure",
+      "guide": "system-design",
+      "playbook": "system-design",
+      "practiceTool": "design-whiteboard",
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ],
+      "focuses": [
+        {
+          "id": "general",
+          "name": "General System Design"
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership Principles",
+      "summary": "Defend a decision from your own experience",
+      "guide": "leadership",
+      "playbook": "leadership",
+      "practiceTool": null,
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "project",
+      "name": "Project deep dive",
+      "summary": "Trace a project through trade-offs and outcomes",
+      "guide": "project",
+      "playbook": "project",
+      "practiceTool": null,
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "work-style",
+      "name": "Work styles",
+      "summary": "Reflect on competing priorities",
+      "guide": "work-style",
+      "playbook": "work-style",
+      "practiceTool": null,
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "work-simulation",
+      "name": "Work simulation",
+      "summary": "Respond to workplace events",
+      "guide": "work-simulation",
+      "playbook": "work-simulation",
+      "practiceTool": null,
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    },
+    {
+      "id": "design-assessment",
+      "name": "Design assessment",
+      "summary": "Evaluate short design scenarios",
+      "guide": "design-assessment",
+      "playbook": "design-assessment",
+      "practiceTool": null,
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ],
+      "roles": [
+        "software-engineer"
+      ]
+    }
+  ]
+}

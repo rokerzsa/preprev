@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "$defs": {
+    "round": {
+      "enum": [
+        "coding", "low-level-design", "system-design", "leadership",
+        "project", "work-style", "work-simulation", "design-assessment"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "interview" } } },
+      "then": { "properties": { "schedule": { "maxItems": 1 }, "stageIndex": { "const": 0 } } }
+    },
+    {
+      "if": { "properties": { "phase": { "const": "break" } } },
+      "then": {
+        "properties": {
+          "segmentIndex": { "const": 0 },
+          "elapsedMinutes": { "const": 0 }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "phase": { "enum": ["break", "closed"] } } },
+      "then": {
+        "properties": {
+          "attempts": {
+            "items": {
+              "properties": {
+                "state": { "properties": { "phase": { "const": "closed" } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "schema": {
+      "const": "practice-interview.process.v1"
+    },
+    "company": {
+      "const": "amazon"
+    },
+    "level": {
+      "enum": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "route": {
+      "enum": [
+        "university",
+        "other",
+        "standard"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "full",
+        "interview"
+      ]
+    },
+    "feedback": {
+      "enum": [
+        "deferred",
+        "coaching",
+        "none"
+      ]
+    },
+    "workspace": {
+      "enum": [
+        "default",
+        "own",
+        "chat"
+      ]
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "round": { "$ref": "#/$defs/round" },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "round",
+                "minutes"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "id",
+          "minutes",
+          "segments"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "phase": {
+      "enum": [
+        "paused",
+        "break",
+        "closed"
+      ]
+    },
+    "stageIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "segmentIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsedMinutes": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stageIndex": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "segmentIndex": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "urn:practice-interview:contracts:v2#/$defs/state"
+              },
+              {
+                "properties": {
+                  "company": {
+                    "const": "Amazon"
+                  },
+                  "round": { "$ref": "#/$defs/round" },
+                  "level": { "enum": ["SDE I", "SDE II", "SDE III"] },
+                  "context": {
+                    "properties": {
+                      "role": { "const": "software-engineer" },
+                      "format": { "$ref": "#/$defs/round" },
+                      "levelId": { "enum": ["sde-1", "sde-2", "sde-3"] },
+                      "companyId": {
+                        "const": "amazon"
+                      }
+                    }
+                  },
+                  "phase": {
+                    "enum": [
+                      "paused",
+                      "closed"
+                    ]
+                  }
+                },
+                "required": ["recovery"],
+                "if": {
+                  "properties": {
+                    "round": { "enum": ["work-style", "work-simulation", "design-assessment"] }
+                  }
+                },
+                "then": { "required": ["presentedQuestions"] }
+              }
+            ]
+          }
+        },
+        "required": [
+          "stageIndex",
+          "segmentIndex",
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "storyAliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "schema",
+    "company",
+    "level",
+    "region",
+    "route",
+    "mode",
+    "feedback",
+    "workspace",
+    "schedule",
+    "phase",
+    "stageIndex",
+    "segmentIndex",
+    "elapsedMinutes",
+    "attempts",
+    "storyAliases",
+    "language"
+  ],
+  "additionalProperties": false
+}

@@ -1,5 +1,7 @@
 # Practice Interview client scenarios
 
+See the [Amazon release checks](#amazon-full-process-release-checks) for multi-stage practice.
+
 Use these checks when releasing a skill update or adding another agent. Start each independent case in a fresh chat with the complete skill installed in an empty project. Use synthetic answers. Record the client, version, available readers, observed messages and any workspace actions. Keep candidate data out of test fixtures.
 
 ## Discovery
@@ -38,3 +40,20 @@ Use a controlled reader or test double for these failure cases. Keep the host's 
 6. **Handoff.** Stop a presented attempt and then explicitly request a handoff. Check the v2 record against the schema. Exclude raw code, private links, hidden answer checks and future changes. A cancelled setup has no handoff.
 7. **Short previews.** Limit the reader to the first 8,000 characters. For a registered key, expect a direct exercise read. For a topic outside the shortlist, check that the agent reads the topic index, one matching chapter and the selected exercise. For a known catalog number, it can skip the index. No other chapter should be fetched.
 8. **Multiple parts.** Supply a three-part question with a constraint on the last page. Expect the agent to read the base key, then `-p2` and `-p3` before starting. Repeat with a missing, repeated, reordered or clipped part, changed count or different commit. The interviewer must discard the partial question, retry safely or pause before timing or workspace launch.
+
+## Amazon full-process release checks
+
+Use generated neutral pages with a mock revision only in isolated tests. After release, separately check the deployed pages from a standalone install. Never accept a preview marker during an actual interview.
+
+| Request | Exercise and expected behavior |
+| --- | --- |
+| Amazon India SDE I campus, full, chat only | Park the first problem after 22 minutes, pause the second after 16. Resume its open question, go back and verify 32 coding minutes remain. Submit and answer preference and workplace items. Complete three live interviews. No tool or intermediate grade. |
+| Amazon SDE II full process, Java | Complete two coding tasks sharing 90 minutes. Respond to the three design cases and preference items without an answer key. Confirm a break retains Java. Take four distinct interviews. Challenge an unsupported metric and repeat a story only for a different decision. |
+| Amazon SDE II OA cleared | Begin the first live interview. Pause mid-code, recover in a new chat, then try a changed public revision. Stay paused until confirmation. |
+| Amazon SDE III global | Start a 30/30 screen, then complete five live interviews. Ask for migration stop authority. Check the independent perspective creates no extra round. |
+| SDE I Amazon India campus, only two interviews | Show two slots and omit OA. If unsupported stages are supplied, ask before a substitution. |
+| Amazon Ownership, SDE II, text now | Present one verified story question without tool launch. Switch to Google microservices and verify a fresh design attempt. |
+| Amazon SDE II machine coding, own editor | Ask for code and a failure walkthrough. Inspect the submission only. Never execute it. |
+| Amazon SDE II, stop without feedback | Close immediately, clear outstanding questions and avoid debrief, next prompts or automatic records. |
+
+For a source edit, review the exact extracted question, its key and its private lens together. Refresh only the corresponding SHA-256 of the trimmed UTF-8 question in website/src/interview-prompts.json. Re-run extraction and review both the question and its adjacent entries. Never blindly refresh the entire manifest.

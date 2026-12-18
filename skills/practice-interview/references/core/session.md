@@ -1,5 +1,7 @@
 # Interview controls
 
+For a grouped Amazon checkpoint or planned segment transition, use the [process protocol](process.md). The rules below still govern individual attempts.
+
 Keep factual context in the current conversation. Do not write a state file, expose private plans or rely on hidden persistent memory. Consult [v2 state and evidence](../contracts/records.md) only when handling structured records.
 
 ## State transitions

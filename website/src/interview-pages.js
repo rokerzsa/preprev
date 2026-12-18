@@ -1,5 +1,7 @@
 // Build short, title-free views from the same public Markdown as the course site.
 // These pages are for read-only clients. No question generation or session data here.
+const { createHash } = require('node:crypto');
+const pins = require('./interview-prompts.json');
 const fs = require('node:fs');
 const path = require('node:path');
 const {
@@ -35,7 +37,24 @@ function coldDirectory(markdown) {
 function extractPrompt(key, note) {
   // Require known boundaries so a change in note format cannot publish the solution.
   let match;
-  if (/^[C0-9]/.test(key)) {
+  if (/^[ALJWSD]\d{2}$/.test(key)) {
+    // Pin reviewed prompt text so reordering or editing cannot silently remap an exercise.
+    const section = key.startsWith('A') ? 'Prompts' : key;
+    const blocks = note.split(new RegExp('^## ' + section + '$', 'm'));
+    if (blocks.length !== 2 || !/^## /m.test(blocks[1])) throw new Error('Invalid boundary for ' + key);
+    let prompt = blocks[1].split(/^## /m)[0].trim();
+    if (key.startsWith('A')) {
+      const rows = prompt.split('\n');
+      if (rows.length !== 32 || rows.some((row, i) => !row.startsWith((i + 1) + '. '))) {
+        throw new Error('Invalid practice numbering');
+      }
+      prompt = rows[Number(key.slice(1)) - 1]?.replace(/^\d+\. /, '');
+    }
+    if (!prompt || createHash('sha256').update(prompt).digest('hex') !== pins[key]) {
+      throw new Error('Unreviewed prompt for ' + key);
+    }
+    match = [null, prompt];
+  } else if (/^[C0-9]/.test(key)) {
     match = /^## (?:Contract|Prompt)\n([\s\S]*?)^(?:> \[!important\]|##) Try first$/m.exec(note);
   } else if (key.startsWith('G')) {
     match = /^## Prompt\n([\s\S]*?)^## /m.exec(note);
@@ -115,7 +134,7 @@ function interviewPages(revision) {
   const aliases = new Map();
   for (const [key, file] of Object.entries(sources)) {
     if (key === 'Catalog') continue;
-    if (!/^[CGMPB]\d{2}$/.test(key)) throw new Error('Unknown source key ' + key);
+    if (!/^[CGMPBALJWSD]\d{2}$/.test(key)) throw new Error('Unknown source key ' + key);
     if (key.startsWith('C')) {
       const number = path.posix.basename(file).slice(0, 5);
       if (aliases.has(number) || file !== problemSolvingDirectory + '/' + cold.get(number) + '.md') {

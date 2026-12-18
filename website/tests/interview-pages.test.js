@@ -59,7 +59,7 @@ test('the cold directory excludes the same numbers in other sections', () => {
   }
   assert.equal(aliases.size, 23);
   const tasks = [...pages.keys()].filter(key => !key.startsWith('catalog') && !key.includes('-p'));
-  const otherRounds = Object.keys(sources).filter(key => /^[BGMP]/.test(key));
+  const otherRounds = Object.keys(sources).filter(key => key !== 'Catalog' && !key.startsWith('C'));
   assert.equal(tasks.length, directory.size + otherRounds.length);
 });
 
@@ -80,7 +80,7 @@ test('incomplete, ambiguous and non-local catalog entries cannot become exercise
 test('each bounded HTML response carries the matching identity and no answer sections', () => {
   for (const [file, html] of pages) {
     const [key, part] = file.split('-p');
-    assert.match(key, /^(?:[BCGMP]\d{2}|\d{2}\.\d{2}|catalog(?:-\d{2})?)$/);
+    assert.match(key, /^(?:[BCGMPALJWSD]\d{2}|\d{2}\.\d{2}|catalog(?:-\d{2})?)$/);
     assert.ok(Buffer.byteLength(html) <= 6000, file);
     assert.ok(html.includes('PREPREV BEGIN ' + key + ' master ' + revision + ' PART ' + (part ?? 1) + '/'));
     assert.ok(html.includes('PREPREV END ' + key + ' PART ' + (part ?? 1) + '/'));
@@ -149,4 +149,21 @@ test('a truncated contract, leaked hint or malformed revision fails closed', () 
   assert.throws(() => extractPrompt('G01', '## Prompt\nNo end'));
   assert.throws(() => interviewPages('main'));
   assert.ok(interviewPages('preview').get('C01').includes('master preview'));
+});
+
+test('Amazon exports contain exactly one reviewed prompt and reject drift', () => {
+  const pins = require('../src/interview-prompts.json');
+  const keys = Object.keys(sources).filter(k => /^[ALJWSD]\d{2}$/.test(k));
+  assert.deepEqual(keys.sort(), Object.keys(pins).sort());
+  assert.equal(keys.length, 53);
+  for (const key of keys) {
+    const note = readNote(sources[key]);
+    const question = readExport(key);
+    assert.ok(note.includes(question));
+    assert.doesNotMatch(question, /\n|\[!|##|Ask next|Stronger answer/);
+    assert.throws(() => extractPrompt(key, note.replace(question, question + ' extra')));
+    assert.throws(() => extractPrompt(key, note + '\n' + note));
+  }
+  const lp = readNote(sources.A01);
+  assert.throws(() => extractPrompt('A02', lp.replace('\n2. ', '\n1. ')));
 });

@@ -39,3 +39,7 @@ Probe the candidate's answer, varying one condition at a time. Verify a companio
 ## If retrieval fails
 
 When a route is unavailable, incomplete or unsupported, try a different permitted route for the same exercise. Respect an explicit denial or opt-out. If the note is missing, one other registered exercise meeting the request is acceptable for a new attempt. Never substitute one during recovery. If none can be verified, retain choices, pause timing and offer retry. Explain the specific limitation briefly. A verified question can continue within its original contract if connectivity drops.
+
+## Additional prompt boundaries
+
+Use the same verification and exposure rules for Amazon. A01 through A32 correspond to numbered items 1 through 32 between “Prompts” and “Challenge one claim” in the registered mixed practice note. Accept only the exact numbered item. For L, J, W, S and D keys use the single paragraph following the matching level-two key heading up to the next level-two heading. With a file reader, check the heading, number, boundaries and intent against the selected guide. Prefer the neutral page whenever reading the whole note could expose other prompts. Never show the review key or use it as an exercise. Stop on conflicting numbering, ambiguous boundaries or a mismatched intent. Verify each segment when it is reached. Never prefetch future answers or reveal source identifiers.
