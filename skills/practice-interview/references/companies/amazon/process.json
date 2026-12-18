@@ -2,11 +2,11 @@
   "version": 1,
   "defaultRegion": "India",
   "modes": [
-    "full",
     "interview",
     "drill"
   ],
   "reviewed": "2026-12-18",
+  "requestOnlyModes": ["full"],
   "routes": {
     "sde-1": {
       "before": {

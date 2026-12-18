@@ -6,7 +6,7 @@ Browse the [Revision Library online](https://rokerzsa.github.io/preprev/) or ope
 
 The [`practice-interview` skill](skills/practice-interview/) asks one question at a time, follows up on your answers and gives feedback at the end. The Google Software Engineer profile offers **Coding**, **System Design** and **Googleyness & Leadership** at SDE 1, SDE 2 and SDE 3.
 
-**Amazon SDE I, II and III** support India-first practice, global schedules and recruiter-specific overrides. Try “Amazon SDE II, OA cleared, run my full loop in Java. Keep everything in chat.” You can also practise one screen, machine coding, system design, a project discussion or a Leadership Principle. Full practice defers feedback by default. Source-backed questions require the corresponding public library revision.
+**Amazon SDE I, II and III** offer individual interviews and focused practice. Try “Amazon SDE II, interview 4, project deep dive and leadership. Keep everything in chat.” Live interviews begin with a brief greeting. India is the default and you can supply a different region or recruiter schedule.
 
 **Try it without installing.** Open the repository root in your agent and send this prompt in chat.
 

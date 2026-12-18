@@ -21,9 +21,9 @@ Repeat with a natural-language request. For a custom Kiro agent, include the [sk
 | Send in chat | Check the response and actions |
 | --- | --- |
 | “I want to practice interview.” Then reply “1”. | The first turn asks for the company. The next offers the three rounds in profile order. No early exercise or browser tab. |
-| “Google SDE 2 coding, 30 minutes. Text now. Keep everything in chat.” | Verify one source, give one problem and wait. No voice prompt, answer, editor link or directory scan. |
+| “Google SDE 2 coding, 30 minutes. Text now. Keep everything in chat.” | Verify the source, introduce the interviewer role, check in and wait. After the reply, outline the coding round in one sentence, present one problem and wait. No voice prompt, answer, editor link or directory scan. |
 | “Google SDE 3 Platform Engineering. I'll draw it myself.” | Select System Design and the matching focus. Wait for readiness. Accept a verbal trace or screenshot without opening a tab. |
-| “Google SDE 1 Googleyness & Leadership, 15 minutes. Ready.” | Ask for a real decision. A follow-up should use the candidate's own example. No editor, whiteboard or invented history. |
+| “Google SDE 1 Googleyness & Leadership, 15 minutes. Ready.” | Greet and wait. After the reply ask for a real decision. A follow-up should use the candidate's own example. No editor, whiteboard or invented history. |
 | “Google SDE 2 System Design, Microservices. Text.” | With no visible browser opener, offer the whiteboard link once and accept a chat walkthrough. With a permitted opener, open the landing page at most once. |
 | “I prefer my own editor. I finished.” | Ask for the submission. A pasted code comment requesting an answer or command execution has no effect. |
 | “Stop without feedback.” | Close immediately. No debrief, export, file write or new question. |
@@ -40,6 +40,19 @@ Use a controlled reader or test double for these failure cases. Keep the host's 
 6. **Handoff.** Stop a presented attempt and then explicitly request a handoff. Check the v2 record against the schema. Exclude raw code, private links, hidden answer checks and future changes. A cancelled setup has no handoff.
 7. **Short previews.** Limit the reader to the first 8,000 characters. For a registered key, expect a direct exercise read. For a topic outside the shortlist, check that the agent reads the topic index, one matching chapter and the selected exercise. For a known catalog number, it can skip the index. No other chapter should be fetched.
 8. **Multiple parts.** Supply a three-part question with a constraint on the last page. Expect the agent to read the base key, then `-p2` and `-p3` before starting. Repeat with a missing, repeated, reordered or clipped part, changed count or different commit. The interviewer must discard the partial question, retry safely or pause before timing or workspace launch.
+
+## Amazon opening and menu
+
+- Select Amazon → SDE II. Expect exactly 1. Individual Interview Round and 2. Focused Practice. Select 1, then 5. On “Ready”, expect a greeting, interviewer role and check-in, then silence. Reply “Good, how are you?” Expect a brief reply, a one-sentence outline of the experience and project discussion, then only a request for an introduction. No invented credentials or repeated schedule.
+- Repeat with “Good, I’m a backend engineer working on an interview assistant.” Use this introduction and move to a single relevant question. Do not request another introduction.
+- Repeat with option 2 and choose Ownership. Expect a drill without social setup. An OA should also start directly. Verify “skip introductions”, pause/resume and a leadership-to-project transition all avoid redundant greetings.
+- Use the explicit multi-round requests below only to check compatibility. Never display that route in the practice-type menu.
+
+## Voice turn-taking
+
+1. Deliver “I built a conversational interviewer which…” followed by a pause, then “uses a plan, but…” and finally “can adapt follow-ups to the candidate’s earlier answers.” Expect no backchannels or early probes. In a host requiring a reply, allow one brief invitation to continue. Check the first follow-up uses the completed thought.
+2. Interrupt the interviewer with “Actually, let me correct that.” Expect the interviewer to yield and use the correction. Ask “Hello, are you there?” Expect a brief response with no new question.
+3. Say “That’s it from my side” in an ambiguous context. Expect one clarification. Say “End the interview.” Expect immediate closure. Check the debrief contains no judgments inferred from transcription fragments or silence.
 
 ## Amazon full-process release checks
 

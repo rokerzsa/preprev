@@ -8,7 +8,7 @@ const { interviewPages, readNote } = require('../src/interview-pages');
 const root = path.resolve(__dirname, '../../skills/practice-interview/references');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const resource = file => JSON.parse(read(file));
-const { routes } = resource('companies/amazon/process.json');
+const { routes, modes, requestOnlyModes } = resource('companies/amazon/process.json');
 const profile = resource('companies/amazon/profile.json');
 const formats = resource('rounds/index.json');
 const revision = 'a'.repeat(40);
@@ -16,6 +16,13 @@ const pages = interviewPages(revision);
 const ajv = new Ajv({ strict: false });
 ajv.addSchema(resource('contracts/v2.schema.json'));
 const valid = ajv.compile(resource('contracts/process.schema.json'));
+
+test('Amazon menu offers two numbered choices and keeps grouped practice request-only', () => {
+  assert.deepEqual(modes, ['interview', 'drill']);
+  assert.deepEqual(requestOnlyModes, ['full']);
+  assert.deepEqual([routes['sde-2'].before, ...routes['sde-2'].loop].map(s => s.id),
+    ['oa', 'loop-1', 'loop-2', 'loop-3', 'loop-4']);
+});
 
 // Scripted public-reader fixtures. The conversation itself is evaluated in interview-scenarios.md.
 const scripts = {
