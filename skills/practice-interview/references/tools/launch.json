@@ -1,0 +1,60 @@
+[
+  {
+    "when": {
+      "stopped": true
+    },
+    "action": "close"
+  },
+  {
+    "when": {
+      "paused": true
+    },
+    "action": "wait"
+  },
+  {
+    "when": {
+      "sourceVerified": false
+    },
+    "action": "wait"
+  },
+  {
+    "when": {
+      "hasTool": false
+    },
+    "action": "skip"
+  },
+  {
+    "when": {
+      "declined": true
+    },
+    "action": "skip"
+  },
+  {
+    "when": {
+      "ownWorkspace": true
+    },
+    "action": "skip"
+  },
+  {
+    "when": {
+      "restoring": true
+    },
+    "action": "skip"
+  },
+  {
+    "when": {
+      "alreadyHandled": true
+    },
+    "action": "reuse"
+  },
+  {
+    "when": {
+      "visibleOpener": false
+    },
+    "action": "offer-link"
+  },
+  {
+    "when": {},
+    "action": "open"
+  }
+]

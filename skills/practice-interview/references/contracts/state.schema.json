@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:practice-interview:state:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "practice-interview.state.v1"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "round": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plannedMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "phase": {
+      "enum": [
+        "source-pending",
+        "ready",
+        "active",
+        "paused",
+        "closed"
+      ]
+    },
+    "stage": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "agreedTask": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "changesPresented": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "openQuestion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "elapsedMinutes": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "basis": {
+            "enum": [
+              "candidate_statement",
+              "code_inspection",
+              "candidate_trace",
+              "interviewer_trace",
+              "hypothetical"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "help": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "basis",
+          "evidence",
+          "help"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "remaining": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "exposure": {
+      "enum": [
+        "fresh",
+        "review",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "recovery": {
+      "type": "object",
+      "properties": {
+        "sourceKeys": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{2,}$"
+          }
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      },
+      "required": [
+        "sourceKeys",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "toolStatus": {
+      "enum": [
+        "skipped",
+        "declined",
+        "opened",
+        "link-offered",
+        "pending"
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "company",
+    "level",
+    "round",
+    "focus",
+    "language",
+    "plannedMinutes",
+    "phase",
+    "stage",
+    "agreedTask",
+    "changesPresented",
+    "openQuestion",
+    "elapsedMinutes",
+    "observations",
+    "remaining",
+    "exposure"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "active"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "agreedTask": {
+            "type": "string"
+          },
+          "openQuestion": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "closed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "openQuestion": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "enum": [
+              "source-pending",
+              "ready"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "agreedTask": {
+            "type": "null"
+          },
+          "openQuestion": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "dependentSchemas": {
+    "recovery": {
+      "properties": {
+        "phase": {
+          "enum": [
+            "active",
+            "paused",
+            "closed"
+          ]
+        },
+        "agreedTask": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

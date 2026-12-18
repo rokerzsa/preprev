@@ -1,0 +1,4 @@
+interface:
+  display_name: "Practice Interview"
+  short_description: "Practice a technical or behavioral interview"
+  default_prompt: "Use $practice-interview to run a practice interview."

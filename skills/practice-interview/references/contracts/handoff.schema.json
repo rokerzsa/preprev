@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:practice-interview:handoff:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "practice-interview.v1"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "round": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plannedMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "elapsedMinutes": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "endedBy": {
+      "enum": [
+        "candidate",
+        "evidence",
+        "time"
+      ]
+    },
+    "exposure": {
+      "enum": [
+        "fresh",
+        "review",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "changesPresented": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "basis": {
+            "enum": [
+              "candidate_statement",
+              "code_inspection",
+              "candidate_trace",
+              "interviewer_trace",
+              "hypothetical"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "help": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "basis",
+          "evidence",
+          "help"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unobserved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "company",
+    "level",
+    "round",
+    "focus",
+    "language",
+    "plannedMinutes",
+    "elapsedMinutes",
+    "endedBy",
+    "exposure",
+    "task",
+    "changesPresented",
+    "observations",
+    "unobserved"
+  ],
+  "additionalProperties": false
+}

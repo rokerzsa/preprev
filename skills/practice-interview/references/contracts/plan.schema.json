@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:practice-interview:plan:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "practice-interview.plan.v1"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "level": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "round": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "focus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "plannedMinutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "tier": {
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "sourceKey": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "section": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 1
+    },
+    "contract": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "check": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "possibleChanges": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "recoveryProbe": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "stopCondition": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "schema",
+    "company",
+    "level",
+    "round",
+    "focus",
+    "language",
+    "plannedMinutes",
+    "tier",
+    "sourceKey",
+    "section",
+    "objectives",
+    "contract",
+    "check",
+    "possibleChanges",
+    "recoveryProbe",
+    "stopCondition"
+  ],
+  "additionalProperties": false
+}
