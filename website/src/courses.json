@@ -70,6 +70,13 @@
     "area": "Business"
   },
   {
+    "label": "Amazon Leadership Principles",
+    "directory": "Amazon Leadership Principles",
+    "entry": "00.01 - Amazon Leadership Principles - Start Here.md",
+    "description": "Prepare truthful behavioral interview stories, understand all 16 Leadership Principles and practise answering follow-up questions.",
+    "area": "Interview prep"
+  },
+  {
     "label": "Interview Preparation",
     "directory": "Interview Preparation",
     "entry": "00.00 - Interview Preparation Index.md",

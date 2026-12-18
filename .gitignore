@@ -1,5 +1,8 @@
 /memory temp/
 
+# Local interview reference material
+/Revision Library/Amazon Leadership Principles/Consolidated-AIQB-Reference-Guide.pdf
+
 # Docusaurus build output and installed packages
 /website/node_modules/
 /website/.docusaurus/
