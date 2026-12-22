@@ -37,7 +37,8 @@ function coldDirectory(markdown) {
 function extractPrompt(key, note) {
   // Require known boundaries so a change in note format cannot publish the solution.
   let match;
-  if (/^[ALJWSD]\d{2}$/.test(key)) {
+  // Offline banks use stable Q-prefixed IDs. Public source keys remain restricted below.
+  if (/^(?:[ALJWSD]\d{2}|Q[A-Z0-9]+-\d{3})$/.test(key)) {
     // Pin reviewed prompt text so reordering or editing cannot silently remap an exercise.
     const section = key.startsWith('A') ? 'Prompts' : key;
     const blocks = note.split(new RegExp('^## ' + section + '$', 'm'));

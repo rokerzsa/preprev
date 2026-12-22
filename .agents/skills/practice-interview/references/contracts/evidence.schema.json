@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:practice-interview:evidence:v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "practice-interview.evidence.v1"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "basis": {
+            "enum": [
+              "candidate_statement",
+              "code_inspection",
+              "candidate_trace",
+              "interviewer_trace",
+              "hypothetical"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "help": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "stage",
+          "basis",
+          "evidence",
+          "help"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unobserved": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "observations",
+    "unobserved"
+  ],
+  "additionalProperties": false
+}

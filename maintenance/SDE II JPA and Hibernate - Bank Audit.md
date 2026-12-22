@@ -1,0 +1,21 @@
+# JPA and Hibernate bank audit
+
+[Ranked questions](<SDE II JPA and Hibernate - Ranked Questions.md>) · [Coverage review](<SDE II JPA and Hibernate - Coverage Review.md>) · [Progress](<SDE II Interview Revision - Progress.md>)
+
+## Reproduction
+
+Run `mvn -q -f maintenance/sde-jpa/pom.xml test` on Java 21. The run passed 35 tests in OrdersTest, one in BatchTest and one in ShapesTest. The fixture uses Hibernate ORM 7.2.12.Final, Spring Data JPA 4.0.5 and H2 2.4.240. Each test exercises a boundary or a comparison. Short fragments in the notes assume their surrounding domain types. They are not standalone compilation units.
+
+| Ranks | Observations and limits |
+| --- | --- |
+| 1, 7, 10, 11, 20, 28, 36, 37 | Fresh-context traversal of three parents with zero, one and two lines took four statements. Left fetch join took one and retained all parents. Inner fetch join lost the empty parent. Batch size two took three reads and subselect took two. Detached access failed. Both graph hints loaded lines. A two-bag join failed and two queries populated the same managed instance. Scalar IDs demonstrated multiplicity and predicate placement. The two-step page restored descending ID order. |
+| 2–6, 12, 14, 18, 19, 24, 29, 33, 38, 44 | Tests cover context membership, newness, merge copy identity, dirty checking, flushing unrelated pending writes, rollback, references, overlapping query spaces and stale objects. With native Hibernate bootstrap, initializing a missing reference raised ObjectNotFoundException. Overlapping transactions showed a newer scalar value before refresh. A partial merge copied a null total. |
+| 8, 13, 30, 35, 41, 45 | Tests check the actual foreign key, orphan and parent removal, unique-pair rejection and rollback, separate address columns and MapsId population. ShapesTest examines generated polymorphic SQL for three inheritance strategies on empty tables. It does not compare their production runtime. |
+| 9, 15, 40 | Two active transactions loaded the same version. The losing flush raised OptimisticLockException. Sequential conditional updates returned one and zero. Opposite transfer directions used sorted row IDs with pessimistic locking SQL. No live deadlock was induced. |
+| 16, 17, 23, 27, 32, 42, 46 | Derived, JPQL and native methods agreed. The projection retained a null customer. Slice skipped the count on a full page. Optional filters and date ties were exercised. A new earlier row caused offset repetition while the cursor avoided it. The fixture executes the approved sort and scalar export query. Large export timings and the invalid-sort API response are illustrative. |
+| 21, 22, 25, 31, 49 | BatchTest records 10,000 addBatch and 200 executeBatch calls at size 50, validates the committed count, compares identity insert timing and checks set membership through a proxy. No network packet count was inferred. Chunk recovery after flush and clear resumed from the last committed checkpoint. The enrollment constraint fixture demonstrates rollback. Quarantine and bisection are proposed recovery procedures. |
+| 26, 34, 39, 43, 47, 48, 50 | With shared caches off, a new context needed another select. A separate native writer and cache bypass illustrate first-level staleness. Read-only Hibernate loading skipped an ordinary update but explicit DML succeeded. JPA callbacks were bypassed by bulk DML. Spring auditing configuration, shared cache providers, PostgreSQL migrations, deployment privileges and pool latency require separate environment-specific checks. The arithmetic examples are estimates. |
+
+## Navigation
+
+Offline checks matched 400 unique prompts in forward and reverse order and checked 3,873 local links. All 25 website tests passed. Website build and postbuild passed with existing unrelated DSA missing-note warnings. Run `node maintenance/check-sde.cjs --complete --complete-PY --complete-JS --complete-TS --complete-REACT --complete-SPRING --complete-FASTAPI --complete-JPA --rendered` after building. It checked 4,517 rendered navigation targets, exact text, code block counts, four closed answer groups and return links across 400 questions. The separate postbuild count of 270 practice pages is unchanged. Nothing was published.

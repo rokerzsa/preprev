@@ -1,0 +1,90 @@
+{
+  "schema": "practice-interview.profile.v2",
+  "roles": [
+    {
+      "id": "software-engineer",
+      "name": "Software Engineer"
+    }
+  ],
+  "levels": [
+    {
+      "label": "SDE 1",
+      "tier": 1,
+      "id": "sde-1"
+    },
+    {
+      "label": "SDE 2",
+      "tier": 2,
+      "id": "sde-2"
+    },
+    {
+      "label": "SDE 3",
+      "tier": 3,
+      "id": "sde-3"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "coding",
+      "name": "Coding",
+      "guide": "coding",
+      "summary": "Solve a problem that evolves as you go",
+      "playbook": "coding",
+      "practiceTool": "coding-editor",
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "system-design",
+      "name": "System Design",
+      "guide": "system-design",
+      "summary": "Design a system and defend your decisions",
+      "focuses": [
+        {
+          "id": "general",
+          "name": "General System Design"
+        },
+        {
+          "id": "microservices",
+          "name": "Microservices"
+        },
+        {
+          "id": "platform",
+          "name": "Platform Engineering"
+        }
+      ],
+      "playbook": "system-design",
+      "practiceTool": "design-whiteboard",
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "googleyness-leadership",
+      "name": "Googleyness & Leadership",
+      "guide": "behavioral",
+      "summary": "Discuss decisions and how you worked with others",
+      "playbook": "googleyness-leadership",
+      "practiceTool": null,
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    }
+  ]
+}

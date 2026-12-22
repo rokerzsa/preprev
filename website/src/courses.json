@@ -77,6 +77,13 @@
     "area": "Interview prep"
   },
   {
+    "label": "SDE II Interview Questions and Answers",
+    "directory": "SDE II Interview Questions and Answers",
+    "entry": "00.00 - Start Here.md",
+    "description": "Practise ranked SDE II interview questions with spoken-answer guidance, worked examples and answered follow-ups.",
+    "area": "Interview prep"
+  },
+  {
     "label": "Interview Preparation",
     "directory": "Interview Preparation",
     "entry": "00.00 - Interview Preparation Index.md",

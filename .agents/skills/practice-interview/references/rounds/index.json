@@ -1,0 +1,298 @@
+{
+  "coding": {
+    "practiceTool": "coding-editor",
+    "sources": {
+      "default": "C"
+    },
+    "mode": "evolving-task",
+    "defaultMinutes": 45,
+    "stages": [
+      "scope",
+      "approach",
+      "implementation",
+      "testing",
+      "complexity",
+      "adaptation"
+    ],
+    "competencies": [
+      "reasoning",
+      "correctness",
+      "efficiency",
+      "adaptability"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "code_inspection"
+    ]
+  },
+  "system-design": {
+    "practiceTool": "design-whiteboard",
+    "sources": {
+      "general": "G",
+      "microservices": "M",
+      "platform": "P"
+    },
+    "mode": "case-study",
+    "defaultMinutes": 45,
+    "stages": [
+      "scope",
+      "trace",
+      "capacity",
+      "failure",
+      "recovery",
+      "trade-off"
+    ],
+    "competencies": [
+      "decomposition",
+      "estimation",
+      "reliability",
+      "trade-offs"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "diagram_review",
+      "calculation",
+      "artifact_review"
+    ]
+  },
+  "behavioral": {
+    "practiceTool": null,
+    "sources": {
+      "default": "B"
+    },
+    "mode": "story",
+    "defaultMinutes": 45,
+    "stages": [
+      "situation",
+      "decision",
+      "action",
+      "impact",
+      "reflection"
+    ],
+    "competencies": [
+      "ownership",
+      "collaboration",
+      "learning",
+      "influence"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical"
+    ]
+  },
+  "low-level-design": {
+    "practiceTool": "coding-editor",
+    "sources": {
+      "default": "L"
+    },
+    "mode": "evolving-task",
+    "defaultMinutes": 45,
+    "stages": [
+      "scope",
+      "model",
+      "implementation",
+      "testing",
+      "change"
+    ],
+    "competencies": [
+      "modeling",
+      "correctness",
+      "extensibility"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "code_inspection",
+      "diagram_review"
+    ]
+  },
+  "leadership": {
+    "practiceTool": null,
+    "sources": {
+      "default": "A"
+    },
+    "mode": "story",
+    "defaultMinutes": 45,
+    "stages": [
+      "situation",
+      "decision",
+      "action",
+      "impact",
+      "reflection"
+    ],
+    "competencies": [
+      "ownership",
+      "collaboration",
+      "learning",
+      "influence",
+      "judgment",
+      "customer-focus",
+      "quality",
+      "delivery",
+      "resourcefulness",
+      "investigation",
+      "development",
+      "inclusion",
+      "responsibility"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical"
+    ]
+  },
+  "project": {
+    "practiceTool": null,
+    "sources": {
+      "default": "J"
+    },
+    "mode": "portfolio",
+    "defaultMinutes": 35,
+    "stages": [
+      "scope",
+      "decision",
+      "trace",
+      "outcome",
+      "reflection"
+    ],
+    "competencies": [
+      "ownership",
+      "reasoning",
+      "influence"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "artifact_review",
+      "code_inspection",
+      "diagram_review"
+    ]
+  },
+  "work-style": {
+    "practiceTool": null,
+    "sources": {
+      "default": "W"
+    },
+    "mode": "question-set",
+    "defaultMinutes": 10,
+    "stages": [
+      "choice",
+      "reflection"
+    ],
+    "competencies": [
+      "reflection"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical"
+    ]
+  },
+  "work-simulation": {
+    "practiceTool": null,
+    "sources": {
+      "default": "S"
+    },
+    "mode": "question-set",
+    "defaultMinutes": 60,
+    "stages": [
+      "context",
+      "decision",
+      "consequence"
+    ],
+    "competencies": [
+      "prioritization",
+      "communication",
+      "judgment"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "role_play"
+    ]
+  },
+  "design-assessment": {
+    "practiceTool": null,
+    "sources": {
+      "default": "D"
+    },
+    "mode": "question-set",
+    "defaultMinutes": 15,
+    "stages": [
+      "choice",
+      "trade-off",
+      "failure"
+    ],
+    "competencies": [
+      "reasoning",
+      "reliability"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical"
+    ]
+  }
+}

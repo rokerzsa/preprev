@@ -1,0 +1,202 @@
+{
+  "JAVA-001": {
+    "preview": "J04",
+    "hash": "f7fbcdf0a734ca3f75c5b242d93d4839cc215e4f6e5f8aeff7ac992b0a0f8010"
+  },
+  "JAVA-002": {
+    "preview": "J05",
+    "hash": "9dbf55af76d37517f13300f772960fabcc6d7fc7357ab7fbb8773ee6f385c57b"
+  },
+  "JAVA-003": {
+    "preview": "J06",
+    "hash": "c75873cbea565629a7dcb3e0027369184fbf8f86a5c3c9b9104461e188b50f53"
+  },
+  "JAVA-004": {
+    "preview": "J07",
+    "hash": "65ad476a6649b25da8821a7878ff82262b882ffe2a107beeea33bf64e58b2a3c"
+  },
+  "JAVA-005": {
+    "preview": "J08",
+    "hash": "a839701d6eee7d6da604ba8b103c6537015ffc911bfb84e9462051f9373dae8f"
+  },
+  "JAVA-006": {
+    "preview": "J09",
+    "hash": "27d2721c288cef1a053a4558e3209b83c95ced8d3985be35edf7b48450e60ee6"
+  },
+  "JAVA-007": {
+    "preview": "J10",
+    "hash": "a8ed37989f7360f20656a2056ffe0f714fb340af7f29183277fbba5f682ebc18"
+  },
+  "JAVA-008": {
+    "preview": "J11",
+    "hash": "e651a4f8264c52fef3857f144ecf8e0b24c3d22525830684bf7a929f1cb2b788"
+  },
+  "JAVA-009": {
+    "preview": "J12",
+    "hash": "8c85fcc65d546013a4ef478aca430af18a11ce09c729d0dc78bbf0e1d82ee41b"
+  },
+  "JAVA-010": {
+    "preview": "J13",
+    "hash": "684522d6717f3f68e29ab50cdfab80c68e5acf36aa3d04ab64fc1503d69e54c0"
+  },
+  "JAVA-011": {
+    "preview": "J14",
+    "hash": "5570bfb74901a0d3705e83e615ad0426afd65211013b9080c54ce74b60b044f6"
+  },
+  "JAVA-012": {
+    "preview": "J15",
+    "hash": "da8f368ba822f5b3858fee8d3401dc9f86d56c0cc6bd7f28fe0511c1ef81839f"
+  },
+  "JAVA-013": {
+    "preview": "J16",
+    "hash": "1ea6fe4f51220e656b366dcc0d641f27a917437169ee8f8618972ebac337befa"
+  },
+  "JAVA-014": {
+    "preview": "J17",
+    "hash": "fae6f0a16f729998585f252ab84f601d620d363616438177f3e578ebf5f470f1"
+  },
+  "JAVA-015": {
+    "preview": "J18",
+    "hash": "05f9a95b19b61b0880b6bf169039514ebb819779c4954c79f0e9c410d9c8aeca"
+  },
+  "JAVA-016": {
+    "preview": "J19",
+    "hash": "be90240631f3b85fc472e8ee71a90bbb286c092e4f219ec388c7c77cd3588948"
+  },
+  "JAVA-017": {
+    "preview": "J20",
+    "hash": "d6dc0d9839a216936871f730e691a69ab516a75307c8b10e75914375030f16bc"
+  },
+  "JAVA-018": {
+    "preview": "J21",
+    "hash": "2e814f9f72b1124ae9f3f7b9e3cfcd577b4dae8ceb275fa7cd8ce5d89f1e5cbb"
+  },
+  "JAVA-019": {
+    "preview": "J22",
+    "hash": "1d98d59c7af7dad459fc713a98529cb722aabfde5ee44bde0dabbc7ed63d13d2"
+  },
+  "JAVA-020": {
+    "preview": "J23",
+    "hash": "1bd3df6bab985598fe0a588519446d95eeb00c9e384893d10346521a5d9d5126"
+  },
+  "JAVA-021": {
+    "preview": "J24",
+    "hash": "c2bb0219cfc493db4f0f11bc9d26af6cc953ea14863724b494e4326f261da215"
+  },
+  "JAVA-022": {
+    "preview": "J25",
+    "hash": "b6d7f615a65aeed074eb54746bda5577fe61c94b31ecca3a84de93e7c88a6d25"
+  },
+  "JAVA-023": {
+    "preview": "J26",
+    "hash": "76c5c168b16bcdee7b89b2906ab8e1f71ebf1399ded4d6cdc49688c155161ef1"
+  },
+  "JAVA-024": {
+    "preview": "J27",
+    "hash": "3a6754d7148dfd38497fb33c3c752e82a6440a9472d898869fe8409e91876e4b"
+  },
+  "JAVA-025": {
+    "preview": "J28",
+    "hash": "bcdbd56438550de3228ae329448dfed5aee058274cc005d48172b9f26a64f153"
+  },
+  "JAVA-026": {
+    "preview": "J29",
+    "hash": "d85c9cb33d2fd65d6e26991a3a4e4340c32ce66bd23ff2f6f187e614b68554d0"
+  },
+  "JAVA-027": {
+    "preview": "J30",
+    "hash": "b1e3043de78c4604e406ebe6f8791ee9516da7179c2eafb387d55ea06645d565"
+  },
+  "JAVA-028": {
+    "preview": "J31",
+    "hash": "b35e0447d5c7ce95a70cc2399bfdfabf04b3c9e74031deada8b61f2396fbc690"
+  },
+  "JAVA-029": {
+    "preview": "J32",
+    "hash": "cb99a70883a12461c08dea6547176c1ba587a5f70a0f0b0745ec8e8ff5073ab5"
+  },
+  "JAVA-030": {
+    "preview": "J33",
+    "hash": "d100c41072c002f18095d1015a068557f5854f9d6ed459e202178d8af2bc2f22"
+  },
+  "JAVA-031": {
+    "preview": "J34",
+    "hash": "cb4a5a4fa00fd8b9a75545ff4c4691467b6e6f5d35628f4ab88f237658491d2e"
+  },
+  "JAVA-032": {
+    "preview": "J35",
+    "hash": "3c47485847690baf0f77f1e816a8b36e2a1c66f14207ade502f17b38823d676a"
+  },
+  "JAVA-033": {
+    "preview": "J36",
+    "hash": "23b85f06b21966c2d4b69c0a71819d7c077f2a6b73926ac5aaae179f00305524"
+  },
+  "JAVA-034": {
+    "preview": "J37",
+    "hash": "588c78c8dd8c801b02c127e238f16628ff83f6227055fd3ea16f249818d22f34"
+  },
+  "JAVA-035": {
+    "preview": "J38",
+    "hash": "f8e4ac4b7961b7fde391a76cf3b3604108a3b33d04c7cc0b6c092eff930f73e5"
+  },
+  "JAVA-036": {
+    "preview": "J39",
+    "hash": "776f7e40ff8c4479b3ed7709ecc30a17cdfbd5cd679808c284fcb58d84d6e19c"
+  },
+  "JAVA-037": {
+    "preview": "J40",
+    "hash": "5be3d13648e33b08e3d662dbdd1ae11be69ce0f90234d176ec63c04d224a0ea9"
+  },
+  "JAVA-038": {
+    "preview": "J41",
+    "hash": "ac5d0df39b4864be2838f4b6a21510b1b21c1e175d8e60bbcc9c6af7a2cf7d2d"
+  },
+  "JAVA-039": {
+    "preview": "J42",
+    "hash": "fbbc335152e67f1d08a57209b04aca9d7312b542a1d0d70af9fa158bac33b224"
+  },
+  "JAVA-040": {
+    "preview": "J43",
+    "hash": "d0a81487cbdcc693cb710fc75b3af7545420006e55d68eab23ea14be6016966f"
+  },
+  "JAVA-041": {
+    "preview": "J44",
+    "hash": "0730a97d05d9622fcb4f6d1a239ffcbf82d61e3b61e2963080e0134d0793bf42"
+  },
+  "JAVA-042": {
+    "preview": "J45",
+    "hash": "a9ea9e0e39c69b1ddc90004cb9e83d71131c044a1a5d75198b714494cf4cf088"
+  },
+  "JAVA-043": {
+    "preview": "J46",
+    "hash": "00282610dbe887d1ecb48957b44416ec740514c00776d02b9bb3e941ed77cdc4"
+  },
+  "JAVA-044": {
+    "preview": "J47",
+    "hash": "615eda5232466ed90413f625ab4f14c3e953bc7ea3c26ac9baa846928c6ea127"
+  },
+  "JAVA-045": {
+    "preview": "J48",
+    "hash": "1ccf52b6e7b2a257401a3a2ec3545fa1028ed95bae6dbdafa005a7c8fc5ca288"
+  },
+  "JAVA-046": {
+    "preview": "J49",
+    "hash": "9be634d5d20a26bbc6d54167fa99238f9a2c7918832ba400f589016fecf0534a"
+  },
+  "JAVA-047": {
+    "preview": "J50",
+    "hash": "249e583624b794fb800109532628c5acb2b7fc73e6561f3afacd4eb68145730e"
+  },
+  "JAVA-048": {
+    "preview": "J51",
+    "hash": "c003d81b5de75a1efcb0dc347480b4663efce793d21f0472f1ef60ee88fdb059"
+  },
+  "JAVA-049": {
+    "preview": "J52",
+    "hash": "a2b517fa90f71f46268d0961ee12bf6b7c187cf7e748896f7b79feb1249fa895"
+  },
+  "JAVA-050": {
+    "preview": "J53",
+    "hash": "b1d2f0a90a96243373d8b4234604d19e03236ea7cdd25e2dbdde7c32d434dd6c"
+  }
+}

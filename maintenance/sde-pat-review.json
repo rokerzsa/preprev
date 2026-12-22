@@ -1,0 +1,202 @@
+{
+  "PAT-001": {
+    "preview": "QPAT-001",
+    "hash": "c97f2a04fcd6619791b4981a0551d220b5e59459a898c4ac3a510d52bc8504da"
+  },
+  "PAT-002": {
+    "preview": "QPAT-002",
+    "hash": "69f96b836554ca60815f079919e4dfb5a5a5d84012e2d253cc5be9664eaa9b71"
+  },
+  "PAT-003": {
+    "preview": "QPAT-003",
+    "hash": "a7c58987870008b3263ba2638611cabea86e1c9384b4a565415f8239224c66c2"
+  },
+  "PAT-004": {
+    "preview": "QPAT-004",
+    "hash": "976088ab79b5227f06fb516d400db7333dd7ea7d9af14e6fc5cbb551db5ee2a5"
+  },
+  "PAT-005": {
+    "preview": "QPAT-005",
+    "hash": "a3d84a80c4c914295ffe6eae8cb182eec2eed186c3077a89ec9a0b052ec6862d"
+  },
+  "PAT-006": {
+    "preview": "QPAT-006",
+    "hash": "6f1900f4e338573c80f8fa9f1b523368177bb080406faa3e8f7f3f825c611a33"
+  },
+  "PAT-007": {
+    "preview": "QPAT-007",
+    "hash": "1457229f4a86f3e1fd84b1c7562c6b0248b172eda67fd0c60cd23cfa9d3bfb9d"
+  },
+  "PAT-008": {
+    "preview": "QPAT-008",
+    "hash": "9bc6f611a65a8b840ffaae985ae42123aaa0ff2c9225b6671105e4fea2fdafc1"
+  },
+  "PAT-009": {
+    "preview": "QPAT-009",
+    "hash": "7c12acceb78b77c6b358fcdc68d8622642f6c155e048aeabe23efeed01c3a530"
+  },
+  "PAT-010": {
+    "preview": "QPAT-010",
+    "hash": "fc5f31dd76ecc39c9b7461285c9ed1ba39a67195f95d4abcdc8d81bd9388e324"
+  },
+  "PAT-011": {
+    "preview": "QPAT-011",
+    "hash": "c2b3a56918e61108e8b0bfb53912377f7f1130aa03bfb93ce10b00666b9bc257"
+  },
+  "PAT-012": {
+    "preview": "QPAT-012",
+    "hash": "c64c475bf38c392de9e0f186379e0f000f035e0a417ff4b2e21210b6a1a6c707"
+  },
+  "PAT-013": {
+    "preview": "QPAT-013",
+    "hash": "076ad42b8690d4ebc427947f684ae324e681e9104bfa476e08631dd0b6cd0247"
+  },
+  "PAT-014": {
+    "preview": "QPAT-014",
+    "hash": "3681a49a3edb7cbe27a98cb0a406cc1c3c485b142df5cd556da3ff70cc695f5a"
+  },
+  "PAT-015": {
+    "preview": "QPAT-015",
+    "hash": "cf3f8ab47c03d49b14f2e87365a8986fb7e68889474b5876ccf0d63334020f1b"
+  },
+  "PAT-016": {
+    "preview": "QPAT-016",
+    "hash": "852fd05710274ae6bf53932ba958a09d4a6da9bd64917b5b628580870506d712"
+  },
+  "PAT-017": {
+    "preview": "QPAT-017",
+    "hash": "3e03bb54d69eb70a8458adee35b9cb3f635a2d2f249523b3e2200cccf389b108"
+  },
+  "PAT-018": {
+    "preview": "QPAT-018",
+    "hash": "8dbb24ef0559b07145057a70be51255b06566155615d0d6a8de76bf486c6b562"
+  },
+  "PAT-019": {
+    "preview": "QPAT-019",
+    "hash": "4c6de22d298fe7872706f6c7a18fe8dfe72646431f9023f1d753682879e81943"
+  },
+  "PAT-020": {
+    "preview": "QPAT-020",
+    "hash": "483378e973b748988273b2ed2999cbc801eb0ed610e9d0a6935e0ad966a85b61"
+  },
+  "PAT-021": {
+    "preview": "QPAT-021",
+    "hash": "2e744ebf36c4fbbd05365a93f80c29745a897dc61f02619d6b8656255295ad3f"
+  },
+  "PAT-022": {
+    "preview": "QPAT-022",
+    "hash": "7e540ecf527c8b97a51716a3dbdea8d7ab02858c027c9f787fa6923dce11f7a1"
+  },
+  "PAT-023": {
+    "preview": "QPAT-023",
+    "hash": "6d2b8dccdc489856cb962da6d75936e8d36763c3762ba9a9ffe330942d6fab39"
+  },
+  "PAT-024": {
+    "preview": "QPAT-024",
+    "hash": "5fb20421090d602a89c92a0ce66a40d4d85f7365eda90716a05bad6c9909b638"
+  },
+  "PAT-025": {
+    "preview": "QPAT-025",
+    "hash": "df889ca6d1761d7a5521d97f6aa7975a4954c49a1f71a4fd7a3a8eaffb5dfcb9"
+  },
+  "PAT-026": {
+    "preview": "QPAT-026",
+    "hash": "40a156c7e97be47d9ebe4188a2a10e083242620e81a24e32c3d85239c2dcddd2"
+  },
+  "PAT-027": {
+    "preview": "QPAT-027",
+    "hash": "57cd03eecc8433e11eb39f967d62e1221c71d6d02a9197780dc70279a9498d4e"
+  },
+  "PAT-028": {
+    "preview": "QPAT-028",
+    "hash": "bd6314eceb77ac0de2e018ea45049d7eb41aa32f5269ff67b8ef3b96c023a762"
+  },
+  "PAT-029": {
+    "preview": "QPAT-029",
+    "hash": "5c2356c9ae568a8984d20c9137c894763fd1ab6569e1ca877391e68cc61e6cab"
+  },
+  "PAT-030": {
+    "preview": "QPAT-030",
+    "hash": "da0c17153081a1768d74840a45d639b3de2ee0bce9d604107aeef553bc0fc3ea"
+  },
+  "PAT-031": {
+    "preview": "QPAT-031",
+    "hash": "0dd75249c7edd06d1ed6a9721dcb5be7f2c4e9a82aae354bcb1fb8c5444104b7"
+  },
+  "PAT-032": {
+    "preview": "QPAT-032",
+    "hash": "5cf14a111209d6ff19b891360222ca79332170880dc3f1d07336244bdcbd175c"
+  },
+  "PAT-033": {
+    "preview": "QPAT-033",
+    "hash": "fd02a6ad33f8ab1ef0b0c07a3ebdcf71e48d0ca9b0bce5ff71a9e17134645bd8"
+  },
+  "PAT-034": {
+    "preview": "QPAT-034",
+    "hash": "448267064c9f5825ac5abf9057db35ff8dc9e39cdf4f7865f6043ece0b881b63"
+  },
+  "PAT-035": {
+    "preview": "QPAT-035",
+    "hash": "2f7403dec031ab023c148feb38756030ae5c122d3e569f7639187b60768afd97"
+  },
+  "PAT-036": {
+    "preview": "QPAT-036",
+    "hash": "ec804e8d68f2cb60877d38cde2dc642b8c80b25c793046547360e079bcd5c4ca"
+  },
+  "PAT-037": {
+    "preview": "QPAT-037",
+    "hash": "ad45a2d5e91e826d9188ead879d3174ce171c11a4129cce397faab7502574455"
+  },
+  "PAT-038": {
+    "preview": "QPAT-038",
+    "hash": "c3d572b3e18caa1339f0564f352ed7e9ca34840f0a07c4f4681cdd1750280803"
+  },
+  "PAT-039": {
+    "preview": "QPAT-039",
+    "hash": "45e3a2f39d941f5a711672ba34a7e191df3e4e351c595a9e80e5441d221b03a9"
+  },
+  "PAT-040": {
+    "preview": "QPAT-040",
+    "hash": "5cbbe5b7504585125a375dfcefafb254d7835af3052af1ffe8d87b97c8e9b0b7"
+  },
+  "PAT-041": {
+    "preview": "QPAT-041",
+    "hash": "f4eb36af923daa3fd78d28a9583af6d7bd497c88462a574f93c76da8c40b68fe"
+  },
+  "PAT-042": {
+    "preview": "QPAT-042",
+    "hash": "f7f0ab2b914483aed8ae3a0c88c45b67a931ca8bb724e07a1c6d35a66c1f8fca"
+  },
+  "PAT-043": {
+    "preview": "QPAT-043",
+    "hash": "8bcdfb3af34f86be046f1b503828f87ae748523532cc68bad8aa4e9d46b58391"
+  },
+  "PAT-044": {
+    "preview": "QPAT-044",
+    "hash": "62368e46eed5397c4f9c2105c0e389c06313d6c1eaa7396b5366e96793a40352"
+  },
+  "PAT-045": {
+    "preview": "QPAT-045",
+    "hash": "83802126bde7c692c24a387e9eb09bf497c7b8b04abb4ed73d209b4b1ab793ba"
+  },
+  "PAT-046": {
+    "preview": "QPAT-046",
+    "hash": "6f277228601e7c5f8fb3ac9e1b9038927e90ec874ff092655145f500a4a99063"
+  },
+  "PAT-047": {
+    "preview": "QPAT-047",
+    "hash": "95f2aff33eafa21e542dad945dffa9180a65e8cceae3816316d4eee58b076466"
+  },
+  "PAT-048": {
+    "preview": "QPAT-048",
+    "hash": "1f14dc04b1a0bd149c1e203a727561ee7bd5877c19edd28f3db7fb7adad826ba"
+  },
+  "PAT-049": {
+    "preview": "QPAT-049",
+    "hash": "108f6467af4041564cb20a80ab3b23fbbd0100cd7e1b4d7fcb540bd6c86b3193"
+  },
+  "PAT-050": {
+    "preview": "QPAT-050",
+    "hash": "bfaf0e4d0d1cadfefcdff095ddc4c3183066ce0ad2dda13efa2bfdb935d43aea"
+  }
+}
