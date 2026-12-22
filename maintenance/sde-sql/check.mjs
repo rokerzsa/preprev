@@ -23,7 +23,10 @@ const sample = rank => {
 const plan = async sql => (await db.exec(sql)).at(-1).rows.map(r=>r['QUERY PLAN']).join('\n');
 try {
   console.log(await rows('SHOW server_version'));
-  await db.exec(await readFile(new URL('fixture.sql', import.meta.url), 'utf8'));
+  const index = await readFile(new URL('00 - SQL Interview Index.md', folder), 'utf8');
+  const setup = index.replaceAll('\r','').replace(/^> ?/gm,'').match(/~~~sql\n([\s\S]*?)\n~~~/)[1];
+  assert.equal(setup,(await readFile(new URL('fixture.sql', import.meta.url), 'utf8')).replaceAll('\r','').trim());
+  await db.exec(setup);
   assert.deepEqual(await rows('SELECT id FROM orders ORDER BY total DESC, id LIMIT 2'), [[10],[11]]);
   assert.deepEqual(await rows('SELECT id FROM customers WHERE NOT EXISTS (SELECT 1 FROM orders WHERE customer_id=customers.id)'), [[3]]);
   assert.deepEqual(await rows('SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)'), []);

@@ -130,6 +130,15 @@ for(const field of ['id','prompt']){
   assert.equal(new Set(allRows.map(r=>r[field])).size,allRows.length,'Duplicate '+field+' across banks');
 }
 routes(root,folder,rows,index,others);
+// A malformed generator can drop every link before the general link walker sees it.
+const symptomIds=[[14,3],[27,21],[33,38],[31,35],[28,23],[22,25],[32,49,20],
+  [42,43,41],[2,40,41],[19,18],[5,8,50]].map(group=>group.map(n=>'java-'+String(n).padStart(3,'0')));
+const symptoms=read(path.join(root,'00.04 - Topic and Symptom Index.md'))
+  .split('## By symptom\n')[1].split('\n## By topic')[0].trim().split('\n');
+assert.deepEqual(symptoms.map(line=>{
+  assert.match(line,/^- .+ → \[JAVA-/);
+  return [...line.matchAll(/#(java-\d{3})>/g)].map(m=>m[1]);
+}),symptomIds);
 const {createSlugger}=require('../website/node_modules/@docusaurus/utils');
 const {isPublicNote,notePath}=require('../website/src/remark/public-notes');
 const notes=fs.readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>path.join(root,f));
@@ -172,6 +181,21 @@ if(process.argv.includes('--examples')){
         assert.equal(result.status,0,row.id+' '+(result.error||result.stderr));
         assert.deepEqual(result.stdout.trim().split(/\r?\n/),[...expect.matchAll(/\x60([^\x60]*)\x60/g)].map(m=>m[1]),row.id);
         console.log(row.id,'passed');
+        if(row.id==='JAVA-006'){
+          const bare=code.replace('System.out.println(x.f("hi"));','x.f("hi");');
+          fs.writeFileSync(file,bare);
+          const direct=spawnSync('java',['--source','21',file],{encoding:'utf8',timeout:15000});
+          assert.equal(direct.status,0,direct.stderr);
+          assert.deepEqual(direct.stdout.trim().split(/\r?\n/),['B string','B object','A']);
+        }
+        if(row.id==='JAVA-029'){
+          const sealed=code.replace('@FunctionalInterface\n    interface Rule {',
+            'abstract static non-sealed class Base implements Rule {}\n    sealed interface Rule permits Base {');
+          fs.writeFileSync(file,sealed);
+          const reject=spawnSync('javac',['-J-Duser.language=en','--release','21',file],{encoding:'utf8',timeout:15000});
+          assert.equal(reject.status,1);
+          assert.match(reject.stderr,/Rule is not a functional interface/);
+        }
         const failures={
           'JAVA-007':['@Override public String label() { return Email.super.label(); }','','inherits unrelated defaults'],
           'JAVA-029':['long count = names.stream().filter(valid::accept).count();','int n = 0; names.forEach(s -> n++); long count = n;','effectively final'],
@@ -219,6 +243,14 @@ if(process.argv.includes('--examples')){
 }
 if(process.argv.includes('--rendered') || process.argv.includes('--pilot')){
   const built=path.join(__dirname,'../website/build/docs',path.basename(root));
+  const topic=load(read(path.join(built,'00.04 - Topic and Symptom Index.html')));
+  const items=topic('#by-symptom').nextUntil('#by-topic').find('li').toArray();
+  assert.deepEqual(items.map(item=>topic(item).find('a').toArray().map(a=>{
+    const anchor=topic(a).attr('href').split('#')[1];
+    assert.equal(topic(a).text().toLowerCase(),anchor);
+    return anchor;
+  })),symptomIds);
+  console.log('All 11 rendered Java symptoms and 26 ordered question links passed.');
   const bank=path.join(built,path.relative(root,folder));
   const entry=read(path.join(built,'00.00 - Start Here.html'));
   const htmlIndex=read(path.join(bank,'Core Java Interview Index.html'));

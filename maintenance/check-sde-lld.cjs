@@ -15,6 +15,8 @@ try {
       const cls = source.match(/^class (\w+)/m)[1];
       assert(!classes.includes(cls));
       assert.match(source, /\bassert /);
+      if (['Parking','Vend'].includes(cls))
+        assert.doesNotMatch(source, /assert [^;]*\.(?:enter|exit|begin)\(/);
       classes.push(cls);
       fs.writeFileSync(path.join(temp, cls + '.java'), source);
     }
@@ -25,6 +27,7 @@ try {
   const run = (exe,args) => execFileSync(exe, args, {cwd:temp,stdio:'inherit',timeout:30000});
   run('javac', ['--release','21','-encoding','UTF-8', ...classes.map(c=>c+'.java')]);
   for (const cls of classes) run('java',['-ea','-cp','.',cls]);
+  for (const cls of ['Parking','Vend']) if (classes.includes(cls)) run('java',['-cp','.',cls]);
   console.log('Passed Java 21 examples:',classes.join(', '));
 } finally {
   fs.rmSync(temp,{recursive:true,force:true});

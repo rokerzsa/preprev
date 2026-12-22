@@ -203,9 +203,12 @@ Two worker threads both pass an “ID not seen” check and send the same notifi
 >
 > with ThreadPoolExecutor(max_workers=1) as pool:
 >     first = pool.submit(deliver, "A")
->     assert entered.wait(2)
->     print(deliver("A"))
->     release.set()
+>     try:
+>         if not entered.wait(2):
+>             raise TimeoutError("worker did not reserve A")
+>         print(deliver("A"))
+>     finally:
+>         release.set()
 >     print(first.result())
 >     print(deliver("A"))
 > ~~~

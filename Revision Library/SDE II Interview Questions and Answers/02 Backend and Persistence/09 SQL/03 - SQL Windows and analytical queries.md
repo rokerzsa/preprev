@@ -31,6 +31,8 @@ From orders(id, customer_id, ordered_on), return exactly one latest order per kn
 > ORDER BY customer_id;
 > ~~~
 >
+> Run the [sample database setup](<00 - SQL Interview Index.md#sample-database>) once in an empty practice database.
+>
 > For customer 1, orders 11 and 12 share January 2. ID 12 wins. Customer 2 gets 14 and customer 4 gets 16. Customer 3 has no orders and the guest row is excluded. Replacing ROW_NUMBER with RANK but retaining ID in the window ordering still selects only 12 because the complete ordering keys differ.
 
 > [!question]- Interviewer follow-ups

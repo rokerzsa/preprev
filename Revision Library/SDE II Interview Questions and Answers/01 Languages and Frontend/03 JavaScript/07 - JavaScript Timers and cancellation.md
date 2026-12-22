@@ -250,7 +250,11 @@ A timeout built with `Promise.race` shows an error but the underlying request ke
 >   try {
 >     signal.throwIfAborted();
 >     const response = await load(signal);
->     if (!response.ok) throw new Error("HTTP " + response.status);
+>     if (!response.ok) {
+>       const error = new Error("HTTP " + response.status);
+>       controller.abort(error);
+>       throw error;
+>     }
 >     return await response.text();
 >   } finally { clock.clear(timer); }
 > }
@@ -270,9 +274,16 @@ A timeout built with `Promise.race` shows an error but the underlying request ke
 > try { await bounded(slow, 500, clock); }
 > catch (error) { console.log(error.message, cleared); }
 > console.log(await bounded(() => new Response("ok"), 500, clock), cleared);
+> let request;
+> try {
+>   await bounded(signal => {
+>     request = signal;
+>     return new Response(new ReadableStream(), {status: 503});
+>   }, 500, clock);
+> } catch (error) { console.log(error.message, request.aborted, cleared); }
 > ~~~
 >
-> **Expected:** `deadline 1` then `ok 2`. For a browser pass `signal => fetch(url, {signal})` as load and supply timer methods that delegate to setTimeout and clearTimeout. Returning the body promise without awaiting it in this try would enter finally too early and clear the timer before consumption finishes.
+> **Expected:** `deadline 1` then `ok 2` then `HTTP 503 true 3`. The last fixture checks the signal. A real fetch wired to it stops reading the rejected response even if the body stalls. For a browser pass `signal => fetch(url, {signal})` as load and supply timer methods that delegate to setTimeout and clearTimeout. Returning the body promise without awaiting it in this try would enter finally too early and clear the timer before consumption finishes.
 
 > [!question]- Interviewer follow-ups
 >

@@ -44,11 +44,13 @@ A reader repopulates stale data just after a successful update and invalidation.
 
 > [!success]- Interview answer
 >
-> Deleting after commit handles ordinary updates but leaves a race with reads already in flight. I’d give each load a generation and publish only if the generation is still current. In Redis the comparison and fill must be atomic with respect to invalidation. For stronger correctness I’d read the authority because the database commit and the cache update still have a gap.
+> Deleting after commit handles ordinary updates but leaves a race with reads already in flight. I’d give each load a generation and publish only if the generation is still current and the source read is fresh enough. Read the primary from a fresh snapshot after capturing the generation, or enforce a committed revision watermark. In Redis the comparison and fill must be atomic with respect to invalidation. For stronger correctness I’d read the authority because the database commit and the cache update still have a gap.
 
 > [!example]- Reasoning and worked example
 >
 > Reader A misses and captures generation 7, then reads version 7. Writer B commits version 8, advances the cache generation and deletes the old value together. A now tries to publish version 7. A short script compares 7 with 8 and refuses the fill. A can retry against the primary if its caller needs the latest value.
+>
+> Now C captures generation 8 after invalidation but reads version 7 from a lagging replica. The generation comparison alone passes. Store the minimum committed revision alongside the generation when invalidating. At publication atomically check both the generation and that the loaded revision meets this minimum. Reject 7, reload from the primary and admit 8.
 
 > [!question]- Interviewer follow-ups
 >
@@ -60,7 +62,7 @@ A reader repopulates stale data just after a successful update and invalidation.
 
 > [!hint]- Quick revision
 >
-> Draw read 7, commit 8, delete, late fill 7. Preserve evidence across deletion.
+> Draw read 7, commit 8, delete, late fill 7. Check both generation and source revision after deletion.
 >
 > **Search terms** · invalidation race stale fill generation version compare publish
 >

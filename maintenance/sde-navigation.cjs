@@ -90,7 +90,7 @@ function routes(root,folder,rows,index,others=[]){
   page(4,'Topic and symptom index',[
     'For a failure that crosses several services, try a connected interview or incident simulation. For one symptom, find the domain name or search for the visible behavior below.',extra,
     '## By symptom',
-    ...[
+    [
       ['A key goes missing while the map size stays the same',14,3],
       ['The request count falls behind under load',27,21],
       ['A job fails but no exception is logged',33,38],

@@ -243,7 +243,7 @@ Class `A` declares `f(Object)`. Class `B extends A` overrides it and overloads `
 
 > [!success]- Interview answer
 >
-> It prints whatever B’s override of f(Object) prints. The compiler sees an A reference, so the only applicable signature it can choose is f(Object). The String argument fits by widening. At runtime the receiver is a B, so virtual dispatch finds B’s implementation of that signature. It never reopens the overload decision. If I change only the declared receiver type to B, f(String) becomes a candidate and wins for this literal.
+> B’s override of `f(Object)` runs. In the example it returns `B object`. The bare call discards that value. The surrounding `println` in the demo prints it. The compiler sees an A reference, so the only applicable signature it can choose is f(Object). The String argument fits by widening. At runtime the receiver is a B, so virtual dispatch finds B’s implementation of that signature. It never reopens the overload decision. If I change only the declared receiver type to B, f(String) becomes a candidate and wins for this literal.
 
 > [!example]- Reasoning and worked example
 >

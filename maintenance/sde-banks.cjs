@@ -68,7 +68,14 @@ function runTypeScript(rows){
       assert.equal(samples.length,1,row.id+' needs one worked TypeScript example');
       const [,code,expect]=samples[0];
       const file=path.join(dir,row.id+'.mts');
-      fs.writeFileSync(file,'export {};\n'+code);
+      let consumer=code;
+      if(row.id==='TS-029'){
+        const files=code.split('// consumer.mts\n');
+        assert.equal(files.length,2,'Augmentation requires a separate consumer');
+        fs.writeFileSync(path.join(dir,'plugin.mts'),files[0]);
+        consumer=files[1];
+      }
+      fs.writeFileSync(file,'export {};\n'+consumer);
       examples.push({row,file,expect});
     }
     const npm=process.platform==='win32'?'npx.cmd':'npx';
@@ -108,6 +115,12 @@ function runExamples(row){
       const lines=[...expect.matchAll(/\x60([^\x60]*)\x60/g)].map(m=>m[1]);
       if(pytest)assert(result.stdout.includes(lines[0]),result.stdout);
       else assert.deepEqual(result.stdout.trim().split(/\r?\n/),lines,row.id);
+      if(row.id==='PY-030'){
+        assert.doesNotMatch(code,/assert\s+entered\.wait/);
+        const optimized=spawnSync(cmd,[...prefix,'-O',file],{cwd:dir,encoding:'utf8',timeout:10000});
+        assert.equal(optimized.status,0,optimized.stderr);
+        assert.deepEqual(optimized.stdout.trim().split(/\r?\n/),['sending','completed','sent']);
+      }
       if(row.id==='PY-015'){
         const cancellation=code.replace('asyncio.run(main())',[
           'async def verify_cancel():',
@@ -172,6 +185,13 @@ function bank(root,cfg){
       assert.equal(prompt,q.prompt,id);
       assert.equal(meta,'*Rank '+q.rank+' · '+q.topic+' · '+q.format+' · '+q.difficulty+'*');
       assert.equal(folds.length,4,id);
+      if(['SQL-003','SQL-011'].includes(id))
+        assert(folds[1].includes('SQL Interview Index.md#sample-database'),id);
+      if(id==='REACT-042') assert.equal((folds[1].match(/<button type="button"/g)||[]).length,2);
+      if(id==='SPRING-049'){
+        assert.match(folds[1],/237.*reply.*37 effects/);
+        assert.match(folds[1],/original key/);
+      }
       ['success','example','question','hint'].forEach((type,i)=>{
         assert(folds[i].startsWith('> [!'+type+']- ')&&folds[i].length>70,id);
         assert(folds[i].split('\n').every(l=>/^>( |$)/.test(l)),id);
@@ -216,6 +236,12 @@ function bank(root,cfg){
   const links=rows.map(q=>ranked(q,dir+'/')).join('\n\n');
   const home='['+name+' · '+rows.length+' questions](<'+dir+'/'+index+'>)';
   const out=['# '+name+' interview index','[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)',cfg.version+' Try the question before opening the answer. Ranks reflect study priority.'];
+  if(key==='SQL'){
+    const fixture=read(path.join(__dirname,'sde-sql','fixture.sql')).trim();
+    out.push('## Sample database',
+      'Use a fresh, empty PostgreSQL practice database. Run this setup once before trying the order and payment queries. Start over in a new database if an exercise changes the sample rows.',
+      '> [!example]- Copy the PostgreSQL setup\n>\n> ~~~sql\n'+fixture.replace(/^/gm,'> ')+'\n> ~~~');
+  }
   for(const [lo,hi] of [[1,10],[11,25],[26,50]]){
     const group=rows.filter(q=>q.rank>=lo&&q.rank<=hi);
     if(group.length)out.push('## Ranks '+lo+' to '+hi,...group.map(q=>ranked(q)));

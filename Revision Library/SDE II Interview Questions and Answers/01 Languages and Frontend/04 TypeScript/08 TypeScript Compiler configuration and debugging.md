@@ -196,11 +196,19 @@ A dependency exposes a public interface that your application needs to extend. H
 
 > [!example]- Reasoning and worked example
 >
-> **An open interface can receive an application extension.** This local declaration merge models the type shape; a real package augmentation must target its documented module name.
+> **An open interface can receive an application extension.** Save these as two adjacent files. With NodeNext resolution, `./plugin.mjs` resolves to the source `plugin.mts`. The type import makes the consumer a module.
 >
 > ~~~ts
-> interface PluginOptions {timeoutMs: number}
-> interface PluginOptions {traceId?: string}
+> // plugin.mts
+> export interface PluginOptions {timeoutMs: number}
+>
+> // consumer.mts
+> import type {PluginOptions} from "./plugin.mjs";
+> declare module "./plugin.mjs" {
+>   interface PluginOptions {traceId?: string}
+> }
+> // @ts-expect-error the original required field still applies
+> const incomplete: PluginOptions = {traceId: "req-7"};
 > const options: PluginOptions = {timeoutMs: 500, traceId: "req-7"};
 > console.log(options.timeoutMs, options.traceId);
 > ~~~

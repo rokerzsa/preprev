@@ -91,7 +91,9 @@ async function run(){
   }
   const chart=deferred();let loads=0;
   const Dashboard=bank[29].createDashboard(()=>{loads++;return chart.promise});
-  await draw(h(Dashboard));check(!loads);await click();has('Loading chart');
+  let submissions=0;
+  await draw(h('form',{onSubmit:e=>{e.preventDefault(); submissions++;}},h(Dashboard)));
+  check(!loads);await click();has('Loading chart');check(submissions===0);
   await act(async()=>{chart.resolve({default:()=>h('p',null,'Chart ready')})});has('Chart ready');
   const profile=id=>mount(30,{customer:{id,name:id}});
   await profile('A');await type('Ann');await profile('B');check(one('input').value==='B');await profile('A');check(one('input').value==='A');

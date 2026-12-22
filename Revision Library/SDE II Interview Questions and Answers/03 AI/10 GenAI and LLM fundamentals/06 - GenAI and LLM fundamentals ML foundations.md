@@ -208,7 +208,7 @@ A model has 99 percent accuracy on a dataset with 1 percent fraud. How would you
 
 > [!example]- Reasoning and worked example
 >
-> Among 10,000 cases, 100 are fraud. A detector catches 80 and incorrectly flags 120 legitimate cases. It misses 20, so accuracy is 98.6%, precision is 40% and recall is 80%. At one unit per review and 30 per missed fraud, perfect review of 200 flags plus 20 misses costs 800 versus 3,000 for the trivial baseline.
+> Among 10,000 cases, 100 are fraud. At 99% accuracy the 100 mistakes could be 100 misses or 50 misses and 50 false alarms. Now evaluate a different operating point. This detector catches 80 and incorrectly flags 120 legitimate cases. It misses 20, so accuracy is 98.6%, precision is 40% and recall is 80%. At one unit per review and 30 per missed fraud, perfect review of 200 flags plus 20 misses costs 800 versus 3,000 for the trivial baseline.
 
 > [!question]- Interviewer follow-ups
 >

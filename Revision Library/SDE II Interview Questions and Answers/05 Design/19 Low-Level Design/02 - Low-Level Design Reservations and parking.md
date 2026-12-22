@@ -124,13 +124,19 @@ Design a parking lot that assigns a suitable spot and issues a ticket. How would
 >     synchronized boolean exit(Ticket t) { return active.remove(t.spot(), t); }
 >     public static void main(String[] args) {
 >         var lot = new Parking();
->         assert !lot.enter(false).orElseThrow().spot().charger();
+>         var regular = lot.enter(false).orElseThrow();
+>         assert !regular.spot().charger();
 >         var ev = lot.enter(true).orElseThrow();
->         assert ev.spot().charger() && lot.enter(true).isEmpty();
->         assert lot.exit(ev);
+>         var full = lot.enter(true);
+>         assert ev.spot().charger() && full.isEmpty();
+>         boolean released = lot.exit(ev);
+>         assert released;
 >         var next = lot.enter(true).orElseThrow();
->         assert !lot.exit(ev) && lot.enter(true).isEmpty();
->         assert lot.exit(next);
+>         boolean stale = lot.exit(ev);
+>         var blocked = lot.enter(true);
+>         assert !stale && blocked.isEmpty();
+>         boolean done = lot.exit(next);
+>         assert done;
 >     }
 > }
 > ~~~

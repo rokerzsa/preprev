@@ -119,7 +119,7 @@ A dashboard waits for a rarely opened chart bundle. Where would you put lazy, Su
 >   static getDerivedStateFromError() { return {failed: true}; }
 >   render() {
 >     return this.state.failed
->       ? <button onClick={() => location.reload()}>Reload dashboard</button>
+>       ? <button type="button" onClick={() => location.reload()}>Reload dashboard</button>
 >       : this.props.children;
 >   }
 > }
@@ -127,7 +127,7 @@ A dashboard waits for a rarely opened chart bundle. Where would you put lazy, Su
 >   const Chart = lazy(load);
 >   return function Dashboard() {
 >     const [open, show] = useState(false);
->     return <><button onClick={() => show(true)}>Open chart</button>
+>     return <><button type="button" onClick={() => show(true)}>Open chart</button>
 >       <ChartFailure><Suspense fallback={<p>Loading chart</p>}>
 >         {open && <Chart />}
 >       </Suspense></ChartFailure></>;

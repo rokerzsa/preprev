@@ -88,7 +88,7 @@ Two doctors independently go off call under snapshot isolation. Why can both tra
 >
 > **Would locking each doctor’s own row help?** They would lock different rows. Coordinate on the same schedule or relevant set before evaluating the decision.
 >
-> **How do you test it?** Synchronize two transactions after both reads, release both writes and assert at least one doctor remains under the proposed fix.
+> **How do you test it?** Reproduce the bug with a barrier after both reads, then release both writes and observe zero doctors. For the shared schedule lock, synchronize before acquisition. Let A acquire first, verify B waits, then let A commit. B must recheck a fresh snapshot or retry and leave one doctor on call. An after-read barrier would block A while B waits for its lock. Bound all waits and release locks on failure.
 
 > [!hint]- Quick revision
 >

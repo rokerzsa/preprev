@@ -300,9 +300,11 @@ Create a mapped type that makes selected keys optional while keeping all other k
 > **Allow only the display name to be omitted while keeping the account ID required.**
 >
 > ~~~ts
-> type OptionalKeys<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
-> type Account = {id: string; name: string; active: boolean};
+> type OptionalKeys<T, K extends keyof T> = Required<Omit<T, K>> & Partial<Pick<T, K>>;
+> type Account = {id: string; name: string; active?: boolean};
 > type AccountInput = OptionalKeys<Account, "name">;
+> // @ts-expect-error active is required even though it was optional on Account
+> const missing: AccountInput = {id: "a-7"};
 > const input: AccountInput = {id: "a-7", active: true};
 > const named: AccountInput = {id: "a-7", name: "Ari", active: true};
 > // @ts-expect-error activee is not an Account key
@@ -322,7 +324,7 @@ Create a mapped type that makes selected keys optional while keeping all other k
 
 > [!hint]- Quick revision
 >
-> Constrain K to keyof T. Use Omit plus Partial Pick. Leave all unselected fields required.
+> Constrain K to keyof T. Use Required on the omitted remainder and Partial on the selection. Leave all unselected fields required.
 >
 > **Search terms** · mapped type, Pick, Omit, Partial, keyof constraint, optional properties
 >

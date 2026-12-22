@@ -48,7 +48,7 @@ A Spring Batch import commits chunks of 100 and fails on record 237. What should
 
 > [!example]- Reasoning and worked example
 >
-> For a processor failure on 237, rows 201–236 may be processed again even if the chunk writer never ran. If a writer instead sent individual partner requests and failed on its 37th call, the partner may already have accepted 36 requests. A database rollback cannot retract them. Use a stable source-record key for downstream deduplication or stage requests transactionally in an outbox.
+> For a processor failure on 237, rows 201–236 may be processed again even if the chunk writer never ran. If a writer instead sent individual partner requests and failed on its 37th call, 36 calls may be confirmed. If the partner accepted record 237 but its reply was lost, all 37 effects may exist. Reconcile 237 by its original key before retrying, and reuse that key on every retry. A database rollback cannot retract them. Use a stable source-record key for downstream deduplication or stage requests transactionally in an outbox.
 
 > [!question]- Interviewer follow-ups
 >

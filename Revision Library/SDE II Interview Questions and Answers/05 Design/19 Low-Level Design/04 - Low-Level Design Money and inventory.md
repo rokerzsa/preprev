@@ -125,14 +125,18 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >     }
 >     public static void main(String[] args) {
 >         var v = new Vend();
->         assert v.begin() && !v.begin();
+>         boolean started = v.begin();
+>         boolean duplicate = v.begin();
+>         assert started && !duplicate;
 >         v.report(Evidence.RETAINED);
 >         v.report(Evidence.RETAINED);
 >         assert v.state == State.REFUND_DUE && v.available == 1;
 >         var u = new Vend();
->         assert u.begin();
+>         boolean paid = u.begin();
+>         assert paid;
 >         u.report(Evidence.UNKNOWN);
->         assert u.state == State.REVIEW && u.available == 0 && !u.begin();
+>         boolean retry = u.begin();
+>         assert u.state == State.REVIEW && u.available == 0 && !retry;
 >     }
 > }
 > ~~~

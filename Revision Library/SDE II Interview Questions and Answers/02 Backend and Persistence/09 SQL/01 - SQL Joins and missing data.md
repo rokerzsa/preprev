@@ -109,6 +109,8 @@ A report joins orders(id, total) to payments(id, order_id, amount). Split paymen
 > LEFT JOIN received AS r ON r.order_id = o.id;
 > ~~~
 >
+> Run the [sample database setup](<00 - SQL Interview Index.md#sample-database>) once in an empty practice database.
+>
 > Count every order regardless of status for this report. Order 10 has total 100 and payments 40 and 60. The raw left join counts its 100 twice, giving an incorrect grand total of 530. The corrected totals are 430 ordered and 360 collected. SUM(DISTINCT total) gives 250 because separate orders legitimately share totals of 100 and 80.
 
 > [!question]- Interviewer follow-ups

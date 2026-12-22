@@ -233,7 +233,7 @@ What makes an interface functional? Does `int n = 0; names.forEach(s -> n++);` c
 
 > [!success]- Interview answer
 >
-> A functional interface has one abstract function contract after inheritance and the rules for public Object methods. Default and static methods can coexist with it. The increment fails because a captured local must be final or effectively final and n++ reassigns n. I’d express the calculation as a filter followed by count so the result belongs to the stream reduction. That also avoids sharing a counter between parallel workers.
+> A functional interface must not be declared `sealed`. It has one abstract function contract after inheritance and the rules for public Object methods. Default and static methods can coexist with it. An ordinary single-method Rule can accept a lambda. A sealed Rule with the same method and a permitted implementation cannot. The increment fails because a captured local must be final or effectively final and n++ reassigns n. I’d express the calculation as a filter followed by count so the result belongs to the stream reduction. That also avoids sharing a counter between parallel workers.
 
 > [!example]- Reasoning and worked example
 >

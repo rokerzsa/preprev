@@ -115,26 +115,36 @@ Design a WebSocket endpoint for room updates. Where do you authorize membership,
 > ~~~python
 > from fastapi import WebSocket, WebSocketDisconnect
 >
+> LIMIT = 100  # per worker, one event loop
+> reserved = set()
+>
 > @app.websocket("/rooms/{room}")
 > async def join(ws: WebSocket, room: str):
 >     if not await permitted(ws, room):
 >         await ws.close(code=1008)
 >         return
->     await ws.accept()
->     members = rooms.setdefault(room, set())
->     members.add(ws)
+>     if len(reserved) >= LIMIT:
+>         await ws.close(code=1013)
+>         return
+>     reserved.add(ws)  # no await between capacity check and reservation
 >     try:
+>         await ws.accept()
+>         members = rooms.setdefault(room, set())
+>         members.add(ws)
 >         while True:
 >             await ws.send_text(await ws.receive_text())
 >     except WebSocketDisconnect:
 >         pass
 >     finally:
->         members.discard(ws)
->         if not members:
->             rooms.pop(room, None)
+>         reserved.discard(ws)
+>         members = rooms.get(room)
+>         if members is not None:
+>             members.discard(ws)
+>             if not members:
+>                 rooms.pop(room, None)
 > ~~~
 >
-> This local echo isolates admission and cleanup. Reject a caller outside room blue, then let a member connect, echo a message and disconnect. The empty set should disappear. For actual updates, publish authorized room events to a shared channel. Each worker forwards to its local members through bounded per-client queues. A full queue needs an explicit drop, resync or disconnect policy.
+> This local echo isolates admission and cleanup. Reject a caller outside room blue, then let a member connect, echo a message and disconnect. The empty room should disappear. With LIMIT set to one, hold one socket open and verify a second is rejected before acceptance. A failed handshake must also release its reservation. For actual updates, publish authorized room events to a shared channel. Each worker forwards to its local members through bounded per-client queues. A full queue needs an explicit drop, resync or disconnect policy.
 
 > [!question]- Interviewer follow-ups
 >

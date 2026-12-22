@@ -5,6 +5,34 @@ from unittest import TestCase, main
 
 
 class DistributedExamples(TestCase):
+    def test_schedule_recheck(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event, Lock
+
+        on_call = {"A", "B"}
+        schedule, waiting = Lock(), Event()
+
+        def leave_b():
+            # A holds the lock. Signal contention before waiting to read.
+            if schedule.acquire(blocking=False):
+                schedule.release()
+                self.fail("B entered before A committed")
+            waiting.set()
+            self.assertTrue(schedule.acquire(timeout=3))
+            try:
+                if len(on_call) > 1:
+                    on_call.remove("B")
+            finally:
+                schedule.release()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with schedule:
+                other = pool.submit(leave_b)
+                self.assertTrue(waiting.wait(2))
+                on_call.remove("A")
+            other.result(timeout=4)
+        self.assertEqual(on_call, {"B"})
+
     def test_quorum_changes(self):
         self.assertTrue(set("AD").isdisjoint("BC"))
         old, new = set("ABC"), set("CDE")

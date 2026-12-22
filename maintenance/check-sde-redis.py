@@ -18,6 +18,16 @@ class CacheExamples(TestCase):
         if captured == generation:
             cache["price"] = 500
         self.assertNotIn("price", cache)
+        # A new loader can have the right generation and stale replica data.
+        minimum_revision = 8
+        def publish(token, revision):
+            if token == generation and revision >= minimum_revision:
+                cache["price"] = revision
+        publish(7, 8)
+        publish(8, 7)
+        self.assertNotIn("price", cache)
+        publish(8, 8)
+        self.assertEqual(cache["price"], 8)
 
     def test_fixed_window(self):
         buckets = Counter()

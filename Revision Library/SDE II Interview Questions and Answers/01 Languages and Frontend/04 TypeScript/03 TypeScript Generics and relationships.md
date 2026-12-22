@@ -59,44 +59,51 @@ Implement a generic setter for an object. Why can accepting any `keyof T` plus a
 
 > [!success]- Interview answer
 >
-> T[keyof T] is the union of all property value types. If a key is chosen independently from that union, the value may be valid for some property but invalid for the selected one. The setter needs one inferred key K and a value of T[K] so the two arguments stay correlated. Under strict settings this also makes invalid writes fail at the call site.
+> T[keyof T] is the union of all property value types. Choosing the key and value independently loses their relationship. Even a generic K with T[K] can accept a number for an unknown key when K is a union. I’d fix the row type first, then require one complete key/value pair from a union of tuples.
 
 > [!example]- Reasoning and worked example
 >
-> **Compare the uncorrelated signature with a key-specific setter.**
+> **Compare a loose write with a setter for a mutable data record.**
 >
 > ~~~ts
 > type User = {id: string; age: number};
 > function loose(user: User, key: keyof User, value: User[keyof User]): void {
 >   Reflect.set(user, key, value);
 > }
-> function set<T, K extends keyof T>(row: T, key: K, value: T[K]): void {
->   row[key] = value;
+> type Entry<T> = {[K in keyof T]-?: [K, T[K]]}[keyof T];
+> function setter<T extends object>(row: T) {
+>   return (...[key, value]: Entry<T>) => {
+>     if (!Reflect.set(row, key, value)) throw new Error("write failed");
+>   };
 > }
 > const user: User = {id: "u-7", age: 30};
 > loose(user, "id", 8);
 > console.log(typeof user.id);
-> set(user, "id", "u-8");
+> const set = setter(user);
+> set("id", "u-8");
 > console.log(user.id);
-> function invalidSet() {
+> function invalidSet(k: keyof User) {
+>   // @ts-expect-error k could be "id"
+>   set(k, 8);
+>   if (k === "age") set(k, 8);
 >   // @ts-expect-error id requires a string
->   set(user, "id", 8);
+>   set("id", 8);
 > }
 > ~~~
 >
-> **Expected:** `number`, `u-8`. The loose signature accepts number because it is one of the object's property value types. K binds the selected key to its own value type.
+> **Expected:** `number`, `u-8`. The loose signature accepts number because it is one of the object's property value types. The second setter accepts only `["id", string]` or `["age", number]` for User. Narrowing k to age makes 8 valid.
 
 > [!question]- Interviewer follow-ups
 >
-> **Could the safe setter still be unsafe with readonly properties?** Its assignment may fail because T[K] does not necessarily guarantee mutability. A production helper should restrict K to writable keys or return a copy.
+> **What about readonly properties?** This helper assumes a mutable record. Filter out readonly keys in a general API and handle runtime write failures.
 >
-> **Why does TypeScript not simply infer K as the whole key union?** It can infer a union in some calls. A literal argument normally gives a narrow key, and the value must then satisfy the matching indexed access type.
+> **Why does TypeScript not simply infer K as the whole key union?** It can infer a union in some calls. For `k: keyof User`, the indexed type becomes `string | number`. The tuple union rejects the ambiguous pair.
 >
 > **Would a type assertion fix the loose signature?** It could silence the relationship check but would not prevent the runtime mismatch shown here.
 
 > [!hint]- Quick revision
 >
-> T[keyof T] is any property's value union. Infer one K and require T[K] to correlate the selected key and value.
+> A union key can lose correlation. Fix the row type and check complete key/value pairs.
 >
 > **Search terms** · generic setter, keyof, indexed access, correlated arguments, readonly key
 >

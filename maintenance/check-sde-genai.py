@@ -33,6 +33,8 @@ def head(query, keys, values, last_visible):
 class NumericalControls(TestCase):
     def test_calibration_and_fraud(self):
         self.assertAlmostEqual(.95 - 160/200, .15)
+        for misses, false_alarms in [(100, 0), (50, 50)]:
+            self.assertEqual((10000 - misses - false_alarms)/10000, .99)
         tp, fp, fn, tn = 80, 120, 20, 9780
         self.assertEqual((tp+tn)/10000, .986)
         self.assertEqual(tp/(tp+fp), .4)

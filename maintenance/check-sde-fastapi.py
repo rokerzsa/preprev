@@ -507,7 +507,9 @@ def routers():
         return room == "blue"
 
     rooms = {}
-    with TestClient(example(33, permitted=permitted, rooms=rooms)) as client:
+    sockets = snippet(33, permitted=permitted, rooms=rooms)
+    sockets["LIMIT"] = 1
+    with TestClient(sockets["app"]) as client:
         try:
             with client.websocket_connect("/rooms/red"):
                 raise AssertionError("Unexpected admission")
@@ -516,7 +518,23 @@ def routers():
         with client.websocket_connect("/rooms/blue") as ws:
             ws.send_text("hello")
             assert ws.receive_text() == "hello" and len(rooms["blue"]) == 1
-        assert not rooms
+            try:
+                with client.websocket_connect("/rooms/blue"):
+                    raise AssertionError("Exceeded worker limit")
+            except WebSocketDisconnect:
+                assert len(sockets["reserved"]) == 1
+        assert not rooms and not sockets["reserved"]
+
+    class FailedHandshake:
+        async def accept(self):
+            raise RuntimeError("failed handshake")
+
+    try:
+        asyncio.run(sockets["join"](FailedHandshake(), "blue"))
+        raise AssertionError("Expected failed handshake")
+    except RuntimeError as error:
+        assert str(error) == "failed handshake"
+    assert not rooms and not sockets["reserved"]
 
     env = snippet(34)
     event = env["Event"](id=UUID(int=1), day=date(2026, 6, 1))

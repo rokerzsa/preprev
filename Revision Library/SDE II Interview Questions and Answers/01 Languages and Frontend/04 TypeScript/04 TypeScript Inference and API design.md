@@ -148,38 +148,43 @@ A generic function accepts `T extends { id: string }` and then tries to add a `c
 
 > [!success]- Interview answer
 >
-> The constraint promises that every T has an id. A caller may choose a narrower subtype that is frozen, has only selected fields, or is shared with code that expects a particular shape. T does not promise that arbitrary new properties can be written. I would return a new value whose type is the old timestamp omitted and a Date field added, or define a mutable builder contract if mutation is genuinely required.
+> The constraint promises that every T has an id. A caller may choose a narrower subtype that is frozen, has only selected fields, or is shared with code that expects a particular shape. T does not promise that arbitrary new properties can be written. I would put the timestamp on a wrapper and keep the original object inside it. This also works if the object already has a string timestamp or methods on its prototype.
 
 > [!example]- Reasoning and worked example
 >
-> **Keep the caller's object intact and return a wider copy.**
+> **Keep the caller's object intact and wrap it with metadata.**
 >
 > ~~~ts
 > type Entity = {id: string};
-> function addTimestamp<T extends Entity>(value: T): Omit<T, "createdAt"> & {createdAt: Date} {
->   return {...value, createdAt: new Date(0)};
+> function addTimestamp<T extends Entity>(value: T): {value: T; createdAt: Date} {
+>   return {value, createdAt: new Date(0)};
 > }
 > function unsafe<T extends Entity>(value: T): void {
 >   // @ts-expect-error T may be narrower and need not expose this field
 >   value.createdAt = new Date();
 > }
-> const saved = addTimestamp({id: "u-7", role: "admin"});
-> console.log(saved.role, saved.createdAt.toISOString());
+> class Admin {
+>   id = "u-7";
+>   createdAt = "original";
+>   greet() { return "admin"; }
+> }
+> const saved = addTimestamp(new Admin());
+> console.log(saved.value.greet(), saved.createdAt.toISOString(), saved.value.createdAt);
 > ~~~
 >
-> **Expected:** `admin 1970-01-01T00:00:00.000Z`. The copy preserves role and adds a field in the return type. The generic mutation cannot assume that field belongs to every possible T.
+> **Expected:** `admin 1970-01-01T00:00:00.000Z original`. The wrapper preserves the method and both timestamps. The generic mutation cannot assume that field belongs to every possible T.
 
 > [!question]- Interviewer follow-ups
 >
 > **Could the input be a readonly subtype?** Yes. The constraint does not say that extra members are writable, so mutating a generic value would be even less justified.
 >
-> **Does returning an intersection change the original?** No. Object spread creates a shallow copy. Nested references remain shared unless they are copied separately.
+> **Why avoid spreading T?** Spread copies own enumerable properties. The prototype method `greet` disappears even if a generic return type promises it. The wrapper shares the original reference.
 >
 > **When would a mutable generic be appropriate?** When the API explicitly constrains and owns a mutable builder type whose contract includes the fields being assigned.
 
 > [!hint]- Quick revision
 >
-> A constraint grants known members, not arbitrary writes. Omit a colliding field before specifying its replacement type.
+> A constraint grants known members. Keep extra metadata on a wrapper to preserve the original instance.
 >
 > **Search terms** · generic constraint, mutation, subtype, structural typing, intersection return
 >

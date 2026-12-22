@@ -268,16 +268,17 @@ A CSV exceeds available memory. Compute total and mean per account using pandas 
 
 > [!example]- Reasoning and worked example
 >
-> **Use uneven groups.** Account A contributes two values in the first chunk and one in the second. Amounts are integer cents. The last account has no observed amount.
+> **Use uneven groups.** Account A contributes two values in the first chunk and one in the second. Amounts are integer cents. B has no observed amount. Only empty fields count as missing. NA is a valid account code.
 >
 > ~~~python
 > from collections import defaultdict
 > from io import StringIO
 > import pandas as pd
 >
-> source = StringIO("account,cents\nA,10\nA,20\nA,90\nB,\n")
+> source = StringIO("account,cents\nA,10\nA,20\nA,90\nB,\nNA,10\n")
 > state = defaultdict(lambda: [0, 0])
 > with pd.read_csv(source, chunksize=2, usecols=["account", "cents"],
+>                  keep_default_na=False, na_values={"account": [""], "cents": [""]},
 >                  dtype={"account": "string", "cents": "Int64"}) as chunks:
 >     for chunk in chunks:
 >         if chunk["account"].isna().any():
@@ -292,7 +293,7 @@ A CSV exceeds available memory. Compute total and mean per account using pandas 
 >     print(key, total if count else None, total / count if count else None)
 > ~~~
 >
-> **Expected:** `A 120 40.0` then `B None None`. The two A means are 15 and 90. Their simple average is 52.5. The correct mean is (30 + 90) divided by (2 + 1), which is 40. The zero count distinguishes all-missing B from an actual zero. For financial reporting choose a rounding rule and verify that partial fixed-width sums cannot overflow.
+> **Expected:** `A 120 40.0` then `B None None` and `NA 10 10.0`. The two A means are 15 and 90. Their simple average is 52.5. The correct mean is (30 + 90) divided by (2 + 1), which is 40. The zero count distinguishes all-missing B from an actual zero. For financial reporting choose a rounding rule and verify that partial fixed-width sums cannot overflow.
 
 > [!question]- Interviewer follow-ups
 >
