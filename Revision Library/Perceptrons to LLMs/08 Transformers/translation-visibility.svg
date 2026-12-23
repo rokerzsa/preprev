@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" role="img" aria-labelledby="title desc">
+  <title id="title">Which inputs can each translation query read?</title>
+  <desc id="desc">The two source tokens can each read both source tokens. The three target inputs see one, two, then three target positions. Each target query can read both source tokens in cross-attention.</desc>
+  <rect width="960" height="386" rx="16" fill="#f7f9fd"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#142b47">
+  <text text-anchor="middle" x="480" y="32" font-size="20" font-weight="700">One translation, three visibility rules</text>
+  <text text-anchor="middle" x="480" y="56" font-size="15">Rows ask a question. Columns supply keys and values.</text>
+  <rect x="10" y="74" width="306" height="265" rx="10" fill="#ffffff" stroke="#c7d5e5"/>
+  <text text-anchor="middle" x="163" y="101" font-size="18" font-weight="700">Encoder self-attention</text>
+  <text text-anchor="middle" x="163" y="123" font-size="14" fill="#405a77">Source reads source</text>
+  <text text-anchor="middle" x="145" y="151" font-size="14" font-weight="600">red</text>
+  <text text-anchor="middle" x="197" y="151" font-size="14" font-weight="600">shoes</text>
+  <text x="111" y="186" font-size="15" text-anchor="end">red</text>
+  <rect x="121" y="161" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="145" y="187" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="173" y="161" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="197" y="187" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text x="111" y="230" font-size="15" text-anchor="end">shoes</text>
+  <rect x="121" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="145" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="173" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="197" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text text-anchor="middle" x="163" y="321" font-size="15" font-weight="700">4 of 4 pairs visible</text>
+  <rect x="326" y="74" width="306" height="265" rx="10" fill="#ffffff" stroke="#c7d5e5"/>
+  <text text-anchor="middle" x="479" y="101" font-size="18" font-weight="700">Decoder self-attention</text>
+  <text text-anchor="middle" x="479" y="123" font-size="14" fill="#405a77">Target reads its prefix</text>
+  <text text-anchor="middle" x="453" y="151" font-size="14" font-weight="600">S</text>
+  <text text-anchor="middle" x="505" y="151" font-size="14" font-weight="600">C</text>
+  <text text-anchor="middle" x="557" y="151" font-size="14" font-weight="600">R</text>
+  <text x="419" y="186" font-size="15" text-anchor="end">START</text>
+  <rect x="429" y="161" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="453" y="187" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="481" y="161" width="48" height="40" rx="5" fill="#e1e7ef"/>
+  <text text-anchor="middle" x="505" y="187" font-size="16" font-weight="600" fill="#46586e">0</text>
+  <rect x="533" y="161" width="48" height="40" rx="5" fill="#e1e7ef"/>
+  <text text-anchor="middle" x="557" y="187" font-size="16" font-weight="600" fill="#46586e">0</text>
+  <text x="419" y="230" font-size="15" text-anchor="end">chaussures</text>
+  <rect x="429" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="453" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="481" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="505" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="533" y="205" width="48" height="40" rx="5" fill="#e1e7ef"/>
+  <text text-anchor="middle" x="557" y="231" font-size="16" font-weight="600" fill="#46586e">0</text>
+  <text x="419" y="274" font-size="15" text-anchor="end">rouges</text>
+  <rect x="429" y="249" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="453" y="275" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="481" y="249" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="505" y="275" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="533" y="249" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="557" y="275" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text text-anchor="middle" x="479" y="321" font-size="15" font-weight="700">6 of 9 pairs visible</text>
+  <rect x="642" y="74" width="306" height="265" rx="10" fill="#ffffff" stroke="#c7d5e5"/>
+  <text text-anchor="middle" x="795" y="101" font-size="18" font-weight="700">Cross-attention</text>
+  <text text-anchor="middle" x="795" y="123" font-size="14" fill="#405a77">Target reads source</text>
+  <text text-anchor="middle" x="793" y="151" font-size="14" font-weight="600">red</text>
+  <text text-anchor="middle" x="845" y="151" font-size="14" font-weight="600">shoes</text>
+  <text x="759" y="186" font-size="15" text-anchor="end">START</text>
+  <rect x="769" y="161" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="793" y="187" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="821" y="161" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="845" y="187" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text x="759" y="230" font-size="15" text-anchor="end">chaussures</text>
+  <rect x="769" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="793" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="821" y="205" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="845" y="231" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text x="759" y="274" font-size="15" text-anchor="end">rouges</text>
+  <rect x="769" y="249" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="793" y="275" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <rect x="821" y="249" width="48" height="40" rx="5" fill="#086b67"/>
+  <text text-anchor="middle" x="845" y="275" font-size="16" font-weight="600" fill="#ffffff">1</text>
+  <text text-anchor="middle" x="795" y="321" font-size="15" font-weight="700">6 of 6 pairs visible</text>
+  <text text-anchor="middle" x="480" y="368" font-size="15" font-weight="600">1 = visible    ·    0 = blocked    ·    S = START    ·    C = chaussures    ·    R = rouges</text>
+  </g>
+</svg>

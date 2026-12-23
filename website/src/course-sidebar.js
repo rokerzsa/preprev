@@ -54,7 +54,7 @@ function buildItems(notes, directory) {
     const chapterDirectory = directory + '/' + chapter;
     const isProblemSolving = chapterDirectory === problemSolvingDirectory;
     const numberedCourse = ['Microservices Architecture', 'Distributed Systems',
-      'Cloud Infrastructure and Platform Engineering'].includes(directory);
+      'Cloud Infrastructure and Platform Engineering', 'Perceptrons to LLMs'].includes(directory);
     const entry = isProblemSolving
       ? chapterNotes.find((note) => note.source === problemSolvingEntry)?.doc
       : numberedCourse
@@ -75,6 +75,24 @@ function buildItems(notes, directory) {
     });
   }
   return items.sort((a, b) => collator.compare(a.source, b.source)).map(({ item }) => item);
+}
+
+// Keep the study groups in reading order, followed by the project reference.
+function orderByPhase(items, phases) {
+  if (!phases) return items;
+  const remaining = new Set(items);
+  const ordered = phases.map(({ label, groups }) => ({
+    type: 'category',
+    label,
+    items: groups.map(number => {
+      const chapter = items.find(item => item.type === 'category' && item.label.startsWith(number + ' '));
+      if (!chapter || !remaining.delete(chapter)) throw new Error('Missing or repeated reading group ' + number);
+      // A group with just a syllabus can open directly, without an extra submenu.
+      return chapter.items.length === 1 && chapter.items[0].type === 'doc' && !chapter.link
+        ? chapter.items[0] : chapter;
+    }),
+  }));
+  return [...ordered, ...remaining];
 }
 
 function courseSidebar({ docs }) {
@@ -106,7 +124,7 @@ function courseSidebar({ docs }) {
       type: 'category',
       label: course.label,
       link: { type: 'doc', id: entry.doc.id },
-      items: buildItems(notes.filter((note) => note !== entry), course.directory),
+      items: orderByPhase(buildItems(notes.filter((note) => note !== entry), course.directory), course.readingPhases),
     }];
   });
 }

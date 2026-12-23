@@ -56,6 +56,20 @@
     "area": "Mathematics"
   },
   {
+    "label": "Perceptrons to LLMs",
+    "directory": "Perceptrons to LLMs",
+    "entry": "00.00 - Perceptrons to LLMs - Reading Index.md",
+    "readingPhases": [
+      { "label": "1 · Mathematical foundations", "groups": ["01", "02"] },
+      { "label": "2 · Neural networks and learning", "groups": ["03", "04"] },
+      { "label": "3 · Language and sequence models", "groups": ["05", "06"] },
+      { "label": "4 · Attention and Transformers", "groups": ["07", "08"] },
+      { "label": "5 · Building and running LLMs", "groups": ["09", "10"] }
+    ],
+    "description": "Trace a prediction from a perceptron to self-attention, then train a small GPT and verify its cached decoder.",
+    "area": "Artificial Intelligence"
+  },
+  {
     "label": "Marketing",
     "directory": "Marketing",
     "entry": "00.01 - Marketing - Start Here.md",

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 448" role="img" aria-labelledby="title desc">
+  <title id="title">Two slopes on a quadratic cost curve</title>
+  <desc id="desc">A dashed orange secant joins workloads 3 and 4 on the quadratic cost curve. A green tangent gives the instantaneous rate at 3.</desc>
+  <rect width="740" height="448" rx="14" fill="#f8fafc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#17243b">
+    <text x="28" y="30" font-size="20" font-weight="700">A one-unit step versus a local change</text>
+    <g stroke="#dae3ef" stroke-width="1">
+    <path d="M70 325H620"/>
+    <path d="M70 255H620"/>
+    <path d="M70 185H620"/>
+    <path d="M70 115H620"/>
+    <path d="M70 45H620"/>
+    <path d="M180 45V395"/>
+    <path d="M290 45V395"/>
+    <path d="M400 45V395"/>
+    <path d="M510 45V395"/>
+    <path d="M620 45V395"/>
+    </g>
+    <path d="M70 44V395H651" stroke="#405573" stroke-width="2" fill="none"/>
+    <g text-anchor="end" fill="#405573">
+    <text x="58" y="400">0</text>
+    <text x="58" y="330">5</text>
+    <text x="58" y="260">10</text>
+    <text x="58" y="190">15</text>
+    <text x="58" y="120">20</text>
+    <text x="58" y="50">25</text>
+    </g>
+    <g text-anchor="middle" fill="#405573">
+    <text x="180" y="419">1</text>
+    <text x="290" y="419">2</text>
+    <text x="400" y="419">3</text>
+    <text x="510" y="419">4</text>
+    <text x="620" y="419">5</text>
+    </g>
+    <text x="27" y="224" transform="rotate(-90 27 224)" text-anchor="middle">Cost per hour</text>
+    <text x="346" y="439" text-anchor="middle">Workload</text>
+    <polyline points="70,395.00 75.5,394.96 81,394.86 86.5,394.69 92,394.44 97.5,394.13 103,393.74 108.5,393.29 114,392.76 119.5,392.17 125,391.50 130.5,390.76 136,389.96 141.5,389.08 147,388.14 152.5,387.13 158,386.04 163.5,384.88 169,383.66 174.5,382.37 180,381.00 185.5,379.56 191,378.06 196.5,376.49 202,374.84 207.5,373.13 213,371.34 218.5,369.49 224,367.56 229.5,365.56 235,363.50 240.5,361.37 246,359.16 251.5,356.88 257,354.54 262.5,352.13 268,349.64 273.5,347.08 279,344.46 284.5,341.76 290,339.00 295.5,336.17 301,333.26 306.5,330.29 312,327.24 317.5,324.13 323,320.94 328.5,317.69 334,314.36 339.5,310.96 345,307.50 350.5,303.97 356,300.36 361.5,296.69 367,292.94 372.5,289.13 378,285.24 383.5,281.28 389,277.26 394.5,273.16 400,269.00 405.5,264.76 411,260.46 416.5,256.09 422,251.64 427.5,247.13 433,242.54 438.5,237.88 444,233.16 449.5,228.36 455,223.50 460.5,218.57 466,213.56 471.5,208.48 477,203.34 482.5,198.13 488,192.84 493.5,187.49 499,182.06 504.5,176.56 510,171.00 515.5,165.37 521,159.66 526.5,153.88 532,148.04 537.5,142.13 543,136.14 548.5,130.09 554,123.96 559.5,117.76 565,111.50 570.5,105.17 576,98.76 581.5,92.28 587,85.74 592.5,79.13 598,72.44 603.5,65.69 609,58.86 614.5,51.96 620,45.00" stroke="#205ab7" stroke-width="4" fill="none"/>
+    <path d="M235 395L620 101" stroke="#02765e" stroke-width="3.5"/>
+    <path d="M258.57 395L620 73" stroke="#aa491b" stroke-width="3.5" stroke-dasharray="10 5"/>
+    <g fill="#17243b" stroke="white" stroke-width="2"><circle cx="400" cy="269" r="6"/><circle cx="510" cy="171" r="6"/></g>
+    <text x="411" y="295">(3, 9)</text><text x="524" y="188">(4, 16)</text>
+    <rect x="92" y="58" width="296" height="115" rx="10" fill="white" stroke="#dae3ef"/>
+    <path d="M107 83H153" stroke="#205ab7" stroke-width="4"/><text x="166" y="89">Cost curve x²</text>
+    <path d="M107 116H153" stroke="#aa491b" stroke-width="3.5" stroke-dasharray="10 5"/><text x="166" y="122">Secant · slope 7</text>
+    <path d="M107 149H153" stroke="#02765e" stroke-width="3.5"/><text x="166" y="155">Tangent · slope 6</text>
+  </g>
+</svg>

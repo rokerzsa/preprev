@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 786 325" role="img" aria-labelledby="title desc">
+  <title id="title">Bigram counts become row probabilities</title>
+  <desc id="desc">Each of three input rows starts as raw counts. One is added to every cell, then each row is divided by its new total. The previously unseen pair a followed by b receives probability one fifth.</desc>
+  <rect width="786" height="325" rx="14" fill="#f8fafc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#17243b">
+    <text x="24" y="32" font-size="20" font-weight="700">From “banana” to a prediction for each row</text>
+    <g transform="translate(21 0)">
+    <text x="109" y="72" font-weight="700" text-anchor="middle">Observed counts</text>
+    <text x="55" y="99" text-anchor="middle">a</text>
+    <text x="115" y="99" text-anchor="middle">b</text>
+    <text x="175" y="99" text-anchor="middle">n</text>
+    <text x="3" y="137">a</text><rect x="27" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="55" y="137" font-size="18" text-anchor="middle">0</text>
+    <rect x="87" y="107" width="56" height="48" rx="5" fill="#ffdaba"/>
+    <text x="115" y="137" font-size="18" text-anchor="middle">0</text>
+    <rect x="147" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="175" y="137" font-size="18" text-anchor="middle">2</text>
+    <text x="3" y="189">b</text><rect x="27" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="189" font-size="18" text-anchor="middle">1</text>
+    <rect x="87" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="189" font-size="18" text-anchor="middle">0</text>
+    <rect x="147" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="189" font-size="18" text-anchor="middle">0</text>
+    <text x="3" y="241">n</text><rect x="27" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="241" font-size="18" text-anchor="middle">2</text>
+    <rect x="87" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="241" font-size="18" text-anchor="middle">0</text>
+    <rect x="147" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="241" font-size="18" text-anchor="middle">0</text>
+    </g>
+    <g transform="translate(282 0)">
+    <text x="109" y="72" font-weight="700" text-anchor="middle">Add one per cell</text>
+    <text x="55" y="99" text-anchor="middle">a</text>
+    <text x="115" y="99" text-anchor="middle">b</text>
+    <text x="175" y="99" text-anchor="middle">n</text>
+    <text x="3" y="137">a</text><rect x="27" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="55" y="137" font-size="18" text-anchor="middle">1</text>
+    <rect x="87" y="107" width="56" height="48" rx="5" fill="#ffdaba"/>
+    <text x="115" y="137" font-size="18" text-anchor="middle">1</text>
+    <rect x="147" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="175" y="137" font-size="18" text-anchor="middle">3</text>
+    <text x="3" y="189">b</text><rect x="27" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="189" font-size="18" text-anchor="middle">2</text>
+    <rect x="87" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="189" font-size="18" text-anchor="middle">1</text>
+    <rect x="147" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="189" font-size="18" text-anchor="middle">1</text>
+    <text x="3" y="241">n</text><rect x="27" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="241" font-size="18" text-anchor="middle">3</text>
+    <rect x="87" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="241" font-size="18" text-anchor="middle">1</text>
+    <rect x="147" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="241" font-size="18" text-anchor="middle">1</text>
+    </g>
+    <g transform="translate(543 0)">
+    <text x="109" y="72" font-weight="700" text-anchor="middle">Divide by row total</text>
+    <text x="55" y="99" text-anchor="middle">a</text>
+    <text x="115" y="99" text-anchor="middle">b</text>
+    <text x="175" y="99" text-anchor="middle">n</text>
+    <text x="3" y="137">a</text><rect x="27" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="55" y="137" font-size="18" text-anchor="middle">1/5</text>
+    <rect x="87" y="107" width="56" height="48" rx="5" fill="#ffdaba"/>
+    <text x="115" y="137" font-size="18" text-anchor="middle">1/5</text>
+    <rect x="147" y="107" width="56" height="48" rx="5" fill="#dceafc"/>
+    <text x="175" y="137" font-size="18" text-anchor="middle">3/5</text>
+    <text x="3" y="189">b</text><rect x="27" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="189" font-size="18" text-anchor="middle">2/4</text>
+    <rect x="87" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="189" font-size="18" text-anchor="middle">1/4</text>
+    <rect x="147" y="159" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="189" font-size="18" text-anchor="middle">1/4</text>
+    <text x="3" y="241">n</text><rect x="27" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="55" y="241" font-size="18" text-anchor="middle">3/5</text>
+    <rect x="87" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="115" y="241" font-size="18" text-anchor="middle">1/5</text>
+    <rect x="147" y="211" width="56" height="48" rx="5" fill="#e5edf6"/>
+    <text x="175" y="241" font-size="18" text-anchor="middle">1/5</text>
+    </g>
+    <g font-size="26" fill="#315275"><text x="243" y="190">→</text><text x="504" y="190">→</text></g>
+    <path d="M27 278H758" stroke="#cbd9e9"/>
+    <text x="393" y="304" text-anchor="middle">Highlighted pair a → b changes from zero observations to probability 1/5.</text>
+  </g>
+</svg>
