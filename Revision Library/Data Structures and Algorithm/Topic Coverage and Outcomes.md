@@ -1,6 +1,6 @@
 # Topic Coverage and Outcomes
 
-[[Start Here|← Revision Library]] · [[How to Use This Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[Audit Index|Archived audit]] · [[00.00 - Data Structures Reading Index|Data Structures reading order]] · [[00.00 - Algorithms Reading Index|Algorithm reading order]]
+[[Start Here|← Revision Library]] · [[How to Use This Library]] · [[Overall Roadmap]] · [[00.01 - Topic Practice Map|Topic Practice Map]] · [[00.00 - Data Structures Reading Index|Data Structures reading order]] · [[00.00 - Algorithms Reading Index|Algorithm reading order]]
 
 This is a bounded inventory of the material currently in the vault. It is intended to help choose what to read, practice, or deepen next.
 
@@ -11,7 +11,7 @@ The statuses describe **notes in this vault, not learner mastery**. A linked pra
 - **Present** — a dedicated note or practice entry covers this dimension; follow the link for the scope.
 - **Partial** — related material exists, but a specific trace, implementation, or practice family is absent or too brief for the outcome.
 - **Missing** — the targeted audit found no dedicated treatment in the current vault. This is a search result, not a claim that the idea never appears in passing.
-- **Planned** — named in the repair plan only; it is not implemented yet.
+- **Planned** — a proposed addition with no lesson or practice entry yet.
 - **Optional/future** — a useful extension outside the current core course; not required or claimed as covered. Add it if practice, role needs, or learner goals call for it.
 
 This inventory includes evidence from both core and optional notes. Optional deep dives are useful when practice uses their specific setting: tree reconstruction or serialization, conflict-constrained choices, minimum spanning trees and Kruskal, non-adjacent recurrence derivation, or zero-one item use. The [[00.00 - Algorithms Reading Index|Algorithms Reading Index]] marks these choices in the reading route.
@@ -76,9 +76,9 @@ The [[00.00 - Problem Solving#Numbered reading sequence|reading sequence]] and [
 
 ## High-priority gaps named by the audit
 
-The entries below are not implied to be covered by a nearby theory note. “Plan” refers to [[Audit Summary and Repair Plan]] and means planned work, not material already in the vault.
+The earlier audit identified these gaps. Use the linked examples to check what each addition covers and where further practice may still be useful.
 
-| Gap | Current evidence | Disposition in the repair plan |
+| Original gap | Current evidence | What changed |
 |---|---|---|
 | Prefix/suffix transformations and product-style array construction | [[03.06 - Prefix and Suffix Transformations\|Prefix and Suffix Transformations]] explains exclusive ordered summaries; [[07.05 - Product of Array Except Self\|Product of Array Except Self]] gives an overflow-aware Java implementation and trace. | **Implemented in this phase:** theory and focused practice note added; output and intermediate `long` overflow behavior is explicit. |
 | Duplicate-safe triplet search | [[03.02 - Sorted Triplets and Duplicate Skipping\|Sorted Triplets and Duplicate Skipping]] explains anchor/endpoint invariants and duplicate roles; [[05.04 - Three Sum\|Three Sum]] includes trace, proof, and Java implementation. | **Implemented in this phase:** standalone problem note is linked as an arity/output follow-up, not a Two Sum alternative. |
@@ -127,11 +127,11 @@ These topics are visible so the library does not imply exhaustive coverage. They
 | Histogram and circular next-greater variants | Deferred. Current monotonic-structure practice focuses on next greater, warmer days, fixed-window maxima, and trapped water. |
 | Linked-list reversal in groups of `k` | Deferred. Current pointer practice covers the whole list, one range, and temporary reversal with restoration. |
 | LFU cache | Deferred. The cache design exercise focuses on recency and the link between key lookup and a doubly linked list. |
-| Advanced bit manipulation and specialized numeric algorithms | [[13.00 - Bit Manipulation Foundations\|Bit Manipulation Foundations]] covers Java `int` operators, masks, XOR cancellation, and population count; broader specialized numeric topics remain candidates from [[07 Broader DSA Coverage]]. |
+| Advanced bit manipulation and specialized numeric algorithms | [[13.00 - Bit Manipulation Foundations\|Bit Manipulation Foundations]] covers Java `int` operators, masks, XOR cancellation, and population count. More specialized numeric algorithms remain optional extensions. |
 | Optional implementation drills | The handwritten [[06.03 - Binary Heap Implementation in Java\|binary min-heap]] is available. Comparison-sort implementation drills remain optional/future; the current core covers comparison-sort traces and costs and Arrays.sort API behavior. |
 | Non-comparison sorting and advanced balancing-tree internals | Non-comparison sorting and full red-black or B-tree implementations remain deferred. [[05.05 - Tree Balancing Strategies and AVL in Java\|Balancing strategies]] includes a complete AVL set and compares repair strategies. |
 | Operating systems, networking, databases, concurrency, distributed systems, system design, project discussion, and behavioral preparation | Outside this DSA theory/practice inventory. [[99.01 - Google SWE Interview Readiness\|Google SWE Interview Readiness]] records a preparation workflow and recruiter questions, not a complete curriculum for these areas. |
 
 ## Limits and next use
 
-The topic matrix describes current library material. The reports in [[Audit Index|Archived audit]] document earlier coverage and repairs. Use the matrix to choose a specific skill or missing practice exercise. Record personal evidence of recall, independent problem solving, and timed performance in [[99.02 - Practice Quick Capture|Practice Quick Capture]]. Consult your recruiter for the interview format for a specific role.
+The topic matrix describes current library material. Use the matrix to choose a specific skill or missing practice exercise. Record personal evidence of recall, independent problem solving, and timed performance in [[99.02 - Practice Quick Capture|Practice Quick Capture]]. Consult your recruiter for the interview format for a specific role.

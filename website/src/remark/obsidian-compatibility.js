@@ -9,16 +9,6 @@ const { courseDirectories, excludedNotes, interviewIndex, isPublicNote, notePath
 
 const calloutMarker = /^\[!([a-z]+)\]([+-])?[ \t]*/i;
 const calloutTypes = new Set(['abstract', 'example', 'hint', 'important', 'info', 'note', 'question', 'success', 'warning']);
-// These notes refer to a historical archive absent from the current vault.
-const archivedAuditReferences = new Map([
-  ['Data Structures and Algorithm/Overall Roadmap.md', new Set(['Audit Index'])],
-  ['Data Structures and Algorithm/Topic Coverage and Outcomes.md', new Set([
-    'Audit Index',
-    'Audit Summary and Repair Plan',
-    '07 Broader DSA Coverage',
-  ])],
-  ['Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map.md', new Set(['Audit Index'])],
-]);
 const textNode = (value) => ({ type: 'text', value });
 const wikiPattern = /\[\[([^\]\r\n]+)\]\]/g;
 const openWikiPipe = /\[\[[^\]\r\n|]+(?<!\\)\|/;
@@ -181,11 +171,7 @@ function transformWikiLinks(parent, resolve) {
       children.push(...phrasing(literal.slice(start, match.index)));
       const linkLabel = phrasing(label ?? reference);
       const url = resolve(reference, match[0], pending[0]);
-      if (url === null) {
-        children.push(...linkLabel, textNode(' (unavailable)'));
-      } else {
-        children.push({ type: 'link', url, children: linkLabel });
-      }
+      children.push({ type: 'link', url, children: linkLabel });
       start = match.index + match[0].length;
     }
     children.push(...(start ? phrasing(literal.slice(start)) : pending));
@@ -257,22 +243,12 @@ function omitFacilitatorItem(node, currentPath) {
 
 function obsidianCompatibility() {
   let setup;
-  const reportedArchivedAudit = new Set();
   return async (tree, file) => {
     const currentPath = notePath(file.path);
     if (!isPublicNote(currentPath)) return;
     setup ??= loadIndex();
     const index = await setup;
     const resolve = (reference, token, node) => {
-      if (archivedAuditReferences.get(currentPath)?.has(reference) &&
-          !index.names.has(key(reference))) {
-        const reportKey = currentPath + ':' + reference;
-        if (!reportedArchivedAudit.has(reportKey)) {
-          reportedArchivedAudit.add(reportKey);
-          console.warn(currentPath + ': ' + reference + ' is absent from the vault; showing its references as plain text.');
-        }
-        return null;
-      }
       try {
         return resolveWiki(index, currentPath, reference);
       } catch (error) {

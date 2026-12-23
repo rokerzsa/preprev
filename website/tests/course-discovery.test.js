@@ -22,7 +22,12 @@ test('the real sidebar accepts every public note in the full vault', () => {
     .map(file => ({source: '/Revision Library/' + file, sourceDirName: path.posix.dirname(file),
       id: file.slice(0, -3), title: path.posix.basename(file, '.md')}));
   const sidebar = courseSidebar({ docs });
-  assert.equal(sidebar.filter(item => item.type === 'category').length, courseDirectories.length);
+  const categories = sidebar.filter(item => item.type === 'category');
+  assert.equal(categories.length, courseDirectories.length);
+  for (const { directory, label, entry } of require('../src/courses.json')) {
+    const course = categories.find(item => item.label === label);
+    assert.deepEqual(course?.link, {type: 'doc', id: directory + '/' + entry.slice(0, -3)}, label);
+  }
 });
 
 test('SQL publication admits the reading index and lessons, never planning briefs', () => {
