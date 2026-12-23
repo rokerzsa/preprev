@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="645" viewBox="0 0 840 645" role="img" aria-labelledby="title desc">
+  <title id="title">From two queries to two readouts</title>
+  <desc id="desc">Each row of Q multiplies three columns of the transposed key matrix. The first score row 1, 0, 1 becomes e, 1, e divided by 2e plus 1. Its dot product with values 2, 4, 8 equals 4.845. The second row returns 5.379.</desc>
+  <g font-family="Arial, sans-serif">
+    <rect x="1" y="1" width="838" height="643" rx="15" fill="#ffffff" stroke="#cedbe7" stroke-width="1.5"/>
+    <text x="26" y="38" font-size="26" fill="#132b43" font-weight="700" text-anchor="start">From two queries to two readouts</text>
+    <text x="27" y="66" font-size="17" fill="#415975" font-weight="500" text-anchor="start">Unscaled dot products • Follow query 1 in green across both matrix multiplications.</text>
+    <polyline fill="none" stroke="#cedbe7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" points="26,83 814,83"/>
+    <text x="27" y="117" font-size="20" fill="#132b43" font-weight="700" text-anchor="start">1    Compare each query with all three keys</text>
+    <text x="106" y="156" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">Q</text>
+    <text x="357" y="156" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">K transpose</text>
+    <text x="656" y="156" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">Scores</text>
+    <rect x="50" y="172" width="54" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="77" y="199.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">1</text>
+    <rect x="108" y="172" width="54" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="135" y="199.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">0</text>
+    <rect x="50" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="77" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="108" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="135" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <text x="210" y="227" font-size="30" fill="#132b43" font-weight="500" text-anchor="middle">×</text>
+    <rect x="272" y="172" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="299" y="199.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="330" y="172" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="357" y="199.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="388" y="172" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="415" y="199.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="272" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="299" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="330" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="357" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="388" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="415" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <text x="504" y="227" font-size="30" fill="#132b43" font-weight="500" text-anchor="middle">=</text>
+    <rect x="571" y="172" width="54" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="598" y="199.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">1</text>
+    <rect x="629" y="172" width="54" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="656" y="199.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">0</text>
+    <rect x="687" y="172" width="54" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="714" y="199.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">1</text>
+    <rect x="571" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="598" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="629" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="656" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="687" y="217" width="54" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="714" y="244.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="27" y="277" width="786" height="55" rx="9" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="420" y="311" font-size="19" fill="#006860" font-weight="700" text-anchor="middle">Row 1 softmax       [1, 0, 1]   →   [e, 1, e]   →   [e, 1, e] / (2e + 1)</text>
+    <text x="27" y="370" font-size="20" fill="#132b43" font-weight="700" text-anchor="start">2    Weight the three source values to get one number per query</text>
+    <text x="168" y="409" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">Weights A</text>
+    <text x="446" y="409" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">V</text>
+    <text x="692" y="409" font-size="19" fill="#415975" font-weight="700" text-anchor="middle">Output</text>
+    <rect x="34" y="446" width="86" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="77" y="472.77" font-size="19" fill="#006860" font-weight="700" text-anchor="middle">0.4223</text>
+    <rect x="124" y="446" width="86" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="167" y="472.77" font-size="19" fill="#006860" font-weight="700" text-anchor="middle">0.1554</text>
+    <rect x="214" y="446" width="86" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="257" y="472.77" font-size="19" fill="#006860" font-weight="700" text-anchor="middle">0.4223</text>
+    <rect x="34" y="491" width="86" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="77" y="517.77" font-size="19" fill="#132b43" font-weight="500" text-anchor="middle">0.1554</text>
+    <rect x="124" y="491" width="86" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="167" y="517.77" font-size="19" fill="#132b43" font-weight="500" text-anchor="middle">0.4223</text>
+    <rect x="214" y="491" width="86" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="257" y="517.77" font-size="19" fill="#132b43" font-weight="500" text-anchor="middle">0.4223</text>
+    <text x="359" y="502" font-size="30" fill="#132b43" font-weight="500" text-anchor="middle">×</text>
+    <rect x="416" y="423" width="60" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="446" y="450.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">2</text>
+    <rect x="416" y="468" width="60" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="446" y="495.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">4</text>
+    <rect x="416" y="513" width="60" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="446" y="540.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">8</text>
+    <text x="548" y="502" font-size="30" fill="#132b43" font-weight="500" text-anchor="middle">=</text>
+    <rect x="631" y="446" width="122" height="41" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="692" y="473.43" font-size="21" fill="#006860" font-weight="700" text-anchor="middle">4.845</text>
+    <rect x="631" y="491" width="122" height="41" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="692" y="518.43" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">5.379</text>
+    <rect x="27" y="572" width="786" height="50" rx="9" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="420" y="604" font-size="18" fill="#132b43" font-weight="700" text-anchor="middle">Row 1     (2e + 4 + 8e) / (2e + 1)  ≈  4.845     •     Weights shown rounded</text>
+  </g>
+</svg>

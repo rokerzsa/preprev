@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="618" viewBox="0 0 960 618" role="img" aria-labelledby="title desc">
+  <title id="title">Two parcels through the same network</title>
+  <desc id="desc">The forward pass maps two rows to scores 3 and 2. Errors 2 and minus 1 propagate back through the output weights and the ReLU mask. The column sums give the bias gradients.</desc>
+  <rect width="960" height="618" rx="14" fill="#F6F9FC"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text text-anchor="middle" x="480" y="35" fill="#162E45" font-size="23" font-weight="700">Two parcels through the same network</text>
+    <text text-anchor="middle" x="480" y="64" fill="#425B70" font-size="17">Read the forward pass to the right. Follow the gradients back to the left.</text>
+    <rect x="22" y="85" width="211" height="124" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="127" y="111" fill="#08655E" font-size="17" font-weight="700">Input X</text>
+    <text text-anchor="middle" x="127" y="133" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="127" y="166" fill="#162E45" font-size="21" font-weight="700">[ 1     2 ]</text>
+    <text text-anchor="middle" x="127" y="193" fill="#162E45" font-size="21" font-weight="700">[ 2     1 ]</text>
+    <rect x="257" y="85" width="211" height="124" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="362" y="111" fill="#08655E" font-size="17" font-weight="700">Z = XW₁ + b₁</text>
+    <text text-anchor="middle" x="362" y="133" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="362" y="166" fill="#162E45" font-size="21" font-weight="700">[ −1     1 ]</text>
+    <text text-anchor="middle" x="362" y="193" fill="#162E45" font-size="21" font-weight="700">[ 1    −1 ]</text>
+    <rect x="492" y="85" width="211" height="124" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="597" y="111" fill="#08655E" font-size="17" font-weight="700">A = ReLU(Z)</text>
+    <text text-anchor="middle" x="597" y="133" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="597" y="166" fill="#162E45" font-size="21" font-weight="700">[ 0     1 ]</text>
+    <text text-anchor="middle" x="597" y="193" fill="#162E45" font-size="21" font-weight="700">[ 1     0 ]</text>
+    <rect x="727" y="85" width="211" height="124" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="832" y="111" fill="#08655E" font-size="17" font-weight="700">S = AW₂ + b₂</text>
+    <text text-anchor="middle" x="832" y="133" fill="#425B70" font-size="15">2 × 1</text>
+    <text text-anchor="middle" x="832" y="166" fill="#162E45" font-size="21" font-weight="700">[ 3 ]</text>
+    <text text-anchor="middle" x="832" y="193" fill="#162E45" font-size="21" font-weight="700">[ 2 ]</text>
+    <path d="M 234 147 L 248 147" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 255 147 L 245 153 L 245 141 Z" fill="#08655E"/>
+    <path d="M 469 147 L 483 147" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 490 147 L 480 153 L 480 141 Z" fill="#08655E"/>
+    <path d="M 704 147 L 718 147" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 725 147 L 715 153 L 715 141 Z" fill="#08655E"/>
+    <path d="M 832 210 L 832 273" stroke="#6F3975" stroke-width="3" fill="none"/>
+    <path d="M 832 280 L 838 270 L 826 270 Z" fill="#6F3975"/>
+    <text text-anchor="middle" x="408" y="241" fill="#162E45" font-size="18" font-weight="700">Targets [1, 3]     ·     Sum the half-squared errors     ·     Loss = 2.5</text>
+    <text text-anchor="middle" x="408" y="265" fill="#425B70" font-size="16">The score derivative is the prediction minus its target.</text>
+    <rect x="22" y="281" width="211" height="124" rx="10" fill="#F5E9F5" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="127" y="307" fill="#6F3975" font-size="17" font-weight="700">∇W₁ = XᵀE</text>
+    <text text-anchor="middle" x="127" y="329" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="127" y="362" fill="#162E45" font-size="21" font-weight="700">[ −4     6 ]</text>
+    <text text-anchor="middle" x="127" y="389" fill="#162E45" font-size="21" font-weight="700">[ −2    12 ]</text>
+    <rect x="257" y="281" width="211" height="124" rx="10" fill="#F5E9F5" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="362" y="307" fill="#6F3975" font-size="17" font-weight="700">E after ReLU mask</text>
+    <text text-anchor="middle" x="362" y="329" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="362" y="362" fill="#162E45" font-size="21" font-weight="700">[ 0     6 ]</text>
+    <text text-anchor="middle" x="362" y="389" fill="#162E45" font-size="21" font-weight="700">[ −2     0 ]</text>
+    <rect x="492" y="281" width="211" height="124" rx="10" fill="#F5E9F5" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="597" y="307" fill="#6F3975" font-size="17" font-weight="700">Hidden gradient GW₂ᵀ</text>
+    <text text-anchor="middle" x="597" y="329" fill="#425B70" font-size="15">2 × 2</text>
+    <text text-anchor="middle" x="597" y="362" fill="#162E45" font-size="21" font-weight="700">[ 4     6 ]</text>
+    <text text-anchor="middle" x="597" y="389" fill="#162E45" font-size="21" font-weight="700">[ −2   −3 ]</text>
+    <rect x="727" y="281" width="211" height="124" rx="10" fill="#F5E9F5" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="832" y="307" fill="#6F3975" font-size="17" font-weight="700">Score gradient G</text>
+    <text text-anchor="middle" x="832" y="329" fill="#425B70" font-size="15">2 × 1</text>
+    <text text-anchor="middle" x="832" y="362" fill="#162E45" font-size="21" font-weight="700">[ 2 ]</text>
+    <text text-anchor="middle" x="832" y="389" fill="#162E45" font-size="21" font-weight="700">[ −1 ]</text>
+    <path d="M 256 343 L 242 343" stroke="#6F3975" stroke-width="3" fill="none"/>
+    <path d="M 235 343 L 245 337 L 245 349 Z" fill="#6F3975"/>
+    <path d="M 491 343 L 477 343" stroke="#6F3975" stroke-width="3" fill="none"/>
+    <path d="M 470 343 L 480 337 L 480 349 Z" fill="#6F3975"/>
+    <path d="M 726 343 L 712 343" stroke="#6F3975" stroke-width="3" fill="none"/>
+    <path d="M 705 343 L 715 337 L 715 349 Z" fill="#6F3975"/>
+    <rect x="22" y="427" width="445" height="120" rx="10" fill="#FFFFFF" stroke="#BACCDC"/>
+    <rect x="492" y="427" width="446" height="120" rx="10" fill="#FFFFFF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="244" y="456" fill="#08655E" font-size="18" font-weight="700">Hidden bias gradient</text>
+    <text text-anchor="middle" x="244" y="486" fill="#425B70" font-size="17">Sum the two rows of E</text>
+    <text text-anchor="middle" x="244" y="522" fill="#162E45" font-size="21" font-weight="700">[0, 6] + [−2, 0] = [−2, 6]</text>
+    <text text-anchor="middle" x="715" y="456" fill="#08655E" font-size="18" font-weight="700">Output bias gradient</text>
+    <text text-anchor="middle" x="715" y="486" fill="#425B70" font-size="17">Sum the two rows of G</text>
+    <text text-anchor="middle" x="715" y="522" fill="#162E45" font-size="21" font-weight="700">2 + (−1) = 1</text>
+    <text text-anchor="middle" x="480" y="587" fill="#6F3975" font-size="18" font-weight="700">Output weight gradient   ·   ∇W₂ = AᵀG = [−1, 2]ᵀ   ·   2 × 1</text>
+  </g>
+</svg>

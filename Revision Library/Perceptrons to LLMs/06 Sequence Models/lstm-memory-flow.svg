@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title desc">
+  <title id="title">LSTM  ·  Store a value, then expose it</title>
+  <desc id="desc">On the third step, retain 0.4 and write 0.1 to obtain a cell value of 0.5. The output gate controls the exposed state separately.</desc>
+  <rect width="960" height="424" rx="14" fill="#F6F9FC"/>
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text text-anchor="middle" x="480" y="35" fill="#162E45" font-size="23" font-weight="700">LSTM  ·  Store a value, then expose it</text>
+    <text text-anchor="middle" x="480" y="64" fill="#425B70" font-size="17">Final step of the example. The previous hidden output was zero, but the cell still holds 0.8.</text>
+    <rect x="25" y="96" width="260" height="102" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="155" y="125" fill="#08655E" font-size="18" font-weight="700">Keep old memory</text>
+    <text text-anchor="middle" x="155" y="155" fill="#425B70" font-size="16">Forget gate × old cell</text>
+    <text text-anchor="middle" x="155" y="182" fill="#162E45" font-size="20" font-weight="700">0.5 × 0.8 = 0.4</text>
+    <rect x="25" y="238" width="260" height="102" rx="10" fill="#FFF0DB" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="155" y="267" fill="#94451A" font-size="18" font-weight="700">Write new content</text>
+    <text text-anchor="middle" x="155" y="297" fill="#425B70" font-size="16">Input gate × candidate</text>
+    <text text-anchor="middle" x="155" y="324" fill="#162E45" font-size="20" font-weight="700">0.5 × 0.2 = 0.1</text>
+    <rect x="376" y="157" width="219" height="123" rx="10" fill="#E1F3EF" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="485" y="188" fill="#08655E" font-size="19" font-weight="700">New cell</text>
+    <text text-anchor="middle" x="485" y="222" fill="#162E45" font-size="21" font-weight="700">0.4 + 0.1 = 0.5</text>
+    <text text-anchor="middle" x="485" y="254" fill="#425B70" font-size="16">Carry this forward</text>
+    <path d="M 285 147 H 325 V 190 M 285 289 H 325 V 246" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 325 190 L 367 190" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 374 190 L 364 196 L 364 184 Z" fill="#08655E"/>
+    <path d="M 325 246 L 367 246" stroke="#08655E" stroke-width="3" fill="none"/>
+    <path d="M 374 246 L 364 252 L 364 240 Z" fill="#08655E"/>
+    <path d="M 596 218 L 658 218" stroke="#6F3975" stroke-width="3" fill="none"/>
+    <path d="M 665 218 L 655 224 L 655 212 Z" fill="#6F3975"/>
+    <rect x="667" y="157" width="267" height="123" rx="10" fill="#F5E9F5" stroke="#BACCDC"/>
+    <text text-anchor="middle" x="800" y="188" fill="#6F3975" font-size="19" font-weight="700">Hidden output</text>
+    <text text-anchor="middle" x="800" y="218" fill="#425B70" font-size="16">Output gate × tanh(cell)</text>
+    <text text-anchor="middle" x="800" y="253" fill="#162E45" font-size="20" font-weight="700">1 × tanh(0.5) ≈ 0.462</text>
+    <text text-anchor="middle" x="480" y="387" fill="#162E45" font-size="18" font-weight="700">Close the output gate and h becomes zero. The new cell value stays at 0.5.</text>
+  </g>
+</svg>

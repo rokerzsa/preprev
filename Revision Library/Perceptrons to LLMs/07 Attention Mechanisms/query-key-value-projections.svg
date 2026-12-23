@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="830" height="606" viewBox="0 0 830 606" role="img" aria-labelledby="title desc">
+  <title id="title">Match the identifier, then read the payload</title>
+  <desc id="desc">One request [1,0] projects to query 1. Two records yield keys 1 and 0 from their first coordinates, and values 3 and 7 from their final coordinates. Softmax of scores 1 and 0 produces weights 0.731 and 0.269. The value mixture is 4.076.</desc>
+  <g font-family="Arial, sans-serif">
+    <rect x="1" y="1" width="828" height="604" rx="15" fill="#ffffff" stroke="#cedbe7" stroke-width="1.5"/>
+    <text x="26" y="38" font-size="26" fill="#132b43" font-weight="700" text-anchor="start">Match the identifier, then read the payload</text>
+    <text x="27" y="66" font-size="17" fill="#415975" font-weight="500" text-anchor="start">One request and two records • Each projection selects a column in this example.</text>
+    <polyline fill="none" stroke="#cedbe7" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" points="26,83 804,83"/>
+    <text x="28" y="114" font-size="17" fill="#415975" font-weight="700" text-anchor="start">Input rows</text>
+    <text x="306" y="114" font-size="17" fill="#415975" font-weight="700" text-anchor="start">Learned projection</text>
+    <text x="596" y="114" font-size="17" fill="#415975" font-weight="700" text-anchor="start">Result</text>
+    <rect x="26" y="128" width="202" height="77" rx="9" fill="#e2edfc" stroke="none" stroke-width="1.5"/>
+    <text x="127" y="163.5" font-size="20" fill="#245a93" font-weight="700" text-anchor="middle">Request X</text>
+    <text x="127" y="185.5" font-size="19" fill="#245a93" font-weight="500" text-anchor="middle">[1, 0]</text>
+    <rect x="294" y="128" width="220" height="77" rx="9" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="404" y="163.5" font-size="19" fill="#132b43" font-weight="700" text-anchor="middle">Wq</text>
+    <text x="404" y="185.5" font-size="16" fill="#132b43" font-weight="500" text-anchor="middle">[1, 0] as a column</text>
+    <rect x="578" y="128" width="226" height="77" rx="9" fill="#e2edfc" stroke="none" stroke-width="1.5"/>
+    <text x="691" y="163.5" font-size="20" fill="#245a93" font-weight="700" text-anchor="middle">Query Q</text>
+    <text x="691" y="185.5" font-size="20" fill="#245a93" font-weight="500" text-anchor="middle">1</text>
+    <polyline fill="none" stroke="#496079" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="229,166 290,166"/>
+    <polyline fill="none" stroke="#496079" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="282,161 290,166 282,171"/>
+    <polyline fill="none" stroke="#496079" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="515,166 574,166"/>
+    <polyline fill="none" stroke="#496079" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="566,161 574,166 566,171"/>
+    <rect x="26" y="229" width="202" height="176" rx="9" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="127" y="259" font-size="20" fill="#132b43" font-weight="700" text-anchor="middle">Records H</text>
+    <rect x="47" y="273" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="72.5" y="298.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="102" y="273" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="127.5" y="298.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="157" y="273" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="182.5" y="298.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">3</text>
+    <rect x="47" y="315" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="72.5" y="340.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">0</text>
+    <rect x="102" y="315" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="127.5" y="340.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">1</text>
+    <rect x="157" y="315" width="51" height="38" rx="5" fill="#eff4f9" stroke="none" stroke-width="1.5"/>
+    <text x="182.5" y="340.93" font-size="21" fill="#132b43" font-weight="500" text-anchor="middle">7</text>
+    <rect x="47" y="273" width="51" height="38" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="72" y="299" font-size="20" fill="#006860" font-weight="700" text-anchor="middle">1</text>
+    <rect x="157" y="273" width="51" height="38" rx="5" fill="#ebe9fa" stroke="none" stroke-width="1.5"/>
+    <text x="182" y="299" font-size="20" fill="#52449b" font-weight="700" text-anchor="middle">3</text>
+    <rect x="47" y="315" width="51" height="38" rx="5" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="72" y="341" font-size="20" fill="#006860" font-weight="700" text-anchor="middle">0</text>
+    <rect x="157" y="315" width="51" height="38" rx="5" fill="#ebe9fa" stroke="none" stroke-width="1.5"/>
+    <text x="182" y="341" font-size="20" fill="#52449b" font-weight="700" text-anchor="middle">7</text>
+    <text x="127" y="383" font-size="16" fill="#415975" font-weight="500" text-anchor="middle">Two source positions</text>
+    <rect x="294" y="229" width="220" height="77" rx="9" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="404" y="264.5" font-size="19" fill="#006860" font-weight="700" text-anchor="middle">Wk</text>
+    <text x="404" y="286.5" font-size="16" fill="#006860" font-weight="500" text-anchor="middle">[1, 0, 0] as a column</text>
+    <rect x="294" y="328" width="220" height="77" rx="9" fill="#ebe9fa" stroke="none" stroke-width="1.5"/>
+    <text x="404" y="363.5" font-size="19" fill="#52449b" font-weight="700" text-anchor="middle">Wv</text>
+    <text x="404" y="385.5" font-size="16" fill="#52449b" font-weight="500" text-anchor="middle">[0, 0, 1] as a column</text>
+    <rect x="578" y="229" width="226" height="77" rx="9" fill="#d7f2e9" stroke="none" stroke-width="1.5"/>
+    <text x="691" y="264.5" font-size="20" fill="#006860" font-weight="700" text-anchor="middle">Keys K</text>
+    <text x="691" y="286.5" font-size="19" fill="#006860" font-weight="500" text-anchor="middle">1  and  0</text>
+    <rect x="578" y="328" width="226" height="77" rx="9" fill="#ebe9fa" stroke="none" stroke-width="1.5"/>
+    <text x="691" y="363.5" font-size="20" fill="#52449b" font-weight="700" text-anchor="middle">Values V</text>
+    <text x="691" y="385.5" font-size="19" fill="#52449b" font-weight="500" text-anchor="middle">3  and  7</text>
+    <polyline fill="none" stroke="#006860" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="229,267 290,267"/>
+    <polyline fill="none" stroke="#006860" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="282,262 290,267 282,272"/>
+    <polyline fill="none" stroke="#006860" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="515,267 574,267"/>
+    <polyline fill="none" stroke="#006860" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="566,262 574,267 566,272"/>
+    <polyline fill="none" stroke="#52449b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="229,366 290,366"/>
+    <polyline fill="none" stroke="#52449b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="282,361 290,366 282,371"/>
+    <polyline fill="none" stroke="#52449b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="515,366 574,366"/>
+    <polyline fill="none" stroke="#52449b" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="566,361 574,366 566,371"/>
+    <rect x="26" y="431" width="778" height="151" rx="10" fill="#f6f8fb" stroke="#cedbe7" stroke-width="1.5"/>
+    <text x="45" y="463" font-size="18" fill="#006860" font-weight="700" text-anchor="start">1   Match</text>
+    <text x="202" y="463" font-size="18" fill="#132b43" font-weight="500" text-anchor="start">Query × each key gives [1, 0].</text>
+    <text x="45" y="507" font-size="18" fill="#006860" font-weight="700" text-anchor="start">2   Normalize</text>
+    <text x="202" y="507" font-size="18" fill="#132b43" font-weight="500" text-anchor="start">Softmax assigns 0.731 to record 1 and 0.269 to record 2.</text>
+    <text x="45" y="553" font-size="18" fill="#52449b" font-weight="700" text-anchor="start">3   Read</text>
+    <text x="202" y="553" font-size="21" fill="#52449b" font-weight="700" text-anchor="start">0.731 × 3  +  0.269 × 7  ≈  4.076</text>
+  </g>
+</svg>

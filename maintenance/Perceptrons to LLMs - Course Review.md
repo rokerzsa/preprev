@@ -1,5 +1,7 @@
 # Perceptrons to LLMs — course review
 
+This is the original delivery record. See the [gap closure review](<Perceptrons to LLMs - Gap Closure Review.md>) for the revised project and verification results.
+
 [Writing plan](<Perceptrons to LLMs - Writing and Review Plan.md>) · [Reading index](<../Revision Library/Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index.md>) · [Repeatable checker](check-perceptrons-course.py)
 
 ## Scope and method
