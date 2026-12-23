@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 472" width="840" height="472" role="img" aria-labelledby="title desc">
+  <title id="title">One new token with and without a key and value cache</title>
+  <desc id="desc">For cats followed by an exclamation mark at absolute position four, a full forward pass projects all five rows. A cached step retains four key and value pairs, computes one new pair and queries all five with q4. Each layer maintains its own cache. Capacity is six.</desc>
+  <rect width="840" height="472" rx="16" fill="#f5f8fc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#192b49">
+    <text x="28" y="36" font-weight="700" font-size="23">Reading ! after cats</text>
+    <text x="28" y="65" font-size="17">One layer, one head, six slots. Compare the next-token scores after reading position 4.</text>
+    <g font-size="16" font-weight="600" text-anchor="middle">
+      <text x="215" y="105">0 · c</text>
+      <text x="323" y="105">1 · a</text>
+      <text x="431" y="105">2 · t</text>
+      <text x="539" y="105">3 · s</text>
+      <text x="647" y="105">4 · !</text>
+      <text x="755" y="105">5 · empty</text>
+    </g>
+    <g font-size="17" font-weight="700">
+      <text x="28" y="142">Recompute</text><text x="28" y="167" font-size="15" font-weight="400">5 input rows</text>
+      <text x="28" y="239">Use cache</text><text x="28" y="264" font-size="15" font-weight="400">1 input row</text>
+    </g>
+    <g transform="translate(168 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K0, V0</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(276 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K1, V1</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(384 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K2, V2</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(492 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K3, V3</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(600 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K4, V4</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(708 117)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#edf2f8" stroke="#8293ac" stroke-dasharray="4 4"/>
+      <text x="47" y="26" font-weight="700">free</text>
+      <text x="47" y="50" fill="#465e7b">slot</text>
+    </g>
+    <g transform="translate(168 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#d4f0ea" stroke="#146e62"/>
+      <text x="47" y="26" font-weight="700">K0, V0</text>
+      <text x="47" y="50" fill="#0c6054">reuse</text>
+    </g>
+    <g transform="translate(276 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#d4f0ea" stroke="#146e62"/>
+      <text x="47" y="26" font-weight="700">K1, V1</text>
+      <text x="47" y="50" fill="#0c6054">reuse</text>
+    </g>
+    <g transform="translate(384 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#d4f0ea" stroke="#146e62"/>
+      <text x="47" y="26" font-weight="700">K2, V2</text>
+      <text x="47" y="50" fill="#0c6054">reuse</text>
+    </g>
+    <g transform="translate(492 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#d4f0ea" stroke="#146e62"/>
+      <text x="47" y="26" font-weight="700">K3, V3</text>
+      <text x="47" y="50" fill="#0c6054">reuse</text>
+    </g>
+    <g transform="translate(600 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#dce7ff" stroke="#3464bd"/>
+      <text x="47" y="26" font-weight="700">K4, V4</text>
+      <text x="47" y="50" fill="#1b509f">compute</text>
+    </g>
+    <g transform="translate(708 214)" text-anchor="middle" font-size="16">
+      <rect width="94" height="66" rx="7" fill="#edf2f8" stroke="#8293ac" stroke-dasharray="4 4"/>
+      <text x="47" y="26" font-weight="700">free</text>
+      <text x="47" y="50" fill="#465e7b">slot</text>
+    </g>
+    <path d="M215 288V305H647V288M323 288V305M431 288V305M539 288V305M431 305V323" stroke="#365a82" fill="none" stroke-width="2"/>
+    <path d="M424 316L431 327L438 316Z" fill="#365a82"/>
+    <rect x="167" y="329" width="528" height="51" rx="10" fill="#163761"/>
+    <text x="431" y="361" text-anchor="middle" fill="#fff" font-size="18" font-weight="600">q4 scores K0–K4 and mixes V0–V4</text>
+    <text x="28" y="414" font-size="17" font-weight="600">Both paths must agree on the last row. Earlier queries need no new answer.</text>
+    <text x="28" y="444" font-size="16">Next position = 5. After it fills, this six-position example has no room for another input.</text>
+  </g>
+</svg>
