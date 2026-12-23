@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const courses = require('./courses.json');
-const { courseDirectories, isPublicNote, problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle, vaultRoot } = require('./remark/public-notes');
+const { courseDirectories, isAuthoringNote, isPublicNote, problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle, vaultRoot } = require('./remark/public-notes');
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
@@ -95,17 +95,21 @@ function orderByPhase(items, phases) {
   return [...ordered, ...remaining];
 }
 
-function courseSidebar({ docs }) {
+function checkCoverage(docs, files) {
   const sources = new Set(docs.map(doc => doc.source.split('/Revision Library/').at(-1)));
   const missing = new Set();
-  for (const file of fs.readdirSync(vaultRoot, { recursive: true })) {
+  for (const file of files) {
     const relative = file.split(path.sep).join('/');
-    if (!relative.endsWith('.md') || relative.startsWith('.') || !relative.includes('/')) continue;
+    if (isAuthoringNote(relative) || !relative.endsWith('.md') || relative.startsWith('.') || !relative.includes('/')) continue;
     const directory = relative.split('/')[0];
     if (!courseDirectories.includes(directory)) missing.add(directory + ' (register in courses.json)');
     else if (isPublicNote(relative) && !sources.has(relative)) missing.add(relative);
   }
   if (missing.size) throw new Error('Missing from the course library:\n' + [...missing].join('\n'));
+}
+
+function courseSidebar({ docs }) {
+  checkCoverage(docs, fs.readdirSync(vaultRoot, { recursive: true }));
   return courses.flatMap((course, index) => {
     const prefix = '/' + course.directory + '/';
     const notes = docs.flatMap((doc) => {
@@ -129,4 +133,4 @@ function courseSidebar({ docs }) {
   });
 }
 
-module.exports = { courseSidebar };
+module.exports = { courseSidebar, checkCoverage };

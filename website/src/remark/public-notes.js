@@ -5,24 +5,34 @@ const courses = require('../courses.json');
 const vaultPath = '../Revision Library';
 const vaultRoot = path.resolve(__dirname, '../..', vaultPath);
 const courseDirectories = courses.map((course) => course.directory);
-const authoringDirectories = ['Sales/Authoring/', 'Marketing/docs/revision plan/'];
+// Registration admits reader lessons. The five planning documents remain private.
+function publicationRules(directories) {
+  const sql = 'SQL and PostgreSQL Engineering';
+  const authoringDirectories = ['Sales/Authoring/', 'Marketing/docs/revision plan/'];
+  if (!directories.includes(sql)) authoringDirectories.push(sql + '/');
+  const excludedNotes = [
+    'Distributed Systems/syllabus.md',
+    'Interview Preparation/02.02 - Interview Preparation - Coding Mock Facilitator Guide.md',
+    ...['Beginner Chapter Plan', 'Intermediate Chapter Plan', 'Advanced Chapter Plan',
+      'Case Studies and Evidence', 'Writing and Delivery Plan']
+      .map((name, i) => sql + '/00.0' + (i + 1) + ' - ' + sql + ' - ' + name + '.md'),
+  ];
+  function isAuthoringNote(relativePath) {
+    return authoringDirectories.some(directory => relativePath.startsWith(directory));
+  }
+  function isPublicNote(relativePath) {
+    return relativePath.endsWith('.md') && directories.includes(relativePath.split('/')[0]) &&
+      !isAuthoringNote(relativePath) && !excludedNotes.includes(relativePath);
+  }
+  return {authoringDirectories, isAuthoringNote, excludedNotes, isPublicNote};
+}
+const {authoringDirectories, isAuthoringNote, excludedNotes, isPublicNote} = publicationRules(courseDirectories);
 const problemSolvingDirectory = 'Data Structures and Algorithm/03 Problem Solving';
 const problemSolvingEntry = '00.00 - Problem Solving.md';
 const interviewIndex = 'Interview Preparation/00.00 - Interview Preparation Index.md';
-const excludedNotes = [
-  'Distributed Systems/syllabus.md',
-  'Interview Preparation/02.02 - Interview Preparation - Coding Mock Facilitator Guide.md',
-];
 
 function notePath(filePath) {
   return path.relative(vaultRoot, filePath).split(path.sep).join('/');
-}
-
-function isPublicNote(relativePath) {
-  return relativePath.endsWith('.md') &&
-    courseDirectories.includes(relativePath.split('/')[0]) &&
-    !authoringDirectories.some((directory) => relativePath.startsWith(directory)) &&
-    !excludedNotes.includes(relativePath);
 }
 
 function problemSolvingTitle(relativePath) {
@@ -64,7 +74,8 @@ async function parseNoteFrontMatter(params) {
 }
 
 module.exports = {
-  authoringDirectories,
+  publicationRules,
+  authoringDirectories, isAuthoringNote,
   vaultPath, vaultRoot, courseDirectories, interviewIndex, excludedNotes, notePath, isPublicNote, parseNoteFrontMatter,
   problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle,
 };
