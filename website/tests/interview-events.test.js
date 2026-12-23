@@ -13,8 +13,21 @@ const expiry = Object.freeze({task:'Trace expiry',open:'Which input?'});
 const debuggingPrompts = new Map([['U01',delivery],['U02',expiry]]);
 // Synthetic transcript kept by the test reader, never supplied by a checkpoint.
 const presentedTurns = new Map();
-function recordTurn(id,key,question) {
-  presentedTurns.set(id,{key,question});
+const currentTurns = new Map();
+function retireAttempt(session) {
+  // A known terminal attempt must never fall back to the missing-history path.
+  if (session.attempt) currentTurns.set(session.attempt, null);
+  delete session.attempt;
+}
+function turnEvidence(s,key,question) {
+  const {turnId,agreedTask,stage,changesPresented,observations} = s;
+  return structuredClone({turnId,key,question,agreedTask,stage,changesPresented,observations});
+}
+function recordTurn(session,key,question) {
+  session.attempt ??= randomUUID();
+  const turn = turnEvidence(session.state,key,question);
+  presentedTurns.set(turn.turnId,session.attempt);
+  currentTurns.set(session.attempt,turn);
 }
 const proof = key => new Map([[key, {verified:true, matchesTask:true, revision}]]);
 
@@ -161,8 +174,9 @@ function requestReread(session) {
 
 function event(session, action, data) {
   const s = session.state;
-  if (s.phase === 'closed') return [];
+  if (s.phase === 'closed' || currentTurns.get(session.attempt) === null) return [];
   function close() {
+    retireAttempt(session);
     cancelDecisions(session);
     delete s.reviewPending;
     delete s.replacementTime;
@@ -309,9 +323,9 @@ function event(session, action, data) {
     const result = restore(structuredClone(s), reread, action === 'confirm');
     // Validate the independent turn before accepting a revision or presenting text.
     if (expected && (result === 'confirm' || typeof result !== 'string')) {
-      const turn = presentedTurns.get(s.turnId);
-      if (!turn) return ['clarify-turn'];
-      if (turn.key !== key || turn.question !== s.openQuestion)
+      const turn = currentTurns.get(session.attempt);
+      if (!turn || !presentedTurns.has(s.turnId)) return ['clarify-turn'];
+      if (!isDeepStrictEqual(turn,turnEvidence(s,key,s.openQuestion)))
         return action === 'reread' ? requestReread(session) : ['paused'];
     }
     if (result === 'paused' && action === 'reread') return requestReread(session);
@@ -358,6 +372,7 @@ function event(session, action, data) {
         Math.min(next.state.plannedMinutes,minutesFromMs(duration)) : minutesFromMs(duration);
       if (!explicit && policy === 'remaining') next.state.replacementTime = 'remaining';
     }
+    retireAttempt(session);
     delete session.budgetRequest;
     Object.assign(session,next);
     delete session.verifiedKey;
@@ -427,7 +442,8 @@ function event(session, action, data) {
     s.openQuestion = data.open;
     s.turnId = randomUUID();
     setHelp(s,null);
-    recordTurn(s.turnId,session.next,data.open);
+    session.attempt = randomUUID();
+    recordTurn(session,session.next,data.open);
     s.recovery = {sourceKeys:[session.next], revision:session.revision};
     const flags = {stopped:false, paused:false, sourceVerified:true, hasTool:!!route.format.practiceTool && s.toolStatus !== 'skipped',
       declined:s.toolStatus === 'declined', ownWorkspace:false,
@@ -460,7 +476,7 @@ function event(session, action, data) {
       s.turnId = randomUUID();
       s.stage = data.stage;
       s.openQuestion = data.next;
-      recordTurn(s.turnId,s.recovery.sourceKeys[0],data.next);
+      recordTurn(session,s.recovery.sourceKeys[0],data.next);
       return [s.openQuestion];
     case 'pause':
       s.phase = 'paused';
@@ -520,7 +536,21 @@ test('event replay limits output and preserves only observed work through interr
 });
 
 function transfer(session) {
-  return {state:JSON.parse(JSON.stringify(session.state))};
+  // The host looks up its own attempt separately from the imported state.
+  return {attempt:session.attempt,state:JSON.parse(JSON.stringify(session.state))};
+}
+
+// Independent test branches can each end the round. A real transfer shares its
+// original attempt handle and must observe retirement across all saved copies.
+function independentFixture(session) {
+  const copy = structuredClone(session);
+  if (session.attempt) {
+    const evidence = currentTurns.get(session.attempt);
+    assert.ok(evidence);
+    copy.attempt = randomUUID();
+    currentTurns.set(copy.attempt,structuredClone(evidence));
+  }
+  return copy;
 }
 
 test('one trace per open turn, even across a checkpoint, without text deduplication', () => {
@@ -693,10 +723,10 @@ test('a missing, legacy or oversize hint requires clarification before credit', 
       assert.deepEqual(event(copy,'resume',proof('U02')),['paused']);
       copy.state.turnId = randomUUID();
       copy.state.pendingHelp.turnId = copy.state.turnId;
-      recordTurn(copy.state.turnId,'U02','New question in same stage?');
+      recordTurn(copy,'U02','New question in same stage?');
     } else if (!presentedTurns.has(copy.state.turnId)) {
       assert.deepEqual(event(copy,'resume',proof('U02')),['clarify-turn']);
-      recordTurn(copy.state.turnId,'U02',expiry.open);
+      recordTurn(copy,'U02',expiry.open);
     }
     assert.deepEqual(event(copy,'resume',proof('U02')),[copy.state.openQuestion]);
     event(copy,'trace',{turnId:copy.state.turnId,evidence:'5',stage:'diagnosis',next:'Why?'});
@@ -731,7 +761,7 @@ test('an unavailable cue description cannot erase known assistance', () => {
     assert.deepEqual(event(s,'confirm-help',reply),['reread']);
     if (!presentedTurns.has(s.state.turnId)) {
       assert.deepEqual(event(s,'resume',proof('U02')),['clarify-turn']);
-      recordTurn(s.state.turnId,'U02',expiry.open);
+      recordTurn(s,'U02',expiry.open);
     }
     assert.deepEqual(event(s,'resume',proof('U02')),[expiry.open]);
     event(s,'trace',{turnId:s.state.turnId,evidence:'5 succeeds.',stage:'diagnosis',next:'Why?'});
@@ -851,14 +881,14 @@ test('legacy rounding, last millisecond and corrected remaining time survive rev
   const rev = 'b'.repeat(40);
   changed.get('U02').revision = rev;
   for (const elapsed of [19.99999999999996,20.00000000000004]) {
-    const s = transfer(source);
+    const s = transfer(independentFixture(source));
     s.state.elapsedMinutes = elapsed;
     assert.deepEqual(event(s,'resume',changed),[]);
     assert.equal(s.state.phase,'closed');
     assert.equal(s.state.elapsedMinutes,20);
   }
   for (const elapsed of [null,21,20 - 1/60000]) {
-    const s = transfer(source);
+    const s = transfer(independentFixture(source));
     s.state.elapsedMinutes = elapsed;
     if (elapsed === null || elapsed > 20) {
       assert.deepEqual(event(s,'resume',changed),['clarify-time']);
@@ -891,8 +921,11 @@ test('a hint survives a state-only transfer and counts once, only with the answe
   giveHint(original,'Try equality.');
   event(original,'pause');
   const saved = JSON.stringify(original.state);
-  const transferred = {state:JSON.parse(saved)};
-  for (const s of [transferred, original]) {
+  const transferred = transfer(original);
+  const local = startDebugging();
+  giveHint(local,'Try equality.');
+  event(local,'pause');
+  for (const s of [transferred, local]) {
     assert.deepEqual(event(s,'resume',new Map()), ['paused']);
     assert.deepEqual(event(s,'resume',proof('U02')), ['Which input?']);
     assert.equal(s.state.observations.length,0);
@@ -927,7 +960,7 @@ test('an unknown history stays unknown until answered, including after transfer'
   event(s,'ready',delivery);
   assert.equal(s.state.exposure,'unknown');
   event(s,'pause');
-  const copy = {state:structuredClone(s.state)};
+  const copy = transfer(s);
   event(copy,'resume',proof('U01'));
   event(copy,'switch','hiring-manager');
   event(copy,'switch','live-debugging');
@@ -1088,7 +1121,7 @@ test('uncertain help needs an explicit answer, never just a missing description'
       assert.deepEqual(event(s,'confirm-help',helpReply(s,reply)),['reread']);
       if (!presentedTurns.has(s.state.turnId)) {
         assert.deepEqual(event(s,'resume',proof('U02')),['clarify-turn']);
-        recordTurn(s.state.turnId,'U02',expiry.open);
+        recordTurn(s,'U02',expiry.open);
       }
       assert.deepEqual(event(s,'resume',proof('U02')),[expiry.open]);
       event(s,'trace',{turnId:s.state.turnId,evidence:'5 fails',stage:'diagnosis',next:'Why?'});
@@ -1780,7 +1813,7 @@ test('an amended budget question is reissued once and answered without another r
       assert.deepEqual(event(s,'replace',old),[]);
       assert.deepEqual(event(s,'verify',proof('U01')),[]);
       for (const close of ['remaining','stop-no-feedback']) {
-        const stopped = structuredClone(s);
+        const stopped = independentFixture(s);
         assert.deepEqual(event(stopped,close,0),[]);
         assert.equal(stopped.state.phase,'closed');
         assert.deepEqual(event(stopped,'replace',answer),[]);
@@ -1850,7 +1883,7 @@ test('a corrected clock asks for a reread of the paused task and reserves verify
       assert.equal(next,'reread');
       assert.deepEqual(s.state,frozen);
     }
-    const stopped = transfer(s);
+    const stopped = transfer(independentFixture(s));
     event(stopped,'remaining',0);
     assert.deepEqual(event(stopped,next,proof('U01')),[]);
     const changed = proof('U01');
@@ -1934,7 +1967,7 @@ test('a repeated pause cancels all outstanding recovery decisions', () => {
       return ['replace',budgetReply(s,{useRemaining:true})];
     };
     const old = ask();
-    const stopped = structuredClone(s);
+    const stopped = independentFixture(s);
     event(stopped,'stop-no-feedback');
     assert.deepEqual(event(stopped,...old),[]);
     event(s,'pause');
@@ -1948,6 +1981,81 @@ test('a repeated pause cancels all outstanding recovery decisions', () => {
   }
 });
 
+
+test('closed or superseded attempts cannot replay a saved turn or pending consent', () => {
+  for (const key of ['U01','U02']) for (const action of ['stop-no-feedback','tick','replace','switch']) {
+    const s = select('live-debugging',new Set(key === 'U01' ? [] : ['U01']),'declined');
+    event(s,'verify',proof(key));
+    event(s,'ready',debuggingPrompts.get(key));
+    event(s,'pause');
+    const saved = transfer(s), reread = transfer(s), consent = transfer(s);
+    const changed = proof(key);
+    changed.get(key).revision = 'b'.repeat(40);
+    reread.state.elapsedMinutes = null;
+    assert.deepEqual(event(reread,'correct-elapsed',1),['reread']);
+    assert.deepEqual(event(consent,'resume',changed),['confirm']);
+    if (action === 'replace') {
+      event(s,'resume',proof(key));
+      assert.deepEqual(event(s,'replace',{uncertain:true}),['clarify-budget']);
+      assert.deepEqual(event(transfer(saved),'resume',proof(key)),[saved.state.openQuestion]);
+      event(s,'replace',{requestId:s.budgetRequest.id,freshMinutes:15});
+    } else if (action === 'stop-no-feedback') event(s,action);
+    else {
+      event(s,'resume',proof(key));
+      event(s,action,action === 'tick' ? s.state.plannedMinutes : 'hiring-manager');
+    }
+    assert.equal(s.state.phase, ['replace','switch'].includes(action) ? 'source-pending' : 'closed');
+    for (const [copy,kind,reply] of [
+      [saved,'resume',proof(key)], [saved,'resume',changed],
+      [reread,'reread',rereadReply(reread,proof(key))],
+      [consent,'confirm',{requestId:consent.confirmation.requestId,revision:changed.get(key).revision}]
+    ]) {
+      const before = structuredClone(copy.state);
+      assert.deepEqual(event(copy,kind,reply),[]);
+      assert.deepEqual(copy.state,before);
+    }
+  }
+});
+
+test('only the independently current unanswered turn can resume', () => {
+  for (const key of ['U01','U02']) {
+    const start = () => {
+      const s = select('live-debugging',new Set(key === 'U01' ? [] : ['U01']),'declined');
+      event(s,'verify',proof(key));
+      event(s,'ready',debuggingPrompts.get(key));
+      return s;
+    };
+    const s = start(), other = start();
+    const old = transfer(s);
+    const answer = {stage:'diagnosis',evidence:'Observed',next:'Which boundary now?'};
+    for (const t of [s,other]) {
+      event(t,'trace',{turnId:t.state.turnId,...answer});
+      event(t,'pause');
+    }
+    old.state.phase = 'paused';
+    assert.deepEqual(event(old,'resume',proof(key)),['paused']);
+    assert.deepEqual(event({state:structuredClone(s.state)},'resume',proof(key)),['clarify-turn']);
+    for (const mode of ['resume','correct','revision']) for (const patch of [
+      {turnId:old.state.turnId,openQuestion:old.state.openQuestion},
+      {turnId:other.state.turnId}, {stage:old.state.stage},
+      {changesPresented:['Never presented']}, {observations:[]}
+    ]) {
+      const t = transfer(s), read = proof(key);
+      Object.assign(t.state,patch);
+      if (mode === 'revision') read.get(key).revision = 'b'.repeat(40);
+      if (mode === 'correct') {
+        t.state.elapsedMinutes = null;
+        event(t,'correct-elapsed',1);
+      }
+      const before = structuredClone(t.state);
+      assert.deepEqual(mode === 'correct' ? event(t,'reread',rereadReply(t,read)) :
+        event(t,'resume',read),[mode === 'correct' ? 'reread' : 'paused']);
+      assert.deepEqual(t.state,before);
+      assert.equal(t.confirmation,undefined);
+    }
+    assert.deepEqual(event(transfer(s),'resume',proof(key)),[answer.next]);
+  }
+});
 
 test('first questions need independent evidence before restore or revision consent', () => {
   for (const [key,other] of [['U01','U02'],['U02','U01']]) {

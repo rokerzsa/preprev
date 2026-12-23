@@ -39,7 +39,7 @@ For setup before an opening, pause with no task, stage, turn, recovery keys or e
 
 ### Recovery requests
 
-Verify the unanswered turn against independent evidence. A turn ID identifies a turn but does not prove its wording. For missing history keep the attempt paused and clarify the actual question. Preserve legitimate follow-ups and repeated wording on distinct turns. Never export a proof flag or a private transcript.
+Check the current unanswered turn against independent evidence for this attempt, including stage, changes and answer history. An earlier question and its matching ID can already have been answered. If current evidence is unavailable, stay paused and clarify before asking for revision consent or continuing. Keep this evidence outside the portable checkpoint. A turn ID identifies a turn but does not prove its wording. For missing history keep the attempt paused and clarify the actual question. Preserve legitimate follow-ups and repeated wording on distinct turns. Never export a proof flag or a private transcript.
 
 Use the local action `reread` to request and receive proof for an existing paused task after correction. Retry an unavailable read on that task. Keep `verify` for new selections. Bind each reread to its own private request ID. Every pause, including a repeated pause, transfer or closure invalidates all outstanding reread, confirmation, help and budget replies. Preserve unresolved choices on pause and issue fresh requests on explicit resume. Keep its checkpoint snapshot local.
 

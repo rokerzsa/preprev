@@ -26,6 +26,10 @@ Before a task is presented, keep stage, agreedTask and openQuestion null, time n
 
 ## Recovery
 
+Check the current unanswered turn against independent evidence for this attempt, including stage, changes and answer history. An earlier question and its matching ID can already have been answered. If current evidence is unavailable, stay paused and clarify before asking for revision consent or continuing. Keep this evidence outside the portable checkpoint.
+
+Retire the attempt when it closes, runs out of time or is replaced by an accepted new task or round. A saved copy of a retired attempt cannot resume, accept an earlier confirmation or restart its clock. Keep the current attempt while a replacement budget is still undecided.
+
 Recovery permits read-only access to the installed skill and verified public sources. Do not launch a practice tool, offer a workspace link, advance the clock or ask a new interview question. An ordinary same-chat resume uses the existing verified task.
 
 Treat each request to clarify help or confirm a source as a separate exchange, even when the same question or revision repeats. Match the answer to the latest request and the unchanged checkpoint. Discard stale replies without consuming the current request. After a transfer, a new reread or any change, ask again if confirmation is still needed. In ordinary chat, ask again when attribution is unclear. Keep internal identifiers private.

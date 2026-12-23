@@ -274,7 +274,7 @@ def check_diagnostic_clock(plan):
     short = [line for line in plan.splitlines() if line.startswith("**Q ·")]
     rotation = [line for line in plan.splitlines() if line.startswith("| Four Q sessions |")]
     if not rows:
-        rows = re.findall(r"^Q\s+(\d+) min\s+diagnostic\s+", plan, re.M)
+        rows = re.findall(r"^Q\s+(\d+) min\b", plan, re.M)
         short = re.findall(r"^Q · Choose the length first\..*", plan, re.M)
         rotation = re.findall(r"^Four Q sessions\s+(.+)", plan, re.M)
     if any(len(group) != 1 for group in (rows, short, rotation)):
@@ -326,12 +326,24 @@ def contains_clause(text, clause):
     return re.search(r"(?<!\w)" + re.escape(clause) + r"(?!\w)", text, re.I)
 
 
+def check_comparison(body):
+    # The leak detector looks for fragments. The answer itself must preserve
+    # complete instructions, including qualifiers, polarity and their order.
+    clauses = COMPARISON_CLAUSES
+    sentences = [*clauses[:4], "In ordinary Spring proxy mode " + clauses[4],
+                 *clauses[5:9], clauses[9] + " and " + clauses[10], clauses[11]]
+    expected = r"[.!]?\s+".join(map(re.escape, sentences)) + r"[.!]?"
+    if not re.fullmatch(expected, body, re.I):
+        raise ValueError("Diagnostic comparison changed a reviewed instruction")
+
+
 def check_prompt_placement(visible, bodies):
     for index, prompts in enumerate(DIAGNOSTIC_PROMPTS):
         for question in prompts:
             if (question in visible or bodies[index].count(question) != 1
                     or any(question in body for i, body in enumerate(bodies) if i != index)):
                 raise ValueError(f"Diagnostic question must occur once in panel {index + 1}: {question}")
+    check_comparison(bodies[3])
     for advice in COMPARISON_CLAUSES:
         if any(contains_clause(text, advice) for text in [visible, *bodies[:3]]):
             raise ValueError("Diagnostic comparison disclosed before the answer")
@@ -407,6 +419,35 @@ def check_linked_controls(plan, script, pairs, *, rendered=False):
     check_linked_clock(plan, script, pairs, rendered=rendered)
     script = plain_words(script, rendered=rendered)
     check_prompt_controls(script, [plain_words(body, rendered=rendered) for _, body in pairs])
+    answer = plain_words(pairs[3][1], rendered=rendered)
+    lookup = COMPARISON_CLAUSES[5]
+    for replacement in ("Never " + lookup.lower(), "", lookup + ". Ignore committed state"):
+        altered = edit_once(answer, lookup, replacement)
+        try:
+            check_comparison(altered)
+        except ValueError as error:
+            if "changed a reviewed instruction" not in str(error):
+                raise
+        else:
+            raise ValueError("Accepted a changed comparison instruction")
+    check_comparison(answer.rstrip(".!") + "!")
+    # Parse a changed summary rather than appending text to the article.
+    title = plain_words(pairs[0][0], rendered=rendered) + " " + lookup
+    if rendered:
+        reader = Panels()
+        reader.feed(f"<article><details><summary>{escape(title)}</summary>Body</details></article>")
+        opening, altered = reader.reading()
+    else:
+        opening, altered = source_reading(f"> [!question]- {title}\n> Body")
+    if lookup not in opening or lookup not in altered[0][0]:
+        raise ValueError("Reader lost a disclosure in a summary")
+    try:
+        check_prompt_placement(opening, [plain_words(body, rendered=rendered) for _, body in pairs])
+    except ValueError as error:
+        if "comparison disclosed" not in str(error):
+            raise
+    else:
+        raise ValueError("Accepted a comparison in a summary")
     for pattern, replacement in [
         (r"\d+ minutes\s*·\s*Speak or sketch", "20 minutes · Speak or sketch"),
         (r"Minutes \d+[–-]\d+\s*·", "Minutes 13–16 ·"),
@@ -448,6 +489,8 @@ def check_linked_controls(plan, script, pairs, *, rendered=False):
 
 class VisibleContent(HTMLParser):
     hidden_depth = 0
+    # Required text and controls must be available in both channels.
+    channel = "both"
 
     # Skip entire hidden subtrees, including any diagnostic label inside an
     # otherwise visible anchor. Void elements have no closing tag to count.
@@ -456,9 +499,14 @@ class VisibleContent(HTMLParser):
     def handle_starttag(self, tag, attrs):
         flags = dict(attrs)
         style = flags.get("style") or ""
-        hidden = (tag in {"template", "script", "style"} or "hidden" in flags or "inert" in flags or
-                  (flags.get("aria-hidden") or "").casefold() == "true" or
-                  re.search(r"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b", style, re.I))
+        unavailable = (tag in {"template", "script", "style"} or "hidden" in flags or
+                       re.search(r"(?:^|;)\s*(?:display\s*:\s*none|(?:content-)?visibility\s*:\s*hidden)\b",
+                                 style, re.I))
+        inaccessible = "inert" in flags or (flags.get("aria-hidden") or "").casefold() == "true"
+        transparent = re.search(r"(?:^|;)\s*opacity\s*:\s*(?:0+(?:\.0*)?|\.0+)%?\s*(?:!important\s*)?(?:;|$)",
+                                style, re.I)
+        hidden = (unavailable or (self.channel != "visual" and inaccessible)
+                  or (self.channel != "accessible" and transparent))
         if self.hidden_depth or hidden:
             if tag not in self.VOID:
                 self.hidden_depth += 1
@@ -512,7 +560,7 @@ class ActivityTable(VisibleContent):
         if not self.article:
             return
         if tag == "a" and self.anchor is not None:
-            if not self.download and "".join(self.anchor).strip() == "diagnostic":
+            if self.href is not None and not self.download and "".join(self.anchor).strip() == "diagnostic":
                 self.links.append(self.href)
             self.anchor = None
         elif tag == "td" and self.cell is not None:
@@ -520,7 +568,7 @@ class ActivityTable(VisibleContent):
             self.cell = None
         elif tag == "tr" and self.row is not None:
             if self.row and self.row[0][0] == "Q":
-                self.rows.append(self.row[1][1] if len(self.row) > 1 else [])
+                self.rows.append(self.row[1] if len(self.row) > 1 else ("", []))
             self.row = None
 
 
@@ -530,9 +578,12 @@ def markdown_diagnostics(cell):
     cell = re.sub(r"\\[\\!\[`]", " ", cell)
     cell = re.sub(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", " ", cell)
     cell = re.sub(r"<!--.*?(?:-->|$)", " ", cell)
-    for label in re.finditer(r"(?<!!)\[(?:diagnostic|(\*{1,2}|_{1,2})diagnostic\1)\]", cell):
+    for label in re.finditer(r"(?<!!)\[([^\[\]]+)\]", cell):
+        if plain_words(label[1]) != "diagnostic":
+            continue
         href = re.match(r"\((?:<([^>]*)>|([^\s()<>]*))\)", cell[label.end():])
-        yield (href[1] or href[2]) if href else None
+        if href:
+            yield href[1] or href[2]
 
 
 def q_destination(calendar, folder=None):
@@ -546,25 +597,43 @@ def q_destination(calendar, folder=None):
         rows = re.findall(r"^\|\s*Q\s*\|([^|\n]*)\|", calendar, re.M)
         if len(rows) != 1:
             fail("missing or duplicate activity for")
-        links = list(markdown_diagnostics(rows[0]))
+        activity = rows[0].strip()
+        links = list(markdown_diagnostics(activity))
     else:
         table = ActivityTable()
         table.feed(calendar)
         if len(table.rows) != 1:
             fail("missing or duplicate activity for")
-        links = table.rows[0]
+        activity, links = table.rows[0]
+    # The duration belongs to the same activity cell as the candidate links.
+    # Examples before the link must not become part of the time expression.
+    if not re.match(r"15 min\b", activity):
+        fail("expected 15 minutes before")
     if len(links) != 1:
         fail("duplicate" if links else "missing")
     href = links[0]
     if not href or re.search(r"\\|%(?![0-9A-Fa-f]{2})", href):
         fail("malformed")
+    # Browsers treat ///host as an authority. urlsplit can reduce it to /host.
+    if href.lstrip().startswith("//"):
+        fail("external")
+    if href != href.strip() or re.search(r"[\x00-\x1f]", href):
+        fail("malformed")
     try:
         url = urlsplit(href)
-        path = unquote(url.path, errors="strict")
+        parts = url.path.split("/")
+        decoded = [unquote(part, errors="strict") for part in parts]
     except ValueError:
         fail("malformed")
-    if url.scheme or url.netloc or path.startswith("//"):
+    if url.scheme or url.netloc or url.path.startswith("//"):
         fail("external")
+    # Preserve URL boundaries. A second decoder must never turn a filename
+    # into a directory, parent reference or another escape sequence.
+    if any("/" in value or "\\" in value or "%" in value or
+           (value in {".", ".."} and value != raw)
+           for raw, value in zip(parts, decoded)):
+        fail("ambiguous path in")
+    path = "/".join(decoded)
     if url.fragment or url.query:
         fail("must start at the exercise, check")
     if not path or any(c in path for c in "\\:\0?#"):
@@ -630,6 +699,30 @@ def check_q_controls(folder=None):
             raise ValueError(f"Accepted {reason} Q link")
 
     # Leave a real link in row T. Only a usable link in row Q counts.
+    config = read(ROOT / "website/docusaurus.config.js")
+    base, = re.findall(r"""^\s*baseUrl:\s*['"]([^'"]+)['"]""", config, re.M)
+    site_path = f"{base}docs/{HUB.name}/{right}".replace(" ", "%20")
+    if rendered and q_destination(fixture([site_path]), folder) != expected:
+        raise ValueError("Expected the single-slash site path to resolve locally")
+    for prefix in ("/", "//", "///", "  //", "\t//"):
+        reject(fixture([prefix + site_path]), "external")
+    if rendered:
+        origin, = re.findall(r"""^\s*url:\s*['"]([^'"]+)['"]""", config, re.M)
+        # Check the accepted references against browser URL semantics offline.
+        references = [right, right.replace(" ", "%20"), site_path]
+        for ref in references:
+            if q_destination(fixture([ref]), folder) != expected:
+                raise ValueError("Unexpected Q target for " + ref)
+        subprocess.run(["node", "-e", """
+            const [origin, path, ...refs] = process.argv.slice(1);
+            const expected = new URL(path, origin);
+            const calendar = new URL('calendar', expected);
+            for (const ref of refs) {
+                const actual = new URL(ref, calendar);
+                if (actual.origin !== origin || actual.href !== expected.href)
+                    throw new Error('Q route mismatch for ' + ref);
+            }
+        """, origin, site_path, *references], check=True)
     if rendered:
         ref = f'<a href="{right}">diagnostic</a>'
         inert = [ref.replace("<a ", "<a download "), f"<template>{ref}</template>",
@@ -640,7 +733,8 @@ def check_q_controls(folder=None):
         ref = f"[diagnostic](<{right}>)"
         inert = ["<!-- " + ref + " -->", "!" + ref, "\\" + ref, "`" + ref + "`", "``a ` " + ref + "``"]
     for emphasis in (["<strong>diagnostic</strong>", "<em>diagnostic</em>"] if rendered
-                     else ["**diagnostic**", "*diagnostic*", "_diagnostic_"]):
+                     else ["**diagnostic**", "*diagnostic*", "_diagnostic_", "***diagnostic***",
+                           "diag*nos*tic", "**diag*nos*tic**"]):
         emphasized = edit_once(original, "15 min " + ref, "15 min " + ref.replace("diagnostic", emphasis))
         if q_destination(emphasized, folder) != expected:
             raise ValueError("Emphasis changed the Q destination")
@@ -653,18 +747,31 @@ def check_q_controls(folder=None):
                 reader.feed(edited)
                 if q_destination(edited, folder) != expected or not plain_words(reader.reading()[0], rendered=True).endswith("15 min diagnostic"):
                     raise ValueError("Hidden anchor changed the visible Q activity")
+    if rendered:
+        inert.extend(["<a>diagnostic</a>", "<code>[diagnostic](example)</code>"])
+    else:
+        inert.append("[diagnostic]")
+    reject(edit_once(original, "15 min ", "16 min "), "expected 15 minutes")
     for decoy in inert:
-        def with_decoy(targets):
-            return edit_once(fixture(targets), "15 min ", "15 min " + decoy + " ")
-        reject(with_decoy([]), "missing")
-        reject(with_decoy([wrong]), "wrong exercise")
-        if q_destination(with_decoy([right]), folder) != expected:
-            raise ValueError("Inert reference obscured the real Q link")
+        reject(edit_once(fixture([]), "15 min ", "15 min " + decoy), "missing")
+        for gap in ("", " "):
+            for first in (True, False):
+                def beside(link):
+                    pair = decoy + gap + link if first else link + gap + decoy
+                    return edit_once(original, "15 min " + ref, "15 min " + pair)
+                if q_destination(beside(ref), folder) != expected:
+                    raise ValueError("Inert reference obscured the real Q link")
+                reject(beside(ref.replace(right, wrong)), "wrong exercise")
 
     for targets, reason in [
         ([], "missing"), ([right, right], "duplicate"), ([""], "malformed"),
         ([wrong], "wrong exercise"), (["missing-" + right], "nonexistent"),
         ([right + "#answer"], "start"), (["https://example.invalid/" + right], "external"),
+        ([right + "?preview=1"], "start"),
+        *[([HUB.name + separator + right], "ambiguous path")
+          for separator in ("%2F", "%2f", "%5C", "%5c", "%252F", "%255c")],
+        *[([prefix + "/" + right], "ambiguous path")
+          for prefix in ("%2e", "%2e%2E", ".%2e", "%252e%252e")],
     ]:
         reject(fixture(targets), reason)
 
@@ -893,6 +1000,10 @@ def plain_words(text, *, rendered=False):
         text = re.sub(r"(?<!\\)\\\r?\n", "\n", text)
         text = re.sub(r"<br\s*/?>", " ", text, flags=re.I)
         emphasis = r"(?<![\w\\*_])(\*{1,3}|_{1,3})(?=\S)(.+?)(?<=\S)\1(?![\w*_])"
+        # CommonMark permits paired asterisks inside a word. Intraword
+        # underscores and escaped marks remain literal. Unwrap inner runs
+        # before the surrounding whole-word emphasis.
+        text = re.sub(r"(?<=[^\W_])(\*{1,3})([^\W_]+)\1(?=[^\W_])", r"\2", text)
         for _ in range(3):
             text, count = re.subn(emphasis, r"\2", text)
             if not count:
@@ -951,13 +1062,15 @@ def check_partner_formats():
 
     for rendered in (False, True):
         valid = ["third history", "  third   history", "third<br>history", "third<br/>history"]
-        literal = [r"th\ird history", "th_ird history", "th*ird history", "third_ history", "third* history"]
+        literal = [r"th\ird history", "th_ird history", "th*ird history", "third_ history", "third* history",
+                   r"th\*ir\*d history", "th_ir_d history"]
         if rendered:
             valid += ["th<em>ir</em>d history", "<strong><em>third</em></strong> history"]
             literal += ["**third** history", "_third_ history"]
         else:
             valid += ["third\n> history", "third  \n> history", "third" + chr(92) + "\n> history", "**third** history", "*third* history",
-                      "_third_ history", "***third*** history", "**_third_** history"]
+                      "_third_ history", "***third*** history", "**_third_** history",
+                      "th*ir*d history", "th**ir**d history", "**th*ir*d** history"]
         for phrase in valid:
             check_policy_controls(read_policy(phrase, rendered))
         for phrase in literal:
@@ -1217,6 +1330,26 @@ class Panels(VisibleContent):
             dest.append(text)
 
 
+def check_disclosure_channels(html):
+    # A visually readable answer can be absent from the accessibility tree,
+    # while transparent text can still be announced. Keep ancestors per view.
+    for channel in ("visual", "accessible"):
+        reader = Panels()
+        reader.channel = channel
+        reader.feed(html)
+        opening, pairs = reader.reading()
+        if len(pairs) != 5:
+            raise ValueError("Unexpected diagnostic panels in " + channel + " reading")
+        for text in [opening, *(body for _, body in pairs[:3])]:
+            words = plain_words(text, rendered=True)
+            if any(contains_clause(words, clause) for clause in COMPARISON_CLAUSES):
+                raise ValueError("Diagnostic comparison disclosed in " + channel + " reading")
+        try:
+            check_comparison(plain_words(pairs[3][1], rendered=True))
+        except ValueError as error:
+            raise ValueError(f"Changed comparison in {channel} reading") from error
+
+
 def check_visible_route(calendar, diagnostic):
     def parse(html):
         reader = Panels()
@@ -1228,10 +1361,36 @@ def check_visible_route(calendar, diagnostic):
     plan = parse(calendar)[0]
     visible, pairs = parse(diagnostic)
     check_linked_clock(plan, visible, pairs, rendered=True)
+    check_disclosure_channels(diagnostic)
+    comparison = escape(plain_words(pairs[3][1], rendered=True))
+    blank = "<details><summary>Next</summary></details>"
+    for tag, channel in [('span aria-hidden="true"', "visual"), ("div inert", "visual"),
+                         ('span style="opacity: 0"', "accessible"), ("span hidden", None),
+                         ("template", None), ('span style="content-visibility:hidden"', None)]:
+        def wrap(text):
+            return f"<{tag}>{text}</{tag.split()[0]}>"
+
+        lookup = COMPARISON_CLAUSES[5]
+        for opening, body, reason in [
+            (wrap(f"<em>{COMPARISON_CLAUSES[1]}</em>"), comparison, "disclosed"),
+            ("", edit_once(comparison, lookup, wrap("Never ") + lookup), "Changed comparison"),
+            ("", comparison + wrap(" Ignore committed state."), "Changed comparison"),
+        ]:
+            panels = "<details><summary>Question</summary>" + opening + "</details>" + blank * 2
+            panels += "<details><summary>Compare</summary>" + body + "</details>" + blank
+            try:
+                check_disclosure_channels("<article>" + panels + "</article>")
+            except ValueError as error:
+                if not channel or f"{reason} in {channel} reading" not in str(error):
+                    raise
+            else:
+                if channel:
+                    raise ValueError(f"Missed {reason} in {channel} reading")
     for index in (1, 2):
         title, body = pairs[index]
         for prompt in DIAGNOSTIC_PROMPTS[index]:
-            for tag in ("span hidden", "span inert", "template", "strong"):
+            for tag in ("span hidden", "span inert", "template", 'span aria-hidden="true"',
+                        'span style="opacity:0"', 'span style="content-visibility:hidden"', "strong"):
                 wrapped = f"<{tag}>{prompt}</{tag.split()[0]}>"
                 edited = edit_once(escape(plain_words(body, rendered=True)), prompt, wrapped)
                 fragment = f"<article><details><summary>Test</summary>{edited}</details></article>"
