@@ -38,7 +38,7 @@ function extractPrompt(key, note) {
   // Require known boundaries so a change in note format cannot publish the solution.
   let match;
   // Offline banks use stable Q-prefixed IDs. Public source keys remain restricted below.
-  if (/^(?:[ALJWSD]\d{2}|Q[A-Z0-9]+-\d{3})$/.test(key)) {
+  if (/^(?:[ALJWSDRTVUFH]\d{2}|Q[A-Z0-9]+-\d{3})$/.test(key)) {
     // Pin reviewed prompt text so reordering or editing cannot silently remap an exercise.
     const section = key.startsWith('A') ? 'Prompts' : key;
     const blocks = note.split(new RegExp('^## ' + section + '$', 'm'));
@@ -135,7 +135,7 @@ function interviewPages(revision) {
   const aliases = new Map();
   for (const [key, file] of Object.entries(sources)) {
     if (key === 'Catalog') continue;
-    if (!/^[CGMPBALJWSD]\d{2}$/.test(key)) throw new Error('Unknown source key ' + key);
+    if (!/^[CGMPBALJWSDRTVUFH]\d{2}$/.test(key)) throw new Error('Unknown source key ' + key);
     if (key.startsWith('C')) {
       const number = path.posix.basename(file).slice(0, 5);
       if (aliases.has(number) || file !== problemSolvingDirectory + '/' + cold.get(number) + '.md') {

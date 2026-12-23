@@ -1,0 +1,124 @@
+{
+  "schema": "practice-interview.profile.v2",
+  "roles": [
+    {
+      "id": "software-engineer",
+      "name": "Software Engineer"
+    }
+  ],
+  "levels": [
+    {
+      "label": "Early career",
+      "tier": 1,
+      "id": "sde-1"
+    },
+    {
+      "label": "SDE II",
+      "tier": 2,
+      "id": "sde-2"
+    },
+    {
+      "label": "Senior",
+      "tier": 3,
+      "id": "sde-3"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "recruiter",
+      "name": "Recruiter screen",
+      "summary": "Introduce yourself and connect your work to a role",
+      "guide": "recruiter",
+      "playbook": "recruiter",
+      "practiceTool": null,
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "technical-screen",
+      "name": "Technical discussion",
+      "summary": "Trace a backend decision through a failure",
+      "guide": "technical-screen",
+      "playbook": "technical-screen",
+      "practiceTool": null,
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "summary": "Prioritize feedback on an existing change",
+      "guide": "code-review",
+      "playbook": "code-review",
+      "practiceTool": null,
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "live-debugging",
+      "name": "Live debugging",
+      "summary": "Reproduce and repair a small defect together",
+      "guide": "live-debugging",
+      "playbook": "live-debugging",
+      "practiceTool": "coding-editor",
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "product-architecture",
+      "name": "Product architecture",
+      "summary": "Defend user-visible behavior across devices",
+      "guide": "product-architecture",
+      "playbook": "product-architecture",
+      "practiceTool": "design-whiteboard",
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    },
+    {
+      "id": "hiring-manager",
+      "name": "Hiring manager",
+      "summary": "Make a trade-off across teams",
+      "guide": "hiring-manager",
+      "playbook": "hiring-manager",
+      "practiceTool": null,
+      "roles": [
+        "software-engineer"
+      ],
+      "levels": [
+        "sde-1",
+        "sde-2",
+        "sde-3"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Browse the [Revision Library online](https://rokerzsa.github.io/preprev/) or ope
 
 ## Take a mock interview
 
+Choose **General practice** for a recruiter screen, technical discussion, code review, live debugging, product architecture or hiring manager interview. Try “General practice, SDE II, 15-minute code review in chat.” The online interviewer requires the published prompts. For offline practice, use [live interview rehearsals](<Revision Library/Interview Preparation/13.01 - Live Interview Rehearsals.md>).
+
 The [`practice-interview` skill](skills/practice-interview/) asks one question at a time, follows up on your answers and gives feedback at the end. The Google Software Engineer profile offers **Coding**, **System Design** and **Googleyness & Leadership** at SDE 1, SDE 2 and SDE 3.
 
 **Amazon SDE I, II and III** offer individual interviews and focused practice. Try “Amazon SDE II, interview 4, project deep dive and leadership. Keep everything in chat.” Live interviews begin with a brief greeting. India is the default and you can supply a different region or recruiter schedule.

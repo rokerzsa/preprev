@@ -568,6 +568,40 @@
             "not_applicable"
           ]
         },
+        "turnId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "pendingAvailabilityMinutes": { "type": "number", "exclusiveMinimum": 0 },
+        "replacementTime": { "enum": ["restart", "remaining", "pending"] },
+        "reviewPending": { "const": true },
+        "helpStatus": {
+          "enum": ["none", "given", "redacted", "clarify"]
+        },
+        "pendingHelp": {
+          "type": "object",
+          "properties": {
+            "turnId": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "question": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "stage": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "\\S",
+              "maxLength": 240
+            }
+          },
+          "required": ["stage", "text"],
+          "additionalProperties": false
+        },
         "recovery": {
           "type": "object",
           "properties": {
@@ -651,6 +685,25 @@
       ],
       "additionalProperties": false,
       "allOf": [
+        {
+          "if": { "required": ["pendingAvailabilityMinutes"] },
+          "then": {
+            "properties": {
+              "phase": { "const": "paused" },
+              "agreedTask": { "type": "string" }
+            }
+          }
+        },
+        {
+          "if": { "required": ["reviewPending"] },
+          "then": {
+            "properties": {
+              "replacementTime": { "enum": ["restart", "remaining"] },
+              "exposure": { "const": "review" },
+              "phase": { "enum": ["ready", "active", "paused"] }
+            }
+          }
+        },
         {
           "if": {
             "properties": {

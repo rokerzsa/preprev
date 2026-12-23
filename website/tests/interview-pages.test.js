@@ -80,7 +80,7 @@ test('incomplete, ambiguous and non-local catalog entries cannot become exercise
 test('each bounded HTML response carries the matching identity and no answer sections', () => {
   for (const [file, html] of pages) {
     const [key, part] = file.split('-p');
-    assert.match(key, /^(?:[BCGMPALJWSD]\d{2}|\d{2}\.\d{2}|catalog(?:-\d{2})?)$/);
+    assert.match(key, /^(?:[BCGMPALJWSDRTVUFH]\d{2}|\d{2}\.\d{2}|catalog(?:-\d{2})?)$/);
     assert.ok(Buffer.byteLength(html) <= 6000, file);
     assert.ok(html.includes('PREPREV BEGIN ' + key + ' master ' + revision + ' PART ' + (part ?? 1) + '/'));
     assert.ok(html.includes('PREPREV END ' + key + ' PART ' + (part ?? 1) + '/'));
@@ -151,11 +151,12 @@ test('a truncated contract, leaked hint or malformed revision fails closed', () 
   assert.ok(interviewPages('preview').get('C01').includes('master preview'));
 });
 
-test('Amazon exports contain exactly one reviewed prompt and reject drift', () => {
+test('Amazon and general exports contain exactly one reviewed prompt and reject drift', () => {
   const pins = require('../src/interview-prompts.json');
-  const keys = Object.keys(sources).filter(k => /^[ALJWSD]\d{2}$/.test(k));
+  const keys = Object.keys(sources).filter(k => /^[ALJWSDRTVUFH]\d{2}$/.test(k));
   assert.deepEqual(keys.sort(), Object.keys(pins).sort());
-  assert.equal(keys.length, 53);
+  assert.equal(keys.filter(k => /^[ALJWSD]/.test(k)).length, 53);
+  assert.equal(keys.filter(k => /^[RTVUFH]/.test(k)).length, 12);
   for (const key of keys) {
     const note = readNote(sources[key]);
     const question = readExport(key);

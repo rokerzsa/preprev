@@ -57,6 +57,8 @@ function checkInstallation(root) {
     }
   }
   const expected = {
+    general: ['recruiter/default', 'technical-screen/default', 'code-review/default',
+      'live-debugging/default', 'product-architecture/default', 'hiring-manager/default'],
     google: ['coding/default', 'system-design/general', 'system-design/microservices',
       'system-design/platform', 'googleyness-leadership/default'],
     amazon: ['coding/default', 'low-level-design/default', 'system-design/general',
@@ -117,6 +119,32 @@ test('workspace launches respect all combinations of source, host and candidate 
     else if (state.alreadyHandled) expected = 'reuse';
     else expected = state.visibleOpener ? 'open' : 'offer-link';
     assert.equal(match?.action, expected, JSON.stringify(state));
+  }
+});
+
+test('general screens preserve their open question and have a distinct replacement prompt', () => {
+  const profile = resource('companies/general/profile.json');
+  const formats = resource('rounds/index.json');
+  const sources = resource('sources.json');
+  const pins = require('../src/interview-prompts.json');
+  for (const round of profile.rounds) {
+    const format = formats[round.guide];
+    const keys = Object.keys(sources).filter(key => key.startsWith(format.sources.default));
+    assert.equal(keys.length, 2);
+    assert.notEqual(pins[keys[0]], pins[keys[1]]);
+    const checkpoint = {
+      schema: 'practice-interview.state.v2', company: 'General practice', level: 'SDE II',
+      round: round.id, focus: null, language: 'Java', plannedMinutes: format.defaultMinutes,
+      context: { companyId: 'general', levelId: 'sde-2', role: 'software-engineer', format: round.guide },
+      phase: 'paused', elapsedMinutes: 2, stage: format.stages[0],
+      agreedTask: round.summary, openQuestion: 'What observation would change your answer?',
+      observations: [], changesPresented: [], remaining: ['Check one decision'],
+      toolStatus: 'declined', exposure: 'unknown', recovery: { sourceKeys: [keys[0]], revision: null },
+    };
+    const restored = JSON.parse(JSON.stringify(checkpoint));
+    assert.ok(valid(restored), ajv.errorsText(valid.errors));
+    assert.deepEqual(restored, checkpoint);
+    assert.ok(!valid({ ...restored, openQuestion: null }));
   }
 });
 

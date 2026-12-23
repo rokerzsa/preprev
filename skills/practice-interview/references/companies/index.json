@@ -8,5 +8,10 @@
     "id": "amazon",
     "name": "Amazon",
     "theme": "SDE assessments, interview loops and focused practice"
+  },
+  {
+    "id": "general",
+    "name": "General practice",
+    "theme": "Company-neutral live screens and interviews"
   }
 ]

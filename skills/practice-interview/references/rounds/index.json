@@ -294,5 +294,193 @@
       "interviewer_trace",
       "hypothetical"
     ]
+  },
+  "recruiter": {
+    "practiceTool": null,
+    "sources": {
+      "default": "R"
+    },
+    "mode": "role-play",
+    "defaultMinutes": 15,
+    "stages": [
+      "introduction",
+      "fit",
+      "questions"
+    ],
+    "competencies": [
+      "communication",
+      "motivation",
+      "clarity"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "role_play"
+    ]
+  },
+  "technical-screen": {
+    "practiceTool": null,
+    "sources": {
+      "default": "T"
+    },
+    "mode": "case-study",
+    "defaultMinutes": 30,
+    "stages": [
+      "scope",
+      "trace",
+      "decision",
+      "recovery"
+    ],
+    "competencies": [
+      "reasoning",
+      "correctness",
+      "reliability"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "calculation"
+    ]
+  },
+  "code-review": {
+    "practiceTool": null,
+    "sources": {
+      "default": "V"
+    },
+    "mode": "case-study",
+    "defaultMinutes": 15,
+    "stages": [
+      "read",
+      "prioritize",
+      "evidence",
+      "revision"
+    ],
+    "competencies": [
+      "correctness",
+      "communication",
+      "testing"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "artifact_review",
+      "code_inspection"
+    ]
+  },
+  "live-debugging": {
+    "practiceTool": "coding-editor",
+    "sources": {
+      "default": "U"
+    },
+    "mode": "evolving-task",
+    "defaultMinutes": 20,
+    "stages": [
+      "reproduction",
+      "diagnosis",
+      "repair",
+      "testing"
+    ],
+    "competencies": [
+      "reasoning",
+      "correctness",
+      "testing"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "code_inspection",
+      "demonstration"
+    ]
+  },
+  "product-architecture": {
+    "practiceTool": "design-whiteboard",
+    "sources": {
+      "default": "F"
+    },
+    "mode": "case-study",
+    "defaultMinutes": 30,
+    "stages": [
+      "scope",
+      "contract",
+      "state",
+      "recovery"
+    ],
+    "competencies": [
+      "reasoning",
+      "design",
+      "reliability"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "diagram_review",
+      "calculation"
+    ]
+  },
+  "hiring-manager": {
+    "practiceTool": null,
+    "sources": {
+      "default": "H"
+    },
+    "mode": "role-play",
+    "defaultMinutes": 20,
+    "stages": [
+      "context",
+      "decision",
+      "communication",
+      "follow-through"
+    ],
+    "competencies": [
+      "judgment",
+      "ownership",
+      "communication"
+    ],
+    "tiers": [
+      1,
+      2,
+      3
+    ],
+    "evidenceBases": [
+      "candidate_statement",
+      "candidate_trace",
+      "interviewer_trace",
+      "hypothetical",
+      "role_play"
+    ]
   }
 }
