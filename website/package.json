@@ -7,7 +7,7 @@
     "start": "docusaurus start",
     "prebuild": "docusaurus clear",
     "build": "docusaurus build",
-    "postbuild": "node src/interview-pages.js",
+    "postbuild": "node src/interview-pages.js && node src/course-redirects.js",
     "test": "node --test",
     "serve": "docusaurus serve"
   },

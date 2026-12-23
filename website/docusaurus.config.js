@@ -11,6 +11,7 @@ const config = {
   organizationName: 'rokerzsa',
   projectName: 'preprev',
   trailingSlash: false,
+  clientModules: [require.resolve('./src/course-bookmarks.js')],
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'throw',

@@ -49,10 +49,10 @@
     "area": "Mathematics"
   },
   {
-    "label": "Matrix and Determinants",
-    "directory": "Matrix and Determinants",
-    "entry": "00.00 - Matrix and Determinants - Reading Index.md",
-    "description": "Visualise transformations, solve linear systems and explore eigenvectors and singular values.",
+    "label": "Mathematics for ML",
+    "directory": "Mathematics for ML",
+    "entry": "00.00 - Mathematics for ML - Reading Index.md",
+    "description": "Explore linear algebra, check gradients and use probability to score model predictions.",
     "area": "Mathematics"
   },
   {
@@ -60,11 +60,10 @@
     "directory": "Perceptrons to LLMs",
     "entry": "00.00 - Perceptrons to LLMs - Reading Index.md",
     "readingPhases": [
-      { "label": "1 · Mathematical foundations", "groups": ["01", "02"] },
-      { "label": "2 · Neural networks and learning", "groups": ["03", "04"] },
-      { "label": "3 · Language and sequence models", "groups": ["05", "06"] },
-      { "label": "4 · Attention and Transformers", "groups": ["07", "08"] },
-      { "label": "5 · Building and running LLMs", "groups": ["09", "10"] }
+      { "label": "1 · Neural networks and learning", "groups": ["01", "02"] },
+      { "label": "2 · Language and sequence models", "groups": ["03", "04"] },
+      { "label": "3 · Attention and Transformers", "groups": ["05", "06"] },
+      { "label": "4 · Building and running LLMs", "groups": ["07", "08"] }
     ],
     "description": "Trace a prediction from a perceptron to self-attention, then train a small GPT and verify its cached decoder.",
     "area": "Artificial Intelligence"
