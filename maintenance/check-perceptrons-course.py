@@ -27,7 +27,7 @@ math_route = [math_index, *sorted(maths.glob("?? */*.md"))]
 ai_route = [index, *sorted(course.glob("?? */*.md")), project]
 route = math_route + ai_route
 files = [*maths.rglob("*.md"), *course.rglob("*.md")]
-assert set(route) == set(files) and (len(math_route), len(ai_route)) == (36, 103)
+assert set(route) == set(files) and (len(math_route), len(ai_route)) == (36, 128)
 linear = maths / "01 Linear Algebra"
 matrix = sorted(linear.glob("01.0[1-4] - *.md"))
 calculus, = maths.glob("02 */02.00 - *.md")
@@ -65,6 +65,12 @@ def check_course(pages, step_count, lesson_count):
                 for name, _ in links(row) if destinations[name] in lessons]
         assert rows and f"({rows[0].name[:5]}–{rows[-1].name[:5]})" in line, line
         assert f"Step {step:02d} check" in body
+        if pages[0] == index:
+            label = f"**Step {step:02d} check**"
+            check, = [line for line in body.splitlines() if line.startswith(label)]
+            assert check in texts[rows[-1]], (rows[-1], "Step check differs from overview")
+            assert body.count("**Try it on paper.**") == 1, heading
+            assert body.count("> [!success]- Check your reasoning") == 1, heading
         for lesson in rows:
             assert f"[[{lesson.stem}\\|{note_title(lesson)}]]" in body, (lesson, "Overview title mismatch")
             assert (target, heading) in links(texts[lesson]), lesson
@@ -82,7 +88,7 @@ def check_course(pages, step_count, lesson_count):
     return lessons
 
 
-lessons = check_course(math_route, 7, 29) + check_course(ai_route, 18, 85)
+lessons = check_course(math_route, 7, 29) + check_course(ai_route, 24, 104)
 # Obsidian interprets unescaped alias separators in tables as column boundaries.
 # Check the source before the website preprocessor repairs them.
 def check_table_links(note, text):
@@ -102,10 +108,11 @@ assert ai_route[1].stem in {target for target, _ in links(setup)}, "Missing retu
 assert all(package in setup for package in ("numpy", "torch", "matplotlib", "scikit-learn"))
 
 
-n_links = n_prompts = n_programs = n_diagrams = linear_prompts = 0
+n_links = n_prompts = n_programs = n_diagrams = linear_prompts = n_cases = 0
 sources = set()
 diagrams = {}
 downloads = set()
+related_notes = {}
 for f in route:
     text = texts[f]
     check_table_links(f, text)
@@ -116,6 +123,13 @@ for f in route:
             expected += " — Mixed Practice"
         assert f.name.startswith(number + "."), f.name
         assert re.findall(r"^# (.+)$", text, re.M) == [expected], (f.name, expected)
+    for href, anchor in re.findall(r"\]\(<([^>]+\.md)(?:#([^>]+))?>\)", text):
+        target = (f.parent / href).resolve()
+        assert target.is_relative_to(vault) and target.is_file(), (f.name, href)
+        if anchor:
+            headings = re.findall(r"^## (.+)$", target.read_text(encoding="utf-8"), re.M)
+            assert anchor in {heading.casefold() for heading in headings}, (f.name, href, anchor)
+        related_notes.setdefault(f, []).append((target, anchor))
     for href in re.findall(r"\]\(([^)]+\.py)\)", text):
         if href.startswith(("https://", "http://")):
             continue
@@ -143,7 +157,13 @@ for f in route:
             for body, prefix in [(questions, ""), (answers, "> ")]:
                 assert re.findall(r"^" + prefix + r"(\d+)\. ", body, re.M) == list("12345678")
         else:
-            assert text.count("> [!success]- Worked answer") == 2 and "## Practical checkpoint" in text
+            count = {"01": 3, "07": 3, "08": 4}.get(f.name[:2], 2) if f.parent.parent == course else 2
+            cases = re.split(r"^## Case (\d+)\s*$", text, flags=re.M)
+            assert cases[1::2] == [str(i) for i in range(1, count + 1)], f.name
+            assert "## Practical checkpoint" in cases[-1], f.name
+            for case in cases[2::2]:
+                assert case.count("> [!success]- Worked answer") == 1, f.name
+            n_cases += count
     if f not in lessons:
         continue
     assert text.startswith("# " + f.name[:5] + " · "), f.name
@@ -158,16 +178,19 @@ for f in route:
     refs = re.findall(r"\]\((https?://[^)]+)\)", text)
     assert refs, f.name
     sources.update(refs)
-assert sum(f.name[3:5] == "99" for f in files) == 11
+assert sum(f.name[3:5] == "99" for f in files) == 14
 assert index in downloads and project in downloads
 for source, target in [(index, matrix[0]), (matrix[-1], calculus),
                        (math_route[-1], ai_route[1]), (index, ai_route[2])]:
     assert target.stem in {name for name, _ in links(texts[source])}, source
-assert n_diagrams == 23 and n_programs >= 46
-assert linear_prompts >= 48 and n_prompts - linear_prompts >= 306
+# The text project remains reachable directly at step 18 and after the optional chapters.
+engineering_review, = course.glob("08 */08.99 - *.md")
+assert project.stem in {name for name, _ in links(texts[engineering_review])}
+assert n_diagrams == 27 and n_programs >= 59
+assert linear_prompts >= 48 and n_prompts - linear_prompts >= 371
 assert "Worked answer" in texts[project] and "torch.testing.assert_close" in texts[project]
-print(f"{len(files)} pages, {len(lessons)} lessons, 25 steps, {n_links} wiki links")
-print(f"{n_prompts} answered lesson questions, 20 mixed cases plus 8 linear algebra problems, {n_programs} Python blocks, "
+print(f"{len(files)} pages, {len(lessons)} lessons, 31 steps, {n_links} wiki links")
+print(f"{n_prompts} answered lesson questions, {n_cases} mixed cases plus 8 linear algebra problems, {n_programs} Python blocks, "
       f"{n_diagrams} SVG references, {len(sources)} distinct web references")
 
 if "--examples" in sys.argv:
@@ -182,6 +205,17 @@ if "--examples" in sys.argv:
             padded = "\n" * texts[f][:block.start(2)].count("\n") + block[2]
             exec(compile(padded, str(f), "exec"), namespace)
             executed += 1
+        # Follow-up exercises must leave their original runs intact.
+        if f.parent.parent == course:
+            if f.name.startswith("09.03"):
+                torch.testing.assert_close(namespace["photos"].tolist(), [[1., 0.], [0., 1.]])
+                torch.testing.assert_close(namespace["lamp_scores"].tolist(), [0.6, 0.6])
+            elif f.name.startswith("10.02"):
+                assert math.isclose(namespace["x1"], 0.25)
+                assert math.isclose(namespace["changed_x1"], 0.25 + 0.1 * math.sqrt(0.75))
+            elif f.name.startswith("11.02"):
+                assert namespace["retained_items"](0) == (1, 1)
+                assert namespace["retained_items"](2048) == (1, 2049)
     assert executed == n_programs
     print(f"Executed {executed} Python blocks in reading order")
 
@@ -209,18 +243,35 @@ if "--lab" in sys.argv:
         split = experiment["splits"]
         assert [len(split[k]) for k in ("train", "validation", "test")] == [24, 6, 6]
         assert len(set(sum(split.values(), []))) == 36
+        test_results = read("test.json")
         for name in ("bigram", "mlp", "rnn", "lstm", "gpt", "no_positions"):
-            for result in [read(name + ".json"), read("test.json")[name]]:
+            suggestions = {}
+            for part, result in [("validation", read(name + ".json")), ("test", test_results[name])]:
                 assert result["targets"] == 108
                 assert math.isclose(math.exp(result["loss"]), result["perplexity"])
                 assert result["sample"].startswith(experiment["prompt"])
+                actions = result["actions"]
+                examples = actions["examples"]
+                assert actions["total"] == len(examples) == 6
+                assert len({e["prompt"] for e in examples}) == 6
+                for ticket, example in zip(split[part], examples, strict=True):
+                    assert example["prompt"] == ticket.split()[0] + " issue: "
+                    assert example["prompt"] + example["expected"] == ticket
+                    assert example["match"] is (example["generated"] == example["expected"])
+                assert actions["correct"] == sum(e["match"] for e in examples)
+                assert actions["always_retry_correct"] == sum(e["expected"] == "retry." for e in examples) == 1
+                login, = [e for e in examples if e["prompt"] == experiment["prompt"]]
+                assert result["sample"] == login["prompt"] + login["generated"]
+                suggestions[part] = {e["prompt"]: e["generated"] for e in examples}
+            # Each prompt has a different reference on test. Greedy outputs must stay the same.
+            assert suggestions["validation"] == suggestions["test"], name
         sft = read("sft.json")
         assert sft["scored_targets"] == 12 and sft["max_topic_effect"] > 0
         assert math.isfinite(sft["after"]) and sft["before"] != sft["after"]
         bench = read("benchmark.json")
         assert bench["max_logit_error"] < 0.0001
         assert [r["retained_kv_bytes"] for r in bench["timings"]] == [0, 3840, 0, 6912]
-        print("Fresh-process project, scores, supervised update and cache checks passed")
+        print("Fresh-process project, character scores, generated actions, supervised update and cache checks passed")
 
 if "--site" in sys.argv:
     build = root / "website/build/docs"
@@ -259,6 +310,13 @@ if "--site" in sys.argv:
         rendered = Counter(unquote(unescape(url)).split("#")[0].rstrip("/").split("/")[-1]
                            for url in re.findall(r'href="([^"]+)"', article))
         assert not expected - rendered, (f.name, expected - rendered)
+        for target, anchor in related_notes.get(f, []):
+            # Docusaurus removes the integer ordering prefix of interview notes.
+            slug = re.sub(r"^\d+ - ", "", target.stem)
+            path = target.parent.relative_to(vault) / slug
+            url = "/preprev/docs/" + path.as_posix() + ("#" + anchor if anchor else "")
+            assert url in [unquote(unescape(href)) for href in re.findall(r'href="([^"]+)"', article)], (f.name, url)
+            pages[slug] = (build / path.with_suffix(".html")).read_text(encoding="utf-8")
         if f in downloads:
             urls = re.findall(r'href="(/[^"]+\.py)"', article)
             assert urls, f.name
@@ -276,6 +334,7 @@ if "--site" in sys.argv:
                 assert content.replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), source
         prose = re.sub(r"<(?:pre|code)\b.*?</(?:pre|code)>", "", article, flags=re.S)
         assert "[[" not in prose and "[!success]" not in prose, f.name
+        assert article.count("<details") >= texts[f].count("> [!success]-"), (f.name, "Missing solution")
         panels += article.count("<details")
         if f in lessons:
             assert "<details" in article, f.name
@@ -293,7 +352,7 @@ if "--site" in sys.argv:
             assert button is None, f.name
         else:
             assert button and route[i+1].stem in unquote(unescape(button[0])), f.name
-    assert anchors >= 25 and panels >= 136
+    assert anchors >= 31 and panels >= 190
     print(f"Verified all {len(files)} titles in HTML and search, plus {len(redirects)} legacy redirects")
     print(f"Matched {n_links} wiki link destinations in the generated articles")
     print(f"Checked {n_diagrams} rendered diagrams and lab links on {len(downloads)} pages")

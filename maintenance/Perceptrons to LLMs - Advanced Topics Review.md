@@ -1,0 +1,113 @@
+# Perceptrons to LLMs — Advanced topics review
+
+[Fundamentals and coverage review](<Perceptrons to LLMs - Fundamentals and Coverage Review.md>) · [All lessons and step examples](<Perceptrons to LLMs - Lesson by Lesson Review.md>) · [Current engineering chapter](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.00 - Perceptrons to LLMs - Modern LLM Architecture and Engineering.md>)
+
+Reviewed at `23480ed` · 24 December 2026
+
+**Follow-up.** This review describes the earlier course. See [what changed after the review](<Perceptrons to LLMs - Fundamentals and Coverage Review.md#what-changed-after-the-review>) and the [updated reading index](<../Revision Library/Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index.md>).
+
+## What is missing?
+
+**Diffusion has no lesson, worked example or exercise in the current course.** A reader who finishes the GPT project can explain how a model extends text one token at a time. The course never asks how a model could start with noise and gradually produce an image. That is a separate generation method worth teaching after the main text path.
+
+**Multimodality has a useful beginning.** [08.13, lines 5–11](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.13 - Perceptrons to LLMs - Multimodal models and tools.md>) explains how an image becomes 196 patches, how a vision encoder can process them and how text can use those features. Lines 13–31 use a part number to explain tool execution, limits and error diagnosis. The three questions cover patch count, a timeout and an attention shape. A reader can complete all three without learning how to match images with words or testing whether the answer actually depends on the image.
+
+**The distinction matters.** Multimodal describes the kinds of information a system handles, such as a photo and a question. Diffusion describes a way to generate data. A photo question can produce an answer one text token at a time. A text-guided image generator can use both ideas. A database lookup is a third operation with its own evidence.
+
+## Recommended learning order
+
+Keep the current text project intact. Use [embeddings](<../Revision Library/Perceptrons to LLMs/03 Natural Language Processing/03.06 - Perceptrons to LLMs - One-hot vectors and embeddings.md>), [cross-attention](<../Revision Library/Perceptrons to LLMs/05 Attention Mechanisms/05.07 - Perceptrons to LLMs - Self-attention and cross-attention.md>) and [architecture families](<../Revision Library/Perceptrons to LLMs/06 Transformers/06.10 - Perceptrons to LLMs - Architecture families.md>) as prerequisites. First expand the photo example. Then offer the image generation path. The lesson names below are proposals, with no changes to the current numbering.
+
+### Path A · Understand images, text, speech and video
+
+| Proposed lesson | Start with a real question | What to teach and check |
+| --- | --- | --- |
+| 1. Pixels and image features | Why can a blurred product label turn an 8 into a B? | Start with height, width and red, green and blue channels. Slide a small filter across a toy grid to explain a convolution. Compare shared local filters with flattening the entire digit in [02.10](<../Revision Library/Perceptrons to LLMs/02 Deep Learning/02.10 - Perceptrons to LLMs - Training diagnostics.md>). Show what resizing can erase. |
+| 2. An image as a sequence | How many pieces must we read to find a part number? | Keep the 224 × 224 example. Each 16 × 16 patch has 768 raw values and there are 196 patches. With 32 × 32 patches there are 49 patches, each with 3,072 values. Add position information. Explain what a [Vision Transformer](https://arxiv.org/abs/2010.11929) does with those pieces. |
+| 3. Match a picture to words | Can “blue lamp” find the correct catalogue photo? | Map images and text into comparable vectors. Compare the matching pair with alternatives in the same batch. Use the example below, then distinguish retrieval from writing an answer. [CLIP](https://arxiv.org/abs/2103.00020) gives the training motivation. |
+| 4. Answer from an image | Which label is visible, and where is it on the product? | Trace a photo through a vision encoder, a learned connector and a language decoder. Compare projected image rows with text queries reading image rows by cross-attention. Show what image–question–answer training adds. Use [visual instruction tuning](https://arxiv.org/abs/2304.08485) as one design. |
+| 5. Speech and video | Did the caller say R18 or R80? Did the light flash before the switch moved? | Show a short window of sound, its features over time and a transcript. Then sample three video frames and reverse their order. A still image can show a lit indicator but cannot establish which event came first. See [speech recognition](https://arxiv.org/abs/2212.04356) and [video tokens](https://arxiv.org/abs/2103.15691). |
+| 6. Test what the answer depends on | Does the assistant read the evidence or guess a familiar part number? | Keep the question fixed. Swap the image, blur one digit, omit the image and supply a conflicting description. Score reading, use of evidence and appropriate requests for clarification separately. Compare the [receipt exercise, GENAI-005](<../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/01 - GenAI and LLM fundamentals Models and tokens.md>). |
+
+#### Worked example · Can the catalogue find the right image?
+
+Suppose the image and text encoders each return two numbers. Use unit-length vectors so that a dot product gives cosine similarity. The numbers are invented to make the arithmetic visible.
+
+| Image | “Blue lamp” [0.8, 0.6] | “Red chair” [0, 1] |
+| --- | ---: | ---: |
+| Blue lamp [1, 0] | 0.8 | 0 |
+| Red chair [0, 1] | 0.6 | 1 |
+
+For the first image the best caption is “Blue lamp”. When searching in the other direction, the “Blue lamp” column also favours the lamp, 0.8 versus 0.6. In a simple contrastive training exercise, score the correct caption against the other caption for each photo, then repeat for each caption against the photos. With a score multiplier of one, the first image gives the correct caption probability `exp(0.8)/(exp(0.8)+1) ≈ 0.690`. Apply the same categorical loss as in the main review.
+
+**Change one thing.** Replace the lamp image vector with [0,1]. Both photos now give the same score for each caption. A search for the lamp cannot separate the images, even with correct text. Check the image representation before changing the answer generator. A similarity score alone also provides no evidence about current inventory.
+
+### Path B · Generate images by removing noise
+
+| Proposed lesson | Plain-language question | Exercise and stopping point |
+| --- | --- | --- |
+| 1. Noise and training targets | If we know what noise we added, can we teach a model to estimate it? | Introduce a clean example, a chosen noise level, random noise and a noisy example. For the noise-prediction version of a denoising diffusion probabilistic model (DDPM), compute one loss by hand. [DDPM, algorithms 1 and 2](https://arxiv.org/pdf/2006.11239#page=4) |
+| 2. Training and generation | Where does the first picture come from when no clean picture is supplied? | In training, sample a noise level and construct an example. For generation, start with noise, estimate how to make it less noisy, and repeat with the sampler’s rule. Draw three successive states. Explain the noise schedule and why an estimate of the clean image alone is only part of a sampling step. |
+| 3. Compressed images | Can we do the repeated work on a smaller representation? | Use an encoder to compress an image and a decoder to reconstruct it. Call the compressed numbers a latent representation. Compare the reconstruction with the original before adding diffusion. Introduce a variational autoencoder as one option. [Autoencoders with latent variables](https://arxiv.org/abs/1312.6114) and [latent diffusion](https://arxiv.org/abs/2112.10752) |
+| 4. Text guidance and model design | Why does “a blue lamp” change what appears? | Let image features consult text through cross-attention. Compare predictions with and without the text. Show how guidance strength can affect prompt matching and variety. Compare a U-Net with a Transformer acting on latent patches. [Classifier-free guidance](https://arxiv.org/abs/2207.12598) and [Diffusion Transformers](https://arxiv.org/abs/2212.09748) |
+| 5. Evaluate the result | Can a generated catalogue mock-up prove which item a customer received? | Ask for one blue lamp with two switches. Check item, colour, number of switches and consistency across several seeds. Mark a generated mock-up as synthetic. A real return decision needs evidence from the actual order. |
+
+#### Worked example · Predict one piece of noise
+
+Think of one number from a clean image. It is **0.50**. For this example the chosen noise level gives the clean value a multiplier of 0.8 and the random noise a multiplier of 0.6. Their squares add to one, as in the [DDPM forward calculation](https://arxiv.org/pdf/2006.11239#page=4).
+
+1. Draw noise **−0.25**. The noisy input is `0.8 × 0.50 + 0.6 × (−0.25) = 0.25`.
+2. Give the model the noisy input and the noise level. Suppose it predicts noise **−0.20**. The squared error for this training example is `(−0.20 − (−0.25))² = 0.0025`.
+3. Use that prediction to estimate the clean value. Subtract the estimated noise contribution and divide by the clean multiplier. The result is `(0.25 − 0.6 × (−0.20)) / 0.8 = 0.4625`.
+4. Repeat with a perfect estimate of −0.25. The result is 0.50. During generation the original clean value is unknown. The sampler uses a sequence of noise levels and the model’s estimates to produce a new sample.
+
+**Check understanding.** Which value supplies the training label here? The sampled noise, −0.25. Which value does the model receive? The noisy value, 0.25, plus the noise level. For comparison, the character model sees “ca” and learns to predict “t”. Ask the learner to name the input, target and loss in both cases.
+
+**Optional follow-up for language readers.** [Masked diffusion language models](https://arxiv.org/abs/2406.07524) use discrete tokens. Draw a partially masked sentence and compare repeated filling with left-to-right continuation and the single masked-word exercise in [06.10](<../Revision Library/Perceptrons to LLMs/06 Transformers/06.10 - Perceptrons to LLMs - Architecture families.md>). Keep continuous image noise and discrete masking distinct.
+
+## Other advanced concepts
+
+Use the decision in the last column as the test for whether an addition earns a place in the course. A topic can be absent here and still be covered elsewhere in this library.
+
+| Priority | Area and current state | Useful next exercise |
+| --- | --- | --- |
+| Add to the main path | **Prompting and in-context learning.** [06.10](<../Revision Library/Perceptrons to LLMs/06 Transformers/06.10 - Perceptrons to LLMs - Architecture families.md>) mentions prompts and [07.09](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.09 - Perceptrons to LLMs - Supervised fine-tuning.md>) teaches fine-tuning. The course lacks a direct comparison of zero-shot instructions, few-shot demonstrations and a weight update. | Route the same set of support tickets with an instruction alone and then with two examples. Keep model settings fixed, check the output format and score the same held-out labels. Reuse [GENAI-027](<../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/05 - GenAI and LLM fundamentals Prompting and application design.md>). |
+| Add to the main path | **Long-context evaluation.** [06.06](<../Revision Library/Perceptrons to LLMs/06 Transformers/06.06 - Perceptrons to LLMs - Stacking blocks.md>) discusses local reach, [08.02](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.02 - Perceptrons to LLMs - KV caching.md>) explains eviction and [08.06](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.06 - Perceptrons to LLMs - RoPE and position handling.md>) mentions distant retrieval. A worked use-of-context test is missing. | Move the only correct order number to the beginning, middle and end of a report. Verify it survived tokenization and truncation. Compare exact answers and latency. [Lost in the Middle](https://arxiv.org/abs/2307.03172) motivates the position test. |
+| Expand the existing exercise | **Retrieval, grounding and unsupported answers.** [08.12](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.12 - Perceptrons to LLMs - Retrieval-augmented generation.md>) already covers chunking, semantic and keyword matching, reranking, citations and recall. [07.12](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.12 - Perceptrons to LLMs - Assistant evaluation.md>) tests made-up answers. | Query the same manual by an exact code and a paraphrase. Try keyword, vector and hybrid search. Track which passage was found, what reached the model and whether the answer quoted the current rule. Reuse the [retrieval and vector database cases](<../Revision Library/SDE II Interview Questions and Answers/03 AI/11 RAG and vector databases/00 - RAG and vector databases Interview Index.md>). |
+| Expand the existing exercise | **Tool use, agents and reliability.** [08.13](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.13 - Perceptrons to LLMs - Multimodal models and tools.md>) includes a bounded loop and separates a proposal from execution. It leaves little room for structured arguments, state or recovery. | Draw the read-only inventory request, its expected fields, the service response and the stop rule. Repeat with missing information, stale results and a timeout. Use [the agent and tool cases](<../Revision Library/SDE II Interview Questions and Answers/03 AI/12 Agentic AI and MCP/00 - Agentic AI and MCP Interview Index.md>) for permissions, memory and retries. |
+| Add after evaluation | **Reasoning and verification.** [07.12](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.12 - Perceptrons to LLMs - Assistant evaluation.md>) compares answers, but there is no worked comparison of one answer against several candidates plus a checker. | Give an order with three packs of four items. Compare a single answer with several candidates ranked by an arithmetic check. Report correctness, extra calls and delay. Keep a separate test for a wrong quantity in the input. [Training verifiers](https://arxiv.org/abs/2110.14168) |
+| Add after efficient adaptation | **Knowledge distillation.** [07.10](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.10 - Perceptrons to LLMs - Parameter-efficient adaptation.md>) teaches adapters and [08.04](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.04 - Perceptrons to LLMs - Numerical precision and quantization.md>) teaches quantization. Neither teaches training a smaller student to match a teacher. | Give a student the teacher’s distribution over three ticket queues. Compare accuracy, size and response time with a rounded version of the teacher and a task adapter. Reuse [GENAI-019](<../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/03 - GenAI and LLM fundamentals Training and adaptation.md>) and [the distillation paper](https://arxiv.org/abs/1503.02531). |
+| Optional deeper study | **Reinforcement learning for post-training.** [07.11](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.11 - Perceptrons to LLMs - Preference optimization.md>) covers reward, rollout, advantage, PPO and DPO. It introduces several concepts quickly. | First show a score for one checkable answer and the average reward for that question. Only then compare group-relative rewards and a fixed preference pair. [Group relative policy optimization](https://arxiv.org/abs/2402.03300) |
+| Optional deeper study | **Alternative sequence models.** [04.04](<../Revision Library/Perceptrons to LLMs/04 Sequence Models/04.04 - Perceptrons to LLMs - Long-range dependencies.md>) and [05.11](<../Revision Library/Perceptrons to LLMs/05 Attention Mechanisms/05.11 - Perceptrons to LLMs - Cost and interpretation.md>) cover recurrent memory and attention cost. Selective state-space models are absent. | Reuse delayed copying. Compare the information carried from the past, the state kept during decoding and the measured cost as the gap grows. Use [Mamba](https://arxiv.org/abs/2312.00752) as one example. |
+| Optional survey | **Other generative approaches.** Adversarial generation and flow matching are absent. | After the denoising exercise, identify what a generator, discriminator or learned velocity field predicts. Keep the comparison short unless the course expands into image generation. [Adversarial image models](https://arxiv.org/abs/1511.06434) and [flow matching](https://arxiv.org/abs/2210.02747) |
+
+### Topics to keep in proportion
+
+- **Classical NLP.** [03.03](<../Revision Library/Perceptrons to LLMs/03 Natural Language Processing/03.03 - Perceptrons to LLMs - Subword tokenization.md>) has a full byte-pair encoding example. [03.05](<../Revision Library/Perceptrons to LLMs/03 Natural Language Processing/03.05 - Perceptrons to LLMs - N-gram models.md>) has count models. [03.07](<../Revision Library/Perceptrons to LLMs/03 Natural Language Processing/03.07 - Perceptrons to LLMs - Word2Vec and similarity.md>) covers CBOW and skip-gram. A worked document bag of words and TF-IDF would help before retrieval. Compare “reset password” with “reset printer” when “reset” occurs everywhere. WordPiece and unigram subword models can remain optional comparisons.
+- **Decoding.** [07.05](<../Revision Library/Perceptrons to LLMs/07 Large Language Models/07.05 - Perceptrons to LLMs - Autoregressive sampling.md>) already covers greedy, temperature, top-k and top-p sampling. It gives two paths with probabilities 0.24 and 0.36. Use that example for an optional beam search exercise that keeps both prefixes for one more step. Do not imply a fixed beam always finds the best sequence.
+- **Modern LLM engineering.** Preserve [prefill and decode](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.01 - Perceptrons to LLMs - Prefill and decode.md>), [KV caching](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.02 - Perceptrons to LLMs - KV caching.md>), [continuous batching and paged allocation](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.03 - Perceptrons to LLMs - Serving batches.md>), [FlashAttention and speculative decoding](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.05 - Perceptrons to LLMs - Efficient attention and decoding.md>), [RoPE](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.06 - Perceptrons to LLMs - RoPE and position handling.md>), [RMSNorm and SwiGLU](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.07 - Perceptrons to LLMs - RMSNorm and SwiGLU.md>), [multi-query and grouped-query attention](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.08 - Perceptrons to LLMs - Multi-query and grouped-query attention.md>) and [mixture of experts](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.09 - Perceptrons to LLMs - Mixture of experts.md>). These have examples and questions already. For further depth, extend [the sharding paragraph](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.11 - Perceptrons to LLMs - Distributed training.md>) with a two-worker memory calculation before adding framework-specific material.
+
+## Two checks to add to step 18 now
+
+These checks use material already in the course. The new vision and diffusion lessons can be developed independently.
+
+### Case 1 · The model fits until the first update
+
+A team has a 1,200 MB device and a model with 100 million trainable numbers. Use the configuration in [08.10](<../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.10 - Perceptrons to LLMs - Memory during training.md>). The working weights take 200 MB. Can a smaller batch alone make all the arrays for that update fit on that device?
+
+**Worked answer.** Working weights, gradients, master weights and the two optimizer buffers total `200 + 200 + 400 + 800 = 1,600 MB` under those assumptions. That already exceeds the device budget before saving activations. Smaller batches reduce activation storage. First investigate reducing or sharing the model and optimizer state. If just the 800 MB of optimizer buffers were split equally across two devices, each would still hold 1,200 MB before activations and temporary storage. That leaves no room to run.
+
+### Case 2 · A correct lookup of the wrong part
+
+A photo says **R18**, but the model reads **R1B**. The service reports two R1B units at the east store. The assistant tells the customer there are two R18 units. Where are the errors?
+
+**Worked answer.** There are two. The model read the label incorrectly. Then the final answer changed the part number attached to the stock observation. The service may have answered the request it received correctly. Supply a verified R18 to test the lookup separately. Replay a fixed R1B result to test whether the reply preserves its identifier. If the original image is genuinely unclear, ask the customer to confirm the part before looking it up.
+
+| Change just one condition | Expected response |
+| --- | --- |
+| The photo is clear, but the manual describes a different model. | Identify the mismatch and find the matching manual. A manual alone cannot establish stock. |
+| The service times out. | Say availability could not be checked. Do not report zero units. |
+| The verified R18 lookup returns two at the east store at 10 am. | Report the part, store, quantity and time. A lookup does not reserve a unit. |
+| The photo is a generated illustration. | Treat it as an illustration. Ask for the actual label or an order record before making a claim about this device. |
+
+**Exit check.** Ask the learner to point to the source of each fact, say what remains unknown, and identify the first step to retest. This adds a practical measurement of application behaviour to the existing cache and speed checks.

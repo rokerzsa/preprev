@@ -9,7 +9,7 @@ const redirects = require('../src/course-redirects.json');
 const { courseSidebar } = require('../src/course-sidebar');
 const { vaultRoot, isPublicNote } = require('../src/remark/public-notes');
 
-test('Perceptrons to LLMs follows four phases and finishes with the project', () => {
+test('Perceptrons to LLMs follows five phases and finishes with the project', () => {
   const docs = fs.readdirSync(vaultRoot, { recursive: true })
     .map(file => file.split(path.sep).join('/')).filter(isPublicNote)
     .map(file => ({ source: '/Revision Library/' + file, sourceDirName: path.posix.dirname(file),
@@ -24,7 +24,8 @@ test('Perceptrons to LLMs follows four phases and finishes with the project', ()
   assert.match(course.link.id, /Reading Index$/);
   const phases = course.items.slice(0, -1);
   assert.deepEqual(phases.map(phase => phase.items.map(group => group.label.slice(0, 2))),
-    [['01', '02'], ['03', '04'], ['05', '06'], ['07', '08']]);
+    [['01', '02'], ['03', '04'], ['05', '06'], ['07', '08'], ['09', '10', '11']]);
+  assert.deepEqual(phases.at(-1).items.map(group => group.items.length - 1), [7, 6, 6]);
   for (const group of [...maths.items, ...phases.flatMap(phase => phase.items)]) {
     const number = group.label.slice(0, 2);
     assert.ok(path.posix.basename(group.link.id).startsWith(number + '.00 - '));
