@@ -316,8 +316,8 @@ if "--site" in sys.argv:
             path = target.parent.relative_to(vault) / slug
             url = "/preprev/docs/" + path.as_posix() + ("#" + anchor if anchor else "")
             assert url in [unquote(unescape(href)) for href in re.findall(r'href="([^"]+)"', article)], (f.name, url)
-            # This path is already extensionless. Preserve dotted IDs such as 00.00.
-            pages[slug] = (build / path.parent / (slug + ".html")).read_text(encoding="utf-8")
+            # Append the extension without replacing a dotted lesson ID.
+            pages[slug] = (build / path.with_name(path.name + ".html")).read_text(encoding="utf-8")
         if f in downloads:
             urls = re.findall(r'href="(/[^"]+\.py)"', article)
             assert urls, f.name
