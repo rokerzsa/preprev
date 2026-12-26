@@ -174,14 +174,42 @@ function interviewPages(revision) {
   return pages;
 }
 
-if (require.main === module) {
-  const { GITHUB_REPOSITORY, GITHUB_REF, GITHUB_SHA } = process.env;
-  const production = GITHUB_REPOSITORY === 'rokerzsa/preprev' && GITHUB_REF === 'refs/heads/master';
-  const pages = interviewPages(production ? GITHUB_SHA : 'preview');
-  const output = path.resolve(__dirname, '../build/interview');
-  fs.mkdirSync(output, { recursive: true });
-  for (const [key, html] of pages) fs.writeFileSync(path.join(output, key + '.html'), html);
-  console.log('Generated ' + pages.size + ' interview pages.');
+function buildRevision(env, expected) {
+  const production = env.GITHUB_REPOSITORY === 'rokerzsa/preprev' && env.GITHUB_REF === 'refs/heads/master';
+  if (production && expected !== undefined && expected !== env.GITHUB_SHA) {
+    throw new Error('Expected revision differs from the Pages commit');
+  }
+  if (!production && expected === undefined) return 'preview';
+  const sha = production ? env.GITHUB_SHA : expected;
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error('Expected a full production commit');
+  return sha;
 }
 
-module.exports = { coldDirectory, extractPrompt, interviewPages, readNote, renderPages };
+function verifyExports(output, pages) {
+  // Compare against a fresh render from source, never a revision inferred from the files.
+  const files = new Set(fs.readdirSync(output).filter(name => name.endsWith('.html')));
+  for (const [key, expected] of pages) {
+    const file = key + '.html';
+    if (!files.delete(file) || fs.readFileSync(path.join(output, file), 'utf8') !== expected) {
+      throw new Error('Missing or mismatched interview export: ' + file);
+    }
+  }
+  if (files.size) throw new Error('Unexpected interview export: ' + [...files].join(', '));
+}
+
+if (require.main === module) {
+  const [mode, folder, expected] = process.argv.slice(2);
+  if (mode !== undefined && (mode !== '--check' || !folder || process.argv.length > 5)) {
+    throw new Error('Usage: interview-pages.js [--check directory [commit]]');
+  }
+  const pages = interviewPages(buildRevision(process.env, expected));
+  const output = folder || path.resolve(__dirname, '../build/interview');
+  if (!mode) {
+    fs.mkdirSync(output, { recursive: true });
+    for (const [key, html] of pages) fs.writeFileSync(path.join(output, key + '.html'), html);
+  }
+  verifyExports(output, pages);
+  console.log((mode ? 'Verified ' : 'Generated and verified ') + pages.size + ' interview pages.');
+}
+
+module.exports = { buildRevision, coldDirectory, extractPrompt, interviewPages, readNote, renderPages, verifyExports };

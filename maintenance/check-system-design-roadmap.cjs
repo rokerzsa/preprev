@@ -114,7 +114,7 @@ function checkSections(groups) {
 }
 const rowId = text => text.match(/^(\d+[ab]?)\./)?.[1];
 
-function checkLabel({key, label, question}, id) {
+function checkLabel({key, label, question, title}, id) {
   const where = 'Wrong link label in row ' + id + ' for ' + key;
   if (question) {
     if (id === '48' && key === 'HLD-016' && label === 'Gateway limits') return;
@@ -122,6 +122,9 @@ function checkLabel({key, label, question}, id) {
   } else if (key.includes('#')) {
     assert(drills.has(key), 'Unregistered drill ' + key);
     assert.equal(label, drills.get(key)[0], where);
+  } else if (id !== '20' && id !== '55b') {
+    // Rows 20 and 55b have their own exact, disambiguating labels below.
+    assert.equal(label, title.endsWith(' Worked Design') ? 'Worked design' : title, where);
   }
 }
 
@@ -156,7 +159,41 @@ function destination(url) {
       key += '#' + hash;
     }
   }
-  return {key, question: course === bank, url: '/preprev/docs/' + route + (hash ? '#' + hash : '')};
+  const title = path.basename(file, '.md').split(' - ').at(-1);
+  return {key, title, question: course === bank, url: '/preprev/docs/' + route + (hash ? '#' + hash : '')};
+}
+
+// Links before and after the tables are also required in a fresh checkout.
+const guideLinks = [
+  ['D00.07', 'Full system design index'],
+  ['D00.00', 'Design index'], ['I00.00', 'Interview preparation'],
+  ['D04.00', 'Basics'], ['D05.00', 'All case studies'],
+  ['D04.19', 'Choose a technology'], ['D04.20', 'Measure a critical path'],
+  ['D05.25', 'Scale the chat design'], ['I10.03', 'All eleven decisions'],
+  ['I04.01', 'Review an Interview Attempt'], ['I10.02', 'Design Interruptions'],
+  ['D05.01', 'Seat Reservation'], ['D05.09', 'Undoable Document Editing'],
+  ['D05.15', 'Active-Active Multi-Region'],
+];
+const notes = fs.readdirSync(vault, {recursive: true}).filter(name => name.endsWith('.md'));
+function checkNavigation(source) {
+  const prose = source.split('\n').filter(line => !line.startsWith('|')).join('\n');
+  const pattern = /\[([^\]]+)\]\(<([^>]+)>\)|\[\[([^|\]]+)\|([^\]]+)\]\]/g;
+  const links = [...prose.matchAll(pattern)].map(([, label, url, wiki, alias]) => {
+    if (wiki) {
+      const matches = notes.filter(name => path.basename(name, '.md') === wiki);
+      assert.equal(matches.length, 1, 'Expected one prerequisite note for ' + wiki);
+      url = path.join(vault, matches[0]);
+    }
+    return {label: alias ?? label, ...destination(url)};
+  });
+  assert.deepEqual(links.map(link => [link.key, link.label]), guideLinks, 'Roadmap navigation');
+  return links;
+}
+
+function checkPrompt(text, id) {
+  const prompt = text.replace(/\s+/g, ' ').trim();
+  assert(/\p{L}/u.test(prompt), 'Missing recall prompt in row ' + id);
+  return prompt;
 }
 
 function checkRows(source) {
@@ -170,6 +207,8 @@ function checkRows(source) {
     const cells = row.split(' | ');
     const id = row.match(/^\| (\d+[ab]?)\./)[1];
     const [topic, routes] = expected[i];
+    assert(row.endsWith('|'), 'Missing final column delimiter in row ' + id);
+    const prompt = checkPrompt(cells.at(-1).slice(0, -1), id);
     assert.equal(cells[0].slice(2), topic, 'Wrong topic in row ' + id);
     const columns = cells.slice(1, -1).map(cell =>
       [...cell.matchAll(/\[([^\]]+)\]\(<([^>]+)>\)/g)]
@@ -184,11 +223,36 @@ function checkRows(source) {
         : ['HLD-009 · Payment attempts', 'Authorization and release', 'HLD-013 · Settlement reconciliation'],
         'Wrong labels in row ' + id);
     }
-    return {id, topic, columns};
+    return {id, topic, columns, prompt};
   });
 }
 const source = read(guide);
+const navigation = checkNavigation(source);
 const rows = checkRows(source);
+
+// The forbidden owner still occupies a loader slot. Count input keys, not visible results.
+const batching = read(find(path.join(design, '04 System Design Basics'), '04.17'))
+  .split(/^## Practice scenario\s*$/m)[1]?.split(/^###? /m)[0];
+assert(batching, 'Missing owner-batching scenario');
+const [batchPrompt, batchAnswer] = batching.trim().split('\n\n> [!success]- Check the count and the boundary\n> ');
+const normalize = text => text.replace(/\s+/g, ' ').trim();
+function checkBatching(prompt, answer) {
+  const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const inputs = /see (\d+) owners\. Owner \d+ belongs to another tenant\..*at most (\w+) keys\./.exec(prompt);
+  const result = /^With (\d+) distinct input keys and authorization in the batch query, one list read plus (\w+) batches costs (\w+) reads\./.exec(answer);
+  assert(inputs && result, 'Missing owner-batching assumptions or result');
+  const keys = Number(inputs[1]) + 1;
+  const capacity = words.indexOf(inputs[2]);
+  assert(capacity > 0, 'Invalid batch capacity');
+  const batches = Math.ceil(keys / capacity);
+  assert.deepEqual([Number(result[1]), words.indexOf(result[2]), words.indexOf(result[3])],
+    [keys, batches, 1 + batches], 'Incorrect owner-batching calculation');
+}
+checkBatching(batchPrompt, batchAnswer);
+for (const [before, after] of [['20 distinct', '19 distinct'], ['three batches', 'two batches'],
+  ['four reads', 'nine reads']]) {
+  assert.throws(() => checkBatching(batchPrompt, batchAnswer.replace(before, after)), /Incorrect owner-batching/);
+}
 const links = rows.flatMap(row => row.columns.flat());
 const bankIds = links.filter(link => link.question).map(link => link.key);
 const uniqueIds = new Set(bankIds);
@@ -200,8 +264,18 @@ assert.deepEqual(new Set(named.map(link => link.key)), new Set(drills.keys()));
 console.log(bankIds.length, 'numbered links to', uniqueIds.size, 'distinct questions and',
   named.length, 'named drills:', bankIds.length + named.length, 'exercise links.');
 
+// A missing link is different from a present link to a missing note.
+assert.throws(() => checkNavigation(source.replace(/\[\[04\.19[^\]]+\]\]/, '')), /Roadmap navigation/);
+assert.throws(() => checkNavigation(source.replace(/^\[Full system design index\].*$/m, '')), /Roadmap navigation/);
+assert.throws(() => checkNavigation(source.replace('[[04.19', '[[missing-04.19')),
+  /Expected one prerequisite note for missing-04.19/);
+assert.throws(() => checkNavigation(source.replace('[Basics]', '[Wrong index]')), /Roadmap navigation/);
+
 // Change the heading, membership or label without changing the destination list.
 for (const [before, after, error] of [
+  [rows[0].prompt, '   ', /Missing recall prompt in row 1/],
+  [rows.at(-1).prompt, '   ', /Missing recall prompt in row 55b/],
+  ['[Requirements and Quality Goals]', '[Kafka basics]', /Wrong link label in row 1 for D04\.01/],
   ['## 03 · Traffic and delivery', '## 03 · Caching', /Wrong heading for section 03/],
   ['[Recover a missed event]', '[Lose a zone at double load]', /Wrong link label in row 9 for I08.02/],
   ['[HLD-006]', '[HLD-002]', /Wrong link label in row 1 for HLD-006/],
@@ -271,6 +345,7 @@ for (const [n, output, failures] of pairs) {
   checkModel(codeBlock(answer), output, failures);
   console.log(number(n + 1), 'passed:', output, '· rejected:', Object.keys(failures).join(', '));
 }
+console.log(rows.length, 'recall prompts and', navigation.length, 'links outside tables passed.');
 console.log('55 topics, 11 classic designs and 5 entry links passed. Duplicate topic and misdirected crawler rejected.');
 
 if (process.argv.includes('--rendered')) {
@@ -283,6 +358,13 @@ if (process.argv.includes('--rendered')) {
     return $('article');
   }
   const table = article(guide);
+  const navAnchors = table.find('p a[href]');
+  const outsideTables = navAnchors.toArray().map((a, i) =>
+    [navAnchors.eq(i).text().trim(), decodeURI(a.attribs.href)]);
+  assert.deepEqual(outsideTables, navigation.map(link => [link.label, link.url]), 'Rendered roadmap navigation');
+  for (const {url} of navigation) {
+    assert(fs.existsSync(path.join(build, url.slice('/preprev/'.length) + '.html')), url);
+  }
   const headings = table.find('h2');
   checkSections(headings.toArray().map((_, i) => {
     const heading = headings.eq(i);
@@ -315,6 +397,13 @@ if (process.argv.includes('--rendered')) {
     const body = answers.clone();
     body.children('summary').remove();
     assert(body.text().trim(), 'Empty answer for ' + where);
+    if (key === 'D04.17#practice-scenario') {
+      const prompt = normalize(heading.next('p').text());
+      const answer = normalize(body.text());
+      checkBatching(prompt, answer);
+      assert.equal(prompt, normalize(batchPrompt), 'Rendered owner-batching prompt changed');
+      assert.equal(answer, normalize(batchAnswer), 'Rendered owner-batching answer changed');
+    }
     return answers;
   }
 
@@ -345,10 +434,11 @@ if (process.argv.includes('--rendered')) {
   }
   const articles = new Map();
   let count = 0, exercises = 0;
-  for (const [i, {id, topic, columns}] of rows.entries()) {
+  for (const [i, {id, topic, columns, prompt}] of rows.entries()) {
     const cells = rendered.eq(i).children('td');
     assert.equal(cells.first().text().trim(), topic);
     assert.equal(cells.length, columns.length + 2, topic);
+    assert.equal(checkPrompt(cells.last().text(), id), prompt, 'Wrong rendered prompt in row ' + id);
     for (const [j, links] of columns.entries()) {
       const anchors = cells.eq(j + 1).find('a');
       const actual = anchors.toArray().map((a, k) => [anchors.eq(k).text().trim(), decodeURI(a.attribs.href)]);
@@ -365,6 +455,10 @@ if (process.argv.includes('--rendered')) {
         checkExercise(heading, id, key);
         if (key === 'HLD-013') testPrimaryAnswer(heading);
         if (id === '7' && hash === 'practice-scenario') {
+          const wrong = section.clone().find('#' + hash);
+          const paragraph = checkExercise(wrong, id, key).find('p').first();
+          paragraph.text(paragraph.text().replace('four reads', 'nine reads'));
+          assert.throws(() => checkExercise(wrong, id, key), /Incorrect owner-batching/);
           // Remove only the owner-batching answer. Leave the later retry drill intact.
           const copy = section.clone().find('#' + hash);
           checkExercise(copy, id, key).remove();

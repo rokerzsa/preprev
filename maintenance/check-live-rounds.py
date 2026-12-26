@@ -627,6 +627,10 @@ def q_destination(calendar, folder=None):
         fail("malformed")
     if url.scheme or url.netloc or url.path.startswith("//"):
         fail("external")
+    # urljoin and filesystem resolution can erase an empty segment that
+    # a browser preserves. Check the raw path before either operation.
+    if "//" in url.path:
+        fail("empty path segment in")
     # Preserve URL boundaries. A second decoder must never turn a filename
     # into a directory, parent reference or another escape sequence.
     if any("/" in value or "\\" in value or "%" in value or
@@ -663,7 +667,7 @@ def q_destination(calendar, folder=None):
     return target
 
 
-def check_q_controls(folder=None):
+def check_q_controls(folder=None, calendar=None):
     # Run the same deliberate misroutes through both table readers. A correct
     # link in a different row must never repair an incorrect Q activity.
     rendered = folder is not None
@@ -706,13 +710,21 @@ def check_q_controls(folder=None):
         raise ValueError("Expected the single-slash site path to resolve locally")
     for prefix in ("/", "//", "///", "  //", "\t//"):
         reject(fixture([prefix + site_path]), "external")
+    for prefix in (".//", f"../{HUB.name}//", f"../{HUB.name}///"):
+        reject(fixture([prefix + right]), "empty path segment")
     if rendered:
         origin, = re.findall(r"""^\s*url:\s*['"]([^'"]+)['"]""", config, re.M)
         # Check the accepted references against browser URL semantics offline.
-        references = [right, right.replace(" ", "%20"), site_path]
+        references = [right, "./" + right, right.replace(" ", "%20"), site_path]
         for ref in references:
             if q_destination(fixture([ref]), folder) != expected:
                 raise ValueError("Unexpected Q target for " + ref)
+        if calendar is not None:
+            # q_destination has already validated the single Q activity.
+            table = ActivityTable()
+            table.feed(calendar)
+            (_, (actual_href,)), = table.rows
+            references.append(actual_href)
         subprocess.run(["node", "-e", """
             const [origin, path, ...refs] = process.argv.slice(1);
             const expected = new URL(path, origin);
@@ -802,8 +814,43 @@ def check_diagnostic_controls(plan):
     print(f"Short Q, full diagnostic and rotation checked with {len(controls)} timing controls")
 
 
+def check_example_budgets(plan):
+    # Each starting decision stays inside its original slot, including substitutions.
+    def minutes(start, end):
+        section = plan.partition(start)[2].partition(end)
+        if not section[1]:
+            raise ValueError(f"Missing time allocation for {start}")
+        return [int(n) for n in re.findall(r"\b(\d+) min\b", section[0])]
+
+    design = minutes("120 min design", "Ledger reconciliation")
+    baseline = minutes("Replace day 1 Q with a ", "Save the full whiteboard for day 6")
+    monthly = minutes("Ask which round comes next. Split the ", "If a recruiter screen is announced for tomorrow")
+    recruiter = minutes("replace the coding portion with ", "Continue with day 2 T")
+    if design != [15, 45, 45, 15] or sum(design) != 120:
+        raise ValueError("Design week must fit the 120-minute slot")
+    if baseline != [15, 5, 5, 5] or sum(baseline[1:]) != baseline[0]:
+        raise ValueError("Dispatch must fit day 1 Q")
+    if monthly != [40, 15, 25] or sum(monthly[1:]) != monthly[0]:
+        raise ValueError("Monthly diagnostic and coding must fit day 1 C")
+    if recruiter != [5, 10, 5, 5] or sum(recruiter) != monthly[2]:
+        raise ValueError("Recruiter substitution must fit the coding portion")
+
+
+def check_example_controls(plan):
+    check_example_budgets(plan)
+    for phrase in ("15 min comparing failure paths", "5 min tracing a late acceptance",
+                   "25 min tracing a coding boundary", "10 min verifying a resume claim"):
+        changed = edit_once(plan, phrase, "60 " + phrase.split(" ", 1)[1])
+        try:
+            check_example_budgets(changed)
+        except ValueError:
+            continue
+        raise ValueError(f"Accepted an overlong session in {phrase}")
+
+
 def check_sessions():
     plan = read(note("12.03"))
+    check_example_controls(plan)
     check_linked_controls(plan, *source_diagnostic(plan))
     check_q_controls()
     check_diagnostic_controls(plan)
@@ -846,6 +893,8 @@ def check_sessions():
             raise ValueError("90-day rotation or closing sequence changed")
         if label in {"30 days", "7 days"} and not route.endswith("QBCTEMR"):
             raise ValueError("Final week changed")
+        if label == "30 days" and not route.startswith("CT"):
+            raise ValueError("Monthly example requires coding followed by a technical screen")
     print(f"Six schedules, rotations and compressed clocks checked with {invalid_count} invalid "
           f"and {valid_count} valid block variations")
 
@@ -1290,6 +1339,12 @@ class Panels(VisibleContent):
             self.article = True
         if not self.article:
             return
+        if tag == "img" and self.channel == "accessible":
+            # VisibleContent has already filtered hidden images and ancestors.
+            # Keep decorative images silent and separate spoken words.
+            alt = (dict(attrs).get("alt") or "").strip()
+            if alt:
+                self.visible_data(" " + alt + " ")
         if tag == "br" or (self.folded and self.panels[-1] and tag in {"p", "li", "td"}):
             self.handle_data(" ")
         if not self.folded and tag in {"p", "li", "td", "h1", "h2", "h3", "details"}:
@@ -1364,6 +1419,25 @@ def check_visible_route(calendar, diagnostic):
     check_disclosure_channels(diagnostic)
     comparison = escape(plain_words(pairs[3][1], rendered=True))
     blank = "<details><summary>Next</summary></details>"
+    for image, rejected in [
+        ('<img alt="Never " src="note.svg">', True),
+        ('<img alt="N&#101;ver" style="opacity:0" />', True),
+        ('<img alt="">', False),
+        ('<img hidden alt="Never">', False),
+        ('<span hidden><img alt="Never"></span>', False),
+        ('<img aria-hidden="true" alt="Never">', False),
+    ]:
+        lookup = COMPARISON_CLAUSES[5]
+        body = edit_once(comparison, lookup, image + lookup)
+        panel = "<details><summary>Compare</summary>" + body + "</details>"
+        try:
+            check_disclosure_channels("<article>" + blank * 3 + panel + blank + "</article>")
+        except ValueError as error:
+            if not rejected or "Changed comparison in accessible reading" not in str(error):
+                raise
+        else:
+            if rejected:
+                raise ValueError("Image alternative changed the comparison without detection")
     for tag, channel in [('span aria-hidden="true"', "visual"), ("div inert", "visual"),
                          ('span style="opacity: 0"', "accessible"), ("span hidden", None),
                          ("template", None), ('span style="content-visibility:hidden"', None)]:
@@ -1406,14 +1480,14 @@ def check_visible_route(calendar, diagnostic):
                         raise ValueError("A hidden diagnostic question counted as readable")
 
 
-def check_render(build):
+def check_render(build, expected_revision=None):
     folder = build / "docs" / HUB.name
     calendar = read(folder / (note("12.03").stem + ".html"))
     target = q_destination(calendar, folder)
     source = q_destination(read(note("12.03")))
     if target.stem != source.stem:
         raise ValueError("HTML Q row and Markdown destinations disagree")
-    check_q_controls(folder)
+    check_q_controls(folder, calendar)
     check_visible_route(calendar, read(target))
     diagnostic = None
     retry_views = {}
@@ -1461,8 +1535,18 @@ def check_render(build):
     check_retry_controls(retry_views.__getitem__, rendered=True)
     if diagnostic is None:
         raise ValueError("HTML Q row destination was not read as a rehearsal article")
+    check_example_controls(retry_views['12.03'][0])
     check_linked_controls(retry_views['12.03'][0], *diagnostic, rendered=True)
     print(f"Checked {panel_count} closed panels and {sum(map(len, REVEALS.values()))} separate reveals")
+    # Check every file and part against a fresh source render before the independent
+    # comparison of the twelve short prompts to their exact authored paragraphs.
+    command = ["node", str(ROOT / "website/src/interview-pages.js"), "--check", str(build / "interview")]
+    if expected_revision is not None:
+        command.append(expected_revision)
+    subprocess.run(command, check=True)
+    production = (os.getenv("GITHUB_REPOSITORY") == "rokerzsa/preprev"
+                  and os.getenv("GITHUB_REF") == "refs/heads/master")
+    revision = os.environ["GITHUB_SHA"] if production else expected_revision or "preview"
     sources = json.loads(read(SKILL / "references" / "sources.json"))
     general = [k for k in sources if re.fullmatch(r"[RTVUFH]\d{2}", k)]
     if len(general) != 12:
@@ -1471,7 +1555,8 @@ def check_render(build):
         source = read(ROOT / "Revision Library" / sources[k])
         expected, = re.findall(rf"^## {k}\n\n([^\n]+)\n\n(?=## )", source, re.M)
         html = read(build / "interview" / f"{k}.html")
-        if f"PREPREV BEGIN {k} master " not in html or f"PREPREV END {k} PART 1/1" not in html:
+        if not re.search(rf"<p>PREPREV BEGIN {k} master {re.escape(revision)} PART 1/1</p>\s*"
+                         rf"<pre[^>]*>[^<]+</pre>\s*<p>PREPREV END {k} PART 1/1</p>", html):
             raise ValueError(f"Unexpected public prompt envelope for {k}")
         bodies = re.findall(r"<pre[^>]*>(.*?)</pre>", html, re.S)
         if len(bodies) != 1 or unescape(bodies[0]).strip() != expected:
@@ -1482,8 +1567,11 @@ def check_render(build):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", type=Path, help="Optional Docusaurus build directory")
+    parser.add_argument("--expected-revision", help="Full commit for a production export checked outside Pages CI")
     parser.add_argument("--junit", action="store_true", help="Run the optional Maven examples offline")
     args = parser.parse_args()
+    if args.expected_revision is not None and not args.build:
+        parser.error("--expected-revision requires --build")
     check_links()
     check_markdown()
     check_routes()
@@ -1496,4 +1584,4 @@ if __name__ == "__main__":
     if args.junit:
         check_junit()
     if args.build:
-        check_render(args.build.resolve())
+        check_render(args.build.resolve(), args.expected_revision)

@@ -32,6 +32,12 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
 
+      - name: Set up Java for the runnable examples
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+
       - name: Install dependencies
         run: npm ci
         working-directory: website
@@ -40,9 +46,29 @@ jobs:
         run: npm test
         working-directory: website
 
+      - name: Check high-level design diagrams and estimates
+        run: node maintenance/check-sde-hld.cjs --complete
+
       - name: Build site
         run: npm run build
         working-directory: website
+
+      - name: Verify rendered AI reading routes and coverage
+        env:
+          AI_ENGINEERING_SITE: '1'
+        run: |
+          node --test website/tests/ai-engineering.test.js
+          python3 maintenance/check-ai-engineering.py --final
+          python3 maintenance/check-perceptrons-course.py --site
+
+      - name: Verify system design revision index
+        run: node maintenance/check-sde-design-index.cjs --rendered
+
+      - name: Check roadmap sources, Java examples and rendered answers
+        run: node maintenance/check-system-design-roadmap.cjs --rendered
+
+      - name: Check the complete interview question bank
+        run: node maintenance/check-sde.cjs --complete --rendered
 
       - name: Upload Pages artifact
         if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.repository == 'rokerzsa/preprev' && github.ref == 'refs/heads/master' }}

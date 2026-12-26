@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 506" width="840" height="506" role="img" aria-labelledby="title desc">
+<title id="title">How a picture becomes four rows</title>
+<desc id="desc">Four square patches of a four by four image become four rows. Read each patch left to right, top to bottom. The bottom-right patch D maps to row 3.</desc>
+<rect x="0" y="0" width="840" height="506" rx="16" fill="#f4f8fc" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="28" y="40" font-size="24" fill="#142d47" font-weight="700" text-anchor="start">How a picture becomes four rows</text>
+<text x="28" y="69" font-size="17" fill="#41576a" font-weight="400" text-anchor="start">The colours mark patch boundaries. The numbers are brightness values.</text>
+<rect x="24" y="90" width="314" height="326" rx="14" fill="#ffffff" stroke="none"/>
+<rect x="387" y="90" width="429" height="326" rx="14" fill="#ffffff" stroke="none"/>
+<text x="180" y="124" font-size="19" fill="#142d47" font-weight="600" text-anchor="middle">4 × 4 pixels</text>
+<text x="602" y="124" font-size="19" fill="#142d47" font-weight="600" text-anchor="middle">One row per 2 × 2 patch</text>
+<rect x="58" y="145" width="118" height="118" rx="9" fill="#d5ebff" stroke="none"/>
+<text x="66" y="165" font-size="16" fill="#142d47" font-weight="700" text-anchor="start">A</text>
+<path d="M117 163 L117 253" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M70 207 L165 207" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="411" y="146" width="379" height="49" rx="8" fill="#d5ebff" stroke="none"/>
+<text x="430" y="177" font-size="17" fill="#142d47" font-weight="700" text-anchor="start">A    row 0</text>
+<text x="90" y="192" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="574" y="178" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="144" y="192" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="633" y="178" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="90" y="238" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="692" y="178" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="144" y="238" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="751" y="178" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<rect x="184" y="145" width="118" height="118" rx="9" fill="#d5f1e9" stroke="none"/>
+<text x="192" y="165" font-size="16" fill="#142d47" font-weight="700" text-anchor="start">B</text>
+<path d="M243 163 L243 253" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M196 207 L291 207" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="411" y="208" width="379" height="49" rx="8" fill="#d5f1e9" stroke="none"/>
+<text x="430" y="239" font-size="17" fill="#142d47" font-weight="700" text-anchor="start">B    row 1</text>
+<text x="216" y="192" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="574" y="240" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="270" y="192" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="633" y="240" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="216" y="238" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="692" y="240" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="270" y="238" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">4</text>
+<text x="751" y="240" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">4</text>
+<rect x="58" y="271" width="118" height="118" rx="9" fill="#ffe6d4" stroke="none"/>
+<text x="66" y="291" font-size="16" fill="#142d47" font-weight="700" text-anchor="start">C</text>
+<path d="M117 289 L117 379" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M70 333 L165 333" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="411" y="270" width="379" height="49" rx="8" fill="#ffe6d4" stroke="none"/>
+<text x="430" y="301" font-size="17" fill="#142d47" font-weight="700" text-anchor="start">C    row 2</text>
+<text x="90" y="318" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="574" y="302" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="144" y="318" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="633" y="302" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="90" y="364" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="692" y="302" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="144" y="364" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="751" y="302" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<rect x="184" y="271" width="118" height="118" rx="9" fill="#e7e2fb" stroke="none"/>
+<text x="192" y="291" font-size="16" fill="#142d47" font-weight="700" text-anchor="start">D</text>
+<path d="M243 289 L243 379" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<path d="M196 333 L291 333" stroke="#acbbc7" stroke-width="1" stroke-dasharray="none" fill="none"/>
+<rect x="411" y="332" width="379" height="49" rx="8" fill="#e7e2fb" stroke="none"/>
+<text x="430" y="363" font-size="17" fill="#142d47" font-weight="700" text-anchor="start">D    row 3</text>
+<text x="216" y="318" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">5</text>
+<text x="574" y="364" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">5</text>
+<text x="270" y="318" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="633" y="364" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">2</text>
+<text x="216" y="364" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="692" y="364" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">1</text>
+<text x="270" y="364" font-size="22" fill="#142d47" font-weight="600" text-anchor="middle">5</text>
+<text x="751" y="364" font-size="20" fill="#142d47" font-weight="600" text-anchor="middle">5</text>
+<path d="M346 259 L375 259" stroke="#41576a" stroke-width="2" stroke-dasharray="none" fill="none"/><path d="M368 253l10 6 -10 6z" fill="#41576a"/>
+<text x="31" y="453" font-size="18" fill="#142d47" font-weight="600" text-anchor="start">A becomes [1, 1, 1, 2]. The same projection is applied to every row.</text>
+<text x="31" y="483" font-size="17" fill="#41576a" font-weight="400" text-anchor="start">Keep a position for each patch so the model can tell top left from bottom right.</text>
+</g>
+</svg>

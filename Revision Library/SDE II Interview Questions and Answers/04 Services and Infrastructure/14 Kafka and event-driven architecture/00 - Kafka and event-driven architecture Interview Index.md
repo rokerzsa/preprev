@@ -1,5 +1,7 @@
 # Kafka and event-driven architecture interview index
 
+**Worked extension** · [Revenue with Kafka Streams and Schema Registry](<../../../Design Pattern and System Design/04 System Design Basics/04.21 - Design Pattern and System Design - Revenue with Kafka Streams and Schema Registry.md>)
+
 [Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
 
 Assume Apache Kafka 4.1, ordinary consumer groups using subscription-based assignment and Java 21 for client examples. State any additional assumptions about retention, isolation and offset gaps. Try the question before opening the answer. Ranks reflect study priority.

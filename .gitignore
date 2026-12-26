@@ -7,3 +7,7 @@
 /website/node_modules/
 /website/.docusaurus/
 /website/build/
+
+# Local diagnostics and retired AI exercises
+/debug.log
+/maintenance/ai-engineering/

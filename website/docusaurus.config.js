@@ -5,7 +5,7 @@ const { parseNoteFrontMatter, vaultPath } = require('./src/remark/public-notes')
 const config = {
   title: 'preprev',
   favicon: 'mark.svg',
-  tagline: 'Study computing, mathematics, marketing, sales and interview preparation.',
+  tagline: 'Study computing, mathematics, AI, marketing, sales and interview preparation.',
   url: 'https://rokerzsa.github.io',
   baseUrl: '/preprev/',
   organizationName: 'rokerzsa',

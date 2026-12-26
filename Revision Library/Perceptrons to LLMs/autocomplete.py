@@ -164,9 +164,9 @@ def objective(model, rows):
 
 
 @torch.no_grad()
-def complete(model, manifest, temperature=None):
+def complete(model, manifest, temperature=None, *, prompt=None):
     vocab = manifest["vocab"]
-    prefix = encode(manifest["prompt"], vocab)
+    prefix = encode(manifest["prompt"] if prompt is None else prompt, vocab)
     gen = torch.Generator().manual_seed(SEED)
     for _ in range(7):
         scores = model(torch.tensor([prefix]))[0, -1]
@@ -181,13 +181,30 @@ def complete(model, manifest, temperature=None):
     return "".join(vocab[i] for i in prefix)
 
 
+def score_actions(model, tickets, manifest):
+    """Generate from the topic and ' issue: ' alone. Grade the whole ending."""
+    examples = []
+    for ticket in tickets:
+        context, expected = ticket.rsplit(" ", 1)
+        prompt = context + " "
+        text = complete(model, manifest, prompt=prompt)
+        generated = text[len(prompt):]  # These prompts use only known characters.
+        examples.append(dict(prompt=prompt, expected=expected, generated=generated,
+                             match=generated == expected))
+    return dict(correct=sum(e["match"] for e in examples), total=len(examples),
+                always_retry_correct=sum(e["expected"] == "retry." for e in examples),
+                examples=examples)
+
+
 @torch.no_grad()
-def score(model, rows, manifest):
+def score(model, data, manifest, split):
     model.eval()
+    rows = data[split]
     loss = objective(model, rows).item()
+    actions = score_actions(model, manifest["splits"][split], manifest)
     return dict(parameters=sum(p.numel() for p in model.parameters()),
                 targets=rows[:, 2:].numel(), loss=loss, perplexity=math.exp(loss),
-                sample=complete(model, manifest))
+                sample=complete(model, manifest), actions=actions)
 
 
 def save_json(name, record):
@@ -219,7 +236,7 @@ def fit(name, manifest, data):
         with torch.no_grad():
             torch.testing.assert_close(restored(train[:1, :-1]), model(train[:1, :-1]))
         model = restored
-    result = score(model, data["validation"], manifest)
+    result = score(model, data, manifest, "validation")
     result["history"] = history
     if name == "bigram":
         result["count_cells"] = model.logits.numel()
@@ -242,6 +259,7 @@ def reload_model(name, manifest, train):
     model = build(name, manifest, train)
     model.load_state_dict(saved["weights"])
     return model.eval()
+
 
 def supervise(manifest, train):
     """Fit three demonstrations, preserving the original GPT checkpoint."""
@@ -370,7 +388,7 @@ def main():
         elif stage == "test":
             # Only after the validation choices are fixed. Never tune on this table.
             scores = {name: score(reload_model(name, manifest, data["train"]),
-                                  data["test"], manifest) for name in MODELS}
+                                  data, manifest, "test") for name in MODELS}
             save_json("test.json", scores)
         elif stage == "finetune":
             supervise(manifest, data["train"])
@@ -379,10 +397,13 @@ def main():
             benchmark(manifest, data)
             continue
         print("test" if stage == "test" else "validation",
-              "  parameters   targets   loss   perplexity   greedy continuation")
+              "  parameters   targets   loss   perplexity   exact   always retry   greedy sample")
         for name, result in scores.items():
+            actions = result["actions"]
             print(f"{name:14s} {result['parameters']:6d} {result['targets']:8d} "
-                  f"{result['loss']:7.4f} {result['perplexity']:8.3f}    {result['sample']}")
+                  f"{result['loss']:7.4f} {result['perplexity']:8.3f}       "
+                  f"{actions['correct']}/{actions['total']}        "
+                  f"{actions['always_retry_correct']}/{actions['total']}        {result['sample']}")
 
 
 if __name__ == "__main__":

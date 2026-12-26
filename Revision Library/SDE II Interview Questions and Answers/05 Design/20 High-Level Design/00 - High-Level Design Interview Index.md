@@ -1,5 +1,7 @@
 # High-Level Design interview index
 
+**Worked extension** · [Elasticsearch Catalog Search](<../../../Design Pattern and System Design/04 System Design Basics/04.22 - Design Pattern and System Design - Elasticsearch Catalog Search.md>)
+
 [Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
 
 Treat numbers as illustrative workloads. State the consistency requirement and what evidence would change the design. Try the question before opening the answer. Ranks reflect study priority.

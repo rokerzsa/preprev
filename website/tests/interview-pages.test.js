@@ -1,12 +1,49 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { coldDirectory, extractPrompt, interviewPages, readNote, renderPages } = require('../src/interview-pages');
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const { buildRevision, coldDirectory, extractPrompt, interviewPages, readNote, renderPages, verifyExports } = require('../src/interview-pages');
 const sources = require('../../skills/practice-interview/references/sources.json');
 
 const revision = 'a'.repeat(40);
 const index = readNote(sources.Catalog);
 const directory = coldDirectory(index);
 const pages = interviewPages(revision);
+
+test('production exports require a trusted full revision, even outside Pages CI', () => {
+  const env = {GITHUB_REPOSITORY:'rokerzsa/preprev', GITHUB_REF:'refs/heads/master', GITHUB_SHA:revision};
+  assert.equal(buildRevision(env), revision);
+  assert.equal(buildRevision({}, revision), revision);
+  assert.equal(buildRevision({}), 'preview');
+  assert.throws(() => buildRevision(env, 'b'.repeat(40)), /differs/);
+  for (const sha of [undefined, '', 'preview', revision.slice(1), revision.toUpperCase()]) {
+    assert.throws(() => buildRevision({...env, GITHUB_SHA:sha}), /full production commit/);
+  }
+});
+
+test('disk verification rejects stale prompts, mismatched parts and leftover continuations', t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'interview-export-'));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const sample = new Map([['U01', pages.get('U01')], ...renderPages('G01', 'x'.repeat(12000), revision)]);
+  const write = (key, html) => fs.writeFileSync(path.join(dir, key + '.html'), html);
+  for (const [key, html] of sample) write(key, html);
+  verifyExports(dir, sample);
+  for (const [key, before, after] of [
+    ['U01', revision, 'preview'], ['U01', revision, 'b'.repeat(40)],
+    ['U01', 'PART 1/1', 'PART 2/2'], ['U01', 'END U01', 'END U02'],
+    ['G01-p2', revision, 'c'.repeat(40)], ['G01-p2', 'PART 2/3', 'PART 1/3']
+  ]) {
+    write(key, sample.get(key).replace(before, after));
+    assert.throws(() => verifyExports(dir, sample), /mismatched interview export/);
+    write(key, sample.get(key));
+  }
+  write('G01-p4', sample.get('G01-p3'));
+  assert.throws(() => verifyExports(dir, sample), /Unexpected interview export/);
+  fs.unlinkSync(path.join(dir, 'G01-p4.html'));
+  fs.unlinkSync(path.join(dir, 'G01-p2.html'));
+  assert.throws(() => verifyExports(dir, sample), /Missing.*G01-p2/);
+});
 
 // Model a reader that can see only the first 8,000 characters of each response.
 // Compute each request from the original key and check both boundaries.

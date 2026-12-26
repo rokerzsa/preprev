@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 467" width="840" height="467" role="img" aria-labelledby="title desc">
+<title id="title">Three models agree on the winner</title>
+<desc id="desc">All give billing 70 percent. Delivery and returns get 20 and 10 from the teacher, 10 and 20 from student A, and 29 and 1 from student B.</desc>
+<rect x="0" y="0" width="840" height="467" rx="16" fill="#f4f8fc" stroke="none"/>
+<g font-family="Segoe UI, Arial, sans-serif">
+<text x="28" y="40" font-size="24" fill="#142d47" font-weight="700" text-anchor="start">Three models agree on the winner</text>
+<text x="28" y="69" font-size="17" fill="#41576a" font-weight="400" text-anchor="start">Each bar shows all the probability assigned to the three queues for one ticket.</text>
+<rect x="22" y="88" width="796" height="270" rx="12" fill="#ffffff" stroke="none"/>
+<text x="40" y="150" font-size="18" fill="#142d47" font-weight="600" text-anchor="start">Teacher</text>
+<rect x="165" y="122" width="406" height="44" rx="0" fill="#2256a4" stroke="none"/>
+<text x="368" y="151" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">70%</text>
+<rect x="571" y="122" width="116" height="44" rx="0" fill="#0f665d" stroke="none"/>
+<text x="629" y="151" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">20%</text>
+<rect x="687" y="122" width="58" height="44" rx="0" fill="#93451c" stroke="none"/>
+<text x="716" y="151" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">10%</text>
+<text x="40" y="232" font-size="18" fill="#142d47" font-weight="600" text-anchor="start">Student A</text>
+<rect x="165" y="204" width="406" height="44" rx="0" fill="#2256a4" stroke="none"/>
+<text x="368" y="233" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">70%</text>
+<rect x="571" y="204" width="58" height="44" rx="0" fill="#0f665d" stroke="none"/>
+<text x="600" y="233" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">10%</text>
+<rect x="629" y="204" width="116" height="44" rx="0" fill="#93451c" stroke="none"/>
+<text x="687" y="233" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">20%</text>
+<text x="40" y="314" font-size="18" fill="#142d47" font-weight="600" text-anchor="start">Student B</text>
+<rect x="165" y="286" width="406" height="44" rx="0" fill="#2256a4" stroke="none"/>
+<text x="368" y="315" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">70%</text>
+<rect x="571" y="286" width="168.2" height="44" rx="0" fill="#0f665d" stroke="none"/>
+<text x="655.1" y="315" font-size="17" fill="#fff" font-weight="600" text-anchor="middle">29%</text>
+<rect x="739.2" y="286" width="5.8" height="44" rx="0" fill="#93451c" stroke="none"/>
+<text x="753.2" y="314" font-size="17" fill="#93451c" font-weight="700" text-anchor="start">1%</text>
+<rect x="165" y="380" width="20" height="20" rx="3" fill="#2256a4" stroke="none"/>
+<text x="196" y="397" font-size="17" fill="#142d47" font-weight="600" text-anchor="start">Billing</text>
+<rect x="365" y="380" width="20" height="20" rx="3" fill="#0f665d" stroke="none"/>
+<text x="396" y="397" font-size="17" fill="#142d47" font-weight="600" text-anchor="start">Delivery</text>
+<rect x="565" y="380" width="20" height="20" rx="3" fill="#93451c" stroke="none"/>
+<text x="596" y="397" font-size="17" fill="#142d47" font-weight="600" text-anchor="start">Returns</text>
+<text x="32" y="440" font-size="18" fill="#142d47" font-weight="600" text-anchor="start">All three give billing 70%. Look at how they divide the remaining 30%.</text>
+</g>
+</svg>

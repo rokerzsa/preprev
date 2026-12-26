@@ -16,6 +16,7 @@ const icons = {
   'Graph Theory': 'M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 6l8 2M6 8l2 8M11 17l6-6',
   'Mathematics for ML': 'M6 3H3v18h3M18 3h3v18h-3M8 8h1m6 0h1M8 16h1m6 0h1',
   'Perceptrons to LLMs': 'M6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M22 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M6 7l4 4M6 17l4-4M14 12h4',
+  'AI Engineering': 'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
   Marketing: 'M3 10v5h5l12 5V4L8 10zM8 10v5M5 15l2 6h3l-2-6',
   Sales: 'M3 3v18h18M6 15l5-5 3 3 7-8M15 5h6v6',
   'Interview Preparation': 'M3 4h18v13H10l-6 4v-4H3zM7 9h10M7 13h6',
@@ -47,7 +48,7 @@ export default function Home() {
   }
 
   return (
-    <Layout title="Revision library" description="Browse computing, mathematics, business and interview preparation notes.">
+    <Layout title="Revision library" description="Browse computing, mathematics, AI, business and interview preparation notes.">
       <main className="libraryHome">
         <header className="libraryIntro">
           <div>

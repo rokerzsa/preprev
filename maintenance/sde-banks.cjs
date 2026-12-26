@@ -236,6 +236,15 @@ function bank(root,cfg){
   const links=rows.map(q=>ranked(q,dir+'/')).join('\n\n');
   const home='['+name+' · '+rows.length+' questions](<'+dir+'/'+index+'>)';
   const out=['# '+name+' interview index','[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)',cfg.version+' Try the question before opening the answer. Ranks reflect study priority.'];
+  const extension = {
+    KAFKA: ['04.21', 'Revenue with Kafka Streams and Schema Registry'],
+    HLD: ['04.22', 'Elasticsearch Catalog Search'],
+  }[key];
+  if (extension) {
+    const [number, title] = extension;
+    const file = number+' - Design Pattern and System Design - '+title+'.md';
+    out.splice(1, 0, '**Worked extension** · ['+title+'](<../../../Design Pattern and System Design/04 System Design Basics/'+file+'>)');
+  }
   if(key==='SQL'){
     const fixture=read(path.join(__dirname,'sde-sql','fixture.sql')).trim();
     out.push('## Sample database',

@@ -1,0 +1,280 @@
+{
+  "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.6",
+  "observedUTC": "2026-12-26T19:02:16.840982+00:00",
+  "mappings": {
+    "catalog-v1": {
+      "mappings": {
+        "dynamic": "strict",
+        "properties": {
+          "name": {
+            "type": "text",
+            "analyzer": "standard"
+          },
+          "revision": {
+            "type": "long"
+          },
+          "sku": {
+            "type": "keyword"
+          },
+          "tenant": {
+            "type": "keyword"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "catalog-v2": {
+      "mappings": {
+        "dynamic": "strict",
+        "properties": {
+          "name": {
+            "type": "text",
+            "analyzer": "standard"
+          },
+          "revision": {
+            "type": "long"
+          },
+          "sku": {
+            "type": "keyword"
+          },
+          "tenant": {
+            "type": "keyword"
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "refresh": [
+    {
+      "catalog-v1": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    },
+    {
+      "catalog-v1": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    },
+    {
+      "catalog-v2": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    },
+    {
+      "catalog-v2": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    },
+    {
+      "catalog-v1": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    },
+    {
+      "catalog-v2": {
+        "total": 1,
+        "successful": 1,
+        "failed": 0
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "index": "catalog-v2",
+      "id": "A:Q",
+      "rejected": 9,
+      "retained": 10,
+      "status": 409
+    },
+    {
+      "index": "catalog-v2",
+      "id": "A:P",
+      "rejected": 4,
+      "retained": 5,
+      "status": 409
+    }
+  ],
+  "searches": [
+    {
+      "index": "catalog-read",
+      "cut": 100,
+      "exact": {
+        "A:P": 4
+      },
+      "analyzed": {
+        "A:P": 4,
+        "A:Q": 9
+      },
+      "all": {
+        "A:P": 4,
+        "A:Q": 9,
+        "A:R": 2,
+        "B:P": 3
+      }
+    },
+    {
+      "index": "catalog-v1",
+      "cut": 102,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {},
+      "all": {
+        "A:R": 2,
+        "B:P": 3,
+        "A:P": 5,
+        "A:Q": 10
+      }
+    },
+    {
+      "index": "catalog-v2",
+      "cut": 102,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {},
+      "all": {
+        "A:Q": 10,
+        "A:R": 2,
+        "B:P": 3,
+        "A:P": 5
+      }
+    },
+    {
+      "index": "catalog-read",
+      "cut": 102,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {},
+      "all": {
+        "A:Q": 10,
+        "A:R": 2,
+        "B:P": 3,
+        "A:P": 5
+      }
+    },
+    {
+      "index": "catalog-read",
+      "cut": 103,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {
+        "A:R": 3
+      },
+      "all": {
+        "A:Q": 10,
+        "B:P": 3,
+        "A:P": 5,
+        "A:R": 3
+      }
+    },
+    {
+      "index": "catalog-v1",
+      "cut": 102,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {},
+      "all": {
+        "A:R": 2,
+        "B:P": 3,
+        "A:P": 5,
+        "A:Q": 10
+      }
+    },
+    {
+      "index": "catalog-v1",
+      "cut": 103,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {
+        "A:R": 3
+      },
+      "all": {
+        "B:P": 3,
+        "A:P": 5,
+        "A:Q": 10,
+        "A:R": 3
+      }
+    },
+    {
+      "index": "catalog-v2",
+      "cut": 103,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {
+        "A:R": 3
+      },
+      "all": {
+        "A:Q": 10,
+        "B:P": 3,
+        "A:P": 5,
+        "A:R": 3
+      }
+    },
+    {
+      "index": "catalog-read",
+      "cut": 103,
+      "exact": {
+        "A:P": 5
+      },
+      "analyzed": {
+        "A:R": 3
+      },
+      "all": {
+        "B:P": 3,
+        "A:P": 5,
+        "A:Q": 10,
+        "A:R": 3
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "reason": "initial",
+      "target": "catalog-v1"
+    },
+    {
+      "reason": "cutover",
+      "target": "catalog-v2"
+    },
+    {
+      "reason": "rollback withheld while v1 remains at 102",
+      "target": "catalog-v2"
+    },
+    {
+      "reason": "rollback after matching 103",
+      "target": "catalog-v1"
+    }
+  ],
+  "version": {
+    "number": "8.19.6",
+    "build_flavor": "default",
+    "build_type": "docker",
+    "build_hash": "d2c42d91a1eb9e14b1a37c4d87eb2533ec859e2b",
+    "build_date": "2025-10-21T22:05:27.062491219Z",
+    "build_snapshot": false,
+    "lucene_version": "9.12.2",
+    "minimum_wire_compatibility_version": "7.17.0",
+    "minimum_index_compatibility_version": "7.0.0"
+  }
+}

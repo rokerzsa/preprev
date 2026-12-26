@@ -63,9 +63,17 @@
       { "label": "1 · Neural networks and learning", "groups": ["01", "02"] },
       { "label": "2 · Language and sequence models", "groups": ["03", "04"] },
       { "label": "3 · Attention and Transformers", "groups": ["05", "06"] },
-      { "label": "4 · Building and running LLMs", "groups": ["07", "08"] }
+      { "label": "4 · Building and running LLMs", "groups": ["07", "08"] },
+      { "label": "5 · Multimodal models, diffusion and experiments", "groups": ["09", "10", "11"] }
     ],
-    "description": "Trace a prediction from a perceptron to self-attention, then train a small GPT and verify its cached decoder.",
+    "description": "Build a small GPT from first principles, then explore multimodal models, diffusion and ways to check AI answers.",
+    "area": "Artificial Intelligence"
+  },
+  {
+    "label": "AI Engineering",
+    "directory": "AI Engineering",
+    "entry": "00.00 - AI Engineering - Reading Index.md",
+    "description": "Build and evaluate a support assistant, trace its evidence and tools, then choose how to serve it and recover from failures.",
     "area": "Artificial Intelligence"
   },
   {

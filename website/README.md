@@ -2,6 +2,24 @@
 
 The Markdown files in [Revision Library](../Revision%20Library/) are the source for both Obsidian and Docusaurus. Edit the notes there. Docusaurus reads them directly, processes Obsidian syntax during the build, and publishes the included courses as [preprev on GitHub Pages](https://rokerzsa.github.io/preprev/).
 
+## AI Engineering course checks
+
+The standard test run checks chapter order, question links and practice callouts. Readers should be able to work through the scenarios on the page, so the checks reject code blocks and download links. After building, Pages CI checks the search index, reading routes, local links, fragments, folded answers, previous/next navigation and absence of the old archive. It also compares the invoice and release history across lessons and verifies the rendered Perceptrons course. Run the same checks from the repository root in PowerShell.
+
+~~~powershell
+npm --prefix website run build
+python maintenance/check-ai-engineering.py --final
+python maintenance/check-perceptrons-course.py --site
+$env:AI_ENGINEERING_SITE = '1'
+try {
+    node --test website/tests/ai-engineering.test.js
+} finally {
+    Remove-Item Env:AI_ENGINEERING_SITE
+}
+~~~
+
+For an optional offline browser check, run `node website/src/check-ai-layout.js`. Supply a Chrome or Chromium executable path as its first argument if needed. It loads the generated article HTML and CSS at 320 and 1,280 pixels, opens every answer and checks tables, page width and the absence of code blocks. This isolates the reading area and does not exercise the interactive site shell.
+
 ## Practice interviews
 
 The [Practice Interview guide](<../Revision Library/Interview Preparation/02.03 - Interview Preparation - Practice Interview Skill.md>) covers Codex, Claude Code, Google Antigravity, Cursor and Kiro. All five use the [same skill folder](../skills/practice-interview/). The skill runs in the reader's agent and needs read-only online access to the public exercises. Readers can start a mock without running Docusaurus.
