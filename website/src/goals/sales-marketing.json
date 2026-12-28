@@ -1,82 +1,111 @@
 {
   "slug": "sales-marketing",
   "title": "Learn Sales and Marketing",
-  "summary": "Understand a customer, choose an offer and take a sale through a responsible handoff.",
-  "prerequisite": "No prior marketing or sales experience is required. Use the fictional repaint and Asterline cases as separate practice records.",
-  "diagnostic": "A team sees 72 blank response entries and plans to buy a CRM. State what the records establish and which observation could change the decision.",
-  "diagnosticAnswer": "The spreadsheet records 108 of 180 responses within two business days and leaves 72 response fields blank. A dated matching inbox or branch record could show a response recorded elsewhere. The combined owner-and-response rate remains unknown until ownership is checked.",
-  "stages": [
+  "summary": "Connect market research and positioning to discovery, sales execution and customer growth.",
+  "subjects": [
+    "marketing",
+    "sales"
+  ],
+  "start": "marketing",
+  "pace": "Use one hypothetical offer for the marketing work and a clearly defined buyer scenario for sales practice. Keep a single running portfolio of research, decisions and revised outputs.",
+  "months": [
     {
-      "title": "Understand value and alternatives",
-      "task": "Identify the buyer, user, payer and alternative. Trace the payment from customer to dealer and manufacturer.",
-      "check": "Calculate the dealer and maker contribution separately. Ask who does the work the offer promises.",
-      "lessons": [
-        "Marketing/01 Marketing Foundations/01.01 - Marketing - Customer Value",
-        "Marketing/01 Marketing Foundations/01.03 - Marketing - Business and Revenue Models",
-        "Marketing/01 Marketing Foundations/01.04 - Marketing - Industry and Competitor Analysis"
-      ]
-    },
-    {
-      "title": "Research and choose a target",
-      "task": "Turn the main uncertainty into an interview question. Compare segments by reachable demand, contribution and capacity.",
-      "check": "Explain who a store-only sample misses. Recalculate the target when only 300 orders can be served.",
-      "lessons": [
-        "Marketing/02 Marketing Research/02.01 - Marketing - Research Questions and Methods",
-        "Marketing/02 Marketing Research/02.02 - Marketing - Sampling, Bias and Research Ethics",
-        "Marketing/02 Marketing Research/02.03 - Marketing - Customer Interviews",
-        "Marketing/04 Segmentation, Targeting and Positioning/04.02 - Marketing - Target Market Selection"
+      "title": "Understand the market and buyer",
+      "first": "Study Marketing 01–02. Frame a research question, interview three people or use a clearly labelled fictional sample and record what would change your decision.",
+      "second": "Use Marketing 03–04 to compare buying situations and segments. Select a target, state who can approve a purchase and describe the alternative buyers already use.",
+      "outcome": "Present a target and an evidence-based reason for excluding a second segment.",
+      "links": [
+        {
+          "label": "Marketing foundations",
+          "id": "Marketing/00.01 - Marketing - Start Here"
+        },
+        {
+          "label": "Buyer behaviour",
+          "id": "Marketing/03 Customer and Organisational Buying Behaviour/03.00 - Marketing - Buying Behaviour"
+        }
       ]
     },
     {
       "title": "Shape and deliver the offer",
-      "task": "Write a bounded value proposition and choose a price and channel. Check dealer capacity before making a campaign claim.",
-      "check": "Separate a planning assumption from a confirmed price. Identify who funds a discount and how it affects their contribution.",
-      "lessons": [
-        "Marketing/04 Segmentation, Targeting and Positioning/04.04 - Marketing - Customer Value Proposition",
-        "Marketing/06 Brand Management and Marketing Communications/06.03 - Marketing - Messaging and Communication",
-        "Marketing/07 Pricing and Revenue Models/07.03 - Marketing - Pricing and Packaging",
-        "Marketing/08 Distribution, Channels and Retail/08.02 - Marketing - Channel Economics"
+      "first": "Study Marketing 05–06. Compare two product scopes, pick a positioning statement and write a message for a specific buying situation.",
+      "second": "Work through Marketing 07–09. Estimate price and channel economics, choose a launch channel and design a small acquisition or retention experiment.",
+      "outcome": "Explain what you would measure before increasing spending, including the result that would stop the experiment.",
+      "links": [
+        {
+          "label": "Product and brand",
+          "id": "Marketing/05 Product and Service Strategy/05.00 - Marketing - Product and Service Strategy"
+        },
+        {
+          "label": "Pricing",
+          "id": "Marketing/07 Pricing and Revenue Models/07.00 - Marketing - Pricing and Revenue Models"
+        }
       ]
     },
     {
-      "title": "Discover and support the decision",
-      "task": "Qualify a prospect, ask neutral discovery questions and compare the proposal with the current process.",
-      "check": "Keep the 108/180 response-entry figure separate from the unknown combined owner-and-response measure.",
-      "lessons": [
-        "Sales/02 Understanding Buyers and Purchase Decisions/02.02 - Sales - Evidence of a buying need",
-        "Sales/03 Prospecting and Sales Outreach/03.01 - Sales - Prospect fit",
-        "Sales/04 Sales Discovery and Qualification/04.03 - Sales - Listening and exploring a situation",
-        "Sales/05 Sales Presentations and Solution Demonstrations/05.02 - Sales - Recommendation under a poor fit",
-        "Sales/05 Sales Presentations and Solution Demonstrations/05.06 - Sales - Comparing decision options"
+      "title": "Build a launch and identify buying signals",
+      "first": "Use Marketing 10–13 to construct a dashboard and write a launch plan. Compare a consumer path and an organisational buying path.",
+      "second": "Start Sales 01–02. Identify the buyer, payer, users and decision authority. Distinguish a buying signal from general interest.",
+      "outcome": "Hand over a short brief with a target, offer, success measure, buying signal and qualification question.",
+      "links": [
+        {
+          "label": "Marketing analytics",
+          "id": "Marketing/10 Marketing Analytics and Customer Economics/10.00 - Marketing - Analytics and Customer Economics"
+        },
+        {
+          "label": "Sales foundations",
+          "id": "Sales/00.01 - Sales - Start Here"
+        }
       ]
     },
     {
-      "title": "Negotiate, hand off and measure",
-      "task": "Agree only supported terms, transfer accepted scope and choose a measure that can change the next decision.",
-      "check": "Distinguish an accepted order from a forecast. Compare delivery, conversion and repeat purchase using their own denominators.",
-      "lessons": [
-        "Sales/07 Sales Negotiation and Closing/07.03 - Sales - Conditional offers and trade-offs",
-        "Sales/07 Sales Negotiation and Closing/07.05 - Sales - Decision readiness and order evidence",
-        "Sales/08 Account Management and Customer Growth/08.01 - Sales - Handoff commitments and scope",
-        "Sales/08 Account Management and Customer Growth/08.06 - Sales - Renewal, account growth and referral decisions",
-        "Marketing/09 Digital Marketing, Growth and Customer Retention/09.02 - Marketing - Funnel and Conversion Analysis",
-        "Marketing/10 Marketing Analytics and Customer Economics/10.01 - Marketing - Metrics and Dashboards",
-        "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.04 - Marketing - Integrated Marketing Plan"
+      "title": "Run discovery and negotiate",
+      "first": "Work through Sales 03–05. Write an outreach message, run a discovery call and demonstrate only the features tied to a stated problem.",
+      "second": "Cover Sales 06–08. Practise objections, conditional concessions, closing and handoff. Record what the buyer has agreed to and what still needs approval.",
+      "outcome": "Role-play a poor-fit deal and show when you would stop, renegotiate or propose another option.",
+      "links": [
+        {
+          "label": "Prospecting",
+          "id": "Sales/03 Prospecting and Sales Outreach/03.00 - Sales - Prospecting and Sales Outreach"
+        },
+        {
+          "label": "Negotiation",
+          "id": "Sales/07 Sales Negotiation and Closing/07.00 - Sales - Sales Negotiation and Closing"
+        }
+      ]
+    },
+    {
+      "title": "Manage the sales process",
+      "first": "Follow Sales 09–11 to translate goals into territories, targets, pipeline stages and a forecast. Compare two deals with the same value and different evidence.",
+      "second": "Study Sales 12–15. Coach one discovery habit, choose an incentive measure and specify when a channel partner should own a handoff.",
+      "outcome": "Explain the forecast using buyer actions and dates. Show which assumptions produce the largest change.",
+      "links": [
+        {
+          "label": "Sales strategy",
+          "id": "Sales/09 Sales Strategy and Planning/09.00 - Sales - Sales Strategy and Planning"
+        },
+        {
+          "label": "Pipeline and forecasting",
+          "id": "Sales/11 Sales Pipeline and Forecasting/11.00 - Sales - Sales Pipeline and Forecasting"
+        }
+      ]
+    },
+    {
+      "title": "Complete the launch and sales review",
+      "first": "Use Sales 16–19 to compare economics, complex B2B and consumer decisions, and simulated sales scenarios. Revise the offer when data contradicts the launch assumptions.",
+      "second": "Finish the integrated management case. Present the launch brief, discovery notes, deal economics and handoff together. Compare results with the original measures.",
+      "outcome": "Give a recommendation with a clear next owner and tell the difference between measured results and projections.",
+      "links": [
+        {
+          "label": "Sales analytics",
+          "id": "Sales/16 Sales Analytics and Economics/16.00 - Sales - Sales Analytics and Economics"
+        },
+        {
+          "label": "Integrated management",
+          "id": "Sales/20 Integrated Sales Management/20.00 - Sales - Integrated Sales Management"
+        }
       ]
     }
   ],
-  "plans": [
-    "Days 1–2 • Value and research. Days 3–4 • Target and offer. Days 5–7 • Discovery, handoff and one dashboard.",
-    "Week 1 • Customer evidence. Week 2 • Target and offer. Week 3 • Discovery and negotiation. Week 4 • Launch and measurement.",
-    "Month 1 • Research and marketing choices. Month 2 • Sales practice, handoff and an integrated review.",
-    "Month 1 • Customer and market. Month 2 • Offer, channels and discovery. Month 3 • Negotiation, retention and a complete plan."
-  ],
   "challenge": "Prepare a one-page launch for a fictional repaint offer, then role-play a separate Asterline discovery. Show which evidence would make you delay either recommendation.",
-  "criteria": "Explain the buyer’s problem, reconcile each party’s economics, name a feasible next step and distinguish observed results from forecasts.",
-  "extra": [
-    "Marketing/00.01 - Marketing - Start Here",
-    "Sales/00.01 - Sales - Start Here",
-    "Marketing/01 Marketing Foundations/01.05 - Marketing - Market Opportunity Diagnosis",
-    "Marketing/09 Digital Marketing, Growth and Customer Retention/09.04 - Marketing - Growth Experiments"
-  ]
+  "criteria": "Explain the buyer’s problem, reconcile each party’s economics, name a feasible next step and distinguish observed results from forecasts."
 }

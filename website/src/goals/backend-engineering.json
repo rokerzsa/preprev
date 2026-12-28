@@ -1,82 +1,127 @@
 {
   "slug": "backend-engineering",
   "title": "Master Backend Engineering",
-  "summary": "Follow a request through application code, a database and dependent services.",
-  "prerequisite": "Know basic Java syntax and HTTP. Use the Java start page if objects, references or exceptions are unfamiliar.",
-  "diagnostic": "A customer retries checkout after a timeout. Draw the request and name what you know about the payment. If you assume it failed, start with uncertain writes.",
-  "diagnosticAnswer": "A timeout establishes that the caller did not receive a timely answer. The provider may have completed the payment. Keep the operation pending, look up its durable identity and retry only when the provider's documented rules make that safe.",
-  "stages": [
+  "summary": "Build a checkout service from Java fundamentals through concurrency, persistence, deployment and recovery.",
+  "subjects": [
+    "java",
+    "dsa",
+    "design",
+    "distributed",
+    "services",
+    "cloud"
+  ],
+  "start": "java",
+  "pace": "Keep the same checkout example for six months. Each week add one behaviour and trace one failure by hand. Use the full DSA bank alongside the service work at your own pace. The linked SQL questions cover interview practice.",
+  "months": [
     {
-      "title": "Trace Java execution",
-      "task": "Follow a request into a handler. Explain reference values, resource ownership and the database call.",
-      "check": "Identify who owns the connection and what happens if the handler throws.",
-      "lessons": [
-        "Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.01 - Core Java - Values, References, and Equality",
-        "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.01 - Core Java - Resource Ownership and Try with Resources",
-        "Interview Preparation/07.01 - Follow a Java Request"
+      "title": "Java and data structures",
+      "first": "Study Java values, identity, types, exceptions and resource ownership. Implement a cart and trace two references to one mutable line item. Compare arrays, lists and maps.",
+      "second": "Continue through streams, concurrency, virtual threads and JVM diagnostics. Use the DSA tree, heap and graph notes to choose structures for stock and pending requests.",
+      "outcome": "Explain what owns each open resource and show a race that can oversell one item.",
+      "links": [
+        {
+          "label": "Core Java",
+          "id": "Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here"
+        },
+        {
+          "label": "Data structures",
+          "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+        }
       ]
     },
     {
-      "title": "Protect shared state",
-      "task": "Compare a visibility rule with an atomic update. Limit concurrent work and trace a cancelled future.",
-      "check": "Show why a map can protect one operation while a read-modify-write still races.",
-      "lessons": [
-        "Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.01 - Core Java - Memory Visibility, Locks, and Atomics",
-        "Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.02 - Core Java - Executors, Futures, and Cancellation",
-        "Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.03 - Core Java - Concurrent Collections and Liveness",
-        "Interview Preparation/07.02 - Concurrent Operations"
+      "title": "Algorithms for service workloads",
+      "first": "Follow the algorithm index from recursion and sorting through search, range queries and traversals. Compare sorting all orders with maintaining a bounded heap.",
+      "second": "Continue through greedy choices, paths, DP, list operations and bits. Start the numbered problem bank and alternate a familiar pattern with a new one each week.",
+      "outcome": "Estimate the memory needed for the top ten products over a growing stream and trace ties.",
+      "links": [
+        {
+          "label": "Algorithms",
+          "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+        },
+        {
+          "label": "All problem chapters",
+          "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+        }
       ]
     },
     {
-      "title": "Make database decisions",
-      "task": "Define a transaction, trace a concurrent write and choose an index for the actual access pattern.",
-      "check": "Explain what a caller knows when the connection drops during commit and which receipt resolves the result.",
-      "lessons": [
-        "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes",
-        "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns",
-        "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Joins and missing data",
-        "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Indexes and execution plans",
-        "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Transactions and locking",
-        "Interview Preparation/08.03 - Database Decisions",
-        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Payment timeout"
+      "title": "Model checkout and persistence",
+      "first": "Study design foundations, patterns and low-level design. Separate pricing, reservation and payment. Specify what a duplicate checkout request must return.",
+      "second": "Use system design basics and the public SQL questions to sketch tables, joins, indexes and a transaction boundary. Trace two buyers taking the last unit.",
+      "outcome": "Show which write prevents overselling and what can still fail after the transaction commits.",
+      "links": [
+        {
+          "label": "Design",
+          "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+        },
+        {
+          "label": "System basics",
+          "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+        },
+        {
+          "label": "SQL joins",
+          "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Joins and missing data"
+        }
       ]
     },
     {
-      "title": "Coordinate services",
-      "task": "Choose an owner for the order and the payment. Record a durable next step and compare a delayed projection with the authority.",
-      "check": "Send the same event twice and identify the constraint or receipt that prevents a duplicate effect.",
-      "lessons": [
-        "Microservices Architecture/01 Service Boundaries and Ownership/01.03 - Microservices Architecture - Private Data and Public Contracts",
-        "Microservices Architecture/02 Contracts That Survive a Release/02.02 - Microservices Architecture - Failure Contracts and Operation Identity",
-        "Microservices Architecture/04 Workflows Across Data Owners/04.01 - Microservices Architecture - Choose a Transaction Boundary",
-        "Microservices Architecture/05 Queries and Event History/05.02 - Microservices Architecture - Keep a Projection Trustworthy"
+      "title": "Coordinate independent services",
+      "first": "Use Distributed Systems to study remote calls, deadlocks, agreement and transactions. Draw the difference between an unprocessed request and a lost acknowledgement.",
+      "second": "Work through service chapters 01–05. Define an order API, propagate a stable operation ID and trace a stale projection after an event arrives twice.",
+      "outcome": "Explain how support can determine whether to retry, wait or reconcile a pending payment.",
+      "links": [
+        {
+          "label": "Distributed Systems",
+          "id": "Distributed Systems/00.01 - Distributed Systems - Start Here"
+        },
+        {
+          "label": "Service contracts",
+          "id": "Microservices Architecture/00.01 - Microservices Architecture - Start Here"
+        }
       ]
     },
     {
-      "title": "Diagnose and recover",
-      "task": "Measure a request from admission to storage and compare more workers with the database capacity.",
-      "check": "At a timeout, identify the queue and the next observation before adding instances.",
-      "lessons": [
-        "Interview Preparation/08.01 - Why More Workers Can Be Slower",
-        "Interview Preparation/08.02 - Browser to Service",
-        "Interview Preparation/08.04 - Storage and Recovery",
-        "Microservices Architecture/08 Operating a Changing Fleet/08.03 - Microservices Architecture - Respond and Restore"
+      "title": "Deploy and scale the service",
+      "first": "Complete service chapters 06–10 including rollout, worked designs and Java labs. Reproduce a slow dependency and compare bounded concurrency with adding workers.",
+      "second": "Follow the cloud sequence from Linux and containers through networking, Kubernetes, storage and autoscaling. Sketch a rollout with readiness and rollback conditions.",
+      "outcome": "Identify a bottleneck from queue delay and resource usage before proposing a capacity change.",
+      "links": [
+        {
+          "label": "Capacity",
+          "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.00 - Microservices Architecture - Capacity and Failure Isolation"
+        },
+        {
+          "label": "Java labs",
+          "id": "Microservices Architecture/10 Java Integration Labs/10.00 - Microservices Architecture - Java Integration Labs"
+        },
+        {
+          "label": "Cloud",
+          "id": "Cloud Infrastructure and Platform Engineering/00.01 - Cloud Infrastructure and Platform Engineering - Start Here"
+        }
+      ]
+    },
+    {
+      "title": "Operate through failure",
+      "first": "Use cloud delivery, regional design and reliability chapters. Plan a worker restart during checkout and reconcile the order, inventory and payment records.",
+      "second": "Study worked designs and incidents. Replay a zone outage and a delayed provider receipt. Write the timeline, customer impact and first safe recovery step.",
+      "outcome": "Hand another engineer a recovery procedure that protects completed orders and identifies unresolved ones.",
+      "links": [
+        {
+          "label": "Reliability",
+          "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+        },
+        {
+          "label": "Incidents",
+          "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+        },
+        {
+          "label": "Service designs",
+          "id": "Microservices Architecture/09 Worked Designs/09.00 - Microservices Architecture - Worked Designs"
+        }
       ]
     }
   ],
-  "plans": [
-    "Days 1–2 • Java and a request trace. Days 3–4 • Transactions and retries. Days 5–7 • Service boundaries and one incident.",
-    "Week 1 • Java. Week 2 • Concurrency and SQL. Week 3 • Services and recovery. Week 4 • Trace a failure and defend the result.",
-    "Month 1 • Build the request and persistence model. Month 2 • Add concurrency, retry recovery and an operational review.",
-    "Month 1 • Java and HTTP. Month 2 • Transactions and service contracts. Month 3 • Capacity, incident practice and project defence."
-  ],
   "challenge": "Draw checkout, lose the payment acknowledgement, restart the worker and receive the same result twice. Explain every durable record from request to customer status.",
-  "criteria": "Explain the transaction boundary, keep the operation identity stable and locate the bottleneck before changing capacity.",
-  "extra": [
-    "SDE II Interview Questions and Answers/00.01 - Master Question Index",
-    "Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here",
-    "Microservices Architecture/00.01 - Microservices Architecture - Start Here",
-    "Distributed Systems/00.00 - Distributed Systems - Reading Index",
-    "Cloud Infrastructure and Platform Engineering/07 Scheduling and Autoscaling/07.01 - Cloud Infrastructure and Platform Engineering - Resource Fit and Placement"
-  ]
+  "criteria": "Explain the transaction boundary, keep the operation identity stable and locate the bottleneck before changing capacity."
 }

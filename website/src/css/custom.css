@@ -228,67 +228,31 @@
   .goalCard:is(:hover,:focus-visible) .goalCardFoot > svg {transform: translateX(4px);}
 }
 .goalEyebrow {margin: 0 0 .45rem; color: var(--ifm-color-primary); font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em;}
-.goalSectionHead {display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.35rem;}
-.goalSectionHead h2 {margin: 0; letter-spacing: -.03em;}
-.goalSectionHead > p {max-width: 27rem; color: var(--muted); margin: 0; font-size: .94rem;}
 
 /* Guides */
 .goalPage {width: min(69rem, 92%); margin: 2rem auto 5rem;}
 .goalBack {font-size: .9rem; color: var(--muted); margin-bottom: 1.2rem;}
 .goalBack span {padding: 0 .6rem;}
 .goalHero {background: linear-gradient(115deg, var(--wash), var(--ifm-background-surface-color)); border-radius: 1.2rem; padding: clamp(1.4rem, 4vw, 2.6rem); border: 1px solid var(--edge);}
-.guideJumps {display: flex; gap: .25rem 1.6rem; flex-wrap: wrap; border-bottom: 1px solid var(--edge); padding-block: .85rem; font-size: .92rem; font-weight: 600;}
-.guideJumps a {padding: .35rem 0; color: var(--muted);}
-.guideJumps a:hover {color: var(--ifm-color-primary);}
-.goalOverview {scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);}
 .goalActions .button--secondary {background: var(--ifm-background-surface-color); border-color: var(--edge); color: var(--ifm-font-color-base);}
 .goalActions .button--secondary:hover {border-color: var(--ifm-color-primary);}
 .goalHero h1 {font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.05em; line-height: 1.1; margin: .3rem 0 .9rem;}
 .goalHero > p:not(.goalEyebrow) {font-size: 1.14rem; max-width: 45rem; color: var(--muted);}
 .goalActions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.4rem;}
 .goalActions .button {border-radius: .65rem; padding: .7rem 1rem;}
-.goalOverview {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem;}
-.goalPanel, .goalPlan {background: var(--ifm-background-surface-color); border: 1px solid var(--edge); border-radius: .9rem; padding: 1.35rem;}
-.goalPanel h2 {font-size: 1.15rem; margin: 0 0 .6rem;}
-.goalPanel p:last-child, .goalPlan p:last-child {margin-bottom: 0;}
-.goalHint {color: var(--muted); font-size: .9rem;}
-.goalDiagnostic {border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); margin: .9rem 0; padding: .55rem 0;}
-.goalDiagnostic summary {cursor: pointer; color: var(--ifm-color-primary); font-weight: 650;}
-.goalDiagnostic p {margin: .65rem 0 .15rem;}
 .goalSection {margin-top: 3.5rem; scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);}
 .goalSection > h2 {letter-spacing: -.03em;}
-.goalStages {list-style: none; padding: 0; margin: 0;}
-.goalStage {display: grid; grid-template-columns: 2.6rem minmax(0,1fr); gap: 1.25rem; position: relative; padding-bottom: 1.1rem; margin: 0;}
-.goalStage:not(:last-child)::before {content: ''; position: absolute; left: 1.3rem; top: 2.6rem; bottom: 0; border-left: 2px solid var(--edge);}
-.goalStage > div:last-child {background: var(--ifm-background-surface-color); border-radius: 1rem; border: 1px solid var(--edge); padding: clamp(1rem, 3vw, 1.6rem); box-shadow: var(--card-shadow); overflow-wrap: anywhere;}
-.goalStage h3 {margin: .05rem 0 .4rem; font-size: 1.27rem;}
-.goalStage p {max-width: 57rem;}
-.goalStageNumber {display: grid; place-items: center; height: 2.6rem; border-radius: 50%; color: var(--ifm-background-surface-color); background: var(--ifm-color-primary); font-weight: 700; font-size: .96rem;}
 .goalLessons {display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .9rem 0 1rem;}
 .goalLessons li {margin: 0;}
 .goalLessons a {display: inline-block; background: var(--ifm-background-surface-color); border: 1px solid var(--edge); border-radius: .5rem; padding: .38rem .68rem; font-size: .9rem; font-weight: 600;}
 .goalLessons a:hover {border-color: var(--ifm-color-primary); text-decoration: none;}
 .goalCheck {margin: 0; padding: .8rem 1rem; background: var(--wash); border-radius: .6rem; font-size: .93rem;}
-.goalPlans {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem;}
-.goalPlan h3 {font-size: 1.05rem; margin: 0 0 .5rem;}
-.goalPlan p {font-size: .93rem;}
 .goalFinal {background: var(--wash); border: 1px solid var(--edge); border-radius: 1rem; padding: 1.6rem;}
 .goalFinal h3 {font-size: 1.05rem; margin-top: 1.2rem;}
 .goalFinal p:last-child {margin-bottom: 0;}
-.goalExtra {columns: 2; padding-left: 1.2rem;}
-.goalExtra li {break-inside: avoid; padding: .2rem 0;}
 .goalBreadcrumb {margin: 0 0 1rem; color: var(--muted); font-size: .86rem; overflow-wrap: anywhere;}
 @media (max-width: 700px) {
-  .goalSectionHead {display: block;}
-  .goalSectionHead > p {margin-top: .7rem;}
-  .goalOverview, .goalPlans {grid-template-columns: 1fr;}
-  .goalStage {grid-template-columns: minmax(0,1fr); gap: 0;}
-  .goalStageNumber {position: absolute; top: 1rem; left: 1rem; height: 2rem; width: 2rem; font-size: .8rem;}
-  .goalStage h3 {padding-left: 2.65rem; min-height: 2rem; font-size: 1.12rem;}
-  .goalStage:not(:last-child)::before {display: none;}
-  .guideJumps {column-gap: 1rem;}
   .goalSection {margin-top: 2.5rem;}
-  .goalExtra {columns: 1;}
   .libraryMode {gap: 1rem; font-size: .9rem; margin: .65rem 0 1.1rem;}
   .libraryMode a {gap: .3rem;}
 }
@@ -367,4 +331,27 @@ html:is([class*='docs-doc-id-Distributed Systems/'], [class*='docs-doc-id-Micros
   stroke: var(--ifm-background-color) !important;
   stroke-width: 3px !important;
   stroke-linejoin: round;
+}
+.goalSubjects {list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem;}
+.goalSubject {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 1.1rem;
+  border: 1px solid var(--edge);
+  background: var(--ifm-background-surface-color);
+  border-radius: .7rem;
+  color: var(--ifm-font-color-base);
+}
+.goalSubject:hover {border-color: var(--ifm-color-primary); text-decoration: none;}
+.goalSubjectDescription {display: block; margin-top: .15rem; color: var(--muted); font-size: .9rem;}
+.goalSubjectCount {white-space: nowrap; font-size: .85rem; color: var(--ifm-color-primary);}
+.goalMonths {display: grid; gap: .65rem;}
+.goalMonth {border: 1px solid var(--edge); border-radius: .7rem; background: var(--ifm-background-surface-color);}
+.goalMonth summary {padding: .85rem 1.1rem; cursor: pointer; font-weight: 700;}
+.goalMonth summary span {display: inline-block; margin-right: .8rem; color: var(--ifm-color-primary); font-size: .88rem;}
+.goalMonthBody {padding: .25rem 1.1rem .7rem;}
+@media (max-width: 500px) {
+  .goalSubject {flex-direction: column; align-items: flex-start; gap: .35rem;}
 }

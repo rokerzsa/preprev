@@ -31,17 +31,27 @@ export function samePath(left, right) {
   return normalize(left) === normalize(right);
 }
 
-export function lessonTitle(id) {
-  const title = id.split('/').pop()
-    .replace(/^\d+\.\d+\s*-\s*/, '')
-    .replace(/^(?:AI Engineering|Amazon Leadership Principles|Core Java|Distributed Systems|Microservices Architecture|Design Pattern and System Design|Mathematics for ML|Perceptrons to LLMs|Marketing|Sales|Interview Preparation)\s*-\s*/, '');
-  return ['Reading Index', 'Start Here'].includes(title) ? id.split('/')[0] + ' — ' + title : title;
+export function goalSubjects(goal, courses) {
+  return goal.subjects.map(key => {
+    const course = courses.find(item => item.key === key);
+    if (!course) throw new Error('Unknown subject ' + key + ' in ' + goal.slug);
+    return course;
+  });
 }
 
-export function goalLessons(goal, docs) {
-  const byId = new Map(docs.map(doc => [doc.id, doc]));
-  return goal.stages.flatMap(stage => stage.lessons.map(id => {
-    const doc = byId.get(id);
-    return {id, title: lessonTitle(id), path: doc?.path};
-  }));
+export function subjectTree(items, course) {
+  return items.find(item => item.type === 'category' && item.label === course.label);
+}
+
+// Keep the existing category links, lesson labels and child order.
+export function withGoal(item, slug) {
+  return {
+    ...item,
+    ...(item.href && {href: addGoal(item.href, slug)}),
+    ...(item.items && {items: item.items.map(child => withGoal(child, slug))}),
+  };
+}
+
+export function lastPage(tree) {
+  return tree.items?.length ? lastPage(tree.items[tree.items.length - 1]) : tree;
 }

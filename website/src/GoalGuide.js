@@ -3,10 +3,10 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {useLatestVersion} from '@docusaurus/plugin-content-docs/client';
-import {addGoal, goals, lessonTitle} from './goalRoutes';
+import {addGoal, goals, goalSubjects} from './goalRoutes';
+import useCourses from './useCourses';
 import {GoalMark, GoalStats} from './GoalMark';
 
-const times = ['7 days', '30 days', '60 days', '90 days'];
 const sources = {
   'amazon-sde-2': {
     href: 'https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-engineer-ii',
@@ -20,18 +20,16 @@ const sources = {
   },
 };
 
-function LessonLink({id, docs, goal}) {
-  const doc = docs.get(id);
-  if (!doc) throw new Error('Missing public lesson for ' + goal.slug + ' — ' + id);
-  return <Link to={addGoal(doc.path, goal.slug)}>{lessonTitle(id)}</Link>;
-}
-
 export default function GoalGuide({slug}) {
   const goal = goals.find(item => item.slug === slug);
+  const courses = useCourses();
+  const subjects = goalSubjects(goal, courses);
+  const start = subjects.find(subject => subject.key === goal.start);
+  const questionBank = courses.find(course => course.key === 'questions');
   const {docs} = useLatestVersion();
   const byId = new Map(docs.map(doc => [doc.id, doc]));
-  const first = goal.stages[0].lessons[0];
   const source = sources[slug];
+  const scoped = path => addGoal(path, slug);
 
   return (
     <Layout title={goal.title} description={goal.summary}>
@@ -42,76 +40,59 @@ export default function GoalGuide({slug}) {
           <Heading as="h1">{goal.title}</Heading>
           <p>{goal.summary}</p>
           <div className="goalActions">
-            {byId.has(first) && <Link className="button button--primary" to={addGoal(byId.get(first).path, goal.slug)}>Start the first lesson</Link>}
-            <a className="button button--secondary" href="#roadmap">View roadmap ↓</a>
+            <Link className="button button--primary" to={scoped(start.to)}>Start with {start.key === 'dsa' ? 'DSA' : start.label}</Link>
+            <a className="button button--secondary" href="#roadmap">View six-month plan</a>
           </div>
         </header>
-        <nav className="guideJumps" aria-label="Guide sections">
-          <a href="#start">Starting check</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#schedule">Study plans</a>
-          <a href="#rehearsal">Final rehearsal</a>
-          <a href="#resources">Resources</a>
-        </nav>
-        <div id="start" className="goalOverview">
-          <section className="goalPanel">
-            <Heading as="h2">Before you begin</Heading>
-            <p>{goal.prerequisite}</p>
-            {source && <p>{source.note} Consult the <a href={source.href}>{source.label}</a> and use your invitation to choose the relevant rounds.</p>}
-          </section>
-          <section className="goalPanel">
-            <Heading as="h2">Find your starting point</Heading>
-            <p>{goal.diagnostic}</p>
-            <details className="goalDiagnostic">
-              <summary>Check your starting answer</summary>
-              <p>{goal.diagnosticAnswer}</p>
-            </details>
-            <p className="goalHint">Try the question before opening the answer. Revisit a stage when its check is difficult.</p>
-          </section>
-        </div>
-        <section id="roadmap" className="goalSection">
-          <div className="goalSectionHead">
-            <div><p className="goalEyebrow">Your route</p><Heading as="h2">Learn and practise in order</Heading></div>
-            <p>Each stage combines a decision, selected lessons and a check. Keep your attempts in your own notes.</p>
-          </div>
-          <ol className="goalStages">
-            {goal.stages.map((stage, index) => (
-              <li className="goalStage" key={stage.title}>
-                <div className="goalStageNumber" aria-hidden="true">{String(index + 1).padStart(2, '0')}</div>
-                <div>
-                  <Heading as="h3">{stage.title}</Heading>
-                  <p>{stage.task}</p>
-                  <ul className="goalLessons">
-                    {stage.lessons.map(id => <li key={id}><LessonLink id={id} docs={byId} goal={goal} /></li>)}
-                  </ul>
-                  <p className="goalCheck"><strong>Check your understanding.</strong> {stage.check}</p>
-                </div>
+        <section id="subjects" className="goalSection">
+          <Heading as="h2">Course subjects</Heading>
+          <ul className="goalSubjects">
+            {subjects.map(subject => (
+              <li key={subject.key}>
+                <Link className="goalSubject" to={scoped(subject.to)}>
+                  <span><strong>{subject.label}</strong><span className="goalSubjectDescription">{subject.description}</span></span>
+                  <span className="goalSubjectCount">{subject.count} notes →</span>
+                </Link>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
-        <section id="schedule" className="goalSection">
-          <p className="goalEyebrow">Make a schedule</p>
-          <Heading as="h2">Choose your available time</Heading>
-          <p>These are starting plans. Adjust the pace to your baseline and the time you can give each session.</p>
-          <div className="goalPlans">
-            {goal.plans.map((plan, index) => <article className="goalPlan" key={times[index]}><Heading as="h3">{times[index]}</Heading><p>{plan}</p></article>)}
+        <section id="roadmap" className="goalSection">
+          <Heading as="h2">Six-month study plan</Heading>
+          <p>{goal.pace}</p>
+          {start.key === 'dsa' && <p>All 167 standalone problems are available. Spread them across more weeks if you need additional time for first attempts, retries or design practice.</p>}
+          {source && <p>{source.note} Check your invitation for the format of your rounds. <a href={source.href}>{source.label}</a></p>}
+          <div className="goalMonths">
+            {goal.months.map((month, index) => (
+              <details className="goalMonth" key={month.title} open={index === 0 ? true : undefined}>
+                <summary><span>Month {index + 1}</span>{month.title}</summary>
+                <div className="goalMonthBody">
+                  <p><strong>Weeks 1–2</strong> {month.first}</p>
+                  <p><strong>Weeks 3–4</strong> {month.second}</p>
+                  <p className="goalCheck"><strong>Month-end check</strong> {month.outcome}</p>
+                  <ul className="goalLessons">
+                    {month.links.map(({label, id}) => {
+                      const doc = byId.get(id);
+                      if (!doc) throw new Error('Missing guide link for ' + slug + ' — ' + id);
+                      return <li key={id}><Link to={scoped(doc.path)}>{label}</Link></li>;
+                    })}
+                  </ul>
+                </div>
+              </details>
+            ))}
           </div>
         </section>
         <section id="rehearsal" className="goalSection goalFinal">
-          <p className="goalEyebrow">Put it together</p>
           <Heading as="h2">Final rehearsal</Heading>
           <p>{goal.challenge}</p>
-          <Heading as="h3">What readiness looks like</Heading>
-          <p>{goal.criteria}</p>
-          <p>Record the part that needed a hint, revisit that stage and repeat with a different input.</p>
+          <p><strong>What to demonstrate</strong> {goal.criteria}</p>
         </section>
-        <section id="resources" className="goalSection">
-          <p className="goalEyebrow">When you want more depth</p>
-          <Heading as="h2">Supporting material</Heading>
-          <ul className="goalExtra">{goal.extra.map(id => <li key={id}><LessonLink id={id} docs={byId} goal={goal} /></li>)}</ul>
-          <p><Link to="/?mode=subjects">Browse the complete subject catalogue</Link></p>
-        </section>
+        {slug !== 'sales-marketing' && (
+          <section id="resources" className="goalSection">
+            <Heading as="h2">Interview reference</Heading>
+            <p>Use the question bank for extra practice by topic. <Link to={scoped(questionBank.to)}>{questionBank.label}</Link></p>
+          </section>
+        )}
       </main>
     </Layout>
   );

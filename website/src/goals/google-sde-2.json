@@ -1,92 +1,118 @@
 {
   "slug": "google-sde-2",
   "title": "Crack Google SDE II",
-  "summary": "Explain an algorithm, adapt when constraints change and show how you work with others.",
-  "prerequisite": "Be comfortable coding in one language and estimating time and space. Check the role and rounds in your invitation.",
-  "diagnostic": "Find the first value at least 4 in [1, 4, 4, 9]. Explain the search boundary. If you can defend it and handle an empty array, begin with the graph stage.",
-  "diagnosticAnswer": "With zero-based indexing the answer is 1. Maintain a half-open candidate interval and keep the first possible position when its value meets the target. An empty array returns insertion position 0.",
-  "stages": [
+  "summary": "Learn the foundations, solve unfamiliar problems and adapt your explanation when the constraints change.",
+  "subjects": [
+    "java",
+    "dsa",
+    "graph",
+    "design",
+    "interviews"
+  ],
+  "start": "dsa",
+  "pace": "Start with DSA and use Java for implementation practice. Once a week, explain a solution without notes and ask someone to change one constraint. Use your invitation to decide how much design practice to schedule.",
+  "months": [
     {
-      "title": "Explain a search boundary",
-      "task": "Write a lower bound, then search for the minimum feasible processing rate. Have a partner change one condition.",
-      "check": "Show why a feasible rate leaves all larger rates feasible. Trace one element and a missing target.",
-      "lessons": [
-        "Data Structures and Algorithm/03 Problem Solving/05.01 - Two Sum",
-        "Data Structures and Algorithm/03 Problem Solving/09.02 - Lower Bound Position",
-        "Data Structures and Algorithm/03 Problem Solving/09.08 - Minimum Processing Rate",
-        "Data Structures and Algorithm/03 Problem Solving/08.02 - Longest Substring Without Repeated Units"
+      "title": "Represent data and estimate cost",
+      "first": "Trace shared objects, mutation, time and space. Compare arrays, strings, maps and linked lists. Draw the effect of deleting the head, middle and final node.",
+      "second": "Study stacks, queues, trees, heaps, graphs, tries and disjoint sets. Represent a sparse network two ways and estimate memory as it grows.",
+      "outcome": "Choose a structure for prefix lookup, then explain what changes when only exact matches matter.",
+      "links": [
+        {
+          "label": "Data structures",
+          "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+        },
+        {
+          "label": "Java refresher",
+          "id": "Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here"
+        }
       ]
     },
     {
-      "title": "Traverse trees and manage a frontier",
-      "task": "Compare recursive depth-first traversal with a queue. Then choose a bounded heap to keep frequent values.",
-      "check": "Trace a tree with only left children and a wide final level. Explain the largest stack or queue each method needs.",
-      "lessons": [
-        "Data Structures and Algorithm/03 Problem Solving/11.01 - Validate Nested Delimiters",
-        "Data Structures and Algorithm/03 Problem Solving/12.01 - Maximum Depth of a Binary Tree",
-        "Data Structures and Algorithm/03 Problem Solving/12.02 - Binary Tree Level Order and Right-Side View",
-        "Data Structures and Algorithm/03 Problem Solving/14.01 - Top K Frequent Values"
+      "title": "Derive algorithms from invariants",
+      "first": "Work through recursion, sorting, search, range patterns and traversals. Mark the first possible answer after each binary search step. Compare BFS and DFS on a disconnected graph.",
+      "second": "Finish backtracking, greedy choices, weighted paths, spanning trees, DP, linked-list patterns, monotonic structures and bits. Use Graph Theory to justify a connectivity claim.",
+      "outcome": "Explain the proof and complexity of a search, then find an input that breaks a tempting shortcut.",
+      "links": [
+        {
+          "label": "Algorithms",
+          "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+        },
+        {
+          "label": "Graph Theory",
+          "id": "Graph Theory/00.00 - Graph Theory - Reading Index"
+        }
       ]
     },
     {
-      "title": "Choose a graph model",
-      "task": "Draw a grid as a graph. Solve a shortest path before allowing one blocked cell. Then model a dependency cycle.",
-      "check": "Give a case where reaching the same cell with the allowance unused changes the answer. Explain why cycle detection needs different state.",
-      "lessons": [
-        "Data Structures and Algorithm/03 Problem Solving/15.03 - Fewest Edges to a Vertex",
-        "Data Structures and Algorithm/03 Problem Solving/15.12 - Fewest Moves Across a Grid",
-        "Data Structures and Algorithm/03 Problem Solving/15.13 - Fewest Moves with One Blocked Cell Allowed",
-        "Data Structures and Algorithm/03 Problem Solving/16.01 - Detect a Directed Graph Cycle"
+      "title": "Problem solving · chapters 01–12",
+      "first": "Study chapters 01–06 in order. Change an existence question into counting all pairs. Check duplicates, empty inputs and whether the original order must survive.",
+      "second": "Cover chapters 07–12. Replace a positive array with signed values, change a search boundary and compare tree traversal orders. Retry missed prompts without hints.",
+      "outcome": "Show exactly why a shrinking window fails for signed values and derive an alternative.",
+      "links": [
+        {
+          "label": "Problem solving",
+          "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+        },
+        {
+          "label": "Practice map",
+          "id": "Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map"
+        }
       ]
     },
     {
-      "title": "Build a recurrence",
-      "task": "Define each state in one sentence. Work a grid by hand, then compare two sequences.",
-      "check": "Explain base cases and evaluation order. Identify what is lost by keeping only one row.",
-      "lessons": [
-        "Data Structures and Algorithm/03 Problem Solving/18.01 - Enumerate Subsets of Distinct Values",
-        "Data Structures and Algorithm/03 Problem Solving/24.01 - Dynamic Programming State Design",
-        "Data Structures and Algorithm/03 Problem Solving/23.01 - Count Grid Paths With or Without Obstacles",
-        "Data Structures and Algorithm/03 Problem Solving/24.02 - Longest Common Subsequence Length"
+      "title": "Problems 13–24 and graph models",
+      "first": "Move from tries and heaps to grid search, cycle detection, intervals and backtracking. Define a vertex before choosing an algorithm. Extend a grid search to allow one obstacle removal.",
+      "second": "Continue through palindrome variants, contiguous optimisation, linear DP, coins, grids and sequences. Derive each recurrence from choices and trace one small table.",
+      "outcome": "Show two visits to the same cell that cannot share a visited flag. Bound the number of states.",
+      "links": [
+        {
+          "label": "Chapter 13",
+          "id": "Data Structures and Algorithm/03 Problem Solving/13.00 - Tries and Dictionary Queries Interview Path"
+        },
+        {
+          "label": "Graph Theory",
+          "id": "Graph Theory/00.00 - Graph Theory - Reading Index"
+        }
       ]
     },
     {
-      "title": "Respond to a change",
-      "task": "Try a fresh prompt without opening the checks. After 15 minutes change the input order or memory budget and revise your approach aloud.",
-      "check": "Name the failed assumption, trace a counterexample and defend the revised complexity.",
-      "lessons": [
-        "Interview Preparation/06.01 - Live Coding Choices",
-        "Interview Preparation/06.04 - Coding Changes Under Pressure",
-        "Interview Preparation/06.02 - Coding Decisions and Checks"
+      "title": "Problems 25–36 and design alternatives",
+      "first": "Study stock states through disjoint sets. Compare maintaining a running answer with recomputing it after every change. Read the design foundations and model a small API.",
+      "second": "Complete shortest paths, mutable ranges, string search, critical edges, sorting and advanced tree problems. Sketch two feed designs under different read and write loads.",
+      "outcome": "Defend a choice using concrete costs. Change the input size or traffic mix and explain when to switch.",
+      "links": [
+        {
+          "label": "Chapter 25",
+          "id": "Data Structures and Algorithm/03 Problem Solving/25.00 - Stock Transaction States Interview Path"
+        },
+        {
+          "label": "Design",
+          "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+        },
+        {
+          "label": "Cases",
+          "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+        }
       ]
     },
     {
-      "title": "Discuss teamwork and trade-offs",
-      "task": "Use a real disagreement to explain how you sought evidence and changed a plan. If design is scheduled, draw the feed and invite a new constraint.",
-      "check": "Distinguish your decision from the team outcome. Give the interviewer a concrete alternative to challenge.",
-      "lessons": [
-        "Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank",
-        "Interview Preparation/05.02 - Project and Leadership Conversations",
-        "Interview Preparation/04.01 - Review an Interview Attempt"
+      "title": "Unseen problems and collaboration",
+      "first": "Choose uncued prompts across distant chapters. Practise stating assumptions, coding, tracing and analysing cost in one sitting. Review a project disagreement from both perspectives.",
+      "second": "Run two mock sessions with different partners or record yourself. Change a requirement halfway through. Repeat the weakest attempt after a day without looking at the answer.",
+      "outcome": "Explain what feedback changed your approach and demonstrate the revised solution on an edge case.",
+      "links": [
+        {
+          "label": "Practice directory",
+          "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+        },
+        {
+          "label": "Interview preparation",
+          "id": "Interview Preparation/00.00 - Interview Preparation Index"
+        }
       ]
     }
   ],
-  "plans": [
-    "Days 1–2 • Search and graph drills. Days 3–4 • Recurrences. Days 5–7 • Two timed changes, one teamwork story and a retry.",
-    "Week 1 • Invariants. Week 2 • Graphs. Week 3 • Recurrences and counterexamples. Week 4 • Two mixed mocks and a project discussion.",
-    "Weeks 1–4 • Alternate pattern study and unseen problems. Weeks 5–8 • Practise changed constraints twice weekly and add the confirmed discussion rounds.",
-    "Month 1 • Derive basic algorithms. Month 2 • Mix graphs and dynamic programming. Month 3 • Run unfamiliar mocks and explain each correction to a partner."
-  ],
   "challenge": "Give yourself 45 minutes. Clarify a grid problem in five, implement in 20, then allow one obstacle removal. Use the last five minutes to trace the revised answer.",
-  "criteria": "Justify your state and running time, handle impossible paths and revise a decision in response to feedback.",
-  "extra": [
-    "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving",
-    "Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map",
-    "Graph Theory/00.00 - Graph Theory - Reading Index",
-    "SDE II Interview Questions and Answers/00.01 - Master Question Index",
-    "Interview Preparation/12.02 - Company Preparation Routes",
-    "Interview Preparation/10.01 - Design One Feed Two Ways",
-    "Interview Preparation/10.02 - Design Interruptions",
-    "Data Structures and Algorithm/03 Problem Solving/30.01 - Incremental Connectivity"
-  ]
+  "criteria": "Justify your state and running time, handle impossible paths and revise a decision in response to feedback."
 }

@@ -5,7 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import courses from '../../courses.json';
-import {addGoal, getGoal, lessonTitle, samePath} from '../../goalRoutes';
+import {addGoal, getGoal, goalSubjects, samePath, subjectTree, withGoal} from '../../goalRoutes';
 
 export default function DocSidebar(props) {
   const {search} = useLocation();
@@ -14,34 +14,28 @@ export default function DocSidebar(props) {
   const {docs} = useLatestVersion();
   const guidePath = useBaseUrl('/goals/' + (goal?.slug || ''));
   const homePath = useBaseUrl('/');
-  const byId = new Map(docs.map(doc => [doc.id, doc]));
   const current = docs.find(doc => samePath(doc.path, props.path));
-
-  if (goal) {
-    const link = (label, href) => ({type: 'link', label, href, autoAddBaseUrl: false});
-    const items = [
-      {type: 'html', value: goal.title, className: 'subjectArea'},
-      link('← Goal guide', guidePath),
-      ...goal.stages.map((stage, index) => ({
-        type: 'category',
-        label: String(index + 1).padStart(2, '0') + ' · ' + stage.title,
-        collapsible: true,
-        collapsed: true,
-        items: stage.lessons.flatMap(id => {
-          const doc = byId.get(id);
-          return doc ? [link(lessonTitle(id), addGoal(doc.path, goal.slug))] : [];
-        }),
-      })),
-      link('Switch goal', homePath),
-      link('Browse subjects', homePath + '?mode=subjects'),
-    ];
-    return <OriginalDocSidebar {...props} sidebar={items} path={addGoal(current?.path || props.path, goal.slug)} />;
-  }
 
   const course = courses.find(item => current?.id.startsWith(item.directory + '/'));
   if (!course) return <OriginalDocSidebar {...props} />;
-  const subject = props.sidebar.find(item => item.type === 'category' && item.label === course.label);
+  const subject = subjectTree(props.sidebar, course);
   if (!subject) return <OriginalDocSidebar {...props} />;
+
+  if (goal) {
+    const link = (label, href) => ({type: 'link', label, href, autoAddBaseUrl: false});
+    const subjects = goalSubjects(goal, courses);
+    const items = [
+      {type: 'html', value: goal.title, className: 'subjectArea'},
+      link('← Course guide', guidePath),
+      ...subjects.map(item => withGoal(subjectTree(props.sidebar, item), goal.slug)),
+    ];
+    if (!goal.subjects.includes(course.key)) {
+      items.push({type: 'html', value: 'Reference', className: 'subjectArea'}, withGoal(subject, goal.slug));
+    }
+    items.push(link('Switch goal', homePath), link('Browse subjects', homePath + '?mode=subjects'));
+    return <OriginalDocSidebar {...props} sidebar={items} path={addGoal(current.path, goal.slug)} />;
+  }
+
   const heading = {type: 'html', value: course.area, className: 'subjectArea'};
   const browse = {type: 'link', label: 'Browse all subjects', href: homePath + '?mode=subjects', autoAddBaseUrl: false};
   return <OriginalDocSidebar {...props} sidebar={[heading, subject, browse]} />;

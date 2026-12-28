@@ -1,82 +1,125 @@
 {
   "slug": "ai-engineer",
   "title": "Become an AI Engineer",
-  "summary": "Build, evaluate and operate an AI assistant that respects its evidence and permissions.",
-  "prerequisite": "Basic programming and HTTP are useful. If vectors or derivatives feel unfamiliar, start with the foundations links.",
-  "diagnostic": "An assistant quotes a withdrawn policy. Identify whether the failure could be in the source, retrieval or answer. State what evidence you would inspect before changing the prompt.",
-  "diagnosticAnswer": "Check the current source and its version, the indexed copy, the passages actually retrieved and the answer's citation. Any one of these can be stale or inconsistent. An unsupported answer can also occur when the right passage was retrieved.",
-  "stages": [
+  "summary": "Follow a prediction from its mathematical foundations to a deployed assistant you can evaluate and operate.",
+  "subjects": [
+    "math",
+    "models",
+    "ai",
+    "cloud"
+  ],
+  "start": "math",
+  "pace": "Use one small policy assistant throughout. Keep its source passages, expected answers and a few difficult questions together. Reserve a weekly session to reproduce a calculation or compare a new version with the previous one.",
+  "months": [
     {
-      "title": "Build the model foundations",
-      "task": "Represent a short sentence as token IDs. Trace embeddings through attention and explain how the model chooses the next token.",
-      "check": "Explain why token boundaries affect context size and why an attention weight alone cannot establish a claim.",
-      "lessons": [
-        "Mathematics for ML/01 Linear Algebra/01.01 - Mathematics for ML - Vectors - Foundations",
-        "Mathematics for ML/02 Calculus and Optimization/02.04 - Mathematics for ML - Chain rule",
-        "Perceptrons to LLMs/03 Natural Language Processing/03.03 - Perceptrons to LLMs - Subword tokenization",
-        "Perceptrons to LLMs/05 Attention Mechanisms/05.04 - Perceptrons to LLMs - Queries, keys and values",
-        "Perceptrons to LLMs/07 Large Language Models/07.05 - Perceptrons to LLMs - Autoregressive sampling"
+      "title": "Mathematics behind a prediction",
+      "first": "Work through vectors, matrix shapes, dot products and projections. Represent two passages and a question as small vectors and rank them by similarity.",
+      "second": "Study gradients, the chain rule, probability, softmax and log loss. Calculate the probability of a target token before and after one update.",
+      "outcome": "Explain how a prediction can keep the same top choice while its loss changes. Show the numbers.",
+      "links": [
+        {
+          "label": "Mathematics for ML",
+          "id": "Mathematics for ML/00.00 - Mathematics for ML - Reading Index"
+        },
+        {
+          "label": "Probability",
+          "id": "Mathematics for ML/03 Probability and Statistics/03.00 - Mathematics for ML - Probability and Statistics"
+        }
       ]
     },
     {
-      "title": "Ground an answer",
-      "task": "Follow a policy document from ingestion through retrieval, ranking and citation. Compare a missing exception with a wrong answer over correct evidence.",
-      "check": "Name the source version, relevant passage and a retrieval change that would find the exception.",
-      "lessons": [
-        "AI Engineering/06 Retrieval/06.04 - AI Engineering - From documents to a grounded answer",
-        "AI Engineering/06 Retrieval/06.02 - AI Engineering - Contextual retrieval",
-        "AI Engineering/06 Retrieval/06.03 - AI Engineering - Ranking quality",
-        "Perceptrons to LLMs/07 Large Language Models/07.06 - Perceptrons to LLMs - Evaluation and failure analysis"
+      "title": "Train a small language model",
+      "first": "Follow model chapters 01–02. Trace a perceptron, add a hidden layer and check the direction of an update. Separate training examples from a fixed evaluation set.",
+      "second": "Use chapters 03–04 to compare tokenisation and sequence models. Train or trace a simple baseline and examine where context changes a next-token prediction.",
+      "outcome": "Reproduce one failed prediction and explain whether the missing signal is in the input, model or evaluation.",
+      "links": [
+        {
+          "label": "Neural networks",
+          "id": "Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index"
+        },
+        {
+          "label": "Language processing",
+          "id": "Perceptrons to LLMs/03 Natural Language Processing/03.00 - Perceptrons to LLMs - Natural Language Processing"
+        }
       ]
     },
     {
-      "title": "Evaluate and protect",
-      "task": "Create a small set of answerable, unanswerable and access-restricted questions. Score support and define a release threshold.",
-      "check": "When access is removed, explain what can be shown if the permission service times out.",
-      "lessons": [
-        "AI Engineering/02 Evaluation/02.01 - AI Engineering - Scoring rubric",
-        "AI Engineering/02 Evaluation/02.02 - AI Engineering - Evidence quality",
-        "AI Engineering/01 AI Security/01.01 - AI Engineering - Instruction boundaries",
-        "AI Engineering/01 AI Security/01.03 - AI Engineering - Policy decisions",
-        "AI Engineering/02 Evaluation/02.04 - AI Engineering - Release checks"
+      "title": "Build and inspect a transformer",
+      "first": "In chapters 05–06 calculate attention weights for a short sequence. Apply a causal mask and trace the residual path through a transformer block.",
+      "second": "Follow chapters 07–08 and the small GPT project. Compare two decoding settings with a fixed prompt. Estimate how a longer context changes cache demand.",
+      "outcome": "Draw the path from token IDs to logits and identify what can be reused for the next token.",
+      "links": [
+        {
+          "label": "Attention",
+          "id": "Perceptrons to LLMs/05 Attention Mechanisms/05.00 - Perceptrons to LLMs - Attention Mechanisms"
+        },
+        {
+          "label": "Language models",
+          "id": "Perceptrons to LLMs/07 Large Language Models/07.00 - Perceptrons to LLMs - Large Language Models"
+        }
       ]
     },
     {
-      "title": "Operate the system",
-      "task": "Draw admission, model serving and a durable tool request. Estimate how a burst affects the queue and keep an uncertain action pending.",
-      "check": "At 30 requests per second and two seconds per call, estimate 60 calls in flight. Compare with 50 slots and name the overload response.",
-      "lessons": [
-        "AI Engineering/03 Model Gateway/03.01 - AI Engineering - Gateway contract",
-        "AI Engineering/05 Inference Operations/05.03 - AI Engineering - Scaling a burst",
-        "AI Engineering/07 Durable Agents/07.05 - AI Engineering - Queue-based execution",
-        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Agent failure"
+      "title": "Define quality before adding tools",
+      "first": "Explore multimodal, diffusion and experimental chapters 09–11. Pick one comparison and hold the data and scoring method fixed. Record a failure that an average hides.",
+      "second": "Use AI Engineering chapters 01–03 to specify allowed sources, refusal conditions, a scoring rubric and a model gateway. Score the same incomplete answer on correctness and support.",
+      "outcome": "Produce a small evaluation set with a valid request, missing evidence and revoked access. Define a release blocker.",
+      "links": [
+        {
+          "label": "Experiments",
+          "id": "Perceptrons to LLMs/11 Advanced Language Model Experiments/11.00 - Perceptrons to LLMs - Advanced Language Model Experiments"
+        },
+        {
+          "label": "AI Engineering",
+          "id": "AI Engineering/00.00 - AI Engineering - Reading Index"
+        },
+        {
+          "label": "Evaluation",
+          "id": "AI Engineering/02 Evaluation/02.00 - AI Engineering - Evaluation"
+        }
       ]
     },
     {
-      "title": "Make a release decision",
-      "task": "Design the enterprise assistant. At the access change, revisit cached answers, citations and monitoring before deciding whether to ship.",
-      "check": "State a stop condition, a recovery owner and the evidence needed to reopen.",
-      "lessons": [
-        "AI Engineering/08 Advanced Integrations/08.04 - AI Engineering - Design an enterprise knowledge assistant",
-        "AI Engineering/09.00 - AI Engineering - Release rehearsal",
-        "Interview Preparation/13.01 - Live Interview Rehearsals"
+      "title": "Serve, retrieve and act",
+      "first": "Study serving and inference operations. Compare latency and throughput under a burst. Use the cloud chapters to size workers and choose a readiness signal.",
+      "second": "In retrieval and durable agents, trace a question through filtering, ranking and generation. Simulate a tool timeout and a repeated request for the same action.",
+      "outcome": "Distinguish a retrieval miss from an unsupported answer. Explain how to inspect a pending action without repeating it.",
+      "links": [
+        {
+          "label": "Serving",
+          "id": "AI Engineering/04 Serving Models/04.00 - AI Engineering - Serving Models"
+        },
+        {
+          "label": "Retrieval",
+          "id": "AI Engineering/06 Retrieval/06.00 - AI Engineering - Retrieval"
+        },
+        {
+          "label": "Cloud",
+          "id": "Cloud Infrastructure and Platform Engineering/00.01 - Cloud Infrastructure and Platform Engineering - Start Here"
+        }
+      ]
+    },
+    {
+      "title": "Decide whether to release",
+      "first": "Connect the assistant to one additional source. Record evidence, latency and cost for every case. Repeat the evaluation after changing one permission or document version.",
+      "second": "Use the release rehearsal and cloud incidents. Simulate a worker loss during a traffic spike. Decide whether to shed load, pause a feature or roll back.",
+      "outcome": "Write a release decision with a failure example, supporting measurements, an owner and a condition for reversal.",
+      "links": [
+        {
+          "label": "Integrations",
+          "id": "AI Engineering/08 Advanced Integrations/08.00 - AI Engineering - Advanced Integrations"
+        },
+        {
+          "label": "Release rehearsal",
+          "id": "AI Engineering/09.00 - AI Engineering - Release rehearsal"
+        },
+        {
+          "label": "Incidents",
+          "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+        }
       ]
     }
   ],
-  "plans": [
-    "Days 1–2 • Tokens and attention. Days 3–4 • Retrieval and evaluation. Days 5–7 • Access, capacity and the release rehearsal.",
-    "Week 1 • Model foundations. Week 2 • Retrieval. Week 3 • Evaluation and access. Week 4 • Serving and a release decision.",
-    "Month 1 • Foundations and a sourced assistant. Month 2 • Add evaluations, access checks, failure recovery and a rehearsal.",
-    "Month 1 • Mathematics and models. Month 2 • Retrieval and evidence. Month 3 • Operational limits and a complete project defence."
-  ],
   "challenge": "Spend 45 minutes designing the policy assistant. At minute 20 revoke access while a cached answer is stale. Decide what to return and whether the release should continue.",
-  "criteria": "Trace source-to-answer evidence, detect unsupported claims, enforce current access and explain the serving limit.",
-  "extra": [
-    "AI Engineering/00.00 - AI Engineering - Reading Index",
-    "Mathematics for ML/00.00 - Mathematics for ML - Reading Index",
-    "Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index",
-    "AI Engineering/06 Retrieval/06.01 - AI Engineering - PostgreSQL vector search",
-    "AI Engineering/08 Advanced Integrations/08.01 - AI Engineering - GraphRAG",
-    "AI Engineering/05 Inference Operations/05.04 - AI Engineering - Offline inference"
-  ]
+  "criteria": "Trace source-to-answer evidence, detect unsupported claims, enforce current access and explain the serving limit."
 }

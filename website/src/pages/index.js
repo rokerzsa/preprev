@@ -62,7 +62,7 @@ export default function Home() {
           <div>
             <p className="goalEyebrow">Revision library</p>
             <Heading as="h1">{showSubjects ? 'Explore subjects' : 'Choose your study path'}<span>.</span></Heading>
-            <p>{showSubjects ? 'Filter by area or open a subject to browse its notes.' : 'Pick a goal for a step-by-step guide, practice tasks and a study plan that fits your schedule.'}</p>
+            <p>{showSubjects ? 'Filter by area or open a subject to browse its notes.' : 'Choose a goal to open its complete subjects and a six-month study guide.'}</p>
           </div>
           <img src={useBaseUrl('/study-path.svg')} alt="" width="540" height="210" />
         </header>

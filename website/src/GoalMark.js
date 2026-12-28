@@ -33,11 +33,10 @@ export function GoalMark({slug}) {
 }
 
 export function GoalStats({goal}) {
-  const count = goal.stages.reduce((total, stage) => total + stage.lessons.length, 0);
   return <span className="goalStats">
     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
       <path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2ZM12 6v15"/>
     </svg>
-    {goal.stages.length} stages <span aria-hidden="true">·</span> {count} lessons
+    {goal.subjects.length} subjects <span aria-hidden="true">·</span> 6 months
   </span>;
 }

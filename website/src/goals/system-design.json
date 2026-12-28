@@ -1,79 +1,105 @@
 {
   "slug": "system-design",
   "title": "Master System Design",
-  "summary": "Make architecture choices from requirements, capacity and failure behaviour.",
-  "prerequisite": "Be comfortable reading a simple API and database table. Use the backend route to review these foundations when needed.",
-  "diagnostic": "A booking screen shows one seat available to two people. Explain where the final decision belongs and what each person sees after a timeout.",
-  "diagnosticAnswer": "The authoritative booking store must protect the seat transition so only one valid claim succeeds. A timeout leaves the caller uncertain, so give the customer a pending status and reconcile the same booking identity before retrying.",
-  "stages": [
+  "summary": "Design, compare and defend systems from the first requirement through a production incident.",
+  "subjects": [
+    "design",
+    "distributed",
+    "services",
+    "cloud"
+  ],
+  "start": "design",
+  "pace": "Keep a single booking service as a running example. Each month revise the same diagram and keep a brief record of the assumptions that changed.",
+  "months": [
     {
-      "title": "Define the problem",
-      "task": "Write the main user journey, acceptable freshness and one unacceptable failure. Estimate traffic and identify assumptions.",
-      "check": "Convert 18,000 requests per minute to a per-second average. Explain why a synchronized spike can exceed it.",
-      "lessons": [
-        "Design Pattern and System Design/04 System Design Basics/04.01 - Design Pattern and System Design - Requirements and Quality Goals",
-        "Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates",
-        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Morning surge"
+      "title": "Foundations, patterns and object design",
+      "first": "Read the design foundations and patterns. Model users, bookings and seat holds. Use an interface where two real behaviours vary and trace the cost of the abstraction.",
+      "second": "Read Low-Level Design. Model expiry, cancellation and confirmation. Compare how a single transaction and an explicit state machine enforce a valid transition.",
+      "outcome": "Trace a hold expiring during confirmation. Explain which component owns the decision.",
+      "links": [
+        {
+          "label": "Start the design course",
+          "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+        },
+        {
+          "label": "Low-Level Design",
+          "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+        }
       ]
     },
     {
-      "title": "Choose data and ownership",
-      "task": "Model the booking records and decide which writes must commit together. Compare a cache with the authoritative seat decision.",
-      "check": "Trace two buyers for one seat. Identify a constraint that prevents two confirmations.",
-      "lessons": [
-        "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns",
-        "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes",
-        "Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness",
-        "Interview Preparation/11.02 - Booking Across Boundaries"
+      "title": "Requirements, capacity and storage",
+      "first": "Use System Design Basics to define a booking guarantee and estimate reads, writes, storage and peak demand. Compare consistent availability with a fresh-looking availability hint.",
+      "second": "Choose data ownership, indexes and cache behaviour. Trace two concurrent claims and compare delivery by queue with a synchronous request.",
+      "outcome": "Defend one estimate and show the first bottleneck if peak demand doubles.",
+      "links": [
+        {
+          "label": "System Design Basics",
+          "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+        }
       ]
     },
     {
-      "title": "Deliver and recover",
-      "task": "Draw a queue, consumer and downstream provider. Account for retries, duplicates and a lost reply.",
-      "check": "Separate an accepted message from a completed effect. Describe how the consumer recognizes a repeated event.",
-      "lessons": [
-        "Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery",
-        "Design Pattern and System Design/04 System Design Basics/04.10 - Design Pattern and System Design - Partial Failure and Resilience",
-        "Design Pattern and System Design/04 System Design Basics/04.13 - Design Pattern and System Design - Idempotency and Safe Retries",
-        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Payment timeout"
+      "title": "Distributed systems and recovery",
+      "first": "Study remote invocation, coordination, deadlock and agreement. Trace the difference between a request that did not commit and one whose reply was lost.",
+      "second": "Work through transactions, storage, naming and load balancing. Change a network failure into an entire zone outage. Decide which requests can still be accepted.",
+      "outcome": "Draw the timeline and show how a client learns the result without booking twice.",
+      "links": [
+        {
+          "label": "Distributed Systems",
+          "id": "Distributed Systems/00.01 - Distributed Systems - Start Here"
+        }
       ]
     },
     {
-      "title": "Scale the bottleneck",
-      "task": "Place work at each dependency and identify the first queue. Compare scaling the front end with the database limit.",
-      "check": "Explain why adding workers can increase waiting when a shared resource is already saturated.",
-      "lessons": [
-        "Design Pattern and System Design/04 System Design Basics/04.20 - Design Pattern and System Design - Latency and Bottlenecks",
-        "Distributed Systems/06 Scheduling and Load Balancing/06.02 - Distributed Systems - Finding the Bottleneck",
-        "Distributed Systems/06 Scheduling and Load Balancing/06.04 - Distributed Systems - When Adding Servers Reduces Capacity",
-        "Interview Preparation/08.01 - Why More Workers Can Be Slower"
+      "title": "Service boundaries and contracts",
+      "first": "Use Microservices Architecture chapters 01–05 to define owners, contracts and event history. Compare a single data owner with a workflow across payment and booking.",
+      "second": "Complete chapters 06–10 on capacity, failure isolation, safe rollout, worked designs and labs. Trace duplicates and a delayed event through the workflow.",
+      "outcome": "Explain how you would detect, repair and verify a stale booking projection.",
+      "links": [
+        {
+          "label": "Microservices Architecture",
+          "id": "Microservices Architecture/00.01 - Microservices Architecture - Start Here"
+        },
+        {
+          "label": "Worked designs",
+          "id": "Microservices Architecture/09 Worked Designs/09.00 - Microservices Architecture - Worked Designs"
+        }
       ]
     },
     {
-      "title": "Defend a complete design",
-      "task": "Draw a feed, select a storage and delivery approach, then respond to a changed load or access rule.",
-      "check": "Name the promise that changed, the records needed for recovery and a metric for the user outcome.",
-      "lessons": [
-        "Interview Preparation/10.01 - Design One Feed Two Ways",
-        "Interview Preparation/10.02 - Design Interruptions",
-        "Interview Preparation/10.03 - Engineering Decision Practice"
+      "title": "Infrastructure and alternatives",
+      "first": "Follow the platform course from Linux and containers to networking, Kubernetes, storage and scheduling. Match CPU, memory and queue limits to the service workload.",
+      "second": "Study cloud delivery, regional fleets and reliability alongside the system design cases. Compare two deployment layouts for the same availability goal.",
+      "outcome": "Show where each layout fails, how it recovers and how much extra capacity it needs.",
+      "links": [
+        {
+          "label": "Cloud Infrastructure",
+          "id": "Cloud Infrastructure and Platform Engineering/00.01 - Cloud Infrastructure and Platform Engineering - Start Here"
+        },
+        {
+          "label": "Design cases",
+          "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+        }
+      ]
+    },
+    {
+      "title": "Rehearse and review an incident",
+      "first": "Pick two cases with different workloads. Draw each from a blank page and use estimates to defend the design. Rework one decision after a changed constraint.",
+      "second": "Read the platform incident retrospectives. Run the booking rehearsal from detection through customer communication and reconciliation.",
+      "outcome": "Hand over a recovery sequence with an owner, a safe first action and evidence that the service recovered.",
+      "links": [
+        {
+          "label": "Design cases",
+          "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+        },
+        {
+          "label": "Incident retrospectives",
+          "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+        }
       ]
     }
   ],
-  "plans": [
-    "Days 1–2 • Requirements and estimates. Days 3–4 • Ownership and retries. Days 5–7 • Capacity and one complete feed.",
-    "Week 1 • Requirements and sizing. Week 2 • Data. Week 3 • Failure and capacity. Week 4 • Two design rehearsals.",
-    "Month 1 • Core mechanisms and worked designs. Month 2 • Compare designs, change assumptions and practise incidents.",
-    "Month 1 • Requirements, data and caching. Month 2 • Delivery and distributed decisions. Month 3 • Timed designs and recovery reviews."
-  ],
   "challenge": "Design a booking service in 45 minutes. Halfway through, a payment succeeds after its seat hold expires. Decide what the customer sees and who reconciles the payment.",
-  "criteria": "Tie architecture choices to stated constraints, quantify one bottleneck and defend recovery after a changed condition.",
-  "extra": [
-    "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here",
-    "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index",
-    "Design Pattern and System Design/04 System Design Basics/04.08 - Design Pattern and System Design - Replication, Partitioning, and Consistency",
-    "Design Pattern and System Design/04 System Design Basics/04.11 - Design Pattern and System Design - Security and Production Operations",
-    "Design Pattern and System Design/04 System Design Basics/04.23 - Design Pattern and System Design - Booking Data and Recovery",
-    "Interview Preparation/11.01 - Distributed Decisions Under Failure"
-  ]
+  "criteria": "Tie architecture choices to stated constraints, quantify one bottleneck and defend recovery after a changed condition."
 }
