@@ -124,6 +124,7 @@ def retained(key, refs):
         "1.01": [(0, None), (1, None)],  # HTTP semantics and REST design
         "5.04": [(1, None), (0, 3)],     # Blind comparisons and ties
         "6.08": [(0, 1), (0, 2)],        # Token latency and aggregate throughput
+        "8.03": [(0, 1)],                # Admission comparison follows the input assumptions
         "8.12": [(0, 2)],                # Parallel verification of draft tokens
     }
     if key not in selections:

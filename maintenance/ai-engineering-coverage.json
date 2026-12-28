@@ -2572,7 +2572,7 @@
     "phase": 0,
     "lesson": null,
     "destination": "Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.03 - Perceptrons to LLMs - Serving batches.md#practice-and-recall",
-    "exercise": "1. What is the useful slot fraction for the static schedule?",
+    "exercise": "1. What fraction of slots do useful work with each admission rule?",
     "expected_result": "1. 7/12, about 58.3%. Continuous admission gives 7/8, or 87.5%.",
     "state": "verified",
     "verification": {
