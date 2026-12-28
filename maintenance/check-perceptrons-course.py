@@ -127,8 +127,12 @@ for f in route:
         target = (f.parent / href).resolve()
         assert target.is_relative_to(vault) and target.is_file(), (f.name, href)
         if anchor:
-            headings = re.findall(r"^## (.+)$", target.read_text(encoding="utf-8"), re.M)
-            assert anchor in {heading.casefold() for heading in headings}, (f.name, href, anchor)
+            # Cross-course links include subheadings such as “One target, two
+            # predictions”. The site pass also checks the exact rendered ID.
+            headings = re.findall(r"^#{1,6} +(.+)$", target.read_text(encoding="utf-8"), re.M)
+            fragments = {re.sub(r"[^\w -]", "", h.strip().casefold()).replace(" ", "-")
+                         for h in headings}
+            assert anchor in fragments, (f.name, href, anchor)
         related_notes.setdefault(f, []).append((target, anchor))
     for href in re.findall(r"\]\(([^)]+\.py)\)", text):
         if href.startswith(("https://", "http://")):
