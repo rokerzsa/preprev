@@ -163,7 +163,10 @@ def practice_record(key, code):
     target, _ = lesson_check(code)
     practice = section(read(VAULT / target.split("#")[0]), "Practice")
     questions = re.findall(r"^(\d+)\. (.+)$", practice, re.M)
-    answers = re.findall(r"^(\d+)\. (.+)$", solution(practice), re.M)
+    # A worked example can have its own folded answer before question 1.
+    first = re.search(r"^1\. ", practice, re.M)
+    require(first, f"Missing first numbered prompt at {target}")
+    answers = re.findall(r"^(\d+)\. (.+)$", solution(practice[first.start():]), re.M)
     ids = [str(i + 1) for i in range(len(questions))]
     require([n for n, _ in questions] == [n for n, _ in answers] == ids,
             f"Mismatched practice questions and answers at {target}")

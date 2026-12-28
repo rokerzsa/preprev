@@ -551,7 +551,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "a56d5e8f7c1cb463b30d97d03e49cc19c2664501d9d55b11dc638377a2972c23"
+      "practice_sha256": "29ddd9994f105c069a11475dad48b2007e8f5230e6a9f7ed4e7e1a173bc680fc"
     }
   },
   {
@@ -570,7 +570,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "563e538a899e82cff85352ee1ad0340e397c0e983785cff97a0fb284e7e153fd"
+      "practice_sha256": "6a891320127ec61af62019408af7a438e21ef2e6cc4fdd7b42808391723684f0"
     }
   },
   {
@@ -804,7 +804,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "69798f5df4c41d31327a619a4eff6c595867ba987c10f01e5ea4d67dfc555acd"
+      "practice_sha256": "cb0118948253a47c82dd51250d56682174a2cdc97d1e385e1fca3c148be84797"
     }
   },
   {
@@ -1395,7 +1395,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "614cc5d146e667c41b069f291525f3551bbc032c00add45b0e93d1ce5a7ab85a"
+      "practice_sha256": "bfe5f165a2504b241ac74684016dfe57172b4a1c10365b0c82c12f56327a4cee"
     }
   },
   {
@@ -1523,7 +1523,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "3571998b9b65fb194493410be63e12808afb8afeadc5c0cae48355253b6c0806"
+      "practice_sha256": "afc87338f19a21da8309a160c2df8ef951eb440b67f46eaec354f5b952adbb55"
     }
   },
   {
@@ -1560,7 +1560,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "3571998b9b65fb194493410be63e12808afb8afeadc5c0cae48355253b6c0806"
+      "practice_sha256": "afc87338f19a21da8309a160c2df8ef951eb440b67f46eaec354f5b952adbb55"
     }
   },
   {
@@ -1796,7 +1796,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "b514e1ccd00b2bf7a3776b3839c88a5357e8a540a18289b205b9378f40406a14"
+      "practice_sha256": "bc46dbb5ef4f2e66d4c4953a800a4bd2fe098c542cd2bc1cf6fa56d56353629c"
     }
   },
   {
@@ -1869,7 +1869,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "563e538a899e82cff85352ee1ad0340e397c0e983785cff97a0fb284e7e153fd"
+      "practice_sha256": "6a891320127ec61af62019408af7a438e21ef2e6cc4fdd7b42808391723684f0"
     }
   },
   {
@@ -1959,7 +1959,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "ef006501599f68bf2f1251c648e3ba99891de9786fe1fd9f72e42d66cb6170e2"
+      "practice_sha256": "ab12ef2a422a05e5d4555851c15d8c6172d76476c7da6b410d55b0f9782fe1f2"
     }
   },
   {
@@ -2088,7 +2088,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "4fee2ed3ecc0e6661151e5079948c5cee0b8ba8483b612b28f416399bbe4cbb9"
+      "practice_sha256": "5a5a6bd14aaf4498cc498b4c592f10103d76c96425940bbe7db6aa9da1303016"
     }
   },
   {
@@ -2522,7 +2522,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "b514e1ccd00b2bf7a3776b3839c88a5357e8a540a18289b205b9378f40406a14"
+      "practice_sha256": "bc46dbb5ef4f2e66d4c4953a800a4bd2fe098c542cd2bc1cf6fa56d56353629c"
     }
   },
   {
@@ -2705,7 +2705,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "ec2da67bf4358dacb7098d48d13db7191dfe08b859b062961e857b1adac96db5"
+      "practice_sha256": "6e9f87f7ade068cc1a2b61df09c807579496bcc3a740ea392f0c93bd7012224b"
     }
   },
   {
@@ -2831,7 +2831,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "b6e6f7c5c138d86b43e6f948f5d9d26bdae7ffc3e68a534751177e6853ebc709"
+      "practice_sha256": "7ee6bbe7728de6690e5443fc9b354eaeb938fb070ed2d98213370ed7938c6be3"
     }
   },
   {
@@ -2869,7 +2869,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "59effece47c535b074ad0f2477a6db353dfcc02c3166752fb16016b2d0596f34"
+      "practice_sha256": "80864c3eb97347078c4fedcbd82a75063cd7d0e79c5d1cab145670fd1f6b4243"
     }
   },
   {
@@ -2888,7 +2888,7 @@
     "state": "verified",
     "verification": {
       "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
-      "practice_sha256": "c4f3539769e469c4b53e5948b1ade841bd8173c387ebe55d8a6352dbda8a384d"
+      "practice_sha256": "26148a946f785bd8327c199d3e802b20ffcb6c232f78c9a74ec346265121d217"
     }
   }
 ]
