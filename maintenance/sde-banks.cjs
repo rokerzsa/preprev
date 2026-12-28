@@ -251,6 +251,9 @@ function bank(root,cfg){
   }
   if(key==='SQL'){
     const fixture=read(path.join(__dirname,'sde-sql','fixture.sql')).trim();
+    out.splice(2, 0,
+      'Open **Study progress** under a question to record its attempt and review. Each question saves its own checks in this browser.',
+      'To study the concepts in order, start with the [SQL and PostgreSQL Engineering reading index](<../../../SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>). Return here to practice the same decisions under interview conditions.');
     out.push('## Sample database',
       'Use a fresh, empty PostgreSQL practice database. Run this setup once before trying the order and payment queries. Start over in a new database if an exercise changes the sample rows.',
       '> [!example]- Copy the PostgreSQL setup\n>\n> ~~~sql\n'+fixture.replace(/^/gm,'> ')+'\n> ~~~');
