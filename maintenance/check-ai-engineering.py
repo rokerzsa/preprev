@@ -215,12 +215,15 @@ def routes(rows):
     index = unique("00.00 - *.md")
     directory = unique("00.01 - *.md")
     rehearsal = unique("09.00 - *.md")
-    for path in (directory, rehearsal):
+    local_lab = unique("09.01 - AI Engineering - Local policy assistant.md")
+    for path in (directory, rehearsal, local_lab):
         require(path.name in read(index), f"Unlisted {path}")
     require(not list(COURSE.rglob("*.zip")), "Keep old downloads outside the reading vault")
     for note in COURSE.rglob("*.md"):
-        require(not re.search(r"^(?:> *)* *(?:~~~|`{3})|maintenance/ai-engineering|\.zip\b",
-                              read(note), re.M), f"Retired lab material in {note}")
+        body = read(note)
+        require(not re.search(r"maintenance/ai-engineering|\.zip\b", body), f"Retired lab material in {note}")
+        if note != local_lab:
+            require(not re.search(r"^(?:> *)* *(?:~~~|`{3})", body, re.M), f"Code fence in reading note {note}")
     links = re.findall(r"^- \[(\d\.\d\d) · (.+?)\]\(<([^>]+)>\)", read(directory), re.M)
     require(len(links) == len(rows), "Expected one primary link per topic")
     shared = Counter(href for _, _, href in links)
@@ -234,7 +237,7 @@ def routes(rows):
             cue = cues.get(key, "").strip()
             require(cue and (href, cue) not in seen, f"Missing or repeated study cue for {key}")
             seen.add((href, cue))
-    for path in (index, directory, rehearsal):
+    for path in (index, directory, rehearsal, local_lab):
         for href in re.findall(r"\]\(<([^>]+\.md)(?:#[^>]*)?>\)", read(path)):
             target = (path.parent / href).resolve()
             require(target.is_relative_to(VAULT) and target.is_file(), f"Broken link in {path}: {href}")

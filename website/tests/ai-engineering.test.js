@@ -10,6 +10,7 @@ const directory = 'AI Engineering';
 const entry = '00.00 - AI Engineering - Reading Index.md';
 const topicDirectory = '00.01 - AI Engineering - Topic directory.md';
 const capstone = '09.00 - AI Engineering - Release rehearsal.md';
+const localLab = directory + '/09.01 - AI Engineering - Local policy assistant.md';
 const notes = fs.readdirSync(path.join(vaultRoot, directory), {recursive: true})
   .filter(name => name.endsWith('.md')).map(name => directory + '/' + name.split(path.sep).join('/')).sort();
 const read = name => fs.readFileSync(path.join(vaultRoot, name), 'utf8');
@@ -20,7 +21,7 @@ test('AI Engineering has one public entry and every chapter opens on its overvie
   assert.equal(course.area, 'Artificial Intelligence');
   assert.equal(course.entry, entry);
   assert.equal(notes[1], directory + '/' + topicDirectory);
-  assert.equal(notes.at(-1), directory + '/' + capstone);
+  assert.deepEqual(notes.slice(-2), [directory + '/' + capstone, localLab]);
   const docs = fs.readdirSync(vaultRoot, {recursive: true})
     .map(name => name.split(path.sep).join('/')).filter(isPublicNote)
     .map(name => ({source: '/Revision Library/' + name, sourceDirName: path.posix.dirname(name),
@@ -64,6 +65,7 @@ test('AI Engineering can be revised from the page without downloads or code bloc
   const firstStep = incident.match(/\]\(<([^>#]+\.md)(?:#[^>]*)?>\)/)?.[1];
   assert.equal(firstStep, capstone, 'Start the incident with the rehearsal before suggesting causes');
   for (const note of notes) {
+    if (note === localLab) continue;
     const source = read(note);
     assert.doesNotMatch(source, /^(?:\s*>\s*)* {0,3}(?:~{3,}|\x60{3,})/m, note);
     assert.doesNotMatch(source, /\.zip\b|\[[^\]\n]*\bdownload\b[^\]\n]*\]\(|<a\b[^>]*\sdownload\b/i, note);
@@ -109,7 +111,9 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
       assert.deepEqual(matches.map(doc => doc.t), [source.match(/^# (.+)$/m)[1]], note);
       const html = fs.readFileSync(path.join(build, 'docs', note.slice(0, -3) + '.html'), 'utf8');
       const article = html.match(/<article\b[\s\S]*?<\/article>/)[0];
-      assert.doesNotMatch(article, /<a\b[^>]*\sdownload\b|<a\b[^>]*>[^<]*\bdownload\b/i, note);
+      if (note !== localLab) {
+        assert.doesNotMatch(article, /<a\b[^>]*\sdownload\b|<a\b[^>]*>[^<]*\bdownload\b/i, note);
+      }
       if (note === notes[1]) {
         const topics = [...article.matchAll(/<a\b[^>]*>([1-8]\.\d\d) · /g)].map(match => match[1]);
         assert.deepEqual(topics, Array.from({length: 160}, (_, i) =>
@@ -126,6 +130,10 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
         const label = note + ' → ' + route + target.hash;
         assert.ok(route.startsWith('/preprev/'), label);
         const file = path.join(build, route.slice('/preprev/'.length));
+        if (note === localLab && /^\/preprev\/assets\/files\/policy_assistant-[\da-f]+\.py$/i.test(route)) {
+          assert.ok(fs.existsSync(file), label);
+          continue;
+        }
         const rendered = route.endsWith('/') ? path.join(file, 'index.html') : file + '.html';
         assert.ok(fs.existsSync(rendered), label);
         stats.links++;
@@ -138,7 +146,7 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
       }
       const code = [...article.matchAll(/<pre\b/g)].length;
       const tables = [...article.matchAll(/<table\b/g)].length;
-      assert.equal(code, 0, note);
+      if (note !== localLab) assert.equal(code, 0, note);
       // Tables inside collapsed Obsidian answers have a blockquote prefix.
       assert.equal(tables, [...source.matchAll(/^(?:> *)*\|\s*:?-{3,}/gm)].length, note);
       stats.code += code;
