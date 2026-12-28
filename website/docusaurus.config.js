@@ -39,6 +39,7 @@ const config = {
     ],
   ],
   presets: ['./src/remark/library-preset.js'],
+  plugins: ['./src/problem-progress-plugin.js'],
   themeConfig: {
     navbar: {
       title: 'preprev',

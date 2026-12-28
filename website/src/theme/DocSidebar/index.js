@@ -5,7 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import courses from '../../courses.json';
-import {addGoal, getGoal, goalSubjects, samePath, subjectTree, withGoal} from '../../goalRoutes';
+import {addStudyContext, fromAmazonWeekOne, getGoal, goalSubjects, samePath, subjectTree, withGoal} from '../../goalRoutes';
 
 export default function DocSidebar(props) {
   const {search} = useLocation();
@@ -22,18 +22,21 @@ export default function DocSidebar(props) {
   if (!subject) return <OriginalDocSidebar {...props} />;
 
   if (goal) {
+    const weekOne = fromAmazonWeekOne(search, current.id);
     const link = (label, href) => ({type: 'link', label, href, autoAddBaseUrl: false});
     const subjects = goalSubjects(goal, courses);
     const items = [
       {type: 'html', value: goal.title, className: 'subjectArea'},
-      link('← Course guide', guidePath),
-      ...subjects.map(item => withGoal(subjectTree(props.sidebar, item), goal.slug)),
+      link(weekOne ? '← Week 1' : '← Course guide', guidePath + (weekOne ? '#week-1' : '')),
+      ...subjects.map(item => withGoal(subjectTree(props.sidebar, item), goal.slug,
+        weekOne ? search : undefined, item.directory + '/')),
     ];
     if (!goal.subjects.includes(course.key)) {
       items.push({type: 'html', value: 'Reference', className: 'subjectArea'}, withGoal(subject, goal.slug));
     }
     items.push(link('Switch goal', homePath), link('Browse subjects', homePath + '?mode=subjects'));
-    return <OriginalDocSidebar {...props} sidebar={items} path={addGoal(current.path, goal.slug)} />;
+    return <OriginalDocSidebar {...props} sidebar={items}
+      path={addStudyContext(current.path, goal.slug, search, current.id)} />;
   }
 
   const heading = {type: 'html', value: course.area, className: 'subjectArea'};

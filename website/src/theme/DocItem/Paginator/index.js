@@ -5,7 +5,7 @@ import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import DocPaginator from '@theme/DocPaginator';
-import {addGoal, getGoal, goalSubjects, lastPage, samePath, subjectTree} from '../../../goalRoutes';
+import {addStudyContext, fromAmazonWeekOne, getGoal, goalSubjects, lastPage, samePath, subjectTree} from '../../../goalRoutes';
 
 export default function DocItemPaginator() {
   const { metadata } = useDoc();
@@ -33,7 +33,13 @@ export default function DocItemPaginator() {
     const ordered = goalSubjects(goal, courses);
     const index = ordered.findIndex(course => course.directory === directory);
     const guide = {title: 'Return to ' + goal.title, permalink: guidePath};
-    const scoped = item => item && {...item, permalink: addGoal(item.permalink, goal.slug)};
+    const scoped = item => {
+      if (!item) return undefined;
+      const target = fromAmazonWeekOne(search, metadata.id)
+        ? docs.find(doc => samePath(doc.path, item.permalink.split(/[?#]/)[0]))
+        : undefined;
+      return {...item, permalink: addStudyContext(item.permalink, goal.slug, search, target?.id)};
+    };
     previous = scoped(previous);
     next = scoped(next);
 

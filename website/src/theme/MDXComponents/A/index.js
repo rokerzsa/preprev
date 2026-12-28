@@ -3,7 +3,7 @@ import OriginalA from '@theme-original/MDXComponents/A';
 import {useLocation} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
-import {addGoal, getGoal} from '../../../goalRoutes';
+import {addStudyContext, getGoal} from '../../../goalRoutes';
 
 export default function GoalAwareLink(props) {
   const location = useLocation();
@@ -23,5 +23,7 @@ export default function GoalAwareLink(props) {
   if (target.origin !== 'https://library.invalid' || !target.pathname.startsWith(docsRoot)) {
     return <OriginalA {...props} />;
   }
-  return <OriginalA {...props} href={addGoal(target.pathname + target.search + target.hash, goal.slug)} />;
+  const destinationId = decodeURI(target.pathname.slice(docsRoot.length));
+  return <OriginalA {...props} href={addStudyContext(target.pathname + target.search + target.hash, goal.slug,
+    location.search, destinationId)} />;
 }

@@ -18,10 +18,10 @@
       "title": "Data structures and Java foundations",
       "weeks": [
         {
-          "title": "Java references, cost and ownership",
-          "learn": "Study references, mutation and auxiliary space.",
-          "practice": "Trace two variables sharing an array, then list two real decisions from a recent project.",
-          "output": "Explain mutation versus reassignment and name who relied on each decision.",
+          "title": "Shared arrays and decisions you owned",
+          "learn": "Trace what happens when two Java variables share an array. Then practise explaining two decisions you owned.",
+          "practice": "Predict what each variable sees. Use the story template to outline two real decisions.",
+          "output": "Explain the array changes and describe who depended on each decision and what happened.",
           "links": [
             {
               "label": "Memory and references",

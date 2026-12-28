@@ -8,6 +8,39 @@ import {addGoal, goals, goalSubjects} from './goalRoutes';
 import useCourses from './useCourses';
 import {GoalMark, GoalStats} from './GoalMark';
 import goalPractice from './goalPractice';
+import {amazon, amazonWeekOneTasks} from './weekOne';
+import {countChecked, StudyChecklist, StudyStorageNote, useStudyProgress} from './studyProgress';
+
+const weekOneChecks = Object.values(amazonWeekOneTasks).flatMap(task => task.criteria);
+
+function AmazonWeekOne({week, lessonPath}) {
+  const progress = useStudyProgress(weekOneChecks);
+  const count = countChecked(weekOneChecks, progress);
+  return (
+    <li id="week-1" className="studyWeek">
+      <Heading as="h3">Week 1 · {week.title}</Heading>
+      <p>{week.learn}</p>
+      {progress.ready && <p className="studyStatus" aria-live="polite">
+        {count === weekOneChecks.length ? 'Week 1 complete' : 'Week 1'} · {count} of {weekOneChecks.length} checks done
+      </p>}
+      {week.links.map(link => {
+        const task = amazonWeekOneTasks[link.id];
+        return (
+        <div className="studyTask" key={link.id}>
+          <span className="studyTag">{task ? task.type + ' · Required' : 'Reference'}</span>
+          <Heading as="h4"><Link to={addGoal(lessonPath(link), amazon, 1, 1)}>{link.label}</Link></Heading>
+          {task && <>
+            <p>{task.instructions}</p>
+            <StudyChecklist title={task.title} criteria={task.criteria} progress={progress} />
+          </>}
+        </div>
+        );
+      })}
+      <StudyStorageNote progress={progress} />
+      {progress.ready && count === weekOneChecks.length && <a href="#week-2">Continue to Week 2</a>}
+    </li>
+  );
+}
 
 const sources = {
   'amazon-sde-2': {
@@ -33,8 +66,9 @@ export default function GoalGuide({slug}) {
   const [openMonths, setOpenMonths] = React.useState({1: true});
   React.useEffect(() => {
     const match = /^#month-([1-6])$/.exec(hash);
-    if (match) setOpenMonths(months => ({...months, [match[1]]: true}));
-  }, [hash]);
+    const month = match?.[1] ?? (slug === amazon && /^#week-[12]$/.test(hash) ? 1 : undefined);
+    if (month) setOpenMonths(months => ({...months, [month]: true}));
+  }, [hash, slug]);
   const byId = new Map(docs.map(doc => [doc.id, doc]));
   const source = sources[slug];
   const practice = goalPractice[slug];
@@ -68,7 +102,9 @@ export default function GoalGuide({slug}) {
             <p>{goal.summary}</p>
           </div>
           <div className="goalActions">
-            <Link className="button button--primary" to={scoped(start.to)}>Start with {start.key === 'dsa' ? 'DSA' : start.label}</Link>
+            {slug === amazon
+              ? <a className="button button--primary" href="#week-1">Open Week 1</a>
+              : <Link className="button button--primary" to={scoped(start.to)}>Start with {start.key === 'dsa' ? 'DSA' : start.label}</Link>}
           </div>
         </header>
         <nav className="goalGuideNav" aria-label="On this guide">
@@ -102,8 +138,10 @@ export default function GoalGuide({slug}) {
                 </summary>
                 <div className="goalMonthBody">
                   <ol className="goalWeeks" start={index * 4 + 1}>
-                    {month.weeks.map((week, weekIndex) => (
-                      <li key={week.title}>
+                    {month.weeks.map((week, weekIndex) => slug === amazon && index === 0 && weekIndex === 0
+                      ? <AmazonWeekOne key={week.title} week={week} lessonPath={lessonPath} />
+                      : (
+                      <li key={week.title} id={slug === amazon && index === 0 && weekIndex === 1 ? 'week-2' : undefined}>
                         <Heading as="h3">Week {index * 4 + weekIndex + 1} · {week.title}</Heading>
                         <p>{week.learn}</p>
                         <p><strong>Practise</strong> {week.practice}</p>

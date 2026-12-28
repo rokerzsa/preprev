@@ -2,11 +2,13 @@
 
 Learn how to represent data, choose and explain algorithms, and solve unfamiliar problems in Java. Work in order from data structures to algorithms to independent practice.
 
-## Choose a route
+## Start learning
 
-- **Start learning** with [[00.01 - Memory and References|Memory and References]]. Trace what happens when two variables refer to the same object.
-- **Explore the syllabus** in the [Learning path](#learning-path) below.
-- **Revise a topic** with the [[00.01 - Topic Practice Map|Topic Practice Map]], or choose an unseen problem from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]].
+Open [[00.01 - Memory and References|Memory and References]]. Predict what happens when two Java variables share an array, then use the lesson checklist to record what you can explain.
+
+Already comfortable with the basics? Use the [syllabus](#learning-path) to choose a chapter, find related problems in the [[00.01 - Topic Practice Map|Topic Practice Map]], or try an unseen problem from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]].
+
+<span id="choose-a-route"></span>
 
 ## Learning path
 

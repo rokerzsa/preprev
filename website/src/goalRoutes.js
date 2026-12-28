@@ -12,7 +12,7 @@ export function getGoal(search) {
   return goals.find(goal => goal.slug === slug);
 }
 
-export function addGoal(url, slug, month) {
+export function addGoal(url, slug, month, week) {
   const hashAt = url.indexOf('#');
   const hash = hashAt < 0 ? '' : url.slice(hashAt);
   const beforeHash = hashAt < 0 ? url : url.slice(0, hashAt);
@@ -21,7 +21,21 @@ export function addGoal(url, slug, month) {
   const query = new URLSearchParams(queryAt < 0 ? '' : beforeHash.slice(queryAt + 1));
   query.set('goal', slug);
   if (month !== undefined) query.set('month', String(month));
+  if (week !== undefined) query.set('week', String(week));
   return path + '?' + query.toString() + hash;
+}
+
+export function fromAmazonWeekOne(search, destinationId) {
+  const params = new URLSearchParams(search);
+  return params.get('goal') === amazon.slug && params.get('week') === '1' &&
+    (destinationId?.startsWith('Data Structures and Algorithm/') ||
+      destinationId?.startsWith('Interview Preparation/'));
+}
+
+export function addStudyContext(url, slug, search, destinationId) {
+  return slug === amazon.slug && fromAmazonWeekOne(search, destinationId)
+    ? addGoal(url, slug, 1, 1)
+    : addGoal(url, slug);
 }
 
 export function roadmapMonth(goal, search, docId) {
@@ -55,11 +69,11 @@ export function subjectTree(items, course) {
 }
 
 // Keep the existing category links, lesson labels and child order.
-export function withGoal(item, slug) {
+export function withGoal(item, slug, search, destinationId) {
   return {
     ...item,
-    ...(item.href && {href: addGoal(item.href, slug)}),
-    ...(item.items && {items: item.items.map(child => withGoal(child, slug))}),
+    ...(item.href && {href: addStudyContext(item.href, slug, search, destinationId)}),
+    ...(item.items && {items: item.items.map(child => withGoal(child, slug, search, destinationId))}),
   };
 }
 

@@ -2,15 +2,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const courses = require('./courses.json');
 const { courseDirectories, isAuthoringNote, isPublicNote, problemSolvingDirectory, problemSolvingEntry, problemSolvingTitle, vaultRoot } = require('./remark/public-notes');
+const { readProblemChapterTitles } = require('./problem-sequence');
 
 const collator = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
 function buildProblemGroups(notes) {
   const index = fs.readFileSync(path.join(vaultRoot, problemSolvingDirectory, problemSolvingEntry), 'utf8');
-  const sequence = index.split(/^## Numbered reading sequence\r?$/m)[1]?.split(/^## /m)[0];
-  if (!sequence) throw new Error('Missing numbered reading sequence in Problem Solving index');
-  const chapterNames = new Map([...sequence.matchAll(/^### (\d{2}) · (.+)$/gm)]
-    .map(([, number, title]) => [number, title.trim()]));
+  const chapterNames = readProblemChapterTitles(index);
   const groups = new Map();
   const items = [];
   for (const { doc, source } of notes.toSorted((a, b) => collator.compare(a.source, b.source))) {
