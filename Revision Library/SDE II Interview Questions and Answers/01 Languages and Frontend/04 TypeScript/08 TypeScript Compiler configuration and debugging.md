@@ -12,7 +12,7 @@ The compiler reports an implicit `any` callback parameter in one build but not a
 
 > [!success]- Interview answer
 >
-> NoImplicitAny reports parameters that have no annotation or contextual type. Strict enables it along with other strict checks, but an inherited tsconfig or command-line override can change the effective options. Declaration files also determine callback context: if a library types a parameter as any or leaves its API untyped, the callback may lose useful inference. I would inspect the effective config, package declarations and exact compiler version, then annotate or repair the boundary rather than disabling strict checks.
+> The `noImplicitAny` option reports parameters that implicitly get type `any` when no type can be inferred. The `strict` option enables it along with other strict checks, but an inherited tsconfig or command-line override can change the effective options. Declaration files also determine callback context: if a library types a parameter as any or leaves its API untyped, the callback may lose useful inference. I would inspect the effective config, package declarations and exact compiler version, then annotate or repair the boundary rather than disabling strict checks.
 
 > [!example]- Reasoning and worked example
 >

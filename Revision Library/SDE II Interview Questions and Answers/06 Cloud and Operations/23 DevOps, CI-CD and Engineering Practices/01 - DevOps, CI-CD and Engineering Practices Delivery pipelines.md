@@ -63,6 +63,8 @@ How do continuous integration, continuous delivery and continuous deployment dif
 > **Does continuous deployment remove review?** Human review can happen before merge. Automated production promotion still needs stop conditions.
 >
 > **Can deployment and release happen separately?** A disabled feature can be deployed before it is exposed to customers.
+>
+> **A prompt revision improves average relevance but exposes a restricted document in one required evaluation. Promote it?** Block promotion at the access-control check. Retain the passing revision and the failing case, then evaluate the corrected prompt with its exact model and retrieval configuration.
 
 > [!hint]- Quick revision
 >
@@ -71,6 +73,8 @@ How do continuous integration, continuous delivery and continuous deployment dif
 > **Search terms** · continuous integration delivery deployment approval feature flags
 >
 > [Reference](https://martinfowler.com/articles/continuousIntegration.html) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
+>
+> **After your attempt** · [Identify the artifact that reaches production](<../../../Cloud Infrastructure and Platform Engineering/10 Infrastructure and Delivery/10.02 - Cloud Infrastructure and Platform Engineering - Manifests Artifacts and GitOps.md#promote-the-same-bytes>) · [AI 1.17](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 09.07](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#09-infrastructure-and-production>)
 >
 > [Related question DEVOPS-001](<01 - DevOps, CI-CD and Engineering Practices Delivery pipelines.md#devops-001>) · [Return to ranked index](<00 - DevOps, CI-CD and Engineering Practices Interview Index.md>)
 

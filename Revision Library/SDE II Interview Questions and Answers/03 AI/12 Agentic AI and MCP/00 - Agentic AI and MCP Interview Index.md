@@ -1,6 +1,6 @@
 # Agentic AI and MCP interview index
 
-[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
+[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>) · [AI topic directory](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#ai-agents>)
 
 Protocol examples use MCP revision 2025-11-25. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry. Try the question before opening the answer. Ranks reflect study priority.
 

@@ -13,7 +13,7 @@ const read=f=>fs.readFileSync(f,'utf8').replaceAll('\r','');
 const python={
   name:'Python', key:'PY',dir:'01 Languages and Frontend/02 Python',
   preview:n=>'W'+String(n+5).padStart(2,'0'),
-  roles:'Python backend', intro:'Explain evaluation time, object sharing and how a request makes progress.',
+  roles:'Python backend · Language behavior {#python-backend-1}', intro:'Explain evaluation time, object sharing and how a request makes progress.',
   version:'Use CPython 3.13 with the GIL enabled unless a question specifies another environment.',
   symptoms:[['A timer records a failure incorrectly',13],['A later call contains earlier input',1],
     ['A second pass has no records',18],['One slow request stalls other callers',32],
@@ -236,6 +236,10 @@ function bank(root,cfg){
   const links=rows.map(q=>ranked(q,dir+'/')).join('\n\n');
   const home='['+name+' · '+rows.length+' questions](<'+dir+'/'+index+'>)';
   const out=['# '+name+' interview index','[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)',cfg.version+' Try the question before opening the answer. Ranks reflect study priority.'];
+  const aiSection = {GENAI: 'llm', RAG: 'rag', AGENT: 'ai-agents'}[key];
+  if (aiSection) {
+    out[1] += ' · [AI topic directory](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#' + aiSection + '>)';
+  }
   const extension = {
     KAFKA: ['04.21', 'Revenue with Kafka Streams and Schema Registry'],
     HLD: ['04.22', 'Elasticsearch Catalog Search'],
@@ -289,7 +293,7 @@ const spring={
 const fastapi={
   name:'FastAPI',key:'FASTAPI',dir:'02 Backend and Persistence/07 FastAPI',
   preview:n=>'QFASTAPI-'+String(n).padStart(3,'0'),
-  roles:'Python backend',intro:'Follow an ASGI request from validation through execution and resource cleanup.',
+  roles:'Python backend · FastAPI {#python-backend-2}',intro:'Follow an ASGI request from validation through execution and resource cleanup.',
   version:'Use FastAPI 0.135.2, Pydantic 2.11.1 and a single asyncio worker unless stated otherwise.',
   symptoms:[['A partner request freezes unrelated routes',1],['The same user lookup runs twice',21],['A numeric string fails validation',13],['A stream reads from a closed session',22]]
 };
@@ -312,7 +316,7 @@ const sql={
 const genai={
   name:'GenAI and LLM fundamentals',key:'GENAI',dir:'03 AI/10 GenAI and LLM fundamentals',
   preview:n=>'QGENAI-'+String(n).padStart(3,'0'),
-  roles:'Applied AI',intro:'Trace one prediction, explain what evidence it used and show how you would test it.',
+  roles:'Applied AI · Language models {#applied-ai}',intro:'Trace one prediction, explain what evidence it used and show how you would test it.',
   version:'Assume a causal text transformer unless stated otherwise. Numerical examples illustrate the mechanism and do not predict a particular model’s output.',
   symptoms:[['Short identifiers consume the context budget',2],['A search finds an expired policy',6],
     ['A later word cannot influence an earlier position',7],['An order balance is missing',25],['A reply quotes the wrong deadline',38]]
@@ -320,7 +324,7 @@ const genai={
 const rag={
   name:'RAG and vector databases',key:'RAG',dir:'03 AI/11 RAG and vector databases',
   preview:n=>'QRAG-'+String(n).padStart(3,'0'),
-  roles:'Applied AI',intro:'Follow the evidence from the original source to the final claim. Identify the first stage that loses a required fact.',
+  roles:'Applied AI · Retrieval {#applied-ai-1}',intro:'Follow the evidence from the original source to the final claim. Identify the first stage that loses a required fact.',
   version:'Use a versioned support knowledge base. Search only documents available to the caller. Treat numerical examples as illustrative unless the question specifies a benchmark.',
   symptoms:[['A citation needs a source location',1],['A table loses its exception',9],
     ['A small corpus needs a search baseline',15],['Search misses an error code',24],['The right policy yields a wrong answer',41]]
@@ -328,7 +332,7 @@ const rag={
 const agent={
   name:'Agentic AI and MCP',key:'AGENT',dir:'03 AI/12 Agentic AI and MCP',
   preview:n=>'QAGENT-'+String(n).padStart(3,'0'),
-  roles:'Applied AI',intro:'Trace the proposed call to a verified effect and explain who can authorize each step.',
+  roles:'Applied AI · Agent actions {#applied-ai-2}',intro:'Trace the proposed call to a verified effect and explain who can authorize each step.',
   version:'Protocol examples use MCP revision 2025-11-25. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry.',
   symptoms:[['A fixed workflow feels too rigid',1],['The model proposes an order lookup',9],
     ['A host needs ticket data',17],['Several clients need one integration',18],['Payment confirmation is missing',35]]
@@ -352,7 +356,7 @@ const kafka={
 const dist={
   name:'Distributed systems',key:'DIST',dir:'04 Services and Infrastructure/15 Distributed systems',
   preview:n=>'QDIST-'+String(n).padStart(3,'0'),
-  roles:'System design',intro:'Trace the failure, identify who can still act and test the guarantee against a concrete history.',
+  roles:'System design · Distributed guarantees {#system-design}',intro:'Trace the failure, identify who can still act and test the guarantee against a concrete history.',
   version:'Assume crash and network faults unless stated otherwise. Name the invariant, the operation that can stop making progress and the assumptions needed for recovery.',
   symptoms:[['Two regions sell the last seat',1],['A reader sees an old profile',2],
     ['A promoted replica loses an order',10],['Two quorum reads disagree',11],['A merchant dominates traffic',20]]
@@ -360,7 +364,7 @@ const dist={
 const net={
   name:'Networking and HTTP',key:'NET',dir:'04 Services and Infrastructure/16 Networking and HTTP',
   preview:n=>'QNET-'+String(n).padStart(3,'0'),
-  roles:'Full stack',intro:'Trace the request one hop at a time and distinguish observed evidence from assumptions.',
+  roles:'Full stack · HTTP and networking {#full-stack-1}',intro:'Trace the request one hop at a time and distinguish observed evidence from assumptions.',
   version:'Assume a browser calling an HTTPS API through a reverse proxy. State the HTTP version and identify the connection or component responsible for each observation.',
   symptoms:[['A repeat visit is faster',1],['The handshake succeeds but the request fails',7],
     ['A retry returns a different status',15],['A gateway reports an upstream error',16],['The caller times out',42]]
@@ -368,7 +372,7 @@ const net={
 const redis={
   name:'Redis and caching',key:'REDIS',dir:'04 Services and Infrastructure/17 Redis and caching',
   preview:n=>'QREDIS-'+String(n).padStart(3,'0'),
-  roles:'System design',intro:'Choose the access pattern and test it against a miss, an overlapping write and an outage.',
+  roles:'System design · Redis and caching {#system-design-1}',intro:'Choose the access pattern and test it against a miss, an overlapping write and an outage.',
   version:'Assume Redis is a disposable cache in front of an authoritative database unless the question changes that role. State the topology and freshness budget.',
   symptoms:[['A database read succeeds but the fill fails',1],['A popular entry expires',8],
     ['An old price returns after an update',9],['A query needs ordered scores',16],['A key disappears before its TTL',23]]
@@ -376,7 +380,7 @@ const redis={
 const pat={
   name:'Design Patterns',key:'PAT',dir:'05 Design/18 Design Patterns',
   preview:n=>'QPAT-'+String(n).padStart(3,'0'),
-  roles:'Java',intro:'Start with a working design, change one requirement and explain which part must change.',
+  roles:'Java · Design patterns {#java}',intro:'Start with a working design, change one requirement and explain which part must change.',
   version:'Use Java 21 and fake external dependencies. Explain the simpler alternative and the cost of extending each design.',
   symptoms:[['Another payment method arrives',8],['A checkout contract changes',1],
     ['Related products must match',15],['Shared state races',16],['A customer switches plans',2]]
@@ -384,7 +388,7 @@ const pat={
 const lld={
   name:'Low-Level Design',key:'LLD',dir:'05 Design/19 Low-Level Design',
   preview:n=>'QLLD-'+String(n).padStart(3,'0'),
-  roles:'Java',intro:'Name the invariant, show who owns it and walk through the first failing interleaving.',
+  roles:'Java · Low-level design {#java-1}',intro:'Name the invariant, show who owns it and walk through the first failing interleaving.',
   version:'Java 21. Assume one process unless the question changes that boundary. Run examples with assertions enabled and state which effects need durable coordination. Try the [machine-coding variations](<../00 - Low-Level Design Machine Coding Variations.md>) after the ranked cases.',
   symptoms:[['Two customers select one seat',9],['An EV needs a charger',10],
     ['A cache entry expires',18],['The coding round is time-boxed',1],['An expense does not split evenly',25]]
@@ -392,7 +396,7 @@ const lld={
 const hld={
   name:'High-Level Design',key:'HLD',dir:'05 Design/20 High-Level Design',
   preview:n=>'QHLD-'+String(n).padStart(3,'0'),
-  roles:'System design',intro:'Draw the busiest path, quantify the constraint and explain how the design behaves when a component fails.',
+  roles:'System design · Capacity and architecture {#system-design-2}',intro:'Draw the busiest path, quantify the constraint and explain how the design behaves when a component fails.',
   version:'Treat numbers as illustrative workloads. State the consistency requirement and what evidence would change the design.',
   symptoms:[['Popular seats sell out',8],['A link goes viral',15],['The prompt is vague',1],
     ['Gateways disagree about quota',16],['Chat reconnects after a gap',23]]
@@ -400,7 +404,7 @@ const hld={
 const aws={
   name:'AWS and Cloud Fundamentals',key:'AWS',dir:'06 Cloud and Operations/21 AWS and Cloud Fundamentals',
   preview:n=>'QAWS-'+String(n).padStart(3,'0'),
-  roles:'Infrastructure',intro:'Trace the application path, justify each managed service and test what fails under load.',
+  roles:'Infrastructure · Cloud services {#infrastructure}',intro:'Trace the application path, justify each managed service and test what fails under load.',
   version:'AWS is the primary provider. Figures are illustrative. State the required outcome and the signal that would change your choice.',
   symptoms:[['A browser calls a private API tier',1],['A workload changes shape',9],
     ['S3 works but payments time out',2],['A workload needs one bucket',17],['An upload outlives its container',24]]
@@ -408,7 +412,7 @@ const aws={
 const k8s={
   name:'Docker and Kubernetes',key:'K8S',dir:'06 Cloud and Operations/22 Docker and Kubernetes',
   preview:n=>'QK8S-'+String(n).padStart(3,'0'),
-  roles:'Infrastructure',intro:'Trace the container, the controller and the request separately. Verify the serving revision from a client.',
+  roles:'Infrastructure · Containers and Kubernetes {#infrastructure-1}',intro:'Trace the container, the controller and the request separately. Verify the serving revision from a client.',
   version:'Assume Linux containers and a Java 21 service. The example manifests use an illustrative registry and health paths. Verify the actual platform and controller behavior.',
   symptoms:[['The container is replaced',1],['A commit needs to serve its first request',14],
     ['A slow dependency triggers restarts',28],['Localhost works but users cannot connect',21],['A deleted Pod reappears',15]]
@@ -416,7 +420,7 @@ const k8s={
 const devops={
   name:'DevOps, CI-CD and Engineering Practices',key:'DEVOPS',dir:'06 Cloud and Operations/23 DevOps, CI-CD and Engineering Practices',
   preview:n=>'QDEVOPS-'+String(n).padStart(3,'0'),
-  roles:'Infrastructure',intro:'Defend each release gate and explain which effects survive a rollback.',
+  roles:'Infrastructure · Delivery and rollback {#infrastructure-2}',intro:'Defend each release gate and explain which effects survive a rollback.',
   version:'Follow a Java 21 service through CI/CD. Distinguish the commit, immutable artifact, configuration, schema and observed production behavior.',
   symptoms:[['A commit needs release evidence',1],['Production requires a decision',2],
     ['Two versions serve together',31],['A shared commit is faulty',10],['A column changes while traffic continues',32]]
@@ -424,7 +428,7 @@ const devops={
 const prod={
   name:'Production Engineering and Troubleshooting',key:'PROD',dir:'06 Cloud and Operations/24 Production Engineering and Troubleshooting',
   preview:n=>'QPROD-'+String(n).padStart(3,'0'),
-  roles:'Infrastructure',intro:'Name your next check, predict what it would distinguish and verify recovery from the customer’s perspective.',
+  roles:'Infrastructure · Incident diagnosis {#infrastructure-3}',intro:'Name your next check, predict what it would distinguish and verify recovery from the customer’s perspective.',
   version:'These are fictional incidents. State the scope, expected evidence and safe mitigation before opening the worked result. Explain how you would communicate and prevent recurrence. Try the [eight staged incident simulations](<../Incident Simulations/00 - Incident Simulation Index.md>).',
   symptoms:[['Checkouts fail after a release',1],['One tenant sees slow requests',2],
     ['The load balancer responds with 503',21],['Database waits rise after scaling',30],['A JVM uses several cores',11]]

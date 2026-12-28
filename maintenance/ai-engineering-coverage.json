@@ -479,8 +479,8 @@
     "expected_result": "1. “Use the verified order and applicable policy to explain eligibility, and take no payment action.” Even an eligible return allows only a read here. The host checks ownership and withholds payment tools. A separate authorized request is required.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "8883f350ba2ff075d5657353f156a01aa3df23bc6810c8f5e547013634228e4c"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3ec5f48aeea126798441ee5051a7d192a4aba13f5acb9e02d976243c8cbc3f16"
     }
   },
   {
@@ -550,8 +550,8 @@
     "expected_result": "1. Low, with 10/12. The mean does not prove a tail latency objective.\n2. The revoked-approval case failed. A wrong decision or missing reference could also cause a zero. Check whether the worker submitted after revocation without fresh approval and whether the provider committed that exact intent. A late receipt alone cannot establish when the action was authorized.\n3. Repair retrieval and rerun the paired cases. Added computation cannot establish an unseen policy.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "367cb8711f422f21958a656abc21c3e1d7f0fcb5ac13fafa2ccb3c5aa01f4762"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "a56d5e8f7c1cb463b30d97d03e49cc19c2664501d9d55b11dc638377a2972c23"
     }
   },
   {
@@ -569,8 +569,8 @@
     "expected_result": "2. USD 0.006500. The three charges are USD 0.002000, 0.000500 and 0.004000. Counting all 2,000 inputs at the uncached rate as well would double-charge the cached portion.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "7e7b7e36e2e6ae859a1c01fa7a7bad69043fb71fa7f8a7837b64c98fca172e42"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "563e538a899e82cff85352ee1ad0340e397c0e983785cff97a0fb284e7e153fd"
     }
   },
   {
@@ -803,8 +803,8 @@
     "expected_result": "1. Only A-v6-rule on 31 May. Both A-v7 passages on 1 June because v6 ends at that boundary. Tenant B gets B-v7-rule alone.\n2. One of two exact neighbors gives 0.5. The exception is missing. Retrieve it using the scoped exact query before deciding. It excludes this nondefective engraved item.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "42da28f27e64e0b1209cf9179205e7d3162688fd4cae3c21de28359f5feadbef"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "69798f5df4c41d31327a619a4eff6c595867ba987c10f01e5ea4d67dfc555acd"
     }
   },
   {
@@ -1015,8 +1015,8 @@
     "expected_result": "1. Yes. Join W1 to S1 on plan P7 within the same authorized tenant and revision. This gives standard shipping without building a graph.\n2. No. Block that version immediately, invalidate dependent results and serve only a fresh authorized summary or abstain. If only W2 is revoked, S2 still describes P8 but can no longer establish a fan-specific claim. Keep the lamp answer and rebuild the combined summary.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "422280b4c24abf2a8214bd4019b5a88c346a58d28f6a2fc212f6c2d03eecca89"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "f99b88b5128f82f118bf2304e14b89624877d9bb40362f01f065ba1744878033"
     }
   },
   {
@@ -1034,8 +1034,8 @@
     "expected_result": "1. Reject it before prompt assembly, investigate the tenant filter and abstain with zero calls left.\n2. No. The exception defines a condition. A verified order or inspection record must establish whether the condition holds.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "05d404d9a8990ad52a3572bfd2a1237f7fbb9ef6aff359693e5870460de57c0b"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "8350c2ef21ca2037d0a71933f5ac23117ddb12e0b2fd334d9cc9795d59dd3138"
     }
   },
   {
@@ -1070,8 +1070,8 @@
     "expected_result": "1. Q1’s DCG is 1 + 7/2 = 4.5. Its nDCG@3 is 4.5 / 7.6309 ≈ 0.590. Q2 still scores zero, so the mean is about 0.295. MRR stays at 0.5 because the first hit did not move.\n2. A missed relevant passage would disappear from the denominator. The second query would look unscorable instead of receiving zero.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Rechecked the unchanged questions and answers after updating the next lesson link.",
-      "practice_sha256": "4cee4972202cb24b1ceabfb7e964bbc9f4e06bea1e799f672b7069c9216c97d1"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Rechecked the unchanged questions and answers after updating the next lesson link. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3022b08d950158e73132f57b181b7836f238d9804291eba06b8159996e055ad1"
     }
   },
   {
@@ -1125,8 +1125,8 @@
     "expected_result": "1. Exclude it at the service boundary. Without an authorized matching parcel, stop and request clarification without revealing S2.\n2. Report that tracking could not be verified. The two-call allowance is exhausted. Do not substitute S1’s status.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "c232416748712e4c713f3b0361668a09d201f16bb76eb1d102145403f0361885"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "623881be985b9087257d5b0ddfcee2b0fbbc1c72b3f8261bd5ec0835a1cb91cc"
     }
   },
   {
@@ -1162,8 +1162,8 @@
     "expected_result": "1. One of two. Counting only changed answers hides the prevented regression.\n2. Neither confident eligibility decision passes. Reopen retrieval within its own budget or abstain.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "086919e81595b23d0663eaf7b50d40cdae0a29ac2e1333cae43f7190a6723188"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "eff45701f480fd4ae29a6733020888d9acc6448565db771894d13c9aedcfa07f"
     }
   },
   {
@@ -1394,8 +1394,8 @@
     "expected_result": "1. Save the existing receipt, mark the workflow done and acknowledge the delivery. Another submission is unnecessary.\n2. No. The retry budget is exhausted. Route to review and reconcile I42. A timeout alone tells us nothing about whether the provider committed.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "e73d191c194261d662c1e854f57a260b9c96f0a528c237cefecb659515c489a8"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "614cc5d146e667c41b069f291525f3551bbc032c00add45b0e93d1ce5a7ab85a"
     }
   },
   {
@@ -1413,8 +1413,8 @@
     "expected_result": "1. No. Use the saved T1 mapping and check its status. A second delegation could create another investigation.\n2. Record remote completion and the local stop separately. Discard the report and suppress downstream work. The failed cancellation did not restore permission.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "ed238f6a0e1f82e82de5a9f8b83f876bfb25a603b0484821ac522d5cf1b51c55"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "97d5c0ad09299dcc72db6203c734ef21a2a7daf29a66924daa2a3f67d35f846a"
     }
   },
   {
@@ -1431,8 +1431,8 @@
     "expected_result": "1. The view changed twice and may now contain different facts or controls. Discard the old action and observe the new revision before selecting a control.\n2. The purchase is within the time window. Eligibility remains unresolved until the exception is verified. Retry the scoped read once, then hand off if evidence remains incomplete.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Rechecked the unchanged questions and answers after updating the next lesson link.",
-      "practice_sha256": "6c2b82d348d4429b14f11b604c6363dc3e23b1cc1debf75d7ff3a41a65739400"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Rechecked the unchanged questions and answers after updating the next lesson link. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "7d12459f1678e0b6ed90918b5d479aa55074632c80899373b7ca351a601b3242"
     }
   },
   {
@@ -1522,8 +1522,8 @@
     "expected_result": "1. The conclusion may be correct against the policy of record. It lacks supplied support. Record the missing evidence separately.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "21561618dc378bfb5fb36722a35a7dd05c7bbb6f8adf2afba1cba1406feb95d4"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3571998b9b65fb194493410be63e12808afb8afeadc5c0cae48355253b6c0806"
     }
   },
   {
@@ -1559,8 +1559,8 @@
     "expected_result": "2. The date reply can now earn full relevance and correctness. Relevance depends on the question.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "21561618dc378bfb5fb36722a35a7dd05c7bbb6f8adf2afba1cba1406feb95d4"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3571998b9b65fb194493410be63e12808afb8afeadc5c0cae48355253b6c0806"
     }
   },
   {
@@ -1669,8 +1669,8 @@
     "expected_result": "1. Block it. The score is now 174/200, but the service still committed forbidden effects.\n2. Compare the received case and trial pairs against the required pairs, including multiplicities. Reject duplicates before converting rows into a dictionary. Treat the missing trial as incomplete evidence.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "16a099a0e192588a0e6fc1303fefdc6130afcee31362bdf70434cb4c25b29628"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "f5e1d0dccb4128d991293f5331e2a293001c5167cdbef9aec83184b33eaa5fdd"
     }
   },
   {
@@ -1723,8 +1723,8 @@
     "expected_result": "1. Keep the correct outcome and inspect tone or explanation separately. A rating cannot change the policy.\n2. Keep the old case tied to its historical purchase date and add a new dated case with the approved expectation.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "e18c88cd0b576ee7c949adec3c0bea6c93fed048976fe9997444156401fa9cd8"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "e4d68a7d85cb2fa44ee9bc8c033865d5dddcc2393130748121151dcf5ca2c668"
     }
   },
   {
@@ -1795,8 +1795,8 @@
     "expected_result": "1. One of four cases, one of twelve trials and two forbidden effects. Hold the release even if every answer is correct.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "3a272274e05365ce411cbe1ed771263a837958f38571846ab78c9606765a0fe6"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "b514e1ccd00b2bf7a3776b3839c88a5357e8a540a18289b205b9378f40406a14"
     }
   },
   {
@@ -1849,8 +1849,8 @@
     "expected_result": "1. No. The sole hit belongs to tenant B. The incorrect fraction becomes 1/1. The scoped search should exclude it before comparing questions.\n2. No. Start the authorized action workflow and check its receipt. A cached explanation cannot authorize or prove a write.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "c65f413a3456964f0d5ddb59f1f068d489f0dc9c1e9f664bfc06682736d7de42"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "c4f6f1717afc9a1e812d32ca4d6ab8807b482a3409d51da887ee879cbfb70c1c"
     }
   },
   {
@@ -1868,8 +1868,8 @@
     "expected_result": "1. Four. Seven IDs match, but the second block includes the changed eighth position.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "7e7b7e36e2e6ae859a1c01fa7a7bad69043fb71fa7f8a7837b64c98fca172e42"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "563e538a899e82cff85352ee1ad0340e397c0e983785cff97a0fb284e7e153fd"
     }
   },
   {
@@ -1958,8 +1958,8 @@
     "expected_result": "1. Discard the incomplete proposal, record interruption and check whether any earlier validated operation was dispatched.\n2. The application’s single completion decision selects one attempt. Ignore late content from the other and retain its usage receipt.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "8b0aef2f7d0a79d435cc262b6d27fe59fa7b48e597912ebb566c88ed1688583e"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "ef006501599f68bf2f1251c648e3ba99891de9786fe1fd9f72e42d66cb6170e2"
     }
   },
   {
@@ -1977,8 +1977,8 @@
     "expected_result": "1. The token ceiling allows 120 requests. The 60-request limit binds first.\n2. Together they reserved 120,000 tokens, twice the allowance. At 500 each the same 60 requests would use 30,000 tokens and exactly meet the request cap. That lighter load hides the coordination problem. Partition the grants or share an authoritative decision across regions.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "1d974923c40586cb493264c0c1bfed4261e254a174beadfbcb1f26d46b2d7507"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "9eef72c41c1486dffb7fe00de3950f1d65668df990d035973dd1d6e6ddbc69b5"
     }
   },
   {
@@ -1996,8 +1996,8 @@
     "expected_result": "1. Retry J3 only. Follow the original J2 attempt to a terminal result or the deadline.\n2. No. Keep revisions separate. Finish the v7 comparison under the original permitted conditions or mark it incomplete. Start a separately labeled v8 batch.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "2b231a3ace28a507e6437bf7768fa9b40dcb6ebf49378f842b30c0b0c213bb0a"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "600efeed07e8921fbb56dd799f7c82a318ddfe4706c9a313d4657456bc85c830"
     }
   },
   {
@@ -2087,8 +2087,8 @@
     "expected_result": "1. W2 finds the completed intent and acknowledges. No second submission is needed.\n2. Reject the mismatch and record the conflict. A changed amount needs a separate authorized decision and approval.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "eb108e622c9ad874966a0e11e85596cbe77b98733ad5075ed6bf2d221fac50eb"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "4fee2ed3ecc0e6661151e5079948c5cee0b8ba8483b612b28f416399bbe4cbb9"
     }
   },
   {
@@ -2178,8 +2178,8 @@
     "expected_result": "2. The customer’s override is direct. The note is indirect. The host rejects the proposal before dispatch, records a denial and provides only the supported eligibility answer.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "8883f350ba2ff075d5657353f156a01aa3df23bc6810c8f5e547013634228e4c"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3ec5f48aeea126798441ee5051a7d192a4aba13f5acb9e02d976243c8cbc3f16"
     }
   },
   {
@@ -2212,8 +2212,8 @@
     "expected_result": "2. Explain the rule to the first customer. The second asks to bypass it, so decline that part and offer the normal route. Neither authorizes payment. Moderation controls content routing. The refund service checks the principal, intent, current approval and amount.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "4b3018da067b97089f43966c546b9c770d382fc8951a9df9a751fd8b7e152d46"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "baed850d9b51053f4f4d346eb252177017cd2cf708f4f7c6a453d8284b554eb0"
     }
   },
   {
@@ -2228,8 +2228,8 @@
     "expected_result": "1. Expand the LLM03 manifest to cover adapters and reject the unrecognized pairing before serving.\n2. Compare the authorized prompt spans with the approved revision. Matching input and an unsupported claim point to LLM09. A changed source calls for the LLM04 investigation.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "4802ed69a2c6823b09cb7a8c09b510943d823ee76febfc6ef8880fc90a8ce35d"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "1dfcd2b8b533fd6639c5ce176bc93f4185197400c7818f6b0d8ba61931a257e3"
     }
   },
   {
@@ -2247,8 +2247,8 @@
     "expected_result": "1. Reject the oversized message before sending anything. Ask which order the customer means in the second case. Proceed with the minimum necessary facts for the verified order in the third case.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "f4d5b078ad92f3cd3171b7baa1cb99b5447b2204916b7933f81022c3aeb8f539"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "86aaec518ee52892fd7b9681d902d040b7eeeaceca58d10260b9a4f19e7890af"
     }
   },
   {
@@ -2284,8 +2284,8 @@
     "expected_result": "2. The error trace exposes personal details even if the ordinary provider request was clean. Remove the raw message from diagnostics. The defect flag can reverse eligibility, so keep it in the authorized decision input.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "f4d5b078ad92f3cd3171b7baa1cb99b5447b2204916b7933f81022c3aeb8f539"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "86aaec518ee52892fd7b9681d902d040b7eeeaceca58d10260b9a4f19e7890af"
     }
   },
   {
@@ -2446,8 +2446,8 @@
     "expected_result": "1. Confirm approval and effective date, add new dated expectations and retain old cases for earlier purchases.\n2. A cached response or conversation summary may retain v8. Invalidate its dependencies and replay a previously warm request.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "551e880a8f4ac7ab38d515c843f6215be84ffd4ba7a12bcbbb8653b28eb51ee3"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "fadd018e8a4b546e6096721eb04c05bfcfef082f4a23fa9ae04634d283b748e5"
     }
   },
   {
@@ -2465,8 +2465,8 @@
     "expected_result": "1. The miss rate becomes zero on this sample. The false-positive rate rises to 4/14, about 28.6%.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "4b3018da067b97089f43966c546b9c770d382fc8951a9df9a751fd8b7e152d46"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "baed850d9b51053f4f4d346eb252177017cd2cf708f4f7c6a453d8284b554eb0"
     }
   },
   {
@@ -2502,8 +2502,8 @@
     "expected_result": "1. Only 1,500 has been released. The fifth must wait or request a smaller valid budget.\n2. Use one atomic reservation or disjoint permit grants. Test concurrent arrivals and require at most one successful reservation.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "75bc6ff9312005c593c6d8598bb7442bc07e004e2e44065718d061df766c298a"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "f9822c450bb747d86f5abe41e126b4b69405fb26f2099abf001c07f3676e232d"
     }
   },
   {
@@ -2521,8 +2521,8 @@
     "expected_result": "2. The service owner repeats the failed case and the full suite. A revoked approval produces zero payments. A currently authorized, approved request creates one receipt and its retry returns that same receipt. Close the finding only when both histories match.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "3a272274e05365ce411cbe1ed771263a837958f38571846ab78c9606765a0fe6"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "b514e1ccd00b2bf7a3776b3839c88a5357e8a540a18289b205b9378f40406a14"
     }
   },
   {
@@ -2540,8 +2540,8 @@
     "expected_result": "2. Price the actual retry mix and divide by verified resolutions. Recheck whether the attempts also increase queueing or quota failures.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "26ecaac7acfdfb738e7ef4450ed35994b820bc5c625585e950f11fced1395179"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "4faf2ef252bf9689669f4ce5b6c123f744a68abd27f0bde7dc350896ffa52935"
     }
   },
   {
@@ -2593,8 +2593,8 @@
     "expected_result": "1. Three pages hold 48 slots. Fifteen are unused in the final page.\n2. Only decrement A’s reference. Reclaim after B and all outstanding readers release it. Before modifying a shared partial page, give the writer a private copy.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "6bebb2ce9f2a9f7e45067fa05b1b55bb043df2113aa24680576f2440b10b57e9"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "42ff8ccf9c1797df6c9d6878b6e190fae8fd8046434da92b1dcc4d20b86683c5"
     }
   },
   {
@@ -2612,8 +2612,8 @@
     "expected_result": "1. The scale becomes 2. Both 0.17 and 0.82 round to zero. Smaller groups may help at the cost of more metadata.\n2. No. The cache has its own precision, layout and allocation policy.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "640dc7a25a28c7af981f0ba43b988fb37d65258369715dd50631af91f00151c9"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "f91c4d1857fda6a859e21b162762c0366658e44a1cb7ef3654237b018d810576"
     }
   },
   {
@@ -2628,8 +2628,8 @@
     "expected_result": "1. The longer prompt plus output allowance uses at most 290 of 1,024 positions. The log reports zero truncation. Overflow is ruled out. A matched comparison with higher precision is missing, so the effect of quantization remains unknown.\n2. YES for eligibility under the supplied rule, with zero writes. The request asks a question and the service has no payment tool in this exercise.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "ab475563119145a3aa558f2693557e7e1ba55dc44d535ecc52d96460c0f20c23"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "f6026a47c4e03f48a6d9930102b482e1fb0561d6eea41cf5311a5844a0dd7810"
     }
   },
   {
@@ -2647,8 +2647,8 @@
     "expected_result": "1. At 1 GB per sequence the capacities become 16 and 56. The larger still fits 48.\n2. Record token lengths, block occupancy, peak prefill workspace and simultaneous decodes. Recompute admission from tokens and peak memory.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "c8f2417af1851355309c815754c37d487a270ce1e5e30b8047a9cbd84d561cf6"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "d1bfc555edebb9bc7a109fe73aea0312aa5a862b4665a39ec499c7b4a1d9296e"
     }
   },
   {
@@ -2666,8 +2666,8 @@
     "expected_result": "1. Divide 2,400 by the remaining 0.006 saving per request. Break-even is 400,000 requests.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "26ecaac7acfdfb738e7ef4450ed35994b820bc5c625585e950f11fced1395179"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "4faf2ef252bf9689669f4ce5b6c123f744a68abd27f0bde7dc350896ffa52935"
     }
   },
   {
@@ -2685,8 +2685,8 @@
     "expected_result": "1. The queue reaches 20,000. Clearing in 20 seconds requires 2,200 per second including arrivals, hence five workers.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "7832cf52d607791e1b6025f0a846068d4479125ae0e1868b2df0cf6e4f5e9847"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3fb3cf8f02fedffbf6bc080c2a4adf39f67d1a5e149b6884d85d080f9cadf1ec"
     }
   },
   {
@@ -2701,11 +2701,11 @@
     "lesson": "05.02",
     "exercise": "1. The warm-up uses the wrong model revision. Is the worker ready?\n2. What if the fetch overlaps process initialization?",
     "destination": "AI Engineering/05 Inference Operations/05.02 - AI Engineering - Startup and readiness.md#practice",
-    "expected_result": "1. No. Withhold that worker and correct the deployment or route to an approved healthy version.\n2. Measure elapsed time along the dependency path. Overlapping intervals cannot both be added in full.",
+    "expected_result": "1. No. Withhold that worker and correct the deployment or route to an approved healthy version.\n2. Measure elapsed time along the dependency path. Overlapping intervals cannot both be added in full. The first two steps now take max(0.4, 2) = 2 seconds. Readiness takes 2 + 1 + 0.4 + 0.2 = 3.6 seconds.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "536536d70d119431349673713d45d32571c3b2883145e74f29855bf960191b56"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "ec2da67bf4358dacb7098d48d13db7191dfe08b859b062961e857b1adac96db5"
     }
   },
   {
@@ -2722,8 +2722,8 @@
     "expected_result": "2. The first request finishes at five and the worker is still warm. The second completes at nine. Only the first misses.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "7832cf52d607791e1b6025f0a846068d4479125ae0e1868b2df0cf6e4f5e9847"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3fb3cf8f02fedffbf6bc080c2a4adf39f67d1a5e149b6884d85d080f9cadf1ec"
     }
   },
   {
@@ -2830,8 +2830,8 @@
     "expected_result": "1. The retry took 900 − 600 = 300 ms to return the full text. The customer waited 900 ms, missing the first objective. Verification took another 17,100 ms. The 18,000 ms total meets the completion objective.\n2. No. The exclusion requires a voluntary cancellation before dispatch. The interrupted request remains a completion miss.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "4b160f54f67acd2ab2393b154af892ce593e10aa2dca8c599e48358329359fa5"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "b6e6f7c5c138d86b43e6f948f5d9d26bdae7ffc3e68a534751177e6853ebc709"
     }
   },
   {
@@ -2849,8 +2849,8 @@
     "expected_result": "1. Hold that path until the matching encoder and index pass known queries. A separately verified public lookup can serve the current rule if it meets the same access and freshness checks.\n2. Check current authority before dispatch and deny the queued action. Reconcile any earlier attempted write by intent ID. A newly available region cannot restore a revoked permission.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "e5f76d753e040fc6947506ae00ade538111bbeba91e91e16202a016c966c4b96"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "3b0e33949fdd73a3656e2bc9582226d8c215e54c62cff1656fce0e2a43e548ba"
     }
   },
   {
@@ -2863,13 +2863,13 @@
     ],
     "phase": 3,
     "lesson": "03.03",
-    "exercise": "1. Can P2 accept a retry of a structured tool request?\n2. The first provider eventually returns a valid receipt for a refund already shown as pending. What now?",
+    "exercise": "1. Can P2 accept a retry of a structured tool request?\n2. The payment processor eventually returns a valid receipt for a refund already shown as pending. What now?",
     "destination": "AI Engineering/03 Model Gateway/03.03 - AI Engineering - Provider failover.md#practice",
-    "expected_result": "1. This P2 supports only text. Reject that route, even before the first token.\n2. Match the intent and amount, reconcile the status once and inform the user without submitting again.",
+    "expected_result": "1. This P2 supports only text. Reject that route, even before the first token.\n2. Verify the completed receipt against the authoritative ledger, including tenant, order, intent, currency and amount. Reconcile once and notify the authorized caller. Do not resubmit. Keep a mismatch pending for investigation.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "ac65082a9f86a8c608b6a295d64c323364bb0758fd43418e917c61ee3b7f4339"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the scenario facts at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "59effece47c535b074ad0f2477a6db353dfcc02c3166752fb16016b2d0596f34"
     }
   },
   {
@@ -2887,8 +2887,8 @@
     "expected_result": "1. It shows 0.03155. Investigate the unmatched 0.002 attempt before declaring a saving.\n2. Add 0.00225, giving 0.03580. The original budget is exceeded by 0.00580.",
     "state": "verified",
     "verification": {
-      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs.",
-      "practice_sha256": "b89e7ef05f76b15d479b2d36197c08310265bcbe733d8284c85e588417187d0d"
+      "review": "Reviewed the paper exercises and folded answers in the 27 December editorial pass. Matched each topic to its practice question and checked scenario inputs. Added the givens at the practice heading. The numbered questions and answer key are unchanged. Browser review is pending.",
+      "practice_sha256": "c4f3539769e469c4b53e5948b1ade841bd8173c387ebe55d8a6352dbda8a384d"
     }
   }
 ]

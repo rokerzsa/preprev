@@ -162,6 +162,8 @@ How do service discovery, client-side load balancing and a gateway differ? What 
 >
 > [Reference](https://microservices.io/patterns/client-side-discovery.html)
 >
+> **After your attempt** · [Predict what the replacement replica needs](<../../../Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.03 - Cloud Infrastructure and Platform Engineering - Proxies and Connection Pools.md#move-a-session-between-replicas>) · [AI 1.20](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question MS-010](<02 - Microservices Contracts and communication.md#ms-010>) · [Return to ranked index](<00 - Microservices Interview Index.md>)
 
 ## MS-014

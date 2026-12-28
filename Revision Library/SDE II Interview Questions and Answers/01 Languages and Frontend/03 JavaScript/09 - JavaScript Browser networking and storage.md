@@ -51,7 +51,7 @@ An API returns 404 with a JSON body, but the catch around `fetch` never runs. Ho
 
 > [!success]- Interview answer
 >
-> Fetch resolves to a Response when it receives an HTTP response, including many error statuses. I’d inspect response.ok and status before treating it as success. Then I’d handle a documented empty response separately and parse the expected body once. A network-level failure rejects the fetch itself, while decoding or parsing can fail after headers arrive. I’d preserve causes and treat user cancellation separately from outages.
+> The promise returned by `fetch()` resolves to a `Response` when it receives an HTTP response, including many error statuses. I’d inspect response.ok and status before treating it as success. Then I’d handle a documented empty response separately and parse the expected body once. A network-level failure rejects the fetch itself, while decoding or parsing can fail after headers arrive. I’d preserve causes and treat user cancellation separately from outages.
 
 > [!example]- Reasoning and worked example
 >

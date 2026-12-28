@@ -34,6 +34,8 @@ Design a Redis rate limiter for 100 requests per user per minute. What breaks at
 >
 > [Reference](https://redis.io/docs/latest/commands/incr/)
 >
+> **After your attempt** · [Count admissions across four policies](<../../../Design Pattern and System Design/04 System Design Basics/04.10 - Design Pattern and System Design - Partial Failure and Resilience.md#four-policies-for-the-same-burst>) · [AI 1.08](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question REDIS-008](<02 - Redis and caching Freshness and concurrency.md#redis-008>) · [Return to ranked index](<00 - Redis and caching Interview Index.md>)
 
 ## REDIS-031

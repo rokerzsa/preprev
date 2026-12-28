@@ -236,6 +236,8 @@ How is an OpenAPI document built from route declarations? What can drift when a 
 >
 > [Reference](https://fastapi.tiangolo.com/advanced/additional-responses/)
 >
+> **After your attempt** · [Specify the list contract a client can rely on](<../../../Design Pattern and System Design/04 System Design Basics/04.03 - Design Pattern and System Design - APIs and Access Control.md#design-a-list-contract>) · [AI 1.02](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question FASTAPI-014](<03 - FastAPI Pydantic and responses.md#fastapi-014>) · [Return to ranked index](<00 - FastAPI Interview Index.md>)
 
 ## FASTAPI-012

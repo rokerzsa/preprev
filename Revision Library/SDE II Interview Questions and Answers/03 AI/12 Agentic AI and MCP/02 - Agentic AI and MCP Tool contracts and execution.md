@@ -44,7 +44,7 @@ Design a tool contract for issuing a refund. What can a schema validate and what
 
 > [!success]- Interview answer
 >
-> I’d expose a narrow issue_refund operation that accepts an order identifier, a positive integer amount in minor units and a reason from an allowed set. Reject unknown fields. The application supplies the authenticated principal and durable intent ID. The service resolves currency and original payment destination from the order, verifies authorization and approval, and atomically checks the remaining refundable balance. Return a refund ID and explicit status.
+> I’d expose a narrow issue_refund operation that accepts an order identifier, a positive integer amount in minor units and a reason from an allowed set. Reject unknown fields. The application supplies the authenticated principal and durable intent ID. The service resolves currency and original payment destination from the order, verifies authorization and approval, and checks the remaining refundable balance and reserves the amount in the same transaction that records the unique intent. If two requests each ask for 700 minor units from a balance of 1,000, only one can reserve 700. Keep the reservation while the provider outcome is unknown and reconcile before releasing it. Return a refund ID and explicit status.
 
 > [!example]- Reasoning and worked example
 >
@@ -161,6 +161,8 @@ An assistant confuses cancel order with cancel shipment. How would you improve t
 > **Search terms** · tool selection, ambiguous intent, action scope
 >
 > [Reference](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+>
+> **After your attempt** · [Score the effect after the tool is chosen](<../../../AI Engineering/02 Evaluation/02.04 - AI Engineering - Release checks.md#score-a-tool-call-through-its-effect>) · [AI 5.10](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#evals>)
 >
 > [Related question AGENT-045](<06 - Agentic AI and MCP Evaluation and production.md#agent-045>) · [Return to ranked index](<00 - Agentic AI and MCP Interview Index.md>)
 

@@ -34,6 +34,8 @@ A returns policy puts the main rule in prose and exceptions in a table. Where wo
 >
 > [Reference](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents)
 >
+> **After your attempt** · [Check which chunk can support the exception](<../../../AI Engineering/06 Retrieval/06.02 - AI Engineering - Contextual retrieval.md#keep-the-exception-with-its-rule>) · [AI 3.03](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#rag>)
+>
 > [Related question RAG-001](<01 - RAG and vector databases Pipeline and evidence.md#rag-001>) · [Return to ranked index](<00 - RAG and vector databases Interview Index.md>)
 
 ## RAG-010

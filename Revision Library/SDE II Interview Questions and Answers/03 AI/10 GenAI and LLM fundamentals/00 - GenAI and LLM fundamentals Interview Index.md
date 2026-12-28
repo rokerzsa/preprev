@@ -1,6 +1,6 @@
 # GenAI and LLM fundamentals interview index
 
-[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
+[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>) · [AI topic directory](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#llm>)
 
 Assume a causal text transformer unless stated otherwise. Numerical examples illustrate the mechanism and do not predict a particular model’s output. Try the question before opening the answer. Ranks reflect study priority.
 

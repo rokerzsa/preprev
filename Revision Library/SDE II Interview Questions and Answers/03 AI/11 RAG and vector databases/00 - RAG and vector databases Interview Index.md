@@ -1,6 +1,6 @@
 # RAG and vector databases interview index
 
-[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
+[Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>) · [AI topic directory](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#rag>)
 
 Use a versioned support knowledge base. Search only documents available to the caller. Treat numerical examples as illustrative unless the question specifies a benchmark. Try the question before opening the answer. Ranks reflect study priority.
 

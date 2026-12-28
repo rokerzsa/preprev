@@ -121,6 +121,8 @@ A report reads the same order twice while a writer commits. Compare READ COMMITT
 > **Why might repeatable reads still be insufficient?** Two transactions can make disjoint updates based on the same predicate and collectively violate a rule, a write-skew anomaly.
 >
 > **What should a retry repeat?** Re-read inputs and repeat the entire decision in a new transaction. Keep external effects idempotent.
+>
+> **A tool reads an approval before another worker revokes it. How can a local refund respect the revocation?** Bind approval to the operation and amount. Check and consume the still-valid approval with a guarded write in the same transaction as the refund record. If the guard loses, abort. Reconcile any separate provider effect independently.
 
 > [!hint]- Quick revision
 >
@@ -129,6 +131,8 @@ A report reads the same order twice while a writer commits. Compare READ COMMITT
 > **Search terms** · isolation, READ COMMITTED, REPEATABLE READ, SERIALIZABLE, write skew
 >
 > [Reference](https://www.postgresql.org/docs/current/transaction-iso.html)
+>
+> **After your attempt** · [Change the two reads into competing decisions](<../../../Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes.md#write-skew-from-separate-writes>) · [AI 1.06](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 02.13](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#02-database-design-and-internals>)
 >
 > [Related question SQL-027](<05 - SQL Transactions and locking.md#sql-027>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 
@@ -242,6 +246,8 @@ A reader sees older data while a writer updates orders. How does PostgreSQL MVCC
 > **Does ordinary VACUUM usually shrink the file?** It primarily makes space reusable within the table. Returning space to the operating system is a separate concern.
 >
 > **Do readers never block writers?** Plain reads usually coexist with row updates. Explicit row locks and conflicting table locks can still block.
+>
+> **Two tenants both have order 51. Does a consistent snapshot prevent the wrong lines entering an assistant’s answer?** Both sets can be visible. Scope the request to the authorized tenant, join on tenant and order together and enforce the same pair in the parent key and child reference.
 
 > [!hint]- Quick revision
 >
@@ -250,6 +256,8 @@ A reader sees older data while a writer updates orders. How does PostgreSQL MVCC
 > **Search terms** · MVCC, vacuum, xmin, tuple version, snapshot
 >
 > [Reference](https://www.postgresql.org/docs/current/routine-vacuuming.html)
+>
+> **After your attempt** · [Trace the lookup from query to visible row](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#from-query-text-to-a-page>) · [AI 1.04](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 02.07](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#02-database-design-and-internals>)
 >
 > [Related question SQL-029](<05 - SQL Transactions and locking.md#sql-029>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 

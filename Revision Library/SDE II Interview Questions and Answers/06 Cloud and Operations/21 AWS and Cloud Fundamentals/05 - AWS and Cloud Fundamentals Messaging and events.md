@@ -135,6 +135,8 @@ How would you handle poison messages, retry storms and safe redrive from a dead-
 >
 > [Reference](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >
+> **After your attempt** · [Decide what can pass a failed message](<../../../Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery.md#quarantine-failures-and-preserve-required-order>) · [AI 1.09](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question AWS-033](<05 - AWS and Cloud Fundamentals Messaging and events.md#aws-033>) · [Return to ranked index](<00 - AWS and Cloud Fundamentals Interview Index.md>)
 
 ## AWS-036

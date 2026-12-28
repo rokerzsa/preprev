@@ -14,7 +14,7 @@ A beginner can get the arithmetic right and still recommend the wrong action. In
 | Where I started | What I might do | Change to try |
 |---|---|---|
 | [[00.01 - Sales - Start Here#Begin with one enquiry\|The opening enquiry]] | I wrote “72 buyers were ignored”. The folded check helps me see that a missing log leaves contact unknown. I have nowhere obvious to put my revised sentence yet. | Keep the two-sentence opener. Show one small before-and-after entry immediately after the check so I can reuse it. |
-| [[00.01 - Sales - Start Here#Choose your route\|Learning from scratch]] | I read “The individual topic notes are planned” and assume the lessons are unavailable. Both beginner routes send me back into the syllabus. | **First edit to try.** Replace the stale sentence with a direct 01.01 link and one stopping point for today. |
+| [[00.01 - Sales - Start Here#Your first session\|Learning from scratch]] (formerly “Choose your route”) | I read “The individual topic notes are planned” and assume the lessons are unavailable. Both beginner routes send me back into the syllabus. | **First edit to try.** Replace the stale sentence with a direct 01.01 link and one stopping point for today. |
 | [[00.04 - Sales - Syllabus#M01 · The Role of Sales\|First module task]] | I see two stories, a four-step table and a support calculation before learning what the seller does. I might treat the entire task as an entry test. | Label it as an end-of-module task. Give me one question to carry into each of the two lessons. |
 | [[00.03 - Sales - Overall Roadmap#Four checkpoints\|Roadmap]] | The diagram offers a direct route from 03–08 to 17–18, but the numbered route takes me through 09–16. I might skip the first manager exercises. | Mark the shortcut as a connection for revision and identify the first-pass sequence explicitly. |
 
@@ -23,7 +23,7 @@ A beginner can get the arithmetic right and still recommend the wrong action. In
 | Entry point | Implemented | Recheck |
 |---|---|---|
 | [[00.01 - Sales - Start Here#Begin with one enquiry|Opening enquiry]] | Added a folded sentence learners can reuse after the first response-rate check. | The note keeps recorded responses separate from proof of actual contact. |
-| [[00.01 - Sales - Start Here#Choose your route|Learning route]] | Replaced the stale planned-notes sentence with a direct 01.01 start and stopping point. | The linked lesson exists and the route ends before the M01 synthesis task. |
+| [[00.01 - Sales - Start Here#Your first session\|Learning route]] (formerly “Choose your route”) | Replaced the stale planned-notes sentence with a direct 01.01 start and stopping point. | The linked lesson exists and the route ends before the M01 synthesis task. |
 | [[00.04 - Sales - Syllabus#M01 · The Role of Sales|M01 task]] | Labeled the task as an end-of-module synthesis and added a carry-question for each of the two lessons. | A new learner can read 01.01 and 01.02 before attempting the synthesis. |
 | [[00.03 - Sales - Overall Roadmap#Four checkpoints|Roadmap]] | Put modules 09–16 on the first-pass path and marked the 17–18 connection as revision. | The diagram and numbered route now show the same sequence. |
 

@@ -98,6 +98,8 @@ Write a zero-shot instruction for classifying tickets. When would few-shot examp
 >
 > [Reference](https://arxiv.org/abs/2005.14165)
 >
+> **After your attempt** · [Swap example order and keep the evaluation independent](<../../../AI Engineering/02 Evaluation/02.01 - AI Engineering - Scoring rubric.md#choose-examples-without-teaching-the-test>) · [AI 2.08](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#llm>)
+>
 > [Related question GENAI-031](<06 - GenAI and LLM fundamentals ML foundations.md#genai-031>) · [Return to ranked index](<00 - GenAI and LLM fundamentals Interview Index.md>)
 
 ## GENAI-028

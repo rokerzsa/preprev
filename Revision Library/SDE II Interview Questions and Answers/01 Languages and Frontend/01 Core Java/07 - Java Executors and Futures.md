@@ -209,7 +209,7 @@ An async user lookup returns `CompletableFuture<User>`. Loading that user’s or
 
 > [!success]- Interview answer
 >
-> I’d start pricing and the user lookup together. ThenApply transforms a completed value, for example a user into an ID. ThenCompose chains an operation that already returns a future, such as loading that user’s orders. ThenCombine waits for the successful order and pricing results and computes the total. I’d keep blocking joins out of those callbacks and set one deadline at the outer boundary.
+> I’d start pricing and the user lookup together. `thenApply` transforms a completed value, for example a user into an ID. `thenCompose` chains an operation that already returns a future, such as loading that user’s orders. `thenCombine` waits for the successful order and pricing results and computes the total. I’d keep blocking joins out of those callbacks and set one deadline at the outer boundary.
 
 > [!example]- Reasoning and worked example
 >

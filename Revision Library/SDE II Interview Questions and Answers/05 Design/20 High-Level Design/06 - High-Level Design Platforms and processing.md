@@ -40,6 +40,8 @@ Design centralized logging for thousands of services. How do you control ingesti
 >
 > [Reference](https://opentelemetry.io/docs/collector/) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
 >
+> **After your attempt** · [Follow one request across service boundaries](<../../../Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.01 - Cloud Infrastructure and Platform Engineering - Metrics Traces and Coverage.md#trace-one-logical-read>) · [AI 1.18](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question HLD-002](<01 - High-Level Design Requirements and capacity.md#hld-002>) · [Return to ranked index](<00 - High-Level Design Interview Index.md>)
 
 ## HLD-037
@@ -299,5 +301,7 @@ Design a webhook delivery platform for slow or unavailable customer endpoints.
 > **Search terms** · webhooks delivery isolation retries replay fairness
 >
 > [Reference](https://docs.stripe.com/webhooks) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
+>
+> **After your attempt** · [Webhook receiver · process the same event twice](<../../../Design Pattern and System Design/04 System Design Basics/04.03 - Design Pattern and System Design - APIs and Access Control.md#receive-an-event-twice>) · [AI 1.11](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question HLD-024](<04 - High-Level Design Messaging and collaboration.md#hld-024>) · [Return to ranked index](<00 - High-Level Design Interview Index.md>)

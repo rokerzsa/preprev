@@ -25,6 +25,8 @@ What makes an HTTP method safe or idempotent? When can you retry a request after
 > **Can an idempotent retry overwrite a newer edit?** Yes. Use a version precondition when intervening changes matter.
 >
 > **Why avoid deletion through GET?** Crawlers and prefetchers may follow safe links without a user intending a mutation.
+>
+> **The retry lands on another assistant replica. What must travel with it?** Send verifiable credentials and the request identity. Resolve the caller’s current tenant and permissions on the new replica. For a mutation, consult a shared record of the operation before issuing another effect.
 
 > [!hint]- Quick revision
 >
@@ -33,6 +35,8 @@ What makes an HTTP method safe or idempotent? When can you retry a request after
 > **Search terms** · HTTP safety, idempotency, retries, DELETE
 >
 > [Reference](https://www.rfc-editor.org/rfc/rfc9110.html)
+>
+> **After your attempt** · [Repeat the request on another replica](<../../../Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.03 - Cloud Infrastructure and Platform Engineering - Proxies and Connection Pools.md#move-a-session-between-replicas>) · [AI 1.01](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 01.11](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#01-foundations>)
 >
 > [Related question NET-042](<06 - Networking and HTTP Deadlines and diagnosis.md#net-042>) · [Return to ranked index](<00 - Networking and HTTP Interview Index.md>)
 

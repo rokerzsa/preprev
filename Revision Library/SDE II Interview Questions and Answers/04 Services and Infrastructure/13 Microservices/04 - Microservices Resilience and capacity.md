@@ -25,6 +25,8 @@ Three layers each allow three total attempts. How many downstream calls can one 
 > **Why jitter the delay?** Randomized delays spread retry traffic when many clients fail together.
 >
 > **Should a declined card be retried automatically?** A definitive business rejection needs a changed condition. Treat an unknown charge outcome separately.
+>
+> **A model retry needs 600 reserved tokens with 400 left. A refund tool also timed out. What can run again?** The proposed model call exceeds the budget. Reduce its reservation only if the smaller call is useful and allowed. Resolve the refund by its original operation key before any repeat. A token allowance cannot establish whether the refund happened.
 
 > [!hint]- Quick revision
 >
@@ -33,6 +35,8 @@ Three layers each allow three total attempts. How many downstream calls can one 
 > **Search terms** · retry amplification, exponential backoff, jitter, retry budget
 >
 > [Reference](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+>
+> **After your attempt** · [Assign one retry budget across layers](<../../../Design Pattern and System Design/04 System Design Basics/04.10 - Design Pattern and System Design - Partial Failure and Resilience.md#give-one-layer-the-retry-budget>) · [AI 1.13](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 03.09](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#03-distributed-systems>)
 >
 > [Related question MS-017](<03 - Microservices Transactions and recovery.md#ms-017>) · [Return to ranked index](<00 - Microservices Interview Index.md>)
 
@@ -129,6 +133,8 @@ Checkout has 800 milliseconds to respond. How would you divide that budget acros
 > **Search terms** · deadline propagation, critical path, retry budget
 >
 > [Reference](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+>
+> **After your attempt** · [Pass the remaining time to the next service](<../../../Design Pattern and System Design/04 System Design Basics/04.02 - Design Pattern and System Design - Request Lifecycle and HTTP.md#carry-the-remaining-deadline>) · [AI 1.14](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question MS-028](<04 - Microservices Resilience and capacity.md#ms-028>) · [Return to ranked index](<00 - Microservices Interview Index.md>)
 

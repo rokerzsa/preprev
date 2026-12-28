@@ -571,6 +571,4 @@ The PDF's Term 1 assessment (p. 165) uses an individual customer and price task 
 
 ## Implementation and pilot status
 
-The approved improvements are implemented across the 26 modules and 53 lessons; use the [[Marketing - MBA Improvement Plan|implementation record]] for the order and decision checks. The [[Marketing - Fresh Beginner Walkthrough|simulated beginner walkthrough]] records editorial friction and changed-input checks. The remaining validation is a real learner pilot with independent attempts and time measurements. Elective omissions and boundaries remain separate above.
-
-The approved teaching revision now covers the 53 lessons and 54 objectives in the published scope. The examples remain constructed practice data. Independent learner attempts, actual completion times and resulting pass rates have not been collected; all three remain open for a future pilot. Elective omissions and boundaries are recorded separately above.
+The [[Marketing - MBA Improvement Plan|implementation record]] covers 26 modules, 53 lessons and 54 objectives. The [[Marketing - Fresh Beginner Walkthrough|simulated beginner walkthrough]] records editorial findings and changed-input exercises using constructed examples. A learner pilot is still needed to collect independent attempts, completion times and pass rates. Elective omissions and boundaries are recorded separately above.

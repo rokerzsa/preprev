@@ -34,6 +34,8 @@ Walk me through a cache-aside read. What happens on a hit, a miss and a failed f
 >
 > [Reference](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
 >
+> **After your attempt** · [Choose a different response for each miss](<../../../Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness.md#three-ways-to-miss>) · [AI 1.07](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question REDIS-009](<02 - Redis and caching Freshness and concurrency.md#redis-009>) · [Return to ranked index](<00 - Redis and caching Interview Index.md>)
 
 ## REDIS-002

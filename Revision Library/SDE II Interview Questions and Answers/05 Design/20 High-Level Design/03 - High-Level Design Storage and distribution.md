@@ -77,6 +77,8 @@ How would you enforce per-customer API limits across a fleet of gateways?
 >
 > [Reference](https://www.rfc-editor.org/rfc/rfc6585.html) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
 >
+> **After your attempt** · [Replay one burst under four policies](<../../../Design Pattern and System Design/04 System Design Basics/04.10 - Design Pattern and System Design - Partial Failure and Resilience.md#four-policies-for-the-same-burst>) · [AI 1.08](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question HLD-008](<02 - High-Level Design Commerce and booking.md#hld-008>) · [Return to ranked index](<00 - High-Level Design Interview Index.md>)
 
 ## HLD-017

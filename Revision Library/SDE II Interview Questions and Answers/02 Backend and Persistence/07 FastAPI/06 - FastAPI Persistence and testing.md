@@ -310,4 +310,6 @@ Two clients retry the same POST after a timeout. How would you make order creati
 >
 > [Reference](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html)
 >
+> **After your attempt** · [Apply the same rule to a retried consumer](<../../../Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery.md#apply-e1-once-to-the-local-report>) · [AI 1.12](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question FASTAPI-034](<06 - FastAPI Persistence and testing.md#fastapi-034>) · [Return to ranked index](<00 - FastAPI Interview Index.md>)

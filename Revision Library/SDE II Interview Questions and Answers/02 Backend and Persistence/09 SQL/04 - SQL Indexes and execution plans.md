@@ -35,6 +35,8 @@ For orders(id, customer_id, status, ordered_on), choose an index for one custome
 > **Could a smaller index cover paid orders alone?** Yes. A partial index on customer, date and ID with a paid predicate can work when the planner can establish that predicate.
 >
 > **Does equality column order matter?** Both equalities constrain this lookup, but the leading column affects other queries that omit one filter.
+>
+> **One tenant owns most of the table. Does that rule out an index for its latest 20 results?** No. A compatible ordered index can still stop early. Compare that plan with an unbounded export for the same tenant, where fetching most pages can favor a scan.
 
 > [!hint]- Quick revision
 >
@@ -43,6 +45,8 @@ For orders(id, customer_id, status, ordered_on), choose an index for one custome
 > **Search terms** · B-tree, composite index, ORDER BY, LIMIT
 >
 > [Reference](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
+>
+> **After your attempt** · [Follow a range scan to its stopping point](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#compare-page-and-log-structured-access>) · [AI 1.05](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 02.04 and 02.09](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#02-database-design-and-internals>)
 >
 > [Related question SQL-019](<04 - SQL Indexes and execution plans.md#sql-019>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 
@@ -82,6 +86,8 @@ A customer lookup got slower despite an index on orders(customer_id). How would 
 > **Search terms** · EXPLAIN ANALYZE, buffers, selectivity, sequential scan
 >
 > [Reference](https://www.postgresql.org/docs/current/using-explain.html)
+>
+> **After your attempt** · [Trace the work behind the plan](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#from-query-text-to-a-page>) · [AI 1.04](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question SQL-018](<04 - SQL Indexes and execution plans.md#sql-018>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 
@@ -237,6 +243,8 @@ How do PostgreSQL sequential, index, bitmap and index-only scans differ? Can an 
 > **Search terms** · index-only scan, visibility map, bitmap, heap fetches
 >
 > [Reference](https://www.postgresql.org/docs/current/indexes-index-only-scans.html)
+>
+> **After your attempt** · [Predict whether a heap visit is needed](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#when-a-covering-index-still-reads-the-table>) · [AI 1.05](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question SQL-019](<04 - SQL Indexes and execution plans.md#sql-019>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 

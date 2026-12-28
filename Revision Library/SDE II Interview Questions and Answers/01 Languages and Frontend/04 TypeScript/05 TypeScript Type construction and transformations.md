@@ -110,7 +110,7 @@ Does `Readonly<User>` recursively freeze a user’s address and tags array at ru
 
 > [!success]- Interview answer
 >
-> Readonly<T> is a compile-time mapped type and applies only to the top-level properties of T. It neither calls Object.freeze nor recursively marks nested values readonly. A nested address property or array can remain mutable through the readonly view. A custom deep-readonly type can help make intent visible, but it must handle arrays, functions, maps and special objects deliberately. I would also avoid promising runtime immutability unless the application enforces it.
+> `Readonly<T>` is a compile-time mapped type and applies only to the top-level properties of T. It neither calls `Object.freeze` nor recursively marks nested values readonly. A nested address property or array can remain mutable through the readonly view. A custom deep-readonly type can help make intent visible, but it must handle arrays, functions, maps and special objects deliberately. I would also avoid promising runtime immutability unless the application enforces it.
 
 > [!example]- Reasoning and worked example
 >

@@ -61,7 +61,7 @@ Write a context manager that opens a file, yields it and closes it on both succe
 
 > [!success]- Interview answer
 >
-> With calls the manager’s enter method and binds its result. If entry succeeds, exit is responsible for cleanup, including when the body raises. A truthy exit result suppresses a body exception. With contextlib.contextmanager I put acquisition before yield and close in finally. An exception from the body is raised back at yield. Unless suppression is a deliberate part of the API I let it propagate.
+> The `with` statement calls the context manager’s `__enter__()` method. An `as` clause binds its result if present. If entry succeeds, `__exit__()` is responsible for cleanup, including when the body raises. A truthy return from `__exit__()` suppresses a body exception. With contextlib.contextmanager I put acquisition before yield and close in finally. An exception from the body is raised back at yield. Unless suppression is a deliberate part of the API I let it propagate.
 
 > [!example]- Reasoning and worked example
 >

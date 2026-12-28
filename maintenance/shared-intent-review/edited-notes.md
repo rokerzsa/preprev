@@ -1,0 +1,275 @@
+# Edited notes in study order
+
+[Domain outcomes](domain-walkthrough.md) · [Manual checks](manual-checks.md) · [Full original inventory](README.md#file-review)
+
+This list covers the 220 existing Markdown files changed across the two passes. Each number on the left is the row in the original domain report. The linked title is the actual note. For example, row 304 in DSA is lesson 33.03. A row here records a source edit. It does not indicate a completed browser check.
+
+The [bank generator](../sde-banks.cjs) and [AI practice records](../ai-engineering-coverage.json) are maintained separately. SQL, the Sales authoring notes and the other private material retain their existing access rules.
+
+## 01 Data structures and algorithms
+
+- 002 · [00.01 - Memory and References](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/00 Foundations/00.01 - Memory and References.md>)
+- 006 · [00.05 - Time and Space Complexity](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/00 Foundations/00.05 - Time and Space Complexity.md>)
+- 021 · [02.04 - HashMap Implementation in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.04 - HashMap Implementation in Java.md>)
+- 025 · [03.03 - Singly Linked List Implementation in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/03 Lists/03.03 - Singly Linked List Implementation in Java.md>)
+- 033 · [05.03 - Binary Tree Shapes](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/05 Trees/05.03 - Binary Tree Shapes.md>)
+- 034 · [05.04 - Binary Search Tree Implementation in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/05 Trees/05.04 - Binary Search Tree Implementation in Java.md>)
+- 035 · [05.05 - Tree Balancing Strategies and AVL in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/05 Trees/05.05 - Tree Balancing Strategies and AVL in Java.md>)
+- 036 · [05.06 - Core Tree Families and When to Use Them](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/05 Trees/05.06 - Core Tree Families and When to Use Them.md>)
+- 037 · [05.07 - Segment and Fenwick Trees in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/05 Trees/05.07 - Segment and Fenwick Trees in Java.md>)
+- 043 · [06.05 - Priority Queue Implementation in Java](<../../Revision Library/Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.05 - Priority Queue Implementation in Java.md>)
+- 087 · [08.02 - Bellman-Ford in Java](<../../Revision Library/Data Structures and Algorithm/02 Algorithms/08 Shortest Paths/08.02 - Bellman-Ford in Java.md>)
+- 292 · [30.01 - Incremental Connectivity](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/30.01 - Incremental Connectivity.md>)
+- 293 · [30.02 - Minimum Spanning Tree and Forest](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/30.02 - Minimum Spanning Tree and Forest.md>)
+- 295 · [31.01 - Minimum Cost With Zero-One Edges](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/31.01 - Minimum Cost With Zero-One Edges.md>)
+- 296 · [31.02 - Signed Shortest Routes and Negative Cycles](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/31.02 - Signed Shortest Routes and Negative Cycles.md>)
+- 298 · [32.01 - Point Updates and Range Sums](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/32.01 - Point Updates and Range Sums.md>)
+- 299 · [32.02 - Point Updates and Range Minimum](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/32.02 - Point Updates and Range Minimum.md>)
+- 300 · [32.03 - Range Additions and Range Sums](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/32.03 - Range Additions and Range Sums.md>)
+- 302 · [33.01 - Exact Pattern Search in UTF-16](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/33.01 - Exact Pattern Search in UTF-16.md>)
+- 303 · [33.02 - Search on Unicode Code Points](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/33.02 - Search on Unicode Code Points.md>)
+- 304 · [33.03 - Streamed Pattern Search](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/33.03 - Streamed Pattern Search.md>)
+- 306 · [34.01 - Strongly Connected Components](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/34.01 - Strongly Connected Components.md>)
+- 307 · [34.02 - Bridges in an Undirected Multigraph](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/34.02 - Bridges in an Undirected Multigraph.md>)
+- 308 · [34.03 - Articulation Points in an Undirected Multigraph](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/34.03 - Articulation Points in an Undirected Multigraph.md>)
+- 310 · [35.01 - Stable Sorting of Records](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/35.01 - Stable Sorting of Records.md>)
+- 311 · [35.02 - Count Array Inversions](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/35.02 - Count Array Inversions.md>)
+- 312 · [35.03 - Sort a K-Displaced Array](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/35.03 - Sort a K-Displaced Array.md>)
+- 313 · [35.04 - Stable Counting Sort of Records](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/35.04 - Stable Counting Sort of Records.md>)
+- 315 · [36.01 - Repeated Ancestor and LCA Queries](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/36.01 - Repeated Ancestor and LCA Queries.md>)
+- 316 · [36.02 - Mutable Rooted Subtree Sums](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/36.02 - Mutable Rooted Subtree Sums.md>)
+- 317 · [36.03 - Mutable Tree Path Sums](<../../Revision Library/Data Structures and Algorithm/03 Problem Solving/36.03 - Mutable Tree Path Sums.md>)
+
+## 02 Core Java
+
+- 005 · [01.00 · Execution and Language Semantics](<../../Revision Library/Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.00 - Core Java - Execution and Language Semantics.md>)
+- 006 · [01.01 · Values, References, and Equality](<../../Revision Library/Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.01 - Core Java - Values, References, and Equality.md>)
+- 007 · [01.02 · Numbers, Conversions, and Wrappers](<../../Revision Library/Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.02 - Core Java - Numbers, Conversions, and Wrappers.md>)
+- 008 · [01.03 · Strings and Arrays](<../../Revision Library/Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.03 - Core Java - Strings and Arrays.md>)
+- 009 · [02.00 · Objects, Types, and Contracts](<../../Revision Library/Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.00 - Core Java - Objects, Types, and Contracts.md>)
+- 010 · [02.01 · Interfaces and Method Dispatch](<../../Revision Library/Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.01 - Core Java - Interfaces and Method Dispatch.md>)
+- 011 · [02.02 · Equality, Hashing, and Ordering](<../../Revision Library/Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.02 - Core Java - Equality, Hashing, and Ordering.md>)
+- 012 · [02.03 · Generics and Erasure](<../../Revision Library/Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.03 - Core Java - Generics and Erasure.md>)
+- 013 · [02.04 · Records, Enums, and Sealed Types](<../../Revision Library/Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.04 - Core Java - Records, Enums, and Sealed Types.md>)
+- 014 · [03.00 · Exceptions, Resources, and Core API Contracts](<../../Revision Library/Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.00 - Core Java - Exceptions, Resources, and Core API Contracts.md>)
+- 015 · [03.01 · Resource Ownership and Try with Resources](<../../Revision Library/Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.01 - Core Java - Resource Ownership and Try with Resources.md>)
+- 016 · [03.02 · Collections, Views, and Iteration](<../../Revision Library/Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.02 - Core Java - Collections, Views, and Iteration.md>)
+- 018 · [03.04 · Time, Number, and File APIs](<../../Revision Library/Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.04 - Core Java - Time, Number, and File APIs.md>)
+- 019 · [04.00 · Functional Java and Streams](<../../Revision Library/Core Java - Syntax and Basic Coding/04 Functional Java and Streams/04.00 - Core Java - Functional Java and Streams.md>)
+- 020 · [04.01 · Stream Pipelines and Evaluation](<../../Revision Library/Core Java - Syntax and Basic Coding/04 Functional Java and Streams/04.01 - Core Java - Stream Pipelines and Evaluation.md>)
+- 021 · [04.02 · Reductions, Collectors, and Parallel Streams](<../../Revision Library/Core Java - Syntax and Basic Coding/04 Functional Java and Streams/04.02 - Core Java - Reductions, Collectors, and Parallel Streams.md>)
+- 022 · [04.03 · Optional and Missing Results](<../../Revision Library/Core Java - Syntax and Basic Coding/04 Functional Java and Streams/04.03 - Core Java - Optional and Missing Results.md>)
+- 023 · [05.00 · Threads and Shared State](<../../Revision Library/Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.00 - Core Java - Threads and Shared State.md>)
+- 024 · [05.01 · Memory Visibility, Locks, and Atomics](<../../Revision Library/Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.01 - Core Java - Memory Visibility, Locks, and Atomics.md>)
+- 025 · [05.02 · Executors, Futures, and Cancellation](<../../Revision Library/Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.02 - Core Java - Executors, Futures, and Cancellation.md>)
+- 026 · [05.03 · Concurrent Collections and Liveness](<../../Revision Library/Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.03 - Core Java - Concurrent Collections and Liveness.md>)
+- 029 · [06.00 · Virtual Threads](<../../Revision Library/Core Java - Syntax and Basic Coding/06 Virtual Threads/06.00 - Core Java - Virtual Threads.md>)
+- 030 · [06.01 · Virtual Thread Tasks and Resource Limits](<../../Revision Library/Core Java - Syntax and Basic Coding/06 Virtual Threads/06.01 - Core Java - Virtual Thread Tasks and Resource Limits.md>)
+- 031 · [07.00 · JVM and Diagnostics](<../../Revision Library/Core Java - Syntax and Basic Coding/07 JVM and Diagnostics/07.00 - Core Java - JVM and Diagnostics.md>)
+- 032 · [07.01 · Class Files, Loading, and Initialization](<../../Revision Library/Core Java - Syntax and Basic Coding/07 JVM and Diagnostics/07.01 - Core Java - Class Files, Loading, and Initialization.md>)
+- 033 · [07.02 · Runtime Memory, Reachability, and GC](<../../Revision Library/Core Java - Syntax and Basic Coding/07 JVM and Diagnostics/07.02 - Core Java - Runtime Memory, Reachability, and GC.md>)
+
+## 03 Design patterns and system design
+
+- 008 · [00.07 · SDE System Design Revision Index](<../../Revision Library/Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md>)
+- 047 · [04.03 · APIs and Access Control](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.03 - Design Pattern and System Design - APIs and Access Control.md>)
+- 048 · [04.04 · Capacity Estimates](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates.md>)
+- 049 · [04.05 · Data Models and Access Patterns](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md>)
+- 051 · [04.07 · Caching and Freshness](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness.md>)
+- 054 · [04.10 · Partial Failure and Resilience](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.10 - Design Pattern and System Design - Partial Failure and Resilience.md>)
+- 063 · [04.19 · Choosing Technology a Team Can Operate](<../../Revision Library/Design Pattern and System Design/04 System Design Basics/04.19 - Design Pattern and System Design - Choosing Technology a Team Can Operate.md>)
+- 090 · [05.18 · Chat and Messaging Worked Design](<../../Revision Library/Design Pattern and System Design/05 Case Studies/05.18 - Design Pattern and System Design - Chat and Messaging Worked Design.md>)
+- 098 · [05.26 · Scaling Chat with a Small Team Worked Design](<../../Revision Library/Design Pattern and System Design/05 Case Studies/05.26 - Design Pattern and System Design - Scaling Chat with a Small Team Worked Design.md>)
+
+## 04 Distributed systems
+
+- 010 · [01.02 · Logical Time and Causal Order](<../../Revision Library/Distributed Systems/01 System Characterization and Mutual Exclusion/01.02 - Distributed Systems - Logical Time and Causal Order.md>)
+- 011 · [01.03 · Mutual Exclusion, Tokens and Leases](<../../Revision Library/Distributed Systems/01 System Characterization and Mutual Exclusion/01.03 - Distributed Systems - Mutual Exclusion, Tokens and Leases.md>)
+- 017 · [02.04 · Paxos and Raft](<../../Revision Library/Distributed Systems/02 Deadlocks and Agreement/02.04 - Distributed Systems - Paxos and Raft.md>)
+- 020 · [03.02 · Timeouts and Safe Retries](<../../Revision Library/Distributed Systems/03 Objects and Remote Invocation/03.02 - Distributed Systems - Timeouts and Safe Retries.md>)
+- 025 · [04.02 · Commit and Crash Recovery](<../../Revision Library/Distributed Systems/04 Transactions, Shared Memory and CORBA/04.02 - Distributed Systems - Commit and Crash Recovery.md>)
+
+## 05 Microservices architecture
+
+- 008 · [01.01 · Reasons to Split](<../../Revision Library/Microservices Architecture/01 Service Boundaries and Ownership/01.01 - Microservices Architecture - Reasons to Split.md>)
+- 014 · [02.03 · Compatible Contract Changes](<../../Revision Library/Microservices Architecture/02 Contracts That Survive a Release/02.03 - Microservices Architecture - Compatible Contract Changes.md>)
+- 025 · [05.02 · Keep a Projection Trustworthy](<../../Revision Library/Microservices Architecture/05 Queries and Event History/05.02 - Microservices Architecture - Keep a Projection Trustworthy.md>)
+- 047 · [10.00 · Java Integration Labs](<../../Revision Library/Microservices Architecture/10 Java Integration Labs/10.00 - Microservices Architecture - Java Integration Labs.md>)
+- 050 · [10.03 · Provider Failures](<../../Revision Library/Microservices Architecture/10 Java Integration Labs/10.03 - Microservices Architecture - Provider Failures.md>)
+- 051 · [10.04 · Replicated Failover](<../../Revision Library/Microservices Architecture/10 Java Integration Labs/10.04 - Microservices Architecture - Replicated Failover.md>)
+
+## 06 Cloud infrastructure and platform engineering
+
+- 010 · [01.02 · CPU Time and Memory Limits](<../../Revision Library/Cloud Infrastructure and Platform Engineering/01 Linux and Compute Fundamentals/01.02 - Cloud Infrastructure and Platform Engineering - CPU Time and Memory Limits.md>)
+- 016 · [02.03 · Replace a Running Service](<../../Revision Library/Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.03 - Cloud Infrastructure and Platform Engineering - Replace a Running Service.md>)
+- 021 · [03.03 · Proxies and Connection Pools](<../../Revision Library/Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.03 - Cloud Infrastructure and Platform Engineering - Proxies and Connection Pools.md>)
+- 055 · [12.01 · Metrics Traces and Coverage](<../../Revision Library/Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.01 - Cloud Infrastructure and Platform Engineering - Metrics Traces and Coverage.md>)
+- 056 · [12.02 · Diagnose the Limiting Resource](<../../Revision Library/Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.02 - Cloud Infrastructure and Platform Engineering - Diagnose the Limiting Resource.md>)
+- 057 · [12.03 · Alerting and Incident Reconstruction](<../../Revision Library/Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.03 - Cloud Infrastructure and Platform Engineering - Alerting and Incident Reconstruction.md>)
+- 064 · [14.02 · Autoscaling and Provisioning](<../../Revision Library/Cloud Infrastructure and Platform Engineering/14 Worked Designs/14.02 - Cloud Infrastructure and Platform Engineering - Autoscaling and Provisioning.md>)
+- 067 · [14.05 · Tenant Capacity and Regional Failover](<../../Revision Library/Cloud Infrastructure and Platform Engineering/14 Worked Designs/14.05 - Cloud Infrastructure and Platform Engineering - Tenant Capacity and Regional Failover.md>)
+
+## 07 Graph theory
+
+- 001 · [00.00 · Reading Index](<../../Revision Library/Graph Theory/00.00 - Graph Theory - Reading Index.md>)
+- 010 · [03.00 · Trees and Connectivity](<../../Revision Library/Graph Theory/03 Trees and Connectivity/03.00 - Graph Theory - Trees and Connectivity.md>)
+- 022 · [06.00 · Matching and Domination](<../../Revision Library/Graph Theory/06 Matching and Domination/06.00 - Graph Theory - Matching and Domination.md>)
+- 030 · [syllabus](<../../Revision Library/Graph Theory/syllabus.md>)
+
+## 08 Mathematics for ML
+
+- 001 · [00.00 · Reading Index](<../../Revision Library/Mathematics for ML/00.00 - Mathematics for ML - Reading Index.md>)
+- 006 · [01.04 · Matrices as Transformations](<../../Revision Library/Mathematics for ML/01 Linear Algebra/01.04 - Mathematics for ML - Matrices as Transformations.md>)
+- 032 · [03.06 · Logits and softmax](<../../Revision Library/Mathematics for ML/03 Probability and Statistics/03.06 - Mathematics for ML - Logits and softmax.md>)
+- 033 · [03.07 · Likelihood and log loss](<../../Revision Library/Mathematics for ML/03 Probability and Statistics/03.07 - Mathematics for ML - Likelihood and log loss.md>)
+
+## 09 Perceptrons to LLMs
+
+- 093 · [08.05 · Efficient attention and decoding](<../../Revision Library/Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.05 - Perceptrons to LLMs - Efficient attention and decoding.md>)
+- 108 · [09.05 · Speech and transcripts](<../../Revision Library/Perceptrons to LLMs/09 Multimodal Models/09.05 - Perceptrons to LLMs - Speech and transcripts.md>)
+
+## 10 AI Engineering
+
+- 001 · [00.00 · Reading Index](<../../Revision Library/AI Engineering/00.00 - AI Engineering - Reading Index.md>)
+- 002 · [00.01 · Topic directory](<../../Revision Library/AI Engineering/00.01 - AI Engineering - Topic directory.md>)
+- 004 · [01.01 · Instruction boundaries](<../../Revision Library/AI Engineering/01 AI Security/01.01 - AI Engineering - Instruction boundaries.md>)
+- 005 · [01.02 · Intake and privacy](<../../Revision Library/AI Engineering/01 AI Security/01.02 - AI Engineering - Intake and privacy.md>)
+- 006 · [01.03 · Policy decisions](<../../Revision Library/AI Engineering/01 AI Security/01.03 - AI Engineering - Policy decisions.md>)
+- 007 · [01.04 · Source integrity](<../../Revision Library/AI Engineering/01 AI Security/01.04 - AI Engineering - Source integrity.md>)
+- 008 · [01.05 · Resource limits](<../../Revision Library/AI Engineering/01 AI Security/01.05 - AI Engineering - Resource limits.md>)
+- 009 · [01.06 · Risk review](<../../Revision Library/AI Engineering/01 AI Security/01.06 - AI Engineering - Risk review.md>)
+- 010 · [01.07 · Defensive assessment](<../../Revision Library/AI Engineering/01 AI Security/01.07 - AI Engineering - Defensive assessment.md>)
+- 013 · [02.01 · Scoring rubric](<../../Revision Library/AI Engineering/02 Evaluation/02.01 - AI Engineering - Scoring rubric.md>)
+- 015 · [02.03 · Feedback review](<../../Revision Library/AI Engineering/02 Evaluation/02.03 - AI Engineering - Feedback review.md>)
+- 016 · [02.04 · Release checks](<../../Revision Library/AI Engineering/02 Evaluation/02.04 - AI Engineering - Release checks.md>)
+- 019 · [03.01 · Gateway contract](<../../Revision Library/AI Engineering/03 Model Gateway/03.01 - AI Engineering - Gateway contract.md>)
+- 020 · [03.02 · Admission and quotas](<../../Revision Library/AI Engineering/03 Model Gateway/03.02 - AI Engineering - Admission and quotas.md>)
+- 021 · [03.03 · Provider failover](<../../Revision Library/AI Engineering/03 Model Gateway/03.03 - AI Engineering - Provider failover.md>)
+- 022 · [03.04 · Prefix reuse](<../../Revision Library/AI Engineering/03 Model Gateway/03.04 - AI Engineering - Prefix reuse.md>)
+- 023 · [03.05 · Semantic response cache](<../../Revision Library/AI Engineering/03 Model Gateway/03.05 - AI Engineering - Semantic response cache.md>)
+- 026 · [04.01 · PagedAttention](<../../Revision Library/AI Engineering/04 Serving Models/04.01 - AI Engineering - PagedAttention.md>)
+- 027 · [04.02 · Precision choices](<../../Revision Library/AI Engineering/04 Serving Models/04.02 - AI Engineering - Precision choices.md>)
+- 028 · [04.03 · GPU selection](<../../Revision Library/AI Engineering/04 Serving Models/04.03 - AI Engineering - GPU selection.md>)
+- 029 · [04.04 · Local GGUF run](<../../Revision Library/AI Engineering/04 Serving Models/04.04 - AI Engineering - Local GGUF run.md>)
+- 031 · [04.06 · Hosting worksheet](<../../Revision Library/AI Engineering/04 Serving Models/04.06 - AI Engineering - Hosting worksheet.md>)
+- 034 · [05.01 · Service objectives](<../../Revision Library/AI Engineering/05 Inference Operations/05.01 - AI Engineering - Service objectives.md>)
+- 035 · [05.02 · Startup and readiness](<../../Revision Library/AI Engineering/05 Inference Operations/05.02 - AI Engineering - Startup and readiness.md>)
+- 036 · [05.03 · Scaling a burst](<../../Revision Library/AI Engineering/05 Inference Operations/05.03 - AI Engineering - Scaling a burst.md>)
+- 037 · [05.04 · Offline inference](<../../Revision Library/AI Engineering/05 Inference Operations/05.04 - AI Engineering - Offline inference.md>)
+- 038 · [05.05 · Regional recovery](<../../Revision Library/AI Engineering/05 Inference Operations/05.05 - AI Engineering - Regional recovery.md>)
+- 039 · [05.06 · Cost dashboard](<../../Revision Library/AI Engineering/05 Inference Operations/05.06 - AI Engineering - Cost dashboard.md>)
+- 042 · [06.01 · PostgreSQL vector search](<../../Revision Library/AI Engineering/06 Retrieval/06.01 - AI Engineering - PostgreSQL vector search.md>)
+- 043 · [06.02 · Contextual retrieval](<../../Revision Library/AI Engineering/06 Retrieval/06.02 - AI Engineering - Contextual retrieval.md>)
+- 044 · [06.03 · Ranking quality](<../../Revision Library/AI Engineering/06 Retrieval/06.03 - AI Engineering - Ranking quality.md>)
+- 045 · [06.04 · From documents to a grounded answer](<../../Revision Library/AI Engineering/06 Retrieval/06.04 - AI Engineering - From documents to a grounded answer.md>)
+- 048 · [07.01 · Reasoning budgets](<../../Revision Library/AI Engineering/07 Durable Agents/07.01 - AI Engineering - Reasoning budgets.md>)
+- 049 · [07.02 · ReAct](<../../Revision Library/AI Engineering/07 Durable Agents/07.02 - AI Engineering - ReAct.md>)
+- 050 · [07.03 · Agentic RAG](<../../Revision Library/AI Engineering/07 Durable Agents/07.03 - AI Engineering - Agentic RAG.md>)
+- 051 · [07.04 · Reflection](<../../Revision Library/AI Engineering/07 Durable Agents/07.04 - AI Engineering - Reflection.md>)
+- 052 · [07.05 · Queue-based execution](<../../Revision Library/AI Engineering/07 Durable Agents/07.05 - AI Engineering - Queue-based execution.md>)
+- 053 · [07.06 · Framework implementation](<../../Revision Library/AI Engineering/07 Durable Agents/07.06 - AI Engineering - Framework implementation.md>)
+- 056 · [08.01 · GraphRAG](<../../Revision Library/AI Engineering/08 Advanced Integrations/08.01 - AI Engineering - GraphRAG.md>)
+- 057 · [08.02 · A2A protocol](<../../Revision Library/AI Engineering/08 Advanced Integrations/08.02 - AI Engineering - A2A protocol.md>)
+- 058 · [08.03 · Computer use](<../../Revision Library/AI Engineering/08 Advanced Integrations/08.03 - AI Engineering - Computer use.md>)
+
+## 11 Marketing
+
+- 008 · [01.01 · Customer Value](<../../Revision Library/Marketing/01 Marketing Foundations/01.01 - Marketing - Customer Value.md>)
+- 050 · [09.02 · Funnel and Conversion Analysis](<../../Revision Library/Marketing/09 Digital Marketing, Growth and Customer Retention/09.02 - Marketing - Funnel and Conversion Analysis.md>)
+
+## 12 Sales
+
+- 001 · [00.01 · Start Here](<../../Revision Library/Sales/00.01 - Sales - Start Here.md>)
+- 015 · [02.02 · Evidence of a buying need](<../../Revision Library/Sales/02 Understanding Buyers and Purchase Decisions/02.02 - Sales - Evidence of a buying need.md>)
+- 211 · [Sales - Beginner Walkthrough](<../../Revision Library/Sales/Authoring/Sales - Beginner Walkthrough.md>)
+
+## 13 Amazon Leadership Principles
+
+- 024 · [03.03 · Review an Attempt](<../../Revision Library/Amazon Leadership Principles/03.03 - Amazon Leadership Principles - Review an Attempt.md>)
+
+## 14 SDE II interview questions and answers
+
+- 003 · [00.02 - Role Based Preparation](<../../Revision Library/SDE II Interview Questions and Answers/00.02 - Role Based Preparation.md>)
+- 067 · [02 - FastAPI Routing and contracts](<../../Revision Library/SDE II Interview Questions and Answers/02 Backend and Persistence/07 FastAPI/02 - FastAPI Routing and contracts.md>)
+- 071 · [06 - FastAPI Persistence and testing](<../../Revision Library/SDE II Interview Questions and Answers/02 Backend and Persistence/07 FastAPI/06 - FastAPI Persistence and testing.md>)
+- 072 · [07 - FastAPI Background work and streaming](<../../Revision Library/SDE II Interview Questions and Answers/02 Backend and Persistence/07 FastAPI/07 - FastAPI Background work and streaming.md>)
+- 087 · [04 - SQL Indexes and execution plans](<../../Revision Library/SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/04 - SQL Indexes and execution plans.md>)
+- 088 · [05 - SQL Transactions and locking](<../../Revision Library/SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/05 - SQL Transactions and locking.md>)
+- 092 · [00 - GenAI and LLM fundamentals Interview Index](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/00 - GenAI and LLM fundamentals Interview Index.md>)
+- 097 · [05 - GenAI and LLM fundamentals Prompting and application design](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/05 - GenAI and LLM fundamentals Prompting and application design.md>)
+- 100 · [08 - GenAI and LLM fundamentals Inference and cost](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/10 GenAI and LLM fundamentals/08 - GenAI and LLM fundamentals Inference and cost.md>)
+- 101 · [00 - RAG and vector databases Interview Index](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/11 RAG and vector databases/00 - RAG and vector databases Interview Index.md>)
+- 103 · [02 - RAG and vector databases Parsing and chunking](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/11 RAG and vector databases/02 - RAG and vector databases Parsing and chunking.md>)
+- 108 · [00 - Agentic AI and MCP Interview Index](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/12 Agentic AI and MCP/00 - Agentic AI and MCP Interview Index.md>)
+- 110 · [02 - Agentic AI and MCP Tool contracts and execution](<../../Revision Library/SDE II Interview Questions and Answers/03 AI/12 Agentic AI and MCP/02 - Agentic AI and MCP Tool contracts and execution.md>)
+- 117 · [02 - Microservices Contracts and communication](<../../Revision Library/SDE II Interview Questions and Answers/04 Services and Infrastructure/13 Microservices/02 - Microservices Contracts and communication.md>)
+- 119 · [04 - Microservices Resilience and capacity](<../../Revision Library/SDE II Interview Questions and Answers/04 Services and Infrastructure/13 Microservices/04 - Microservices Resilience and capacity.md>)
+- 139 · [03 - Networking and HTTP HTTP semantics](<../../Revision Library/SDE II Interview Questions and Answers/04 Services and Infrastructure/16 Networking and HTTP/03 - Networking and HTTP HTTP semantics.md>)
+- 144 · [01 - Redis and caching Cache strategies](<../../Revision Library/SDE II Interview Questions and Answers/04 Services and Infrastructure/17 Redis and caching/01 - Redis and caching Cache strategies.md>)
+- 148 · [05 - Redis and caching Atomic operations](<../../Revision Library/SDE II Interview Questions and Answers/04 Services and Infrastructure/17 Redis and caching/05 - Redis and caching Atomic operations.md>)
+- 171 · [03 - High-Level Design Storage and distribution](<../../Revision Library/SDE II Interview Questions and Answers/05 Design/20 High-Level Design/03 - High-Level Design Storage and distribution.md>)
+- 174 · [06 - High-Level Design Platforms and processing](<../../Revision Library/SDE II Interview Questions and Answers/05 Design/20 High-Level Design/06 - High-Level Design Platforms and processing.md>)
+- 181 · [05 - AWS and Cloud Fundamentals Messaging and events](<../../Revision Library/SDE II Interview Questions and Answers/06 Cloud and Operations/21 AWS and Cloud Fundamentals/05 - AWS and Cloud Fundamentals Messaging and events.md>)
+- 185 · [01 - Docker and Kubernetes Images and builds](<../../Revision Library/SDE II Interview Questions and Answers/06 Cloud and Operations/22 Docker and Kubernetes/01 - Docker and Kubernetes Images and builds.md>)
+- 193 · [01 - DevOps, CI-CD and Engineering Practices Delivery pipelines](<../../Revision Library/SDE II Interview Questions and Answers/06 Cloud and Operations/23 DevOps, CI-CD and Engineering Practices/01 - DevOps, CI-CD and Engineering Practices Delivery pipelines.md>)
+- 201 · [01 - Production Engineering and Troubleshooting Triage and telemetry](<../../Revision Library/SDE II Interview Questions and Answers/06 Cloud and Operations/24 Production Engineering and Troubleshooting/01 - Production Engineering and Troubleshooting Triage and telemetry.md>)
+
+## 15 Interview preparation
+
+- 002 · [01.01 · Behavioral Story Bank](<../../Revision Library/Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank.md>)
+- 003 · [01.02 · Project Walkthrough](<../../Revision Library/Interview Preparation/01.02 - Interview Preparation - Project Walkthrough.md>)
+- 032 · [10.03 - Engineering Decision Practice](<../../Revision Library/Interview Preparation/10.03 - Engineering Decision Practice.md>)
+- 035 · [12.01 - Select a Role and Level](<../../Revision Library/Interview Preparation/12.01 - Select a Role and Level.md>)
+- 037 · [12.03 - Plan by Time Available](<../../Revision Library/Interview Preparation/12.03 - Plan by Time Available.md>)
+- 038 · [13.01 - Live Interview Rehearsals](<../../Revision Library/Interview Preparation/13.01 - Live Interview Rehearsals.md>)
+
+## 16 SQL and PostgreSQL engineering
+
+- 001 · [00.00 · Reading Index](<../../Revision Library/SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>)
+- 010 · [01.03 · Normalization](<../../Revision Library/SQL and PostgreSQL Engineering/01 Building Correct Databases/01.03 - SQL and PostgreSQL Engineering - Normalization.md>)
+- 012 · [01.05 · Historical Invoices](<../../Revision Library/SQL and PostgreSQL Engineering/01 Building Correct Databases/01.05 - SQL and PostgreSQL Engineering - Historical Invoices.md>)
+- 016 · [01.09 · Reserving the Last Unit](<../../Revision Library/SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
+- 018 · [01.11 · Paginating a Changing Catalogue](<../../Revision Library/SQL and PostgreSQL Engineering/01 Building Correct Databases/01.11 - SQL and PostgreSQL Engineering - Paginating a Changing Catalogue.md>)
+- 021 · [02.02 · Why PostgreSQL Chooses a Scan](<../../Revision Library/SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.02 - SQL and PostgreSQL Engineering - Why PostgreSQL Chooses a Scan.md>)
+- 025 · [02.06 · Payment Retries and Reconciliation](<../../Revision Library/SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.06 - SQL and PostgreSQL Engineering - Payment Retries and Reconciliation.md>)
+- 027 · [02.08 · Deploying a Required Column](<../../Revision Library/SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.08 - SQL and PostgreSQL Engineering - Deploying a Required Column.md>)
+- 030 · [02.11 · Replica Lag and Missing Orders](<../../Revision Library/SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.11 - SQL and PostgreSQL Engineering - Replica Lag and Missing Orders.md>)
+- 033 · [03.02 · Merchant Isolation and Hot Rows](<../../Revision Library/SQL and PostgreSQL Engineering/03 Scaling and Recovery/03.02 - SQL and PostgreSQL Engineering - Merchant Isolation and Hot Rows.md>)
+- 036 · [03.05 · Moving a Live Merchant](<../../Revision Library/SQL and PostgreSQL Engineering/03 Scaling and Recovery/03.05 - SQL and PostgreSQL Engineering - Moving a Live Merchant.md>)
+- 038 · [03.07 · Failover Without Two Writers](<../../Revision Library/SQL and PostgreSQL Engineering/03 Scaling and Recovery/03.07 - SQL and PostgreSQL Engineering - Failover Without Two Writers.md>)
+- 041 · [03.10 · Serving Two Regions](<../../Revision Library/SQL and PostgreSQL Engineering/03 Scaling and Recovery/03.10 - SQL and PostgreSQL Engineering - Serving Two Regions.md>)
+- 087 · [10.03 · Spendable funds](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.03 - SQL and PostgreSQL Engineering - Spendable funds.md>)
+- 089 · [10.05 · Routing across providers](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.05 - SQL and PostgreSQL Engineering - Routing across providers.md>)
+- 092 · [10.08 · Reconciling the bank file](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.08 - SQL and PostgreSQL Engineering - Reconciling the bank file.md>)
+- 096 · [10.12 · Balanced but wrong](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.12 - SQL and PostgreSQL Engineering - Balanced but wrong.md>)
+- 097 · [10.13 · Currency conversion](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.13 - SQL and PostgreSQL Engineering - Currency conversion.md>)
+- 101 · [10.17 · Rebuilding balances](<../../Revision Library/SQL and PostgreSQL Engineering/10 Fintech/10.17 - SQL and PostgreSQL Engineering - Rebuilding balances.md>)
+- 106 · [11.03 · Multiple executions](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.03 - SQL and PostgreSQL Engineering - Multiple executions.md>)
+- 107 · [11.04 · Cancellation in flight](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.04 - SQL and PostgreSQL Engineering - Cancellation in flight.md>)
+- 111 · [11.08 · Trading positions](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.08 - SQL and PostgreSQL Engineering - Trading positions.md>)
+- 113 · [11.10 · Settlement calendar](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.10 - SQL and PostgreSQL Engineering - Settlement calendar.md>)
+- 117 · [11.14 · Historical candles](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.14 - SQL and PostgreSQL Engineering - Historical candles.md>)
+- 120 · [11.17 · Restart during a session](<../../Revision Library/SQL and PostgreSQL Engineering/11 Stockbroking/11.17 - SQL and PostgreSQL Engineering - Restart during a session.md>)
+- 123 · [12.01 · Conversation visibility](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.01 - SQL and PostgreSQL Engineering - Conversation visibility.md>)
+- 127 · [12.05 · Unread counts](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.05 - SQL and PostgreSQL Engineering - Unread counts.md>)
+- 130 · [12.08 · Offline synchronization](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.08 - SQL and PostgreSQL Engineering - Offline synchronization.md>)
+- 134 · [12.12 · Message search](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.12 - SQL and PostgreSQL Engineering - Message search.md>)
+- 137 · [12.15 · Disappearing messages](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.15 - SQL and PostgreSQL Engineering - Disappearing messages.md>)
+- 139 · [12.17 · A region rejoins](<../../Revision Library/SQL and PostgreSQL Engineering/12 Chat/12.17 - SQL and PostgreSQL Engineering - A region rejoins.md>)
+- 143 · [13.02 · One retry and four outcomes](<../../Revision Library/SQL and PostgreSQL Engineering/13 Cross-domain Decisions/13.02 - SQL and PostgreSQL Engineering - One retry and four outcomes.md>)
+- 146 · [13.05 · Migrating and recovering live systems](<../../Revision Library/SQL and PostgreSQL Engineering/13 Cross-domain Decisions/13.05 - SQL and PostgreSQL Engineering - Migrating and recovering live systems.md>)
+- 148 · [14.00 · Concept Revision Index](<../../Revision Library/SQL and PostgreSQL Engineering/14 Concept Revision/14.00 - SQL and PostgreSQL Engineering - Concept Revision Index.md>)
+- 166 · [15.11 · Offset, keyset and snapshot pagination](<../../Revision Library/SQL and PostgreSQL Engineering/15 Decision Handbook/15.11 - SQL and PostgreSQL Engineering - Offset, keyset and snapshot pagination.md>)
+- 177 · [16.06 · A recovery that passed the wrong check](<../../Revision Library/SQL and PostgreSQL Engineering/16 Production Incident Diaries/16.06 - SQL and PostgreSQL Engineering - A recovery that passed the wrong check.md>)
+- 182 · [17.04 · B-trees and index-only reads](<../../Revision Library/SQL and PostgreSQL Engineering/17 PostgreSQL Internals/17.04 - SQL and PostgreSQL Engineering - B-trees and index-only reads.md>)
+- 190 · [18.05 · Propagation and connection pool starvation](<../../Revision Library/SQL and PostgreSQL Engineering/18 Spring Boot and Hibernate/18.05 - SQL and PostgreSQL Engineering - Propagation and connection pool starvation.md>)
+- 194 · [19.02 · GitLab and the recovery gap](<../../Revision Library/SQL and PostgreSQL Engineering/19 Real Company Architecture Studies/19.02 - SQL and PostgreSQL Engineering - GitLab and the recovery gap.md>)
+- 204 · [20.05 · Moving one tenant while writes continue](<../../Revision Library/SQL and PostgreSQL Engineering/20 Database Architecture Evolution/20.05 - SQL and PostgreSQL Engineering - Moving one tenant while writes continue.md>)
+- 208 · [21.02 · Windows and time](<../../Revision Library/SQL and PostgreSQL Engineering/21 Advanced SQL and PostgreSQL/21.02 - SQL and PostgreSQL Engineering - Windows and time.md>)
+- 217 · [22.04 · Restarting a failed import](<../../Revision Library/SQL and PostgreSQL Engineering/22 Spring Persistence Engineering/22.04 - SQL and PostgreSQL Engineering - Restarting a failed import.md>)
+- 225 · [23.04 · Roles and tenant access](<../../Revision Library/SQL and PostgreSQL Engineering/23 Production Database Engineering/23.04 - SQL and PostgreSQL Engineering - Roles and tenant access.md>)
+- 229 · [24.01 · Booking every night](<../../Revision Library/SQL and PostgreSQL Engineering/24 New Domain Cases/24.01 - SQL and PostgreSQL Engineering - Booking every night.md>)
+- 230 · [24.02 · Assigning the nearest eligible driver](<../../Revision Library/SQL and PostgreSQL Engineering/24 New Domain Cases/24.02 - SQL and PostgreSQL Engineering - Assigning the nearest eligible driver.md>)
+- 231 · [24.03 · Replaying a backdated payment](<../../Revision Library/SQL and PostgreSQL Engineering/24 New Domain Cases/24.03 - SQL and PostgreSQL Engineering - Replaying a backdated payment.md>)
+- 232 · [24.04 · Restoring one tenant](<../../Revision Library/SQL and PostgreSQL Engineering/24 New Domain Cases/24.04 - SQL and PostgreSQL Engineering - Restoring one tenant.md>)
+- 233 · [24.05 · Reading a changing feed](<../../Revision Library/SQL and PostgreSQL Engineering/24 New Domain Cases/24.05 - SQL and PostgreSQL Engineering - Reading a changing feed.md>)

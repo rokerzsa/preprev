@@ -48,7 +48,7 @@ Two independent requests run on the same asyncio event loop. One calls `time.sle
 
 > [!success]- Interview answer
 >
-> An async function still executes ordinary Python code on the event-loop thread until it suspends. Time.sleep blocks that thread. Even if it releases the GIL, the loop can’t run another task on the sleeping thread. I’d await asyncio.sleep for an intentional delay. For a blocking I/O client I’d prefer an async API or move the synchronous call to a bounded worker pool, with a timeout in the client itself.
+> An async function still executes ordinary Python code on the event-loop thread until it suspends. `time.sleep()` blocks that thread. Even if it releases the GIL, the loop can’t run another task on the sleeping thread. I’d use `await asyncio.sleep(seconds)` for an intentional delay. For a blocking I/O client I’d prefer an async API or move the synchronous call to a bounded worker pool, with a timeout in the client itself.
 
 > [!example]- Reasoning and worked example
 >

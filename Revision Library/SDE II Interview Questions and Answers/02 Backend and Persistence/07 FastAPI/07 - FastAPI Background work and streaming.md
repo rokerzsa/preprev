@@ -25,7 +25,7 @@ An API returns 202 and schedules an email with BackgroundTasks. What happens if 
 >     return {"order_id": order_id}
 > ~~~
 >
-> Record the final ASGI body message and the start of send_receipt for order 42. The send comes first. A crash between the two can lose the email. For a receipt tied to a purchase, insert an outbox record with the order transaction. A worker retries pending entries and uses an event ID to deduplicate provider requests where supported.
+> Record the final ASGI body message and the start of send_receipt for order 42. The application sends the final HTTP response body to the ASGI server before `send_receipt` starts. A crash between the two can lose the email. For a receipt tied to a purchase, insert an outbox record with the order transaction. A worker retries pending entries and uses an event ID to deduplicate provider requests where supported.
 
 > [!question]- Interviewer follow-ups
 >
@@ -42,6 +42,8 @@ An API returns 202 and schedules an email with BackgroundTasks. What happens if 
 > **Search terms** · BackgroundTasks, 202, outbox, durable delivery
 >
 > [Reference](https://fastapi.tiangolo.com/tutorial/background-tasks/)
+>
+> **After your attempt** · [Trace a crash between booking and publication](<../../../Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery.md#commit-the-event-with-the-booking>) · [AI 1.10](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question FASTAPI-022](<04 - FastAPI Dependencies and lifecycle.md#fastapi-022>) · [Return to ranked index](<00 - FastAPI Interview Index.md>)
 
@@ -242,5 +244,7 @@ When would you choose server-sent events, WebSockets or ordinary polling for job
 > **Search terms** · SSE, WebSocket, polling, Last-Event-ID, replay
 >
 > [Reference](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
+>
+> **After your attempt** · [Move a connected client to a different replica](<../../../Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.03 - Cloud Infrastructure and Platform Engineering - Proxies and Connection Pools.md#move-a-session-between-replicas>) · [AI 1.15](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question FASTAPI-042](<07 - FastAPI Background work and streaming.md#fastapi-042>) · [Return to ranked index](<00 - FastAPI Interview Index.md>)

@@ -165,6 +165,8 @@ How do metrics, logs and traces work together during an incident?
 > **What if a trace has missing spans?** Check sampling and context propagation. A missing span does not prove an operation did not run.
 >
 > **What if timestamps disagree?** Use consistent clocks, trace-relative durations and known event ordering before inferring causality.
+>
+> **What would connect a rise in slow assistant replies to a retrieval change?** Compare the share of requests missing the first-token target across revisions. Inspect sampled slow traces for retrieval time versus queue and generation time, then check that the pattern holds across the affected traffic.
 
 > [!hint]- Quick revision
 >
@@ -173,6 +175,8 @@ How do metrics, logs and traces work together during an incident?
 > **Search terms** · metrics logs traces OpenTelemetry correlation cardinality
 >
 > [Reference](https://opentelemetry.io/docs/concepts/signals/traces/) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
+>
+> **After your attempt** · [Explain a shrinking queue using separate signals](<../../../Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.01 - Cloud Infrastructure and Platform Engineering - Metrics Traces and Coverage.md#read-a-shrinking-queue>) · [AI 1.19](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 09.09](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#09-infrastructure-and-production>)
 >
 > [Related question PROD-003](<01 - Production Engineering and Troubleshooting Triage and telemetry.md#prod-003>) · [Return to ranked index](<00 - Production Engineering and Troubleshooting Interview Index.md>)
 

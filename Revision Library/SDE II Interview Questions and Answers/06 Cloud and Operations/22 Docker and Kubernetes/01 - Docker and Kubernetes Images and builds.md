@@ -34,6 +34,8 @@ How do a Docker image, a container and a virtual machine differ? What does a con
 >
 > [Reference](https://docs.docker.com/learn/content/what-is-a-container/) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >
+> **After your attempt** · [Predict what survives container replacement](<../../../Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.03 - Cloud Infrastructure and Platform Engineering - Replace a Running Service.md#replace-an-image-and-keep-the-data>) · [AI 1.16](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
+>
 > [Related question K8S-014](<03 - Docker and Kubernetes Control plane and workloads.md#k8s-014>) · [Return to ranked index](<00 - Docker and Kubernetes Interview Index.md>)
 
 ## K8S-002

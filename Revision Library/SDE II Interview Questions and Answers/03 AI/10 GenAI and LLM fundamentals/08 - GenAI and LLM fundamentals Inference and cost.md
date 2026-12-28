@@ -98,6 +98,8 @@ A request uses 2,000 input and 500 output tokens at hypothetical prices of $2 an
 >
 > [Reference](https://arxiv.org/abs/2211.09110)
 >
+> **After your attempt** · [Reconcile the bill after a retry](<../../../AI Engineering/03 Model Gateway/03.04 - AI Engineering - Prefix reuse.md#reconcile-reasoning-charges>) · [AI 2.13](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#llm>)
+>
 > [Related question GENAI-045](<08 - GenAI and LLM fundamentals Inference and cost.md#genai-045>) · [Return to ranked index](<00 - GenAI and LLM fundamentals Interview Index.md>)
 
 ## GENAI-048
