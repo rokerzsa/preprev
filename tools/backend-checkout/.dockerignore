@@ -1,0 +1,5 @@
+**
+!target/
+!target/backend-checkout-1.0.jar
+!target/lib/
+!target/lib/**

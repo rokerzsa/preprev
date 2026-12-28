@@ -5,7 +5,7 @@ const courses = require('../courses.json');
 const vaultPath = '../Revision Library';
 const vaultRoot = path.resolve(__dirname, '../..', vaultPath);
 const courseDirectories = courses.map((course) => course.directory);
-// Registration admits reader lessons. The five planning documents remain private.
+// Registration admits reader lessons. SQL planning and editorial records stay private.
 function publicationRules(directories) {
   const sql = 'SQL and PostgreSQL Engineering';
   const authoringDirectories = ['Sales/Authoring/', 'Marketing/docs/revision plan/'];
@@ -16,6 +16,17 @@ function publicationRules(directories) {
     ...['Beginner Chapter Plan', 'Intermediate Chapter Plan', 'Advanced Chapter Plan',
       'Case Studies and Evidence', 'Writing and Delivery Plan']
       .map((name, i) => sql + '/00.0' + (i + 1) + ' - ' + sql + ' - ' + name + '.md'),
+    ...[
+      'End-to-end editorial review',
+      'Final quality review',
+      'Concept revision review',
+      'Companion collection review',
+      'Phase 7 review of all 141 chapters',
+      'Chapter evidence register',
+      'Prioritized expansion plan',
+      'Correctness and expansion review',
+      'Domain cases and navigation review',
+    ].map((name, i) => `${sql}/09 Domain Journeys/09.${String(i + 2).padStart(2, '0')} - ${sql} - ${name}.md`),
   ];
   function isAuthoringNote(relativePath) {
     return authoringDirectories.some(directory => relativePath.startsWith(directory));

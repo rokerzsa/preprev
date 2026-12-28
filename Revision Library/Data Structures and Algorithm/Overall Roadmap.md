@@ -16,12 +16,12 @@ flowchart LR
 ~~~
 
 ## Track 1 — Data structure theory
-The single detailed sequence is [[00.00 - Data Structures Reading Index|Data Structures Reading Index]]. It orders foundations and structures, marks the three optional references, and links forward to related algorithms. Finish the core sequence before continuing here.
+Follow the [[00.00 - Data Structures Reading Index|Data Structures Reading Index]] from references and complexity through the core structures. Use its three optional references as needed, then move to Track 2.
 
 ## Track 2 — Algorithm theory
 The single detailed sequence is the [[00.00 - Algorithms Reading Index|Algorithms Reading Index]]. It covers the core techniques through bit manipulation, marks six optional deep dives for specialized practice, and links forward to Problem Solving. The DP recursion-to-tabulation note consolidates approaches; it is not a prerequisite for the core 1D and 2D ideas.
 
-## Track 3 — After data-structure and algorithm theory: problem solving and Google interview preparation
+## Track 3 — Problem solving and interview practice {#track-3--after-data-structure-and-algorithm-theory-problem-solving-and-google-interview-preparation}
 
 The [[00.00 - Problem Solving#Numbered reading sequence|practice sequence]] now has 36 groups. Start with array scans, selection, voting, and lookup. Continue through pointer and traversal problems, dynamic programming, stateful designs, graph optimization, range queries, string searching, graph structure, sorting, and [[36.00 - Advanced Tree and Range Queries Interview Path|advanced tree queries]]. Use the guided paths to compare problem contracts after an independent attempt.
 

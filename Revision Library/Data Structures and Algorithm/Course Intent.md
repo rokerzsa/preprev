@@ -4,9 +4,7 @@
 
 ## Purpose
 
-Build a long-term, Obsidian-readable revision library for software engineering interviews, with Google preparation as an initial focus. This course covers data structures and algorithms from the ground up and applies them to interview problems in Java. Future subject courses belong alongside this one in the library.
-
-The Obsidian vault root is `Revision Library/`. Keep future subject libraries beside `Data Structures and Algorithm/`, and keep the vault's `.obsidian/` settings at that root.
+Learn data structures and algorithms from the ground up, with Java examples and interview-style problems. The same sequence supports independent study, technical interview preparation and backend work that requires choosing and explaining data structures.
 
 ## Three ordered tracks
 
@@ -42,8 +40,8 @@ The [[00.00 - Problem Solving#Numbered reading sequence|problem reading sequence
 
 Practise independently on LeetCode or another platform. Use the library to understand and connect the material, then capture useful discoveries and mistakes for later revision. For coaching, attempt first and use progressive hints; interview simulations can use a stricter interviewer style.
 
-Google interview preparation is the eventual focus. Supplied preparation plans and audits are references to consider, not binding timelines, quotas, or claims about the current hiring process. Verify role-specific process details from current authoritative sources when needed.
+For interview preparation, choose a route from the [Interview Preparation index](<../Interview Preparation/00.00 - Interview Preparation Index.md>) and adapt it to the rounds you have confirmed. [[99.01 - Google SWE Interview Readiness|Google SWE Interview Readiness]] is an optional company-specific companion to the shared DSA course.
 
 ## Background
 
-Java is the interview language. I am comfortable reading Java variables, methods, classes, and objects, and want to revise data structures from scratch. Earlier handoff notes record previous discussion of Two Sum and Closest Pair Sum, with independent reassessment still useful.
+The examples assume that you can read Java variables, loops, methods and simple classes. Use [Core Java](<../Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here.md>) for a refresher or follow [[Start Here]] into the data structure foundations.

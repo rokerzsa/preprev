@@ -1,6 +1,7 @@
 {
   "slug": "ai-engineer",
-  "title": "Become an AI Engineer",
+  "title": "AI Engineering",
+  "focus": "Model training, retrieval and evaluation",
   "summary": "Follow a prediction from its mathematical foundations to a deployed assistant you can evaluate and operate.",
   "subjects": [
     "math",
@@ -9,117 +10,461 @@
     "cloud"
   ],
   "start": "math",
-  "pace": "Use one small policy assistant throughout. Keep its source passages, expected answers and a few difficult questions together. Reserve a weekly session to reproduce a calculation or compare a new version with the previous one.",
+  "pace": "Budget about 7–9 hours per week as a starting estimate. Set aside one session for reading, one for reproducing calculations or implementation, and one for recording failures and comparing versions. Use a toy policy corpus with fictional records. The multimodal, diffusion and advanced experiment chapters are optional extensions.",
   "months": [
     {
       "title": "Mathematics behind a prediction",
-      "first": "Work through vectors, matrix shapes, dot products and projections. Represent two passages and a question as small vectors and rank them by similarity.",
-      "second": "Study gradients, the chain rule, probability, softmax and log loss. Calculate the probability of a target token before and after one update.",
-      "outcome": "Explain how a prediction can keep the same top choice while its loss changes. Show the numbers.",
-      "links": [
+      "weeks": [
         {
-          "label": "Mathematics for ML",
-          "id": "Mathematics for ML/00.00 - Mathematics for ML - Reading Index"
+          "title": "Vectors and similarity",
+          "learn": "Work through vector shapes, dot products, norms and cosine similarity.",
+          "practice": "Invent two policy snippets and a query, give each a small vector and calculate the rankings by hand.",
+          "output": "Show how scaling a nonzero document vector by a positive factor can change dot-product ranking while leaving cosine similarity unchanged.",
+          "links": [
+            {
+              "label": "Mathematics for ML",
+              "id": "Mathematics for ML/00.00 - Mathematics for ML - Reading Index"
+            },
+            {
+              "label": "Vector foundations and cosine similarity",
+              "id": "Mathematics for ML/01 Linear Algebra/01.01 - Mathematics for ML - Vectors - Foundations",
+              "anchor": "cosine-similarity-and-ranking"
+            }
+          ]
         },
         {
-          "label": "Probability",
-          "id": "Mathematics for ML/03 Probability and Statistics/03.00 - Mathematics for ML - Probability and Statistics"
+          "title": "Matrices and projections",
+          "learn": "Study matrix multiplication, dimensions and projections.",
+          "practice": "Represent three snippets as rows of a matrix. Compute all three query scores first by hand and then with Python arrays.",
+          "output": "Label each dimension and explain what each entry in the score vector represents.",
+          "links": [
+            {
+              "label": "Matrix operations",
+              "id": "Mathematics for ML/01 Linear Algebra/01.03 - Mathematics for ML - Matrix - Operations"
+            },
+            {
+              "label": "Projection example",
+              "id": "Mathematics for ML/01 Linear Algebra/01.04 - Mathematics for ML - Matrices as Transformations",
+              "anchor": "projection-keep-one-component"
+            }
+          ]
+        },
+        {
+          "title": "Gradients and parameter updates",
+          "learn": "Read derivatives, the chain rule and the direction of gradient descent.",
+          "practice": "Trace a scalar prediction, calculate its loss gradient and take one small update. Compare predicted and measured loss changes.",
+          "output": "Explain why an overly large step can increase the loss even when you move in the negative gradient direction.",
+          "links": [
+            {
+              "label": "Derivatives and the chain rule",
+              "id": "Mathematics for ML/02 Calculus and Optimization/02.00 - Mathematics for ML - Calculus and Optimization"
+            },
+            {
+              "label": "Gradient descent",
+              "id": "Mathematics for ML/02 Calculus and Optimization/02.08 - Mathematics for ML - Gradient descent"
+            }
+          ]
+        },
+        {
+          "title": "Probability, softmax and loss",
+          "learn": "Study probability distributions, logits and log loss.",
+          "practice": "Use logits [2, 1, 0] and [4, 1, 0] for the same three tokens. Calculate both softmax rows, then score the second token as the observed target.",
+          "output": "Give the target-token loss for both distributions and explain why accuracy can stay the same.",
+          "links": [
+            {
+              "label": "Logits and softmax",
+              "id": "Mathematics for ML/03 Probability and Statistics/03.06 - Mathematics for ML - Logits and softmax"
+            },
+            {
+              "label": "Likelihood and log loss",
+              "id": "Mathematics for ML/03 Probability and Statistics/03.07 - Mathematics for ML - Likelihood and log loss"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Explain how a prediction can keep the same top choice while its loss changes. Show the numbers.",
+      "retry": "Repeat softmax on three scores and compute the loss by hand. Carefully check which target probability changed."
     },
     {
       "title": "Train a small language model",
-      "first": "Follow model chapters 01–02. Trace a perceptron, add a hidden layer and check the direction of an update. Separate training examples from a fixed evaluation set.",
-      "second": "Use chapters 03–04 to compare tokenisation and sequence models. Train or trace a simple baseline and examine where context changes a next-token prediction.",
-      "outcome": "Reproduce one failed prediction and explain whether the missing signal is in the input, model or evaluation.",
-      "links": [
+      "weeks": [
         {
-          "label": "Neural networks",
-          "id": "Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index"
+          "title": "A trainable baseline",
+          "learn": "Read neural-network foundations. Start the implementation roadmap with a perceptron and a small dataset.",
+          "practice": "Implement prediction and one update. Keep a few examples fixed for evaluation before training.",
+          "output": "Record input, target, prediction and update for one example the initial model misses.",
+          "links": [
+            {
+              "label": "Perceptrons to LLMs",
+              "id": "Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index"
+            },
+            {
+              "label": "Neural Networks",
+              "id": "Perceptrons to LLMs/01 Neural Networks/01.00 - Perceptrons to LLMs - Neural Networks"
+            },
+            {
+              "label": "Implementation roadmap",
+              "id": "Perceptrons to LLMs/00.03 - Perceptrons to LLMs - Implementation Roadmap"
+            }
+          ]
         },
         {
-          "label": "Language processing",
-          "id": "Perceptrons to LLMs/03 Natural Language Processing/03.00 - Perceptrons to LLMs - Natural Language Processing"
+          "title": "Hidden layers and optimization",
+          "learn": "Follow the deep-learning chapter on hidden representations, gradients and optimization.",
+          "practice": "Train the XOR model on all four rows. Compare two learning rates from the same initial weights and print the full truth table after each run.",
+          "output": "Show one failure with a useful explanation of representation, update size or missing examples.",
+          "links": [
+            {
+              "label": "XOR training loop",
+              "id": "Perceptrons to LLMs/02 Deep Learning/02.04 - Perceptrons to LLMs - Training loop"
+            },
+            {
+              "label": "Implementation roadmap",
+              "id": "Perceptrons to LLMs/00.03 - Perceptrons to LLMs - Implementation Roadmap"
+            }
+          ]
+        },
+        {
+          "title": "Tokens and data splits",
+          "learn": "Study text representation and tokenization. Assemble a tiny text corpus with a held-out split.",
+          "practice": "Compare two tokenization choices on the same few sequences. Keep duplicates from crossing the split.",
+          "output": "Report token counts for one text and explain how you avoided leakage into evaluation.",
+          "links": [
+            {
+              "label": "Natural Language Processing",
+              "id": "Perceptrons to LLMs/03 Natural Language Processing/03.00 - Perceptrons to LLMs - Natural Language Processing"
+            }
+          ]
+        },
+        {
+          "title": "Sequence baseline and error review",
+          "learn": "Follow the sequence-model chapter. Compare a simple count-based baseline with a model that can use more context.",
+          "practice": "Use the support-ticket project to compare its bigram and recurrent models on the same validation targets. On paper, trace one case where the shorter context loses a useful cue.",
+          "output": "Report both valid-token loss and exact action matches. Give one failed prediction and say what information the prefix actually supplied.",
+          "links": [
+            {
+              "label": "Inspect the sequence comparison",
+              "id": "Perceptrons to LLMs/04 Sequence Models/04.09 - Perceptrons to LLMs - The fixed-context bottleneck"
+            },
+            {
+              "label": "Implementation roadmap",
+              "id": "Perceptrons to LLMs/00.03 - Perceptrons to LLMs - Implementation Roadmap"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Reproduce one failed prediction and explain whether the missing signal is in the input, model or evaluation.",
+      "retry": "Reduce the dataset to one failing case and trace one update. Change one variable and rerun against the same held-out example."
     },
     {
       "title": "Build and inspect a transformer",
-      "first": "In chapters 05–06 calculate attention weights for a short sequence. Apply a causal mask and trace the residual path through a transformer block.",
-      "second": "Follow chapters 07–08 and the small GPT project. Compare two decoding settings with a fixed prompt. Estimate how a longer context changes cache demand.",
-      "outcome": "Draw the path from token IDs to logits and identify what can be reused for the next token.",
-      "links": [
+      "weeks": [
         {
-          "label": "Attention",
-          "id": "Perceptrons to LLMs/05 Attention Mechanisms/05.00 - Perceptrons to LLMs - Attention Mechanisms"
+          "title": "Attention scores and causal masking",
+          "learn": "Read queries, keys, values and attention normalization.",
+          "practice": "Hand-compute a small attention matrix, then mask future positions and compare the resulting weights.",
+          "output": "Explain why the row for an early token must assign zero probability to future tokens.",
+          "links": [
+            {
+              "label": "Masks and visibility",
+              "id": "Perceptrons to LLMs/05 Attention Mechanisms/05.08 - Perceptrons to LLMs - Masks and visibility"
+            }
+          ]
         },
         {
-          "label": "Language models",
-          "id": "Perceptrons to LLMs/07 Large Language Models/07.00 - Perceptrons to LLMs - Large Language Models"
+          "title": "Inside a transformer block",
+          "learn": "Read attention, the residual stream, normalization and feed-forward layers.",
+          "practice": "Trace a small tensor through one block and annotate the dimensions at each step.",
+          "output": "Show which paths mix information between positions and which transform each position independently.",
+          "links": [
+            {
+              "label": "Transformers",
+              "id": "Perceptrons to LLMs/06 Transformers/06.00 - Perceptrons to LLMs - Transformers"
+            },
+            {
+              "label": "Implementation roadmap",
+              "id": "Perceptrons to LLMs/00.03 - Perceptrons to LLMs - Implementation Roadmap"
+            }
+          ]
+        },
+        {
+          "title": "Train and decode a tiny GPT",
+          "learn": "Follow the small-model implementation roadmap from token IDs to logits and next-token loss.",
+          "practice": "Train the support-ticket GPT. Compare two temperatures using the same checkpoint, prompt and seed.",
+          "output": "Record the settings and samples. Explain how temperature changes the probabilities, including when both samples contain the same text.",
+          "links": [
+            {
+              "label": "Autoregressive sampling",
+              "id": "Perceptrons to LLMs/07 Large Language Models/07.05 - Perceptrons to LLMs - Autoregressive sampling"
+            },
+            {
+              "label": "Implementation roadmap",
+              "id": "Perceptrons to LLMs/00.03 - Perceptrons to LLMs - Implementation Roadmap"
+            }
+          ]
+        },
+        {
+          "title": "Context and serving cost",
+          "learn": "Study modern architecture and the role of the key-value cache during decoding.",
+          "practice": "Estimate cache memory for two context lengths and compare tokens processed before and during decoding.",
+          "output": "Explain what is reused on each decode step and which dimensions drive cache size.",
+          "links": [
+            {
+              "label": "KV caching",
+              "id": "Perceptrons to LLMs/08 Modern LLM Architecture and Engineering/08.02 - Perceptrons to LLMs - KV caching"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Draw the path from token IDs to logits and identify what can be reused for the next token.",
+      "retry": "Draw tensor shapes for a two-token input. Replay one masked attention row and then trace the path to the next logits."
     },
     {
       "title": "Define quality before adding tools",
-      "first": "Explore multimodal, diffusion and experimental chapters 09–11. Pick one comparison and hold the data and scoring method fixed. Record a failure that an average hides.",
-      "second": "Use AI Engineering chapters 01–03 to specify allowed sources, refusal conditions, a scoring rubric and a model gateway. Score the same incomplete answer on correctness and support.",
-      "outcome": "Produce a small evaluation set with a valid request, missing evidence and revoked access. Define a release blocker.",
-      "links": [
+      "weeks": [
         {
-          "label": "Experiments",
-          "id": "Perceptrons to LLMs/11 Advanced Language Model Experiments/11.00 - Perceptrons to LLMs - Advanced Language Model Experiments"
+          "title": "Define a defensible comparison",
+          "learn": "Create one frozen evaluation split, score a baseline and choose one changed condition. Treat chapters 09–11 as optional extensions.",
+          "practice": "Hold the prompts fixed and compare two decoding settings or two small model versions. Record a case that an average hides.",
+          "output": "Save the input, expected result, scoring rule, versions and one failure you can reproduce.",
+          "links": [
+            {
+              "label": "Large Language Models",
+              "id": "Perceptrons to LLMs/07 Large Language Models/07.00 - Perceptrons to LLMs - Large Language Models"
+            },
+            {
+              "label": "Optional · Multimodal models",
+              "id": "Perceptrons to LLMs/09 Multimodal Models/09.00 - Perceptrons to LLMs - Multimodal Models"
+            },
+            {
+              "label": "Optional · Diffusion models",
+              "id": "Perceptrons to LLMs/10 Diffusion Models/10.00 - Perceptrons to LLMs - Diffusion Models"
+            },
+            {
+              "label": "Optional · Advanced model experiments",
+              "id": "Perceptrons to LLMs/11 Advanced Language Model Experiments/11.00 - Perceptrons to LLMs - Advanced Language Model Experiments"
+            }
+          ]
         },
         {
-          "label": "AI Engineering",
-          "id": "AI Engineering/00.00 - AI Engineering - Reading Index"
+          "title": "Specify evidence and access",
+          "learn": "Start with the engraved-mug scenario in the AI Engineering reading index. Record the selected policy version and the evidence that changes eligibility.",
+          "practice": "Write examples for an allowed policy question, an ambiguous question and a source the requester cannot access.",
+          "output": "Show which evidence the assistant may use in each case and what response is appropriate.",
+          "links": [
+            {
+              "label": "AI Engineering reading index",
+              "id": "AI Engineering/00.00 - AI Engineering - Reading Index"
+            },
+            {
+              "label": "AI Security",
+              "id": "AI Engineering/01 AI Security/01.00 - AI Engineering - AI Security"
+            }
+          ]
         },
         {
-          "label": "Evaluation",
-          "id": "AI Engineering/02 Evaluation/02.00 - AI Engineering - Evaluation"
+          "title": "Evaluate correctness and support",
+          "learn": "Score the three replies against policy v7, then read how the course decides whether to release a change.",
+          "practice": "Score a supported answer, an unsupported plausible answer and a case with missing evidence. Score correctness and support separately.",
+          "output": "Create a small evaluation table with expected behaviour and one clearly defined release blocker.",
+          "links": [
+            {
+              "label": "Scoring rubric",
+              "id": "AI Engineering/02 Evaluation/02.01 - AI Engineering - Scoring rubric",
+              "anchor": "score-three-replies-against-v7"
+            },
+            {
+              "label": "Release checks",
+              "id": "AI Engineering/02 Evaluation/02.04 - AI Engineering - Release checks"
+            }
+          ]
+        },
+        {
+          "title": "Route requests through a gateway",
+          "learn": "Read the gateway chapter. Define timeouts, request metadata and the records needed to compare versions.",
+          "practice": "Trace a request through a successful call and a timed-out provider. Record the selected model, latency and outcome.",
+          "output": "Explain when a fallback is appropriate and what must still be recorded for evaluation.",
+          "links": [
+            {
+              "label": "Model Gateway",
+              "id": "AI Engineering/03 Model Gateway/03.00 - AI Engineering - Model Gateway"
+            },
+            {
+              "label": "Evaluation",
+              "id": "AI Engineering/02 Evaluation/02.00 - AI Engineering - Evaluation"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Produce a small evaluation set with a valid request, missing evidence and revoked access. Define a release blocker.",
+      "retry": "Start with a single policy question and write the expected source, access status and outcome before scoring it again."
     },
     {
       "title": "Serve, retrieve and act",
-      "first": "Study serving and inference operations. Compare latency and throughput under a burst. Use the cloud chapters to size workers and choose a readiness signal.",
-      "second": "In retrieval and durable agents, trace a question through filtering, ranking and generation. Simulate a tool timeout and a repeated request for the same action.",
-      "outcome": "Distinguish a retrieval miss from an unsupported answer. Explain how to inspect a pending action without repeating it.",
-      "links": [
+      "weeks": [
         {
-          "label": "Serving",
-          "id": "AI Engineering/04 Serving Models/04.00 - AI Engineering - Serving Models"
+          "title": "Serving, readiness and capacity",
+          "learn": "Read serving and cloud foundations. Distinguish model readiness from process liveness.",
+          "practice": "Start the local policy assistant and time readiness separately from a repeat request. Trace the fictional return decision and record the source IDs.",
+          "output": "Record when traffic can begin and which evidence the baseline actually packs. Explain what further check a model-backed deployment would need.",
+          "links": [
+            {
+              "label": "Run the first request",
+              "id": "AI Engineering/09.01 - AI Engineering - Local policy assistant",
+              "anchor": "run-the-first-request"
+            },
+            {
+              "label": "Serving Models",
+              "id": "AI Engineering/04 Serving Models/04.00 - AI Engineering - Serving Models"
+            },
+            {
+              "label": "Cloud course",
+              "id": "Cloud Infrastructure and Platform Engineering/00.01 - Cloud Infrastructure and Platform Engineering - Start Here"
+            }
+          ]
         },
         {
-          "label": "Retrieval",
-          "id": "AI Engineering/06 Retrieval/06.00 - AI Engineering - Retrieval"
+          "title": "Inference operations under a burst",
+          "learn": "Study latency, throughput, batching and queue depth.",
+          "practice": "Replay the local assistant's fixed burst with two worker counts and the same simulated service delay. Record completion, rejection, queue time and service time.",
+          "output": "Report the workload and distinguish waiting for a worker from time spent in service.",
+          "links": [
+            {
+              "label": "Measure capacity and recovery",
+              "id": "AI Engineering/09.01 - AI Engineering - Local policy assistant",
+              "anchor": "measure-capacity-and-recovery"
+            },
+            {
+              "label": "Inference Operations",
+              "id": "AI Engineering/05 Inference Operations/05.00 - AI Engineering - Inference Operations"
+            },
+            {
+              "label": "Serving Models",
+              "id": "AI Engineering/04 Serving Models/04.00 - AI Engineering - Serving Models"
+            }
+          ]
         },
         {
-          "label": "Cloud",
-          "id": "Cloud Infrastructure and Platform Engineering/00.01 - Cloud Infrastructure and Platform Engineering - Start Here"
+          "title": "Retrieve allowed policy evidence",
+          "learn": "Work through the six-document retrieval example. Identify which documents can enter the candidate list and how the context budget changes the answer.",
+          "practice": "Replay the example with missing, superseded and inaccessible passages. Apply the same trace to your fictional policy corpus.",
+          "output": "Distinguish a retrieval miss from a response that lacks support and tie each answer to permitted evidence.",
+          "links": [
+            {
+              "label": "From documents to a grounded answer",
+              "id": "AI Engineering/06 Retrieval/06.04 - AI Engineering - From documents to a grounded answer"
+            },
+            {
+              "label": "Evaluation",
+              "id": "AI Engineering/02 Evaluation/02.00 - AI Engineering - Evaluation"
+            }
+          ]
+        },
+        {
+          "title": "Durable actions and review",
+          "learn": "Study durable state, approval and safe handling of uncertain outcomes.",
+          "practice": "Trace a simulated action with a stable intent ID. Replay a lost receipt and a duplicate delivery. Identify what the next worker must read before making another decision.",
+          "output": "Identify the stored action status and explain how an operator checks the result before attempting it again.",
+          "links": [
+            {
+              "label": "Queue-based execution",
+              "id": "AI Engineering/07 Durable Agents/07.05 - AI Engineering - Queue-based execution"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Distinguish a retrieval miss from an unsupported answer. Explain how to inspect a pending action without repeating it.",
+      "retry": "Trace retrieval, generation and action logs separately on one request. Reproduce the first failing stage in isolation."
     },
     {
       "title": "Decide whether to release",
-      "first": "Connect the assistant to one additional source. Record evidence, latency and cost for every case. Repeat the evaluation after changing one permission or document version.",
-      "second": "Use the release rehearsal and cloud incidents. Simulate a worker loss during a traffic spike. Decide whether to shed load, pause a feature or roll back.",
-      "outcome": "Write a release decision with a failure example, supporting measurements, an owner and a condition for reversal.",
-      "links": [
+      "weeks": [
         {
-          "label": "Integrations",
-          "id": "AI Engineering/08 Advanced Integrations/08.00 - AI Engineering - Advanced Integrations"
+          "title": "Integrate a second source",
+          "learn": "Read advanced integrations and map document IDs, versions and access permissions across sources.",
+          "practice": "Add a second fictional source. Keep a trace from retrieved passage to answer and record cost and timing.",
+          "output": "Demonstrate what happens when two policy versions disagree and explain which version may be used.",
+          "links": [
+            {
+              "label": "Advanced Integrations",
+              "id": "AI Engineering/08 Advanced Integrations/08.00 - AI Engineering - Advanced Integrations"
+            },
+            {
+              "label": "Retrieval",
+              "id": "AI Engineering/06 Retrieval/06.00 - AI Engineering - Retrieval"
+            }
+          ]
         },
         {
-          "label": "Release rehearsal",
-          "id": "AI Engineering/09.00 - AI Engineering - Release rehearsal"
+          "title": "Re-evaluate after a change",
+          "learn": "Use the release rehearsal to assess access changes and evidence freshness.",
+          "practice": "Replay the baseline case IDs against the revoked and updated profiles. Compare the decision and the citations separately.",
+          "output": "Show which outputs changed, whether stale content was returned and which issue should block release.",
+          "links": [
+            {
+              "label": "Replay a change in evidence",
+              "id": "AI Engineering/09.01 - AI Engineering - Local policy assistant",
+              "anchor": "replay-a-change-in-evidence"
+            },
+            {
+              "label": "Release rehearsal",
+              "id": "AI Engineering/09.00 - AI Engineering - Release rehearsal"
+            },
+            {
+              "label": "Evaluation",
+              "id": "AI Engineering/02 Evaluation/02.00 - AI Engineering - Evaluation"
+            }
+          ]
         },
         {
-          "label": "Incidents",
-          "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+          "title": "Operate through degraded service",
+          "learn": "Study a cloud incident and relate its sequence to the assistant’s serving limits.",
+          "practice": "Run the local assistant at the surviving worker count and replay the same burst. After restoring the worker count and checking readiness, run it again and compare rejected requests and answer quality.",
+          "output": "Record the timeline, user impact, first safe mitigation and a signal that proves recovery.",
+          "links": [
+            {
+              "label": "Replay the burst at reduced capacity",
+              "id": "AI Engineering/09.01 - AI Engineering - Local policy assistant",
+              "anchor": "measure-capacity-and-recovery"
+            },
+            {
+              "label": "Cloud incident retrospectives",
+              "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+            },
+            {
+              "label": "Inference Operations",
+              "id": "AI Engineering/05 Inference Operations/05.00 - AI Engineering - Inference Operations"
+            }
+          ]
+        },
+        {
+          "title": "Release review and final rehearsal",
+          "learn": "Use the final policy-assistant rehearsal below. Summarize decisions about grounding, access, capacity and rollback.",
+          "practice": "Replay the access-revocation scenario. Review one failure, the evidence for its cause and which fallback you would allow.",
+          "output": "Write a release decision with supporting results, an owner, explicit blockers and a condition for reversal.",
+          "links": [
+            {
+              "label": "Release rehearsal",
+              "id": "AI Engineering/09.00 - AI Engineering - Release rehearsal"
+            },
+            {
+              "label": "Advanced Integrations",
+              "id": "AI Engineering/08 Advanced Integrations/08.00 - AI Engineering - Advanced Integrations"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Write a release decision with a failure example, supporting measurements, an owner and a condition for reversal.",
+      "retry": "Rerun one blocking scenario against the recorded baseline, then update the release decision with its observed outcome."
     }
   ],
   "challenge": "Spend 45 minutes designing the policy assistant. At minute 20 revoke access while a cached answer is stale. Decide what to return and whether the release should continue.",
-  "criteria": "Trace source-to-answer evidence, detect unsupported claims, enforce current access and explain the serving limit."
+  "criteria": "Trace source-to-answer evidence, detect unsupported claims, enforce current access and explain the serving limit.",
+  "audience": "For developers who want to understand model internals and build an assistant they can evaluate, deploy and operate.",
+  "prerequisites": "Be comfortable writing a small Python script, reading files and using arrays. Review basic algebra and use the mathematics course for vectors, derivatives and probability. Set up a local Python environment before starting the implementation roadmap in Month 2.",
+  "outcomes": [
+    "Train a small baseline and trace a transformer prediction from tokens to logits.",
+    "Build a policy assistant that retrieves allowed evidence and can decline requests without support.",
+    "Measure quality, latency and cost, then defend a release, pause or rollback decision."
+  ]
 }

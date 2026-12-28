@@ -12,7 +12,7 @@ export function getGoal(search) {
   return goals.find(goal => goal.slug === slug);
 }
 
-export function addGoal(url, slug) {
+export function addGoal(url, slug, month) {
   const hashAt = url.indexOf('#');
   const hash = hashAt < 0 ? '' : url.slice(hashAt);
   const beforeHash = hashAt < 0 ? url : url.slice(0, hashAt);
@@ -20,7 +20,18 @@ export function addGoal(url, slug) {
   const path = queryAt < 0 ? beforeHash : beforeHash.slice(0, queryAt);
   const query = new URLSearchParams(queryAt < 0 ? '' : beforeHash.slice(queryAt + 1));
   query.set('goal', slug);
+  if (month !== undefined) query.set('month', String(month));
   return path + '?' + query.toString() + hash;
+}
+
+export function roadmapMonth(goal, search, docId) {
+  const value = new URLSearchParams(search).get('month');
+  if (!value || !/^[1-9]\d*$/.test(value)) return undefined;
+  const number = Number(value);
+  const month = goal.months[number - 1];
+  return month?.weeks.some(week => week.links.some(link => link.id === docId))
+    ? number
+    : undefined;
 }
 
 export function samePath(left, right) {

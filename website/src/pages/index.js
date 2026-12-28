@@ -78,6 +78,7 @@ export default function Home() {
                   <GoalMark slug={goal.slug} />
                   <Heading as="h2">{goal.title}</Heading>
                   <p>{goal.summary}</p>
+                  <span className="goalCardFocus">{goal.focus}</span>
                   <span className="goalCardFoot">
                     <GoalStats goal={goal} />
                     <Icon path="M4 12h16m-7-7 7 7-7 7" />

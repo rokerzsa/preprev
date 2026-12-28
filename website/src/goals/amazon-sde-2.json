@@ -1,123 +1,445 @@
 {
   "slug": "amazon-sde-2",
-  "title": "Crack Amazon SDE II",
+  "title": "Amazon SDE II Interview Preparation",
+  "focus": "Coding, service design and leadership stories",
   "summary": "Build coding fluency, design a reliable booking service and explain the decisions you owned.",
   "subjects": [
-    "java",
     "dsa",
+    "java",
     "design",
     "distributed",
     "leadership",
     "interviews"
   ],
   "start": "dsa",
-  "pace": "Start with DSA. Use Core Java whenever a language detail gets in the way. Keep one weekly session for a real project story and revisit it as you learn new design trade-offs.",
+  "pace": "Budget 7–9 hours per week as a starting estimate. Split that across reading and coding, design or problem practice, and one short ownership-story session. In Months 3–5, start with one or two fresh problems per chapter plus retries. All 167 first attempts in those 12 weeks would take about 14 per week before retries and design. Allow extra weeks for a complete pass.",
   "months": [
     {
       "title": "Data structures and Java foundations",
-      "first": "Trace references, mutation and auxiliary space. Work through arrays, strings, hash tables and lists. Implement a list insertion and show which references change.",
-      "second": "Study stacks, queues, trees, heaps, graphs, tries and disjoint sets. Model a waiting list, then change the requirement to prioritise urgent requests.",
-      "outcome": "Compare a queue and a heap for the waiting list. Give the cost of adding, cancelling and serving a request.",
-      "links": [
+      "weeks": [
         {
-          "label": "Data structures",
-          "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+          "title": "Java references, cost and ownership",
+          "learn": "Study references, mutation and auxiliary space.",
+          "practice": "Trace two variables sharing an array, then list two real decisions from a recent project.",
+          "output": "Explain mutation versus reassignment and name who relied on each decision.",
+          "links": [
+            {
+              "label": "Memory and references",
+              "id": "Data Structures and Algorithm/01 Data Structures/00 Foundations/00.01 - Memory and References"
+            },
+            {
+              "label": "Behavioral story bank",
+              "id": "Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank"
+            }
+          ]
         },
         {
-          "label": "Core Java",
-          "id": "Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here"
+          "title": "Arrays, hashing and lists",
+          "learn": "Follow the array, string, hash table and linked list chapters.",
+          "practice": "Implement an insertion in an array and a linked list. Check an empty list and deletion of its last node.",
+          "output": "Compare lookup and update costs when reservations must be found by ID.",
+          "links": [
+            {
+              "label": "Data structures index",
+              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+            },
+            {
+              "label": "Core Java",
+              "id": "Core Java - Syntax and Basic Coding/00.01 - Core Java - Start Here"
+            }
+          ]
+        },
+        {
+          "title": "Stacks, queues, trees and heaps",
+          "learn": "Compare LIFO, FIFO, ordered search and priority selection.",
+          "practice": "Build a FIFO waitlist, then add urgency and replay tied arrivals and cancellations.",
+          "output": "Give costs for adding, cancelling and serving a request under each rule.",
+          "links": [
+            {
+              "label": "Data structures index",
+              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+            },
+            {
+              "label": "Trees and BSTs",
+              "id": "Data Structures and Algorithm/01 Data Structures/05 Trees/05.00 - Trees and Binary Search Trees"
+            }
+          ]
+        },
+        {
+          "title": "Graphs, tries and disjoint sets",
+          "learn": "Study adjacency representations, prefix queries and connectivity under edge additions.",
+          "practice": "Model task dependencies, autocomplete and incremental connectivity.",
+          "output": "Explain which structure each task needs and what breaks if the workload changes.",
+          "links": [
+            {
+              "label": "Graphs",
+              "id": "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.00 - Graphs"
+            },
+            {
+              "label": "Tries and disjoint sets",
+              "id": "Data Structures and Algorithm/01 Data Structures/08 Tries and Disjoint Sets/08.00 - Tries"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Compare a queue and a heap for the waiting list. Give the cost of adding, cancelling and serving a request.",
+      "retry": "Replay a tied priority and a cancellation by ID, then recalculate the operations for both designs."
     },
     {
       "title": "Algorithms and trade-offs",
-      "first": "Follow recursion, sorting, binary search and range patterns. Trace a boundary search on repeated values and state what remains true after each step.",
-      "second": "Continue through traversals, backtracking, greedy methods, shortest paths, spanning trees, DP, linked lists, monotonic structures and bits. Compare two ways to reach the same answer.",
-      "outcome": "Explain why a greedy choice works in one example and fails in another. Derive the state for the second example.",
-      "links": [
+      "weeks": [
         {
-          "label": "Algorithms",
-          "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+          "title": "Recursion, sorting and boundary search",
+          "learn": "Trace recursive calls, compare sorting costs and derive a binary-search boundary.",
+          "practice": "Find the first valid position on repeated values, a single element and an empty range.",
+          "output": "State your invariant and show why each step shrinks the interval.",
+          "links": [
+            {
+              "label": "Algorithms index",
+              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+            }
+          ]
+        },
+        {
+          "title": "Range patterns and traversals",
+          "learn": "Compare scans and precomputed sums. Study tree traversals, BFS and DFS.",
+          "practice": "Trace a range query before and after an update and traverse a disconnected graph.",
+          "output": "Defend a range representation and account for memory used by the traversal.",
+          "links": [
+            {
+              "label": "Array and range patterns",
+              "id": "Data Structures and Algorithm/02 Algorithms/03 Array and Range Patterns/03.00 - Array and Range Patterns"
+            },
+            {
+              "label": "Graph traversals",
+              "id": "Data Structures and Algorithm/02 Algorithms/05 Graph Traversals/05.00 - Graph Traversals"
+            }
+          ]
+        },
+        {
+          "title": "Backtracking, greedy and weighted graphs",
+          "learn": "Study undoing choices, justifying a greedy step, finding shortest paths and spanning trees.",
+          "practice": "Compare a greedy interval rule with enumeration. Use the same graph for a shortest route and a cheapest connecting network.",
+          "output": "Give a counterexample to a greedy rule and distinguish what the graph solutions optimize.",
+          "links": [
+            {
+              "label": "Greedy algorithms",
+              "id": "Data Structures and Algorithm/02 Algorithms/07 Greedy/07.00 - Greedy Algorithms"
+            },
+            {
+              "label": "Shortest paths",
+              "id": "Data Structures and Algorithm/02 Algorithms/08 Shortest Paths/08.00 - Shortest Paths"
+            }
+          ]
+        },
+        {
+          "title": "DP, pointers, monotonic structures and bits",
+          "learn": "Finish the algorithm reading sequence from DP through bits.",
+          "practice": "Derive one recurrence from exhaustive choices. Trace a pointer or stack update and verify a bit operation on a tiny input.",
+          "output": "Explain the recurrence, base cases and cost without using the worked answer.",
+          "links": [
+            {
+              "label": "Dynamic programming",
+              "id": "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming/10.00 - Dynamic Programming"
+            },
+            {
+              "label": "Monotonic stacks",
+              "id": "Data Structures and Algorithm/02 Algorithms/12 Monotonic Structures/12.00 - Monotonic Stacks"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Explain why a greedy choice works in one example and fails in another. Derive the state for the second example.",
+      "retry": "Work the greedy and exhaustive approaches on a smaller input. Change one condition and compare their results."
     },
     {
       "title": "Problem solving · chapters 01–12",
-      "first": "Start at chapter 01. Work through scans, counting, hashing, in-place changes, pairs and anagrams. Write a direct solution before optimising.",
-      "second": "Continue through ranges, windows, binary search, lists, stacks and trees. For each missed problem, retry without the title hint. Draft a customer-impact story.",
-      "outcome": "Solve a fresh problem aloud and explain one decision where customer needs changed your implementation.",
-      "links": [
+      "weeks": [
         {
-          "label": "Problems 01–12",
-          "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+          "title": "Chapters 01–03 · scanning, rank and counting",
+          "learn": "Begin the numbered problem sequence. Distinguish lookup, rank and frequency.",
+          "practice": "Attempt a problem before seeing the guided solution and note what made the first approach expensive.",
+          "output": "Trace the state on an input with duplicates and explain the cost.",
+          "links": [
+            {
+              "label": "Problem solving index",
+              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+            }
+          ]
         },
         {
-          "label": "Leadership principles",
-          "id": "Amazon Leadership Principles/00.01 - Amazon Leadership Principles - Start Here"
+          "title": "Chapters 04–06 · mutation, pairs and signatures",
+          "learn": "Study in-place changes, pair contracts and anagram grouping.",
+          "practice": "Solve a pair problem under two output rules. For the behavioral rehearsal, choose a real customer decision and say what you observed that changed your plan.",
+          "output": "Explain why input order or duplicate counting changes the solution. In the behavioral answer, name your action and one customer outcome you can verify.",
+          "links": [
+            {
+              "label": "Chapter 04",
+              "id": "Data Structures and Algorithm/03 Problem Solving/04.00 - In-Place Array Changes Interview Path"
+            },
+            {
+              "label": "Customer Obsession",
+              "id": "Amazon Leadership Principles/02.01 - Amazon Leadership Principles - Customer Obsession"
+            }
+          ]
+        },
+        {
+          "title": "Chapters 07–09 · ranges, windows and search",
+          "learn": "Compare range sums, window conditions and binary search boundaries.",
+          "practice": "Retry a missed problem with signed values or repeated boundaries.",
+          "output": "Show where a shrinking window fails and justify the replacement.",
+          "links": [
+            {
+              "label": "Chapter 07",
+              "id": "Data Structures and Algorithm/03 Problem Solving/07.00 - Contiguous Range Sum Interview Path"
+            }
+          ]
+        },
+        {
+          "title": "Chapters 10–12 · lists, stacks and trees",
+          "learn": "Study pointer operations, stack invariants and BST ordering.",
+          "practice": "Solve a fresh problem aloud and redo one list problem from a blank page. Retell your customer story with a concrete result.",
+          "output": "Trace a safe pointer change and explain the effect of your own decision.",
+          "links": [
+            {
+              "label": "Chapter 10",
+              "id": "Data Structures and Algorithm/03 Problem Solving/10.00 - Linked-List Pointers and Mutation Interview Path"
+            },
+            {
+              "label": "Behavioral story bank",
+              "id": "Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Solve a fresh problem aloud and explain one decision where customer needs changed your implementation.",
+      "retry": "Retry a missed prompt without the chapter hint, then replace a vague line in the customer story with an observed result."
     },
     {
       "title": "Problems 13–24 and object design",
-      "first": "Practise tries, heaps, graphs, prerequisites, intervals and backtracking. Turn a reservation request into a small model with explicit states and transitions.",
-      "second": "Study palindrome and contiguous ranges, then DP through sequence problems. Implement the transition from a held seat to a paid seat. Handle expiry during payment.",
-      "outcome": "Trace two buyers competing for one seat and show how your model prevents two successful bookings.",
-      "links": [
+      "weeks": [
         {
-          "label": "Chapter 13",
-          "id": "Data Structures and Algorithm/03 Problem Solving/13.00 - Tries and Dictionary Queries Interview Path"
+          "title": "Chapters 13–15 · tries, heaps and traversal",
+          "learn": "Practise prefix lookup, priority and grid search. Read the design foundations.",
+          "practice": "Compare a map with a trie and sketch a reservation model with a single owner for each hold.",
+          "output": "Explain a data structure invariant and who protects the hold.",
+          "links": [
+            {
+              "label": "Chapter 13",
+              "id": "Data Structures and Algorithm/03 Problem Solving/13.00 - Tries and Dictionary Queries Interview Path"
+            },
+            {
+              "label": "Design foundations",
+              "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+            }
+          ]
         },
         {
-          "label": "Design foundations",
-          "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+          "title": "Chapters 16–18 · ordering, intervals and search",
+          "learn": "Study graph ordering, intervals and backtracking. Read the low-level design entry.",
+          "practice": "Draw reservation prerequisites and add expiry to a small state table.",
+          "output": "Point to the guard that rejects confirmation after expiry.",
+          "links": [
+            {
+              "label": "Chapter 16",
+              "id": "Data Structures and Algorithm/03 Problem Solving/16.00 - Graph Ordering Interview Path"
+            },
+            {
+              "label": "Low-level design",
+              "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+            }
+          ]
         },
         {
-          "label": "Object design",
-          "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+          "title": "Chapters 19–21 · palindromes, ranges and linear DP",
+          "learn": "Compare palindrome expansion, running answers and linear DP.",
+          "practice": "Derive a recurrence from the choices. Extend the reservation model with a pending payment state.",
+          "output": "Trace a tiny DP table and identify the evidence needed to leave pending.",
+          "links": [
+            {
+              "label": "Chapter 19",
+              "id": "Data Structures and Algorithm/03 Problem Solving/19.00 - Palindrome Variations Interview Path"
+            },
+            {
+              "label": "Low-level design",
+              "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+            }
+          ]
+        },
+        {
+          "title": "Chapters 22–24 · coins, grids and sequences",
+          "learn": "Practise state transitions, grid boundaries and sequence comparisons.",
+          "practice": "Retry a DP prompt and trace two buyers claiming one seat, with a payment that arrives after expiry.",
+          "output": "Explain which transition wins and how a late payment would be resolved.",
+          "links": [
+            {
+              "label": "Chapter 22",
+              "id": "Data Structures and Algorithm/03 Problem Solving/22.00 - Coin Choices and Knapsack Interview Path"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Trace two buyers competing for one seat and show how your model prevents two successful bookings.",
+      "retry": "Write the legal state transitions and replay both buyers, including expiry and a delayed confirmation."
     },
     {
       "title": "Problems 25–36 and service design",
-      "first": "Cover stock states, small structures, bits, greedy reachability, matrices and disjoint sets. Estimate demand for bookings and choose a durable owner for a seat.",
-      "second": "Finish paths, mutable ranges, string search, critical connections, sorting and advanced trees. Draw the payment retry after a lost reply and compare recovery options.",
-      "outcome": "Identify the commit point and show what a customer sees before and after reconciliation.",
-      "links": [
+      "weeks": [
         {
-          "label": "Chapter 25",
-          "id": "Data Structures and Algorithm/03 Problem Solving/25.00 - Stock Transaction States Interview Path"
+          "title": "Chapters 25–27 · stock, small structures and bits",
+          "learn": "Study stock states and compact structures. Learn to estimate load and assign storage ownership.",
+          "practice": "Estimate baseline and peak demand and choose the durable owner of seat availability.",
+          "output": "Show how availability reads can lag while the write path prevents double booking.",
+          "links": [
+            {
+              "label": "Chapter 25",
+              "id": "Data Structures and Algorithm/03 Problem Solving/25.00 - Stock Transaction States Interview Path"
+            },
+            {
+              "label": "System design basics",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+            }
+          ]
         },
         {
-          "label": "System design",
-          "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+          "title": "Chapters 28–30 · reachability, matrices and connectivity",
+          "learn": "Practise boundary cases, then study uncertain outcomes in distributed calls.",
+          "practice": "Draw separate timelines for an unprocessed payment and a committed payment with a lost reply.",
+          "output": "Explain what the customer sees in each timeline and how a stable operation ID helps.",
+          "links": [
+            {
+              "label": "Chapter 28",
+              "id": "Data Structures and Algorithm/03 Problem Solving/28.00 - Greedy Reachability Interview Path"
+            },
+            {
+              "label": "Distributed systems",
+              "id": "Distributed Systems/00.01 - Distributed Systems - Start Here"
+            }
+          ]
         },
         {
-          "label": "Distributed systems",
-          "id": "Distributed Systems/00.01 - Distributed Systems - Start Here"
+          "title": "Chapters 31–33 · paths, mutable ranges and strings",
+          "learn": "Study weighted paths, range updates and matching.",
+          "practice": "Retry a path or range problem. Decide whether to update a seat view synchronously or by event.",
+          "output": "Identify authoritative state, what can lag and how to diagnose a stale view.",
+          "links": [
+            {
+              "label": "Chapter 31",
+              "id": "Data Structures and Algorithm/03 Problem Solving/31.00 - Shortest Paths and Negative Cycles Interview Path"
+            },
+            {
+              "label": "System design basics",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+            }
+          ]
+        },
+        {
+          "title": "Chapters 34–36 · critical connections, sorting and trees",
+          "learn": "Finish the numbered sequence. Review booking recovery and alternative designs.",
+          "practice": "Trace a lost payment reply followed by duplicate acknowledgements.",
+          "output": "Mark the commit point, the evidence needed to reconcile and the customer-visible result.",
+          "links": [
+            {
+              "label": "Chapter 34",
+              "id": "Data Structures and Algorithm/03 Problem Solving/34.00 - Graph Structure and Critical Connections Interview Path"
+            },
+            {
+              "label": "Design cases",
+              "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Identify the commit point and show what a customer sees before and after reconciliation.",
+      "retry": "Draw one timeline with no commit and one with a lost reply. Recheck which actions are safe to repeat."
     },
     {
       "title": "Mixed interviews and ownership",
-      "first": "Alternate unseen coding prompts with case studies. Read all leadership principles and map them to actual decisions. Identify gaps in evidence instead of inventing outcomes.",
-      "second": "Run a coding, design and behavioural rehearsal. Ask a partner to question a rejected option and your personal contribution. Repeat the weakest part with a new constraint.",
-      "outcome": "Deliver a concise story with the original problem, your action, the observed result and what you would change.",
-      "links": [
+      "weeks": [
         {
-          "label": "Interview preparation",
-          "id": "Interview Preparation/00.00 - Interview Preparation Index"
+          "title": "Coding rehearsal",
+          "learn": "Read the mock format and choose an unfamiliar problem from the cold-attempt directory.",
+          "practice": "Clarify, implement and trace under a timer. Record why you missed an edge case.",
+          "output": "Demonstrate the boundary case and restate complexity after a constraint changes.",
+          "links": [
+            {
+              "label": "Java coding mock",
+              "id": "Interview Preparation/02.01 - Interview Preparation - Java Coding Mock"
+            },
+            {
+              "label": "Problem solving index",
+              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+            }
+          ]
         },
         {
-          "label": "Leadership",
-          "id": "Amazon Leadership Principles/00.01 - Amazon Leadership Principles - Start Here"
+          "title": "Design rehearsal",
+          "learn": "Choose a case prompt with a workload different from booking. Keep its worked design closed until after the attempt.",
+          "practice": "State guarantees, estimate load and draw the request path. Before opening the solution, have a partner change one constraint or choose an interruption from the linked practice.",
+          "output": "Defend a rejected alternative and name evidence that recovery succeeded.",
+          "links": [
+            {
+              "label": "Design cases",
+              "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+            },
+            {
+              "label": "Design Interruptions",
+              "id": "Interview Preparation/10.02 - Design Interruptions"
+            }
+          ]
         },
         {
-          "label": "Case studies",
-          "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+          "title": "Leadership and project rehearsal",
+          "learn": "Connect two real project examples to relevant leadership principles.",
+          "practice": "Pick an unfamiliar mixed prompt. Explain your choice, the strongest alternative, the observed outcome and what you would change. Open the matching review row after answering, then try its paired retry or choose a backup story.",
+          "output": "Record one personal action, the evidence you can defend and the point at which the follow-up needs a different story.",
+          "links": [
+            {
+              "label": "Behavioral story bank",
+              "id": "Interview Preparation/01.01 - Interview Preparation - Behavioral Story Bank"
+            },
+            {
+              "label": "Project walkthrough",
+              "id": "Interview Preparation/01.02 - Interview Preparation - Project Walkthrough"
+            },
+            {
+              "label": "Mixed Question Practice",
+              "id": "Amazon Leadership Principles/03.02 - Amazon Leadership Principles - Mixed Question Practice"
+            },
+            {
+              "label": "Review an Attempt",
+              "id": "Amazon Leadership Principles/03.03 - Amazon Leadership Principles - Review an Attempt"
+            }
+          ]
+        },
+        {
+          "title": "Mixed rehearsal and debrief",
+          "learn": "Use the final rehearsal and the interview review rubric.",
+          "practice": "Repeat the weakest part with an unfamiliar task, failure or follow-up.",
+          "output": "Record the specific correction you demonstrated and what to practise next.",
+          "links": [
+            {
+              "label": "Review an interview attempt",
+              "id": "Interview Preparation/04.01 - Review an Interview Attempt"
+            },
+            {
+              "label": "Live interview rehearsals",
+              "id": "Interview Preparation/13.01 - Live Interview Rehearsals"
+            }
+          ]
         }
-      ]
+      ],
+      "outcome": "Deliver a concise story with the original problem, your action, the observed result and what you would change.",
+      "retry": "Use the debrief to isolate one weakness and repeat that portion with a fresh constraint."
     }
   ],
   "challenge": "In 45 minutes, spend 20 on a fresh coding task, 15 defending a booking retry and 10 describing a real ownership decision. Change the timeout to a confirmed decline.",
-  "criteria": "Trace duplicate input, protect a seat against two writers, distinguish decline from uncertainty and explain your own decision and its outcome."
+  "criteria": "Trace duplicate input, protect a seat against two writers, distinguish decline from uncertainty and explain your own decision and its outcome.",
+  "audience": "For software engineers preparing for Amazon SDE II who want to practise coding, design and ownership decisions from their own work.",
+  "prerequisites": "Be able to write and run small Java programs with loops, methods and collections. Bring two real project situations you can discuss without sharing confidential details.",
+  "outcomes": [
+    "Solve an unfamiliar coding problem aloud and justify correctness, complexity and edge-case handling.",
+    "Design a booking service and explain its behaviour when a payment response is delayed or duplicated.",
+    "Explain your own decisions and substantiate their impact with evidence."
+  ]
 }

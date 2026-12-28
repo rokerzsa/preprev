@@ -25,6 +25,8 @@ Given customers(id, name) and orders(id, customer_id, status), count paid orders
 > ORDER BY c.id;
 > ~~~
 >
+> Use the [sample database](<00 - SQL Interview Index.md#sample-database>) for the customer and guest rows below.
+>
 > Ada 1 has two paid orders and Ben 2 has one. Cora 3 has no orders and Ada 4 has only a pending order. Both get zero. Filtering paid status in WHERE would remove both customers. The guest order cannot match a customer ID. Grouping only by name would collapse the two Adas into one result.
 
 > [!question]- Interviewer follow-ups

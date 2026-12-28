@@ -1,18 +1,12 @@
 # Data Structures and Algorithms
 
-This course is part of a broader software engineering interview revision library, initially focused on Google preparation. It covers data structures, algorithms, and problem solving in Java. Additional subject areas can be added alongside this course.
-
-Read [[How to Use This Library]] for the guided, revision, and cold-practice routes; read the [[Course Intent]] and [[Overall Roadmap]] for the full purpose and sequence.
+Learn how to represent data, choose and explain algorithms, and solve unfamiliar problems in Java. Work in order from data structures to algorithms to independent practice.
 
 ## Choose a route
 
-- **Prepare for an interview:** use the [Interview Preparation index](<../Interview Preparation/00.00 - Interview Preparation Index.md>) to choose among the existing course routes and find role-specific recruiter questions.
-- **Learn from the start (default):** follow the theory-first reading order below: data structures, algorithms, then problem solving.
-- **Revise a known topic:** identify a topic or skill that was difficult in your own attempt, then use [[Topic Coverage and Outcomes]] to find relevant library evidence. Its statuses describe notes in this vault, not your ability.
-- **Try a cold problem.** Open an unseen title from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Work from the visible contract and examples, then use the practice map and debrief guide after the attempt.
-- **Mix practice across topics.** Use a gap from your last attempt to choose review material, then try an unfamiliar problem from a different part of the course. See [[How to Use This Library#Mixed practice|Mixed practice]].
-
-The [[Overall Roadmap]] sets the intended learning sequence; the [[00.01 - Topic Practice Map|Topic Practice Map]] points to practice entries; [[Topic Coverage and Outcomes]] records current vault evidence and gaps. These pages describe course material, not learner mastery.
+- **Start learning** with [[00.01 - Memory and References|Memory and References]]. Trace what happens when two variables refer to the same object.
+- **Explore the syllabus** in the [Learning path](#learning-path) below.
+- **Revise a topic** with the [[00.01 - Topic Practice Map|Topic Practice Map]], or choose an unseen problem from the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]].
 
 ## Learning path
 
@@ -34,6 +28,13 @@ Open [[00.00 - Problem Solving|Problem Solving]] and the [[00.01 - Topic Practic
 - Labeled graph edges that say how two ideas relate.
 - Deeper notes only when a concept has enough useful substance to explore.
 - Practice on LeetCode or another platform; bring discoveries here to connect them to the notes.
+
+## Course resources
+
+- [[How to Use This Library]] explains guided, revision and mixed practice.
+- [[Course Intent]] and [[Overall Roadmap]] describe the course scope and sequence.
+- [[Topic Coverage and Outcomes]] records what the notes cover.
+- The [Interview Preparation index](<../Interview Preparation/00.00 - Interview Preparation Index.md>) links to role-specific preparation and rehearsals.
 
 
 

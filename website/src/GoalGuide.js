@@ -3,9 +3,11 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {useLatestVersion} from '@docusaurus/plugin-content-docs/client';
+import {useLocation} from '@docusaurus/router';
 import {addGoal, goals, goalSubjects} from './goalRoutes';
 import useCourses from './useCourses';
 import {GoalMark, GoalStats} from './GoalMark';
+import goalPractice from './goalPractice';
 
 const sources = {
   'amazon-sde-2': {
@@ -27,60 +29,133 @@ export default function GoalGuide({slug}) {
   const start = subjects.find(subject => subject.key === goal.start);
   const questionBank = courses.find(course => course.key === 'questions');
   const {docs} = useLatestVersion();
+  const {hash} = useLocation();
+  const [openMonths, setOpenMonths] = React.useState({1: true});
+  React.useEffect(() => {
+    const match = /^#month-([1-6])$/.exec(hash);
+    if (match) setOpenMonths(months => ({...months, [match[1]]: true}));
+  }, [hash]);
   const byId = new Map(docs.map(doc => [doc.id, doc]));
   const source = sources[slug];
+  const practice = goalPractice[slug];
   const scoped = path => addGoal(path, slug);
+
+  function lessonPath({id, anchor}, query = '') {
+    const doc = byId.get(id);
+    if (!doc) throw new Error('Missing guide link for ' + slug + ' — ' + id);
+    return doc.path + query + (anchor ? '#' + anchor : '');
+  }
+
+  function lessonLinks(links, monthNumber) {
+    return (
+      <ul className="goalLessons">
+        {links.map(link => {
+          const path = lessonPath(link);
+          return <li key={path}><Link to={addGoal(path, slug, monthNumber)}>{link.label}</Link></li>;
+        })}
+      </ul>
+    );
+  }
 
   return (
     <Layout title={goal.title} description={goal.summary}>
       <main className="goalPage">
-        <p className="goalBack"><Link to="/">← All goals</Link> <span aria-hidden="true">·</span> <Link to="/?mode=subjects">Browse subjects</Link></p>
+        <p className="goalBack"><Link to="/">← All goals</Link></p>
         <header className="goalHero">
-          <div className="goalIdentity"><GoalMark slug={slug} /><GoalStats goal={goal} /></div>
-          <Heading as="h1">{goal.title}</Heading>
-          <p>{goal.summary}</p>
+          <div>
+            <div className="goalIdentity"><GoalMark slug={slug} /><GoalStats goal={goal} /></div>
+            <Heading as="h1">{goal.title}</Heading>
+            <p>{goal.summary}</p>
+          </div>
           <div className="goalActions">
             <Link className="button button--primary" to={scoped(start.to)}>Start with {start.key === 'dsa' ? 'DSA' : start.label}</Link>
-            <a className="button button--secondary" href="#roadmap">View six-month plan</a>
           </div>
         </header>
+        <nav className="goalGuideNav" aria-label="On this guide">
+          <a href="#roadmap">Roadmap</a>
+          <a href="#practice">Practice</a>
+          <a href="#subjects">Subjects</a>
+          <a href="#rehearsal">Final rehearsal</a>
+          {slug !== 'sales-marketing' && <a href="#resources">Interview reference</a>}
+        </nav>
+        <section id="roadmap" className="goalSection goalRoadmap">
+          <Heading as="h2">Six-month study plan</Heading>
+          <p className="goalPace">{goal.audience}</p>
+          <p className="goalPace"><strong>Before you start</strong> {goal.prerequisites}</p>
+          <ul className="goalPace" aria-label="What you will be able to do">
+            {goal.outcomes.map(outcome => <li key={outcome}>{outcome}</li>)}
+          </ul>
+          <p className="goalPace">{goal.pace}</p>
+          <div className="goalMonths">
+            {goal.months.map((month, index) => (
+              <details className="goalMonth" key={month.title} id={'month-' + (index + 1)}
+                open={Boolean(openMonths[index + 1])}
+                onToggle={event => {
+                  const open = event.currentTarget.open;
+                  setOpenMonths(months => Boolean(months[index + 1]) === open
+                    ? months
+                    : {...months, [index + 1]: open});
+                }}>
+                <summary>
+                  <span>Month {index + 1}</span>
+                  <strong>{month.title}</strong>
+                </summary>
+                <div className="goalMonthBody">
+                  <ol className="goalWeeks" start={index * 4 + 1}>
+                    {month.weeks.map((week, weekIndex) => (
+                      <li key={week.title}>
+                        <Heading as="h3">Week {index * 4 + weekIndex + 1} · {week.title}</Heading>
+                        <p>{week.learn}</p>
+                        <p><strong>Practise</strong> {week.practice}</p>
+                        <p><strong>Show</strong> {week.output}</p>
+                        {lessonLinks(week.links, index + 1)}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="goalCheck"><strong>Month-end check</strong> {month.outcome}</p>
+                  <p className="goalRetry"><strong>To retry</strong> {month.retry}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+          {source && <p className="goalRoadmapNote">{source.note} Check your invitation for the format of your rounds. <a href={source.href}>{source.label}</a></p>}
+        </section>
+        <section id="practice" className="goalSection">
+          <Heading as="h2">Practice and revision</Heading>
+          <ul className="goalPractice">
+            {practice.map(({type, title, instruction, start, review}) => (
+              <li key={title}>
+                <span className="goalPracticeType">{type}</span>
+                <Heading as="h3">{title}</Heading>
+                <p>{instruction}</p>
+                <Link to={scoped(lessonPath(start, '?practice=1'))}>{start.label}</Link>
+                <details>
+                  <summary>After your attempt</summary>
+                  <Link to={scoped(lessonPath(review, '?practice=1'))}>{review.label}</Link>
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section id="subjects" className="goalSection">
           <Heading as="h2">Course subjects</Heading>
           <ul className="goalSubjects">
             {subjects.map(subject => (
               <li key={subject.key}>
                 <Link className="goalSubject" to={scoped(subject.to)}>
-                  <span><strong>{subject.label}</strong><span className="goalSubjectDescription">{subject.description}</span></span>
-                  <span className="goalSubjectCount">{subject.count} notes →</span>
+                  <span>
+                    <strong>{subject.label}</strong>
+                    <span className="goalSubjectDescription">
+                      {subject.key === 'java' && start.key === 'dsa'
+                        ? 'Use alongside DSA whenever you need a Java refresher.'
+                        : subject.description}
+                    </span>
+                  </span>
+                  <span className="goalSubjectCount">{subject.count} notes <span aria-hidden="true">→</span></span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-        <section id="roadmap" className="goalSection">
-          <Heading as="h2">Six-month study plan</Heading>
-          <p>{goal.pace}</p>
-          {start.key === 'dsa' && <p>All 167 standalone problems are available. Spread them across more weeks if you need additional time for first attempts, retries or design practice.</p>}
-          {source && <p>{source.note} Check your invitation for the format of your rounds. <a href={source.href}>{source.label}</a></p>}
-          <div className="goalMonths">
-            {goal.months.map((month, index) => (
-              <details className="goalMonth" key={month.title} open={index === 0 ? true : undefined}>
-                <summary><span>Month {index + 1}</span>{month.title}</summary>
-                <div className="goalMonthBody">
-                  <p><strong>Weeks 1–2</strong> {month.first}</p>
-                  <p><strong>Weeks 3–4</strong> {month.second}</p>
-                  <p className="goalCheck"><strong>Month-end check</strong> {month.outcome}</p>
-                  <ul className="goalLessons">
-                    {month.links.map(({label, id}) => {
-                      const doc = byId.get(id);
-                      if (!doc) throw new Error('Missing guide link for ' + slug + ' — ' + id);
-                      return <li key={id}><Link to={scoped(doc.path)}>{label}</Link></li>;
-                    })}
-                  </ul>
-                </div>
-              </details>
-            ))}
-          </div>
         </section>
         <section id="rehearsal" className="goalSection goalFinal">
           <Heading as="h2">Final rehearsal</Heading>
