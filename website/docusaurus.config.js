@@ -45,6 +45,7 @@ const config = {
       logo: {alt: '', src: 'mark.svg', width: 34, height: 34},
       items: [
         {to: '/', label: 'Library', exact: true, position: 'left'},
+        {type: 'custom-goals', label: 'Goals', position: 'left'},
         {type: 'custom-subjects', label: 'Subjects', position: 'left'},
       ],
     },

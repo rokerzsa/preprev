@@ -1,0 +1,82 @@
+{
+  "slug": "sales-marketing",
+  "title": "Learn Sales and Marketing",
+  "summary": "Understand a customer, choose an offer and take a sale through a responsible handoff.",
+  "prerequisite": "No prior marketing or sales experience is required. Use the fictional repaint and Asterline cases as separate practice records.",
+  "diagnostic": "A team sees 72 blank response entries and plans to buy a CRM. State what the records establish and which observation could change the decision.",
+  "diagnosticAnswer": "The spreadsheet records 108 of 180 responses within two business days and leaves 72 response fields blank. A dated matching inbox or branch record could show a response recorded elsewhere. The combined owner-and-response rate remains unknown until ownership is checked.",
+  "stages": [
+    {
+      "title": "Understand value and alternatives",
+      "task": "Identify the buyer, user, payer and alternative. Trace the payment from customer to dealer and manufacturer.",
+      "check": "Calculate the dealer and maker contribution separately. Ask who does the work the offer promises.",
+      "lessons": [
+        "Marketing/01 Marketing Foundations/01.01 - Marketing - Customer Value",
+        "Marketing/01 Marketing Foundations/01.03 - Marketing - Business and Revenue Models",
+        "Marketing/01 Marketing Foundations/01.04 - Marketing - Industry and Competitor Analysis"
+      ]
+    },
+    {
+      "title": "Research and choose a target",
+      "task": "Turn the main uncertainty into an interview question. Compare segments by reachable demand, contribution and capacity.",
+      "check": "Explain who a store-only sample misses. Recalculate the target when only 300 orders can be served.",
+      "lessons": [
+        "Marketing/02 Marketing Research/02.01 - Marketing - Research Questions and Methods",
+        "Marketing/02 Marketing Research/02.02 - Marketing - Sampling, Bias and Research Ethics",
+        "Marketing/02 Marketing Research/02.03 - Marketing - Customer Interviews",
+        "Marketing/04 Segmentation, Targeting and Positioning/04.02 - Marketing - Target Market Selection"
+      ]
+    },
+    {
+      "title": "Shape and deliver the offer",
+      "task": "Write a bounded value proposition and choose a price and channel. Check dealer capacity before making a campaign claim.",
+      "check": "Separate a planning assumption from a confirmed price. Identify who funds a discount and how it affects their contribution.",
+      "lessons": [
+        "Marketing/04 Segmentation, Targeting and Positioning/04.04 - Marketing - Customer Value Proposition",
+        "Marketing/06 Brand Management and Marketing Communications/06.03 - Marketing - Messaging and Communication",
+        "Marketing/07 Pricing and Revenue Models/07.03 - Marketing - Pricing and Packaging",
+        "Marketing/08 Distribution, Channels and Retail/08.02 - Marketing - Channel Economics"
+      ]
+    },
+    {
+      "title": "Discover and support the decision",
+      "task": "Qualify a prospect, ask neutral discovery questions and compare the proposal with the current process.",
+      "check": "Keep the 108/180 response-entry figure separate from the unknown combined owner-and-response measure.",
+      "lessons": [
+        "Sales/02 Understanding Buyers and Purchase Decisions/02.02 - Sales - Evidence of a buying need",
+        "Sales/03 Prospecting and Sales Outreach/03.01 - Sales - Prospect fit",
+        "Sales/04 Sales Discovery and Qualification/04.03 - Sales - Listening and exploring a situation",
+        "Sales/05 Sales Presentations and Solution Demonstrations/05.02 - Sales - Recommendation under a poor fit",
+        "Sales/05 Sales Presentations and Solution Demonstrations/05.06 - Sales - Comparing decision options"
+      ]
+    },
+    {
+      "title": "Negotiate, hand off and measure",
+      "task": "Agree only supported terms, transfer accepted scope and choose a measure that can change the next decision.",
+      "check": "Distinguish an accepted order from a forecast. Compare delivery, conversion and repeat purchase using their own denominators.",
+      "lessons": [
+        "Sales/07 Sales Negotiation and Closing/07.03 - Sales - Conditional offers and trade-offs",
+        "Sales/07 Sales Negotiation and Closing/07.05 - Sales - Decision readiness and order evidence",
+        "Sales/08 Account Management and Customer Growth/08.01 - Sales - Handoff commitments and scope",
+        "Sales/08 Account Management and Customer Growth/08.06 - Sales - Renewal, account growth and referral decisions",
+        "Marketing/09 Digital Marketing, Growth and Customer Retention/09.02 - Marketing - Funnel and Conversion Analysis",
+        "Marketing/10 Marketing Analytics and Customer Economics/10.01 - Marketing - Metrics and Dashboards",
+        "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.04 - Marketing - Integrated Marketing Plan"
+      ]
+    }
+  ],
+  "plans": [
+    "Days 1–2 • Value and research. Days 3–4 • Target and offer. Days 5–7 • Discovery, handoff and one dashboard.",
+    "Week 1 • Customer evidence. Week 2 • Target and offer. Week 3 • Discovery and negotiation. Week 4 • Launch and measurement.",
+    "Month 1 • Research and marketing choices. Month 2 • Sales practice, handoff and an integrated review.",
+    "Month 1 • Customer and market. Month 2 • Offer, channels and discovery. Month 3 • Negotiation, retention and a complete plan."
+  ],
+  "challenge": "Prepare a one-page launch for a fictional repaint offer, then role-play a separate Asterline discovery. Show which evidence would make you delay either recommendation.",
+  "criteria": "Explain the buyer’s problem, reconcile each party’s economics, name a feasible next step and distinguish observed results from forecasts.",
+  "extra": [
+    "Marketing/00.01 - Marketing - Start Here",
+    "Sales/00.01 - Sales - Start Here",
+    "Marketing/01 Marketing Foundations/01.05 - Marketing - Market Opportunity Diagnosis",
+    "Marketing/09 Digital Marketing, Growth and Customer Retention/09.04 - Marketing - Growth Experiments"
+  ]
+}

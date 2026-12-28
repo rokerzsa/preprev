@@ -1,0 +1,100 @@
+{
+  "slug": "amazon-sde-2",
+  "title": "Crack Amazon SDE II",
+  "summary": "Solve coding problems, defend a design and explain the decisions you owned.",
+  "prerequisite": "Use a language you can write without autocomplete. Bring two real project decisions and check the rounds in your invitation.",
+  "diagnostic": "In 20 minutes, solve Two Sum and explain repeated values. Then spend two minutes on a decision that cost your team time. Start with the weaker skill.",
+  "diagnosticAnswer": "A hash map can find a complement in one pass. Check before inserting the current index so one element cannot pair with itself. For [3, 3] and target 6, the two distinct positions form a valid pair. A useful story identifies your choice, its consequence and evidence of what happened.",
+  "stages": [
+    {
+      "title": "Code under constraints",
+      "task": "Give a simple correct method, then eliminate repeated work. Explain your invariant before coding.",
+      "check": "Trace [3, 3] with target 6 using distinct indices. Explain why negative values can break a shrinking window.",
+      "lessons": [
+        "Data Structures and Algorithm/03 Problem Solving/05.01 - Two Sum",
+        "Data Structures and Algorithm/03 Problem Solving/07.04 - Longest Exact-Sum Range with Signed Values",
+        "Interview Preparation/06.01 - Live Coding Choices"
+      ]
+    },
+    {
+      "title": "Traverse and choose a structure",
+      "task": "Use a stack to validate nested input, then compare depth-first and level-order traversal. Keep only the most frequent values with a bounded heap.",
+      "check": "Trace an empty tree, a single branch and tied frequencies. Explain the storage needed for the widest level.",
+      "lessons": [
+        "Data Structures and Algorithm/03 Problem Solving/11.01 - Validate Nested Delimiters",
+        "Data Structures and Algorithm/03 Problem Solving/12.01 - Maximum Depth of a Binary Tree",
+        "Data Structures and Algorithm/03 Problem Solving/12.02 - Binary Tree Level Order and Right-Side View",
+        "Data Structures and Algorithm/03 Problem Solving/14.01 - Top K Frequent Values"
+      ]
+    },
+    {
+      "title": "Explore graphs and repeated decisions",
+      "task": "Find a shortest unweighted route, enumerate subsets and turn a repeated choice into a dynamic programming state.",
+      "check": "Explain why breadth-first search uses the fewest edges. Show the recurrence and base case for a missing coin amount.",
+      "lessons": [
+        "Data Structures and Algorithm/03 Problem Solving/15.03 - Fewest Edges to a Vertex",
+        "Data Structures and Algorithm/03 Problem Solving/18.01 - Enumerate Subsets of Distinct Values",
+        "Data Structures and Algorithm/03 Problem Solving/21.03 - Largest Nonadjacent Sum",
+        "Data Structures and Algorithm/03 Problem Solving/22.03 - Minimum Coins for an Exact Amount"
+      ]
+    },
+    {
+      "title": "Model a reservation",
+      "task": "Sketch a seat hold. Write the transition that accepts a payment while a second customer waits.",
+      "check": "Trace two callers competing for one seat. Assign an owner to a late payment after expiry.",
+      "lessons": [
+        "Interview Preparation/09.01 - Live Object Design and Repair",
+        "Interview Preparation/09.02 - Seat and Repair Checks",
+        "Interview Preparation/11.02 - Booking Across Boundaries"
+      ]
+    },
+    {
+      "title": "Design for lost replies",
+      "task": "Draw the commit point, a retry and a customer status lookup.",
+      "check": "Explain why a payment stays pending and how a new process can identify the same operation.",
+      "lessons": [
+        "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes",
+        "Design Pattern and System Design/04 System Design Basics/04.13 - Design Pattern and System Design - Idempotency and Safe Retries",
+        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Payment timeout"
+      ]
+    },
+    {
+      "title": "Defend your contribution",
+      "task": "Pick a missed commitment and a customer problem. Prepare one short story for each and a rejected alternative.",
+      "check": "Separate your action from the team result. Identify a consequence that surprised you.",
+      "lessons": [
+        "Amazon Leadership Principles/01.01 - Amazon Leadership Principles - Build Your Story Bank",
+        "Amazon Leadership Principles/02.02 - Amazon Leadership Principles - Ownership",
+        "Amazon Leadership Principles/02.12 - Amazon Leadership Principles - Dive Deep",
+        "Amazon Leadership Principles/03.02 - Amazon Leadership Principles - Mixed Question Practice"
+      ]
+    },
+    {
+      "title": "Rehearse and revise",
+      "task": "Combine a fresh coding prompt with a project discussion. Ask a partner to challenge what changed after release.",
+      "check": "Retell the weakest answer in 90 seconds using only known facts.",
+      "lessons": [
+        "Interview Preparation/06.04 - Coding Changes Under Pressure",
+        "Interview Preparation/05.02 - Project and Leadership Conversations",
+        "Amazon Leadership Principles/03.03 - Amazon Leadership Principles - Review an Attempt"
+      ]
+    }
+  ],
+  "plans": [
+    "Days 1–3 • Solve two problems and model the seat. Days 4–5 • Practise retries and two stories. Days 6–7 • Mock and retry.",
+    "Week 1 • Code daily. Week 2 • Implement the hold. Week 3 • Draw the payment flow and rehearse stories. Week 4 • Run two mocks.",
+    "Month 1 • Alternate coding with object design. Month 2 • Introduce payment failures and rotate story follow-ups before two rehearsals.",
+    "Month 1 • Build coding fluency. Month 2 • Compare two booking designs. Month 3 • Practise mixed rounds and revisit weak evidence."
+  ],
+  "challenge": "In 45 minutes, spend 20 on a fresh coding task, 15 defending a booking retry and 10 describing a real ownership decision. Change the timeout to a confirmed decline.",
+  "criteria": "Trace duplicate input, protect a seat against two writers, distinguish decline from uncertainty and explain your own decision and its outcome.",
+  "extra": [
+    "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving",
+    "Data Structures and Algorithm/03 Problem Solving/00.01 - Topic Practice Map",
+    "SDE II Interview Questions and Answers/00.01 - Master Question Index",
+    "Interview Preparation/12.02 - Company Preparation Routes",
+    "Amazon Leadership Principles/02.01 - Amazon Leadership Principles - Customer Obsession",
+    "Amazon Leadership Principles/02.13 - Amazon Leadership Principles - Have Backbone, Disagree and Commit",
+    "Design Pattern and System Design/04 System Design Basics/04.23 - Design Pattern and System Design - Booking Data and Recovery"
+  ]
+}

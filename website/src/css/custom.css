@@ -17,6 +17,10 @@
   --muted: #526477;
   --edge: #dce4e9;
   --wash: #e9f5f1;
+  --ifm-menu-color-background-active: var(--wash);
+  --ifm-menu-color-active: var(--ifm-color-primary);
+  --ifm-navbar-background-color: var(--ifm-background-surface-color);
+  --card-shadow: 0 2px 3px #132f4405, 0 6px 20px #132f4405;
 }
 
 [data-theme='dark'] {
@@ -40,7 +44,7 @@
 .navbar__logo {height: 34px; margin: 0;}
 .navbar__title {font-size: 1.65rem; font-weight: 750; letter-spacing: -.06em;}
 .navbar__link {font-weight: 600; font-size: .96rem;}
-.navbar .dropdown__menu {padding: .65rem; max-height: 80vh;}
+.navbar .dropdown__menu {padding: .65rem; max-height: 80vh; border: 1px solid var(--edge); border-radius: .85rem; box-shadow: 0 12px 32px #102c401a;}
 .navbar .dropdown__link {font-size: .93rem; padding: .4rem .75rem;}
 .subjectArea, .navbar [data-area]::before {
   display: block;
@@ -52,7 +56,12 @@
 }
 .navbar [data-area]::before {content: attr(data-area); margin: .4rem 0 .25rem;}
 .navbar .menu__link[data-area] {display: block;}
-.subjectArea {padding: 1.1rem .75rem .4rem;}
+.subjectArea {padding: 1.1rem .75rem .65rem; color: var(--ifm-color-primary);}
+.theme-doc-sidebar-menu .menu__link--active:not(.menu__link--sublist) {box-shadow: inset 3px 0 var(--ifm-color-primary); font-weight: 650;}
+.theme-doc-sidebar-menu .menu__list .menu__list {border-left: 1px solid var(--edge); padding-left: .45rem;}
+.theme-doc-sidebar-container {background: var(--ifm-background-surface-color);}
+.pagination-nav__link {border-radius: .8rem; padding: 1.1rem; box-shadow: var(--card-shadow);}
+:is(.libraryHome, .goalPage, .theme-doc-sidebar-menu) :focus-visible {outline: 3px solid var(--ifm-color-primary); outline-offset: 3px;}
 .theme-doc-sidebar-menu {font-size: .91rem;}
 .theme-doc-sidebar-menu .menu__link {border-radius: .45rem; padding-block: .5rem;}
 .theme-doc-markdown h1 {font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.035em;}
@@ -63,26 +72,31 @@
 .pagination-nav__link {background: var(--ifm-background-surface-color);}
 
 .libraryHome {
-  width: min(71rem, 92%);
+  width: min(73rem, 92%);
   margin: 2rem auto 5rem;
 }
 .libraryIntro {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 5%;
-  background: var(--wash);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.6rem, 3.2vw, 2.75rem) 4%;
+  background: linear-gradient(110deg, var(--wash), var(--ifm-background-surface-color));
+  border: 1px solid var(--edge);
   border-radius: 1.2rem;
 }
 .libraryIntro h1 {
-  font-size: clamp(2.2rem, 4vw, 3.45rem);
+  font-size: clamp(2rem, 3.65vw, 3.15rem);
   line-height: 1.12;
   letter-spacing: -.055em;
   margin: 0 0 .85rem;
 }
 .libraryIntro h1 span {color: var(--ifm-color-primary);}
-.libraryIntro p {max-width: 30rem; font-size: 1.1rem; color: var(--muted); margin: 0;}
-.libraryIntro img {width: 35%; height: auto;}
+.libraryIntro div {width: 56%;}
+.libraryIntro p:last-child {max-width: 32rem; font-size: 1.04rem; color: var(--muted); margin: 0;}
+.libraryIntro img {position: absolute; right: -2%; bottom: 0; width: 48%; height: auto; z-index: -1;}
 .libraryControls, .areaFilters, .viewModes {display: flex; align-items: center; gap: .4rem;}
 .libraryControls {justify-content: space-between; margin: 1.8rem 0 1rem; align-items: flex-start;}
 .areaFilters {flex-wrap: wrap;}
@@ -124,12 +138,12 @@
   border: 1px solid var(--edge);
   border-radius: 1rem;
   color: var(--ifm-font-color-base);
-  box-shadow: 0 2px 4px #142b4205;
+  box-shadow: var(--card-shadow);
   transition: border-color .15s, box-shadow .15s;
 }
 .libraryCourseCard:is(:hover,:focus-visible) {
   border-color: var(--ifm-color-primary);
-  box-shadow: 0 4px 14px #154b4310;
+  box-shadow: 0 8px 24px #154b4317;
   color: var(--ifm-font-color-base);
   text-decoration: none;
 }
@@ -159,12 +173,14 @@
   .libraryHome {margin-top: 1rem;}
   .libraryCourses:not(.compact) {grid-template-columns: 1fr; gap: .85rem;}
   .libraryIntro img {display: none;}
-  .libraryIntro p {font-size: 1rem;}
+  .libraryIntro div {width: 100%;}
+  .libraryIntro {padding: 1.4rem;}
+  .libraryIntro p:last-child {font-size: .96rem;}
   .libraryControls {margin-top: 1rem; flex-wrap: wrap;}
   .areaFilters {gap: .2rem;}
   .areaFilters button {padding: .5rem .65rem; font-size: .86rem;}
   .libraryCourseCard {padding: 1.1rem;}
-  .resultCount {margin-top: -3rem; margin-bottom: 1.5rem; pointer-events: none;}
+  .resultCount {margin-top: -3rem; margin-bottom: 1.5rem; padding-right: 5.5rem; pointer-events: none;}
   .libraryControls {flex-direction: column; gap: .8rem;}
   .viewModes {align-self: flex-end;}
   .navbar__title {font-size: 1.4rem;}
@@ -183,6 +199,101 @@
 .markdown img[src*=".svg"] {
   background: white;
   border-radius: 0.5rem;
+}
+
+/* Goal and subject selection */
+.libraryMode {display: flex; gap: 1.8rem; margin: 1.25rem 0 1.5rem; border-bottom: 1px solid var(--edge);}
+.libraryMode a {display: flex; align-items: center; gap: .5rem; padding: .8rem .1rem; margin-bottom: -1px; color: var(--muted); font-weight: 650; border-bottom: 3px solid transparent;}
+.libraryMode span {font-size: .76rem; border-radius: 1rem; padding: .04rem .52rem; background: var(--edge);}
+.libraryMode .isActive span {background: var(--wash); color: var(--ifm-color-primary);}
+.libraryMode a:hover {color: var(--ifm-color-primary); text-decoration: none;}
+.libraryMode a.isActive {border-color: var(--ifm-color-primary); color: var(--ifm-font-color-base);}
+.goalCatalogue {margin-top: .4rem;}
+.goalCard {display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 1rem;}
+.goalCard h2 {font-size: 1.28rem; letter-spacing: -.035em;}
+.goalCard p {flex: 1; margin-bottom: 1.15rem;}
+.goalMark {display: grid; place-items: center; width: 50px; height: 50px; background: #fff; border: 1px solid #152d4010; border-radius: .95rem;}
+[data-mark="amazon-sde-2"] {background: #fff4df;}
+[data-mark="ai-engineer"] {background: #efeaff; color: #7149c6;}
+[data-mark="backend-engineering"] {background: #e4efff; color: #3262ba;}
+[data-mark="system-design"] {background: #dcf6ef; color: #097b70;}
+[data-mark="sales-marketing"] {background: #ffe9e4; color: #be5140;}
+.goalStats, .goalCardFoot, .goalIdentity {display: flex; align-items: center; gap: .55rem;}
+.goalStats {font-size: .86rem; font-weight: 550; color: var(--muted);}
+.goalIdentity {gap: 1rem; margin-bottom: 1.1rem;}
+.goalCardFoot {width: 100%; border-top: 1px solid var(--edge); justify-content: space-between; padding-top: .85rem; color: var(--ifm-color-primary);}
+.goalCardFoot > svg {width: 21px;}
+@media (prefers-reduced-motion: no-preference) {
+  .goalCardFoot > svg {transition: transform .18s ease;}
+  .goalCard:is(:hover,:focus-visible) .goalCardFoot > svg {transform: translateX(4px);}
+}
+.goalEyebrow {margin: 0 0 .45rem; color: var(--ifm-color-primary); font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .11em;}
+.goalSectionHead {display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 1.35rem;}
+.goalSectionHead h2 {margin: 0; letter-spacing: -.03em;}
+.goalSectionHead > p {max-width: 27rem; color: var(--muted); margin: 0; font-size: .94rem;}
+
+/* Guides */
+.goalPage {width: min(69rem, 92%); margin: 2rem auto 5rem;}
+.goalBack {font-size: .9rem; color: var(--muted); margin-bottom: 1.2rem;}
+.goalBack span {padding: 0 .6rem;}
+.goalHero {background: linear-gradient(115deg, var(--wash), var(--ifm-background-surface-color)); border-radius: 1.2rem; padding: clamp(1.4rem, 4vw, 2.6rem); border: 1px solid var(--edge);}
+.guideJumps {display: flex; gap: .25rem 1.6rem; flex-wrap: wrap; border-bottom: 1px solid var(--edge); padding-block: .85rem; font-size: .92rem; font-weight: 600;}
+.guideJumps a {padding: .35rem 0; color: var(--muted);}
+.guideJumps a:hover {color: var(--ifm-color-primary);}
+.goalOverview {scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);}
+.goalActions .button--secondary {background: var(--ifm-background-surface-color); border-color: var(--edge); color: var(--ifm-font-color-base);}
+.goalActions .button--secondary:hover {border-color: var(--ifm-color-primary);}
+.goalHero h1 {font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.05em; line-height: 1.1; margin: .3rem 0 .9rem;}
+.goalHero > p:not(.goalEyebrow) {font-size: 1.14rem; max-width: 45rem; color: var(--muted);}
+.goalActions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.4rem;}
+.goalActions .button {border-radius: .65rem; padding: .7rem 1rem;}
+.goalOverview {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem;}
+.goalPanel, .goalPlan {background: var(--ifm-background-surface-color); border: 1px solid var(--edge); border-radius: .9rem; padding: 1.35rem;}
+.goalPanel h2 {font-size: 1.15rem; margin: 0 0 .6rem;}
+.goalPanel p:last-child, .goalPlan p:last-child {margin-bottom: 0;}
+.goalHint {color: var(--muted); font-size: .9rem;}
+.goalDiagnostic {border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); margin: .9rem 0; padding: .55rem 0;}
+.goalDiagnostic summary {cursor: pointer; color: var(--ifm-color-primary); font-weight: 650;}
+.goalDiagnostic p {margin: .65rem 0 .15rem;}
+.goalSection {margin-top: 3.5rem; scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);}
+.goalSection > h2 {letter-spacing: -.03em;}
+.goalStages {list-style: none; padding: 0; margin: 0;}
+.goalStage {display: grid; grid-template-columns: 2.6rem minmax(0,1fr); gap: 1.25rem; position: relative; padding-bottom: 1.1rem; margin: 0;}
+.goalStage:not(:last-child)::before {content: ''; position: absolute; left: 1.3rem; top: 2.6rem; bottom: 0; border-left: 2px solid var(--edge);}
+.goalStage > div:last-child {background: var(--ifm-background-surface-color); border-radius: 1rem; border: 1px solid var(--edge); padding: clamp(1rem, 3vw, 1.6rem); box-shadow: var(--card-shadow); overflow-wrap: anywhere;}
+.goalStage h3 {margin: .05rem 0 .4rem; font-size: 1.27rem;}
+.goalStage p {max-width: 57rem;}
+.goalStageNumber {display: grid; place-items: center; height: 2.6rem; border-radius: 50%; color: var(--ifm-background-surface-color); background: var(--ifm-color-primary); font-weight: 700; font-size: .96rem;}
+.goalLessons {display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: .9rem 0 1rem;}
+.goalLessons li {margin: 0;}
+.goalLessons a {display: inline-block; background: var(--ifm-background-surface-color); border: 1px solid var(--edge); border-radius: .5rem; padding: .38rem .68rem; font-size: .9rem; font-weight: 600;}
+.goalLessons a:hover {border-color: var(--ifm-color-primary); text-decoration: none;}
+.goalCheck {margin: 0; padding: .8rem 1rem; background: var(--wash); border-radius: .6rem; font-size: .93rem;}
+.goalPlans {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem;}
+.goalPlan h3 {font-size: 1.05rem; margin: 0 0 .5rem;}
+.goalPlan p {font-size: .93rem;}
+.goalFinal {background: var(--wash); border: 1px solid var(--edge); border-radius: 1rem; padding: 1.6rem;}
+.goalFinal h3 {font-size: 1.05rem; margin-top: 1.2rem;}
+.goalFinal p:last-child {margin-bottom: 0;}
+.goalExtra {columns: 2; padding-left: 1.2rem;}
+.goalExtra li {break-inside: avoid; padding: .2rem 0;}
+.goalBreadcrumb {margin: 0 0 1rem; color: var(--muted); font-size: .86rem; overflow-wrap: anywhere;}
+@media (max-width: 700px) {
+  .goalSectionHead {display: block;}
+  .goalSectionHead > p {margin-top: .7rem;}
+  .goalOverview, .goalPlans {grid-template-columns: 1fr;}
+  .goalStage {grid-template-columns: minmax(0,1fr); gap: 0;}
+  .goalStageNumber {position: absolute; top: 1rem; left: 1rem; height: 2rem; width: 2rem; font-size: .8rem;}
+  .goalStage h3 {padding-left: 2.65rem; min-height: 2rem; font-size: 1.12rem;}
+  .goalStage:not(:last-child)::before {display: none;}
+  .guideJumps {column-gap: 1rem;}
+  .goalSection {margin-top: 2.5rem;}
+  .goalExtra {columns: 1;}
+  .libraryMode {gap: 1rem; font-size: .9rem; margin: .65rem 0 1.1rem;}
+  .libraryMode a {gap: .3rem;}
+}
+@media (max-width: 370px) {
+  .libraryMode span {display: none;}
 }
 
 .obsidian-callout {

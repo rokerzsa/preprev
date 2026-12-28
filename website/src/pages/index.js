@@ -5,6 +5,9 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import useCourses, {areas} from '../useCourses';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import useIsBrowser from '@docusaurus/useIsBrowser';
+import {goals} from '../goalRoutes';
+import {GoalMark, GoalStats} from '../GoalMark';
 
 const icons = {
   'Cloud Infrastructure and Platform Engineering': 'M6 16a4 4 0 1 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 1 1 18 16M12 12v8M8 20h8M9 15l3-3 3 3',
@@ -35,13 +38,18 @@ export default function Home() {
   const courses = useCourses();
   const history = useHistory();
   const {pathname, search} = useLocation();
-  const params = new URLSearchParams(search);
+  const isBrowser = useIsBrowser();
+  const params = new URLSearchParams(isBrowser ? search : '');
+  // Existing area and view bookmarks continue to open the subject catalogue.
+  const showSubjects = params.get('mode') === 'subjects' ||
+    (!params.has('mode') && (params.has('area') || params.has('view')));
   const area = areas.find(item => item === params.get('area'));
   const list = params.get('view') === 'list';
   const visible = courses.filter(course => !area || course.area === area);
   const count = visible.reduce((total, course) => total + course.count, 0);
 
   function select(key, value) {
+    params.set('mode', 'subjects');
     if (value) params.set(key, value);
     else params.delete(key);
     history.replace({pathname, search: params.toString()});
@@ -52,11 +60,34 @@ export default function Home() {
       <main className="libraryHome">
         <header className="libraryIntro">
           <div>
-            <Heading as="h1">Revision library<span>.</span></Heading>
-            <p>Choose a subject to explore concepts, worked examples and practice questions.</p>
+            <p className="goalEyebrow">Revision library</p>
+            <Heading as="h1">{showSubjects ? 'Explore subjects' : 'Choose your study path'}<span>.</span></Heading>
+            <p>{showSubjects ? 'Filter by area or open a subject to browse its notes.' : 'Pick a goal for a step-by-step guide, practice tasks and a study plan that fits your schedule.'}</p>
           </div>
-          <img src={useBaseUrl('/books.svg')} alt="" width="360" height="190" />
+          <img src={useBaseUrl('/study-path.svg')} alt="" width="540" height="210" />
         </header>
+        <nav className="libraryMode" aria-label="Choose how to browse">
+          <Link to="/" className={!showSubjects ? 'isActive' : ''} aria-current={!showSubjects ? 'page' : undefined}>Study by goal <span>{goals.length}</span></Link>
+          <Link to="/?mode=subjects" className={showSubjects ? 'isActive' : ''} aria-current={showSubjects ? 'page' : undefined}>Browse subjects <span>{courses.length}</span></Link>
+        </nav>
+        {!showSubjects && <section className="goalCatalogue">
+          <ul className="libraryCourses">
+            {goals.map(goal => (
+              <li key={goal.slug}>
+                <Link className="libraryCourseCard goalCard" to={'/goals/' + goal.slug}>
+                  <GoalMark slug={goal.slug} />
+                  <Heading as="h2">{goal.title}</Heading>
+                  <p>{goal.summary}</p>
+                  <span className="goalCardFoot">
+                    <GoalStats goal={goal} />
+                    <Icon path="M4 12h16m-7-7 7 7-7 7" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>}
+        {showSubjects && <>
         <div className="libraryControls">
           <div role="group" aria-label="Filter by subject area" className="areaFilters">
             {[undefined, ...areas].map(item => (
@@ -88,6 +119,7 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        </>}
       </main>
     </Layout>
   );

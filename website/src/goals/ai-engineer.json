@@ -1,0 +1,82 @@
+{
+  "slug": "ai-engineer",
+  "title": "Become an AI Engineer",
+  "summary": "Build, evaluate and operate an AI assistant that respects its evidence and permissions.",
+  "prerequisite": "Basic programming and HTTP are useful. If vectors or derivatives feel unfamiliar, start with the foundations links.",
+  "diagnostic": "An assistant quotes a withdrawn policy. Identify whether the failure could be in the source, retrieval or answer. State what evidence you would inspect before changing the prompt.",
+  "diagnosticAnswer": "Check the current source and its version, the indexed copy, the passages actually retrieved and the answer's citation. Any one of these can be stale or inconsistent. An unsupported answer can also occur when the right passage was retrieved.",
+  "stages": [
+    {
+      "title": "Build the model foundations",
+      "task": "Represent a short sentence as token IDs. Trace embeddings through attention and explain how the model chooses the next token.",
+      "check": "Explain why token boundaries affect context size and why an attention weight alone cannot establish a claim.",
+      "lessons": [
+        "Mathematics for ML/01 Linear Algebra/01.01 - Mathematics for ML - Vectors - Foundations",
+        "Mathematics for ML/02 Calculus and Optimization/02.04 - Mathematics for ML - Chain rule",
+        "Perceptrons to LLMs/03 Natural Language Processing/03.03 - Perceptrons to LLMs - Subword tokenization",
+        "Perceptrons to LLMs/05 Attention Mechanisms/05.04 - Perceptrons to LLMs - Queries, keys and values",
+        "Perceptrons to LLMs/07 Large Language Models/07.05 - Perceptrons to LLMs - Autoregressive sampling"
+      ]
+    },
+    {
+      "title": "Ground an answer",
+      "task": "Follow a policy document from ingestion through retrieval, ranking and citation. Compare a missing exception with a wrong answer over correct evidence.",
+      "check": "Name the source version, relevant passage and a retrieval change that would find the exception.",
+      "lessons": [
+        "AI Engineering/06 Retrieval/06.04 - AI Engineering - From documents to a grounded answer",
+        "AI Engineering/06 Retrieval/06.02 - AI Engineering - Contextual retrieval",
+        "AI Engineering/06 Retrieval/06.03 - AI Engineering - Ranking quality",
+        "Perceptrons to LLMs/07 Large Language Models/07.06 - Perceptrons to LLMs - Evaluation and failure analysis"
+      ]
+    },
+    {
+      "title": "Evaluate and protect",
+      "task": "Create a small set of answerable, unanswerable and access-restricted questions. Score support and define a release threshold.",
+      "check": "When access is removed, explain what can be shown if the permission service times out.",
+      "lessons": [
+        "AI Engineering/02 Evaluation/02.01 - AI Engineering - Scoring rubric",
+        "AI Engineering/02 Evaluation/02.02 - AI Engineering - Evidence quality",
+        "AI Engineering/01 AI Security/01.01 - AI Engineering - Instruction boundaries",
+        "AI Engineering/01 AI Security/01.03 - AI Engineering - Policy decisions",
+        "AI Engineering/02 Evaluation/02.04 - AI Engineering - Release checks"
+      ]
+    },
+    {
+      "title": "Operate the system",
+      "task": "Draw admission, model serving and a durable tool request. Estimate how a burst affects the queue and keep an uncertain action pending.",
+      "check": "At 30 requests per second and two seconds per call, estimate 60 calls in flight. Compare with 50 slots and name the overload response.",
+      "lessons": [
+        "AI Engineering/03 Model Gateway/03.01 - AI Engineering - Gateway contract",
+        "AI Engineering/05 Inference Operations/05.03 - AI Engineering - Scaling a burst",
+        "AI Engineering/07 Durable Agents/07.05 - AI Engineering - Queue-based execution",
+        "SDE II Interview Questions and Answers/09 Cross-Domain Grilling/Agent failure"
+      ]
+    },
+    {
+      "title": "Make a release decision",
+      "task": "Design the enterprise assistant. At the access change, revisit cached answers, citations and monitoring before deciding whether to ship.",
+      "check": "State a stop condition, a recovery owner and the evidence needed to reopen.",
+      "lessons": [
+        "AI Engineering/08 Advanced Integrations/08.04 - AI Engineering - Design an enterprise knowledge assistant",
+        "AI Engineering/09.00 - AI Engineering - Release rehearsal",
+        "Interview Preparation/13.01 - Live Interview Rehearsals"
+      ]
+    }
+  ],
+  "plans": [
+    "Days 1–2 • Tokens and attention. Days 3–4 • Retrieval and evaluation. Days 5–7 • Access, capacity and the release rehearsal.",
+    "Week 1 • Model foundations. Week 2 • Retrieval. Week 3 • Evaluation and access. Week 4 • Serving and a release decision.",
+    "Month 1 • Foundations and a sourced assistant. Month 2 • Add evaluations, access checks, failure recovery and a rehearsal.",
+    "Month 1 • Mathematics and models. Month 2 • Retrieval and evidence. Month 3 • Operational limits and a complete project defence."
+  ],
+  "challenge": "Spend 45 minutes designing the policy assistant. At minute 20 revoke access while a cached answer is stale. Decide what to return and whether the release should continue.",
+  "criteria": "Trace source-to-answer evidence, detect unsupported claims, enforce current access and explain the serving limit.",
+  "extra": [
+    "AI Engineering/00.00 - AI Engineering - Reading Index",
+    "Mathematics for ML/00.00 - Mathematics for ML - Reading Index",
+    "Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index",
+    "AI Engineering/06 Retrieval/06.01 - AI Engineering - PostgreSQL vector search",
+    "AI Engineering/08 Advanced Integrations/08.01 - AI Engineering - GraphRAG",
+    "AI Engineering/05 Inference Operations/05.04 - AI Engineering - Offline inference"
+  ]
+}

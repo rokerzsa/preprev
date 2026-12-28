@@ -80,7 +80,11 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
     const url = note => '/preprev/docs/' + note.slice(0, -3);
     const home = fs.readFileSync(path.join(build, 'index.html'), 'utf8');
     const main = home.match(/<main\b[\s\S]*?<\/main>/)[0];
-    assert.ok([...main.matchAll(/href="([^"]+)"/g)].some(([, href]) => decodeURIComponent(href) === url(notes[0])));
+    assert.ok(main.includes('href="/preprev/goals/ai-engineer"'), 'AI guide on homepage');
+    const guide = fs.readFileSync(path.join(build, 'goals', 'ai-engineer.html'), 'utf8');
+    const guideMain = guide.match(/<main\b[\s\S]*?<\/main>/)[0];
+    assert.ok([...guideMain.matchAll(/href="([^"]+)"/g)].some(([, href]) =>
+      decodeURIComponent(href) === url(notes[0]) + '?goal=ai-engineer'), 'Reading index from AI guide');
     for (const origin of [
       'Interview Preparation/00.00 - Interview Preparation Index',
       'Perceptrons to LLMs/00.00 - Perceptrons to LLMs - Reading Index',
@@ -135,7 +139,8 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
       const code = [...article.matchAll(/<pre\b/g)].length;
       const tables = [...article.matchAll(/<table\b/g)].length;
       assert.equal(code, 0, note);
-      assert.equal(tables, [...source.matchAll(/^\|\s*:?-{3,}/gm)].length, note);
+      // Tables inside collapsed Obsidian answers have a blockquote prefix.
+      assert.equal(tables, [...source.matchAll(/^(?:> *)*\|\s*:?-{3,}/gm)].length, note);
       stats.code += code;
       stats.tables += tables;
       const answers = [...article.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
