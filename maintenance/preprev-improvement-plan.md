@@ -62,10 +62,10 @@ Check prerequisites and order, conceptual accuracy, worked examples, diagrams, e
 
 ### SQL and PostgreSQL publication readiness
 
-- The current site registry lists no standalone SQL course. Backend Week 11 opens SQL-003 in the published interview bank. The vault's [SQL reading index](<../Revision Library/SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>) gives a complete first pass from schema and checkout to query shape and diagnosis.
-- The proposed learner catalogue has 219 Markdown pages. The publication rules exclude 14 named planning and editorial records even if the course is later registered. Source inspection found all 14 paths and no remaining references to them from the 219 candidate pages.
+- The site registry now includes SQL under Computing, with the [SQL reading index](<../Revision Library/SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>) as its entry. Backend Weeks 11 and 12 cover schema, reporting and transactions. Week 22 covers checkout diagnosis. SQL-003 remains available for interview practice in Week 11.
+- The learner catalogue has 219 Markdown pages. The publication rules exclude 14 named planning and editorial records. Source inspection found all 14 paths and no learner references to them.
 - Walked the initial route in source. The checkout transaction rolls back its partial header and later preserves order 106 and the pending ₹1,450 request. The V9 query groups the orders into 106 / 1 / 1, 104 / 2 / 3 and 102 / 2 / 3. The checkout alert moves from a 1,720 ms lock wait on the early affected request to pooled waits on unrelated requests.
-- After approval to publish, register the complete learner catalogue, build the site and manually follow those four lessons and the companion links. Confirm the authoring records stay outside the build. Then connect eligible lessons to Backend and verify the month breadcrumb. The current public SQL question-bank route covers the interim practice.
+- Verify the catalogue from **Browse subjects → Computing**. Follow the checkout lessons and their companion links, verify that authoring records stay outside the build, and use the month breadcrumb to return from the assigned Backend lessons.
 
 ### Runnable Backend checkout
 
@@ -142,4 +142,4 @@ The generated site catalogue resolved all 18 practice and review pairs and the e
 - The first static render succeeded, then the prompt export identified a teaching link inside a cold prompt. Moved the Unicode example into the folded clarification for 19.04. The corrected production build succeeded in an isolated copy after Windows blocked cleanup of the existing workspace build directory. Postbuild generated and verified 282 interview pages and generated the redirects.
 - In the rebuilt preview, the legacy Matrix and Vector route redirected to the Mathematics for ML Vectors lesson and kept the AI Engineering goal. The palindrome prompt kept its clarification folded. The production output includes the downloadable Python assistant.
 
-The build is separate from the manual checks. No automated test suites were run. For the two runnable exercises, use the [checkout runbook](<../Revision Library/Interview Preparation/07.04 - Run a Local Checkout Service.md>) and [local assistant exercise](<../Revision Library/AI Engineering/09.01 - AI Engineering - Local policy assistant.md>). Docker execution still requires a reachable daemon. Standalone SQL remains a publication decision.
+The build is separate from the manual checks. No automated test suites were run. For the two runnable exercises, use the [checkout runbook](<../Revision Library/Interview Preparation/07.04 - Run a Local Checkout Service.md>) and [local assistant exercise](<../Revision Library/AI Engineering/09.01 - AI Engineering - Local policy assistant.md>). Docker execution still requires a reachable daemon.

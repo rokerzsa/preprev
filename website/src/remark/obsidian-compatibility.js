@@ -241,6 +241,21 @@ function omitFacilitatorItem(node, currentPath) {
   });
 }
 
+function addSqlQuestionProgress(tree, currentPath) {
+  const bank = 'SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/';
+  if (!currentPath.startsWith(bank)) return;
+  tree.children = tree.children.flatMap((node, index, nodes) => {
+    if (node.type !== 'paragraph') return [node];
+    const heading = nodes[index - 2];
+    if (heading?.type !== 'heading' || heading.depth !== 2 || nodes[index - 1].type !== 'paragraph') {
+      return [node];
+    }
+    const questionId = toString(heading).toLowerCase();
+    if (!/^sql-\d{3}$/.test(questionId)) return [node];
+    return [node, htmlElement('sql-question-progress', [], {'data-question-id': questionId})];
+  });
+}
+
 function obsidianCompatibility() {
   let setup;
   return async (tree, file) => {
@@ -269,6 +284,7 @@ function obsidianCompatibility() {
     });
     walk(tree, (node) => transformWikiLinks(node, resolve));
     walk(tree, transformCallout);
+    addSqlQuestionProgress(tree, currentPath);
     const title = problemSolvingTitle(currentPath);
     const heading = tree.children.find((node) => node.type === 'heading' && node.depth === 1);
     if (title && heading && !/^\d{2}\.\d{2} - /.test(toString(heading))) {

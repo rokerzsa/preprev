@@ -7,12 +7,13 @@
     "java",
     "dsa",
     "design",
+    "sql",
     "distributed",
     "services",
     "cloud"
   ],
   "start": "java",
-  "pace": "Budget about 7–10 hours a week as a starting estimate. Read first, implement or trace one small change, then keep a failure and recovery log. Use the complete DSA problem bank as parallel practice. Spring and SQL links are public interview revision references for the project.",
+  "pace": "Budget about 7–10 hours a week as a starting estimate. Read first, implement or trace one small change, then keep a failure and recovery log. Use the DSA problem bank for coding practice. Follow the assigned PostgreSQL lessons for checkout persistence and use the interview bank for extra SQL and Spring practice.",
   "months": [
     {
       "title": "Java and data structures",
@@ -197,27 +198,35 @@
         },
         {
           "title": "Relational model and queries",
-          "learn": "Use SQL-003 to compare an order's total with its payments. Decide what one result row represents before joining.",
+          "learn": "Follow the PostgreSQL checkout schema from an order header to its lines. Then use SQL-003 to compare one order total with several payments.",
           "practice": "Create local customer, order, line item and payment tables. Write a lookup that retains an order with no payment. Sketch an index for customer history.",
           "output": "Show query output for a missing payment and explain which predicate and sort order the index serves.",
           "links": [
+            {
+              "label": "PostgreSQL · From spreadsheet to schema",
+              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.01 - SQL and PostgreSQL Engineering - From Spreadsheet to Schema"
+            },
             {
               "label": "SQL-003 · Orders with split or missing payments",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Joins and missing data",
               "anchor": "sql-003"
             },
             {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "PostgreSQL · Reading and reporting patterns",
+              "id": "SQL and PostgreSQL Engineering/07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns"
             }
           ]
         },
         {
           "title": "Transactions and the last item",
-          "learn": "Review Spring transaction boundaries and JPA concurrency.",
+          "learn": "Trace the PostgreSQL transaction that protects the final unit, then compare its boundary with the Spring and JPA examples.",
           "practice": "Trace two checkouts trying to reserve the final unit. Reproduce the interleaving with two transactions in a disposable database or a written schedule.",
           "output": "Identify the successful write, the failed write and any work left after commit.",
           "links": [
+            {
+              "label": "PostgreSQL · Reserving the last unit",
+              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit"
+            },
             {
               "label": "Spring proxies and transactions",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/06 Spring Boot/Spring Boot Proxies and transactions"
@@ -441,13 +450,17 @@
         },
         {
           "title": "Reliability and operating signals",
-          "learn": "Read Production Reliability. Choose checkout error, latency and pending-order signals.",
-          "practice": "Replay degraded payment response against the same workload and define an alert linked to customer impact.",
-          "output": "Distinguish a busy service from one falling behind and write the first safe mitigation.",
+          "learn": "Read Production Reliability and follow the PostgreSQL checkout alert. Compare service signals with database evidence.",
+          "practice": "Replay degraded payment response against the same workload. Use the database case to explain how one lock wait delays unrelated requests.",
+          "output": "Define an alert tied to customer impact. Name the first diagnostic check and a safe mitigation.",
           "links": [
             {
               "label": "Production Reliability",
               "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+            },
+            {
+              "label": "PostgreSQL · Diagnosing a checkout alert",
+              "id": "SQL and PostgreSQL Engineering/23 Production Database Engineering/23.02 - SQL and PostgreSQL Engineering - Diagnosing a checkout alert"
             },
             {
               "label": "Operating a Changing Fleet",

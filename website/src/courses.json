@@ -24,6 +24,21 @@
     "area": "Computing"
   },
   {
+    "key": "sql",
+    "label": "SQL and PostgreSQL Engineering",
+    "directory": "SQL and PostgreSQL Engineering",
+    "entry": "00.00 - SQL and PostgreSQL Engineering - Reading Index.md",
+    "description": "Design a checkout schema, write SQL queries, and diagnose transaction, indexing and recovery problems.",
+    "area": "Computing",
+    "readingPhases": [
+      {"label": "Build and operate a database", "groups": ["01", "02", "03"]},
+      {"label": "SQL patterns and concept revision", "groups": ["06", "07", "08", "14"]},
+      {"label": "Domain journeys and cases", "groups": ["09", "10", "11", "12", "13", "24"]},
+      {"label": "Company cases and incident reviews", "groups": ["04", "05", "16", "19"]},
+      {"label": "Design, internals and persistence", "groups": ["15", "17", "18", "20", "21", "22", "23"]}
+    ]
+  },
+  {
     "key": "distributed",
     "label": "Distributed Systems",
     "directory": "Distributed Systems",

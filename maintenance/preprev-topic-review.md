@@ -1,6 +1,6 @@
 # Topic review queue
 
-Use the [review rules](preprev-syllabus-plan.md). Each box records editorial review of a note and its sections, examples, exercises and answers. Split further when a page teaches independent skills. Question IDs and AI directory entries are listed separately. SQL stays unpublished.
+Use the [review rules](preprev-syllabus-plan.md). Each box records editorial review of a note and its sections, examples, exercises and answers. Split further when a page teaches independent skills. Question IDs and AI directory entries are listed separately. The SQL subject is registered in the syllabus and included in Backend Engineering.
 
 ## Data Structures and Algorithms · 326 notes
 
@@ -933,7 +933,7 @@ Use the [review rules](preprev-syllabus-plan.md). Each box records editorial rev
 - [ ] [15.04 - Cloud Infrastructure and Platform Engineering - GitOps Reverts a Repair](<../Revision Library/Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.04 - Cloud Infrastructure and Platform Engineering - GitOps Reverts a Repair.md>)
 - [ ] [15.05 - Cloud Infrastructure and Platform Engineering - Failover Overloads the Survivor](<../Revision Library/Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.05 - Cloud Infrastructure and Platform Engineering - Failover Overloads the Survivor.md>)
 
-## SQL and PostgreSQL Engineering (unpublished) · 219 notes
+## SQL and PostgreSQL Engineering · 219 learner notes
 
 ### Subject pages
 

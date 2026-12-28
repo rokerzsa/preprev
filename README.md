@@ -2,6 +2,8 @@
 
 Browse the [Revision Library online](https://rokerzsa.github.io/preprev/) or open [Revision Library](Revision%20Library/) as an Obsidian vault. The [Interview Preparation index](<Revision Library/Interview Preparation/00.00 - Interview Preparation Index.md>) connects the study notes, practice exercises and mock interviews.
 
+Follow the [SQL and PostgreSQL Engineering syllabus](<Revision Library/SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>) from the first checkout schema through transactions, query plans and production recovery. The Backend Engineering goal links to selected lessons and SQL interview practice.
+
 ## Take a mock interview
 
 Choose **General practice** for a recruiter screen, technical discussion, code review, live debugging, product architecture or hiring manager interview. Try “General practice, SDE II, 15-minute code review in chat.” The online interviewer requires the published prompts. For offline practice, use [live interview rehearsals](<Revision Library/Interview Preparation/13.01 - Live Interview Rehearsals.md>).

@@ -37,7 +37,7 @@ Finish one guide and its six monthly checks before moving to the next. In each w
 1. **Amazon SDE II.** Start with DSA, offer Java help alongside it, then connect design, distributed systems, leadership and mock interviews. Replace chapter-only labels with task names. In the final round, solve a fresh problem, prevent a double booking, handle an uncertain payment and explain a personal decision with evidence.
 2. **Google SDE II.** Reuse DSA and Java. Make graph modelling, design alternatives and collaborative interviews visible early. Show what changes when an edge becomes weighted. Finish by explaining a solution, handling an impossible input and revising the approach after feedback.
 3. **AI Engineering.** Connect mathematics, model training, AI Engineering and cloud operations through one prediction and one assistant. Spell out the transition between the two examples. Distinguish paper exercises, local runs and optional model extensions. Finish by checking citations, access, capacity and a release decision.
-4. **Backend Engineering.** Connect Java, DSA, design, distributed systems, microservices and cloud through checkout. Label SQL and Spring question links as references. Show the first runnable step and the expected receipt. Finish by replaying a retry, explaining the transaction boundary and locating the bottleneck.
+4. **Backend Engineering.** Connect Java, DSA, design, SQL and PostgreSQL, distributed systems, microservices and cloud through checkout. Assign SQL lessons at the schema, transaction and diagnosis stages. Label interview questions as practice. Show the first runnable step and the expected receipt. Finish by replaying a retry, explaining the transaction boundary and locating the bottleneck.
 5. **System Design.** Use design, distributed systems, microservices and cloud. Carry one booking diagram forward. Ask for one change each week. Finish by estimating a limit, tracing a delayed payment and defending recovery under a new constraint.
 6. **Sales and Marketing.** Connect Marketing to Sales with one repaint offer. Label other examples as practice. Keep buyer evidence, price, forecast and handoff in the same portfolio. Finish by reconciling the numbers and naming the next action and owner.
 
@@ -67,7 +67,7 @@ The first two checks belong to the shared topic. The last belongs to Amazon Week
 
 ## Topic review in subject order
 
-Use the [linked inventory](preprev-topic-review.md) in sidebar order within each subject. The inventory contains 1,418 published notes, 219 SQL candidates, 1,300 numbered interview prompts and 160 AI directory entries. Prompts and directory entries appear inside the notes and may overlap. Never add these counts together as learner work.
+Use the [linked inventory](preprev-topic-review.md) in sidebar order within each subject. The inventory covers 1,418 previously published notes and 219 newly registered SQL learner notes. It also lists 1,300 numbered interview prompts and 160 AI directory entries. Prompts and directory entries appear inside the notes and may overlap.
 
 | Order | Subject | Focus for the first pass and an example of evidence |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Use the [linked inventory](preprev-topic-review.md) in sidebar order within each
 | 5 | Distributed Systems | Walk through timeouts, agreement and recovery. Identify the first uncertain write. |
 | 6 | Microservices | Follow an order across boundaries. Explain ownership and replay a duplicate event. |
 | 7 | Cloud | Trace a request through a deployment. Explain what survives a zone failure. |
-| 8 | SQL and PostgreSQL | Review reader candidates separately. Predict rows and justify a query plan. Keep publication a separate decision. |
+| 8 | SQL and PostgreSQL | Review the learner course. Predict rows and justify a query plan. Keep the planning and editorial records outside the published syllabus. |
 | 9 | Mathematics for ML | Work one small calculation by hand and interpret its result. |
 | 10 | Perceptrons to LLMs | Preserve the five reading phases. Trace shapes, train a baseline and explain an error. |
 | 11 | AI Engineering | Review each directory cue, evidence case, release rehearsal and local lab. Identify the first unsupported decision. |
@@ -193,7 +193,29 @@ The index tracks 67 lessons and checkpoints across the 15 modules, followed by t
 
 From **Backend Engineering → Cloud Infrastructure and Platform Engineering → Reading Index → View topic progress**, open **Workload management → Rollouts Drains and Disruptions**. Check one criterion and reload. Check the second and confirm the chapter count increases and the lesson appears under **Complete**. Open **Interview Practice**, check the scheduled-export mock alone and reload. The checklist should show one of four checked.
 
-The browser walkthrough opened all 69 study items and inspected 140 criteria. It verified Backend Engineering context, saved state after reload, cross-tab chapter counts, and independent mock progress. SQL and PostgreSQL Engineering is next in the editorial order and remains unpublished.
+The browser walkthrough opened all 69 study items and inspected 140 criteria. It verified Backend Engineering context, saved state after reload, cross-tab chapter counts, and independent mock progress.
+
+### SQL and PostgreSQL Engineering
+
+For the first SQL batch, the reading index asks learners to explain receipt row counts, type choices and the phone-number normalization example. Use this walkthrough alongside the SQL question bank when the Backend guide calls for SQL practice.
+
+The published question bank stores attempt and review per question ID. From **Backend Engineering → Month 3 → SQL-003**, expand **Study progress** for SQL-003, check the attempt, and reload. SQL-004 on the same page should remain at zero. Mark the review of SQL-003, then clear one check to reopen it. Confirm the answer panels stay folded until opened, and use the **Month 3** breadcrumb to return.
+
+The browser walkthrough found 50 question panels across eight published pages. It verified independent state on SQL-003 and SQL-004, reload persistence, folded answers and the Month 3 return.
+
+The SQL and PostgreSQL Engineering reading index is now registered under **Browse subjects → Computing** and included in **Backend Engineering**. Month 3 uses the learner lessons for schema, reporting and the last-unit transaction. Month 6 uses the checkout alert for database diagnosis. The SQL question bank remains available for independent interview practice. The full lesson-by-lesson editorial review stays in the topic queue.
+
+The production build generated 219 SQL learner pages and excluded the 14 planning and editorial records. The browser walkthrough followed the Computing entry, the links in both directions between the course and question bank, all four assigned PostgreSQL lessons and the Month 3 and Month 6 breadcrumbs. SQL-003 saved its attempt after reload while SQL-004 stayed unchecked.
+
+The second SQL batch carries order 104 from cart conversion to receipt verification and product retirement. Use one trace across 01.04–01.06. Explain why deleting the cart preserves the order lines, why repricing leaves an archived receipt at ₹1,850, and why a retired product can satisfy a foreign key while failing checkout availability. Repeat the receipt query with a missing sale price and explain why the total must stay unknown.
+
+### Mathematics for ML review
+
+The AI Engineer guide already points Month 1 to vectors, matrix multiplication, gradient descent and probability scoring. The course has 29 lessons, three mixed-practice sheets and seven step markers in its reading index. The step markers are static Markdown checkboxes and the subject has no registered progress track.
+
+Use the existing practice as evidence of completion. In linear algebra, predict the batch shape and explain what rank or singular values say about a transformation. In calculus, show the loss and gradients before and after one update and check the derivatives by finite differences. In probability, compute a smoothed row, score a target and explain the penalty for an impossible prediction. Review each lesson against its own worked example before attaching its criterion.
+
+For the first four lessons, the existing exercises support separate checks. Compute a vector's length and unit vector, then test orthogonality with a dot product. Read a matrix entry and write the transpose with its dimensions. Predict the shape of a batch of scores and calculate one entry by hand. Apply a projection and explain which input component cannot be recovered. The worked answers give a direct comparison for each check.
 
 ### Progress and navigation cleanup
 

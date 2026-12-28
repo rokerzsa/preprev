@@ -74,7 +74,7 @@ Open the URL printed by Docusaurus under the /preprev/ base path. The build clea
 
 Add an entry to [courses.json](src/courses.json) with the exact vault directory name, entry filename, display label, subject `area` and a short description. Keep subjects in the same area together. Their order controls the homepage, Subjects menu and reading sidebar. A new area automatically gets a filter and group heading. The homepage stores the selected area and layout in the URL so readers can bookmark a filtered view. The entry opens from the course heading. Each ordinary chapter lists every note, including its first lesson.
 
-The build reports unregistered course folders and missing public Markdown files. Keep editorial material out of both the docs preset and the Obsidian link resolver. The shared exclusions in [public-notes.js](src/remark/public-notes.js) cover Sales authoring notes, the interview facilitator guide and `Marketing/docs/revision plan/`. Review the generated homepage counts and search results with the production preview before pushing to `master`.
+The build reports unregistered course folders and missing public Markdown files. Keep editorial material out of both the docs preset and the Obsidian link resolver. The shared exclusions in [public-notes.js](src/remark/public-notes.js) cover Sales authoring notes, the interview facilitator guide, `Marketing/docs/revision plan/` and the named SQL planning and editorial records. Review the generated homepage counts and search results with the production preview before pushing to `master`.
 
 ## Marketing navigation
 

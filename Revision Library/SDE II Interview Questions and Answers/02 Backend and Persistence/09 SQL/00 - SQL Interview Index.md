@@ -2,6 +2,10 @@
 
 [Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>)
 
+Open **Study progress** under a question to record its attempt and review. Each question saves its own checks in this browser.
+
+To study the concepts in order, start with the [SQL and PostgreSQL Engineering reading index](<../../../SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>). Return here to practice the same decisions under interview conditions.
+
 Use PostgreSQL 19. Amounts are integer units. Customer IDs are unique in customers, names can repeat and a null order customer_id means a guest. Known customers have non-null IDs. Try the question before opening the answer. Ranks reflect study priority.
 
 ## Sample database
