@@ -17,7 +17,7 @@ export const sqlChapters = [
     lesson('checkout-schema', 'From spreadsheet to schema',
       '01 Building Correct Databases/01.01 - SQL and PostgreSQL Engineering - From Spreadsheet to Schema',
       'I explained what one order and one order line represent and predicted the order, line and unit counts.',
-      'I traced the receipt to its saved sale price and explained why repricing the product must leave it unchanged.'),
+      'I explained why V1 cannot prove the original price and identified which fact to save at checkout.'),
     lesson('reporting-grain', 'Reading and reporting patterns',
       '07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns',
       'I kept one row per order when adding another one-to-many relationship and explained why pre-aggregation prevents double counting.',
