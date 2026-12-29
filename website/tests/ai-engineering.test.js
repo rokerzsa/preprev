@@ -151,7 +151,8 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
       assert.equal(tables, [...source.matchAll(/^(?:> *)*\|\s*:?-{3,}/gm)].length, note);
       stats.code += code;
       stats.tables += tables;
-      const answers = [...article.matchAll(/<details\b([^>]*)>([\s\S]*?)<\/details>/g)];
+      // Only Obsidian callouts represent answers. Study progress also uses details.
+      const answers = [...article.matchAll(/<details\b([^>]*\sclass="(?:[^"]* )?obsidian-callout(?: [^"]*)?"[^>]*)>([\s\S]*?)<\/details>/g)];
       stats.answers += answers.length;
       assert.equal(answers.length, [...source.matchAll(/^> \[!\w+\]- /gm)].length, note);
       for (const [, attrs, body] of answers) {
