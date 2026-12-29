@@ -2,7 +2,7 @@
   "slug": "system-design",
   "title": "System Design",
   "focus": "Architecture, capacity and reliability",
-  "summary": "Design, compare and defend systems from the first requirement through a production incident.",
+  "summary": "Design a booking service, estimate its limits, and defend how it recovers when a dependency or region fails.",
   "subjects": [
     "design",
     "distributed",
@@ -10,59 +10,84 @@
     "cloud"
   ],
   "start": "design",
-  "pace": "Allow about 6–8 hours per week. Keep one booking service as your running design. Draw or revise it weekly, record the assumptions behind each decision, and reserve one session for a changed constraint. Work through cases from a simpler request path to a regional incident.",
+  "pace": "Allow about 6–8 hours per week. Keep one booking diagram and revise it as requirements change. Save the original decision, the changed constraint and the evidence that would make you change your mind. Use the comparison cases to practise applying the same method outside booking.",
   "months": [
     {
       "title": "Foundations, patterns and object design",
+      "progressId": "foundations-patterns-and-object-design",
       "weeks": [
         {
           "title": "Requirements and invariants",
+          "progressId": "requirements-and-invariants",
           "learn": "Read design foundations. Separate a customer guarantee from a speculative feature.",
-          "practice": "Write the actors, use cases and the guarantee that two buyers cannot confirm the same seat.",
+          "practice": "Write the actors, use cases and guarantee that two buyers cannot confirm the same seat. Now let the seat map lag by 30 seconds and state which promise must still hold.",
           "output": "Show which rules apply inside a booking object and which depend on storage or coordination.",
           "links": [
             {
               "label": "Design Foundations",
+              "required": true,
               "id": "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations"
+            },
+            {
+              "label": "Requirements and Quality Goals",
+              "id": "Design Pattern and System Design/01 Design Foundations/01.01 - Design Pattern and System Design - Requirements and Quality Goals",
+              "required": true
             }
           ]
         },
         {
           "title": "Patterns and boundaries",
-          "learn": "Read the pattern index. Choose an abstraction only when a real behaviour varies.",
-          "practice": "Model seat holds and compare a simple pricing function with a pricing strategy for genuinely different rules.",
+          "progressId": "patterns-and-boundaries",
+          "learn": "Compare a simple pricing function with a strategy that supports distinct pricing rules.",
+          "practice": "Draw the pricing and hold responsibilities. Add a member discount, then decide whether the two rules justify an interface.",
           "output": "Draw responsibilities and explain one cost of adding the interface.",
           "links": [
             {
-              "label": "Pattern Reading Index",
-              "id": "Design Pattern and System Design/02 Design Patterns/02.00 - Design Pattern and System Design - Pattern Reading Index"
+              "label": "Interfaces, Composition, and Contracts",
+              "id": "Design Pattern and System Design/01 Design Foundations/01.03 - Design Pattern and System Design - Interfaces, Composition, and Contracts",
+              "required": true
+            },
+            {
+              "label": "Strategy",
+              "id": "Design Pattern and System Design/02 Design Patterns/02.21 - Design Pattern and System Design - Strategy",
+              "required": true
             }
           ]
         },
         {
           "title": "State transitions and expiry",
+          "progressId": "state-transitions-and-expiry",
           "learn": "Read the seat transition lesson. Distinguish stored seat states from expiry, which is checked against time.",
-          "practice": "Draw a state table and replay a hold expiring while a buyer confirms it.",
+          "practice": "Draw a state table. Replay a confirmation that enters before expiry but reaches the deciding write after expiry.",
           "output": "Identify who decides the valid transition and what an unsuccessful caller sees.",
           "links": [
             {
+              "label": "Domain Models, State, and Invariants",
+              "id": "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants",
+              "required": true
+            },
+            {
               "label": "APIs, State Transitions, and Error Behavior",
+              "required": true,
               "id": "Design Pattern and System Design/03 Low-Level Design/03.02 - Design Pattern and System Design - APIs, State Transitions, and Error Behavior"
             }
           ]
         },
         {
           "title": "Two buyers and one seat",
+          "progressId": "two-buyers-and-one-seat",
           "learn": "Compare local object validation with a transactional check on shared state.",
-          "practice": "Trace two simultaneous confirmations. Sketch the decisive write and its losing branch.",
+          "practice": "Trace two simultaneous confirmations. Mark the decisive write and its losing branch, then show what changes if the winner loses its reply.",
           "output": "Prove the single-seat guarantee at the storage boundary and explain how the object model reflects it.",
           "links": [
             {
               "label": "Concurrency and Persistence Boundaries",
-              "id": "Design Pattern and System Design/03 Low-Level Design/03.03 - Design Pattern and System Design - Concurrency, Persistence Boundaries, and Tests"
+              "id": "Design Pattern and System Design/03 Low-Level Design/03.03 - Design Pattern and System Design - Concurrency, Persistence Boundaries, and Tests",
+              "required": true
             },
             {
               "label": "Transactions and Concurrent Writes",
+              "required": true,
               "id": "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes"
             }
           ]
@@ -73,56 +98,77 @@
     },
     {
       "title": "Requirements, capacity and storage",
+      "progressId": "requirements-capacity-and-storage",
       "weeks": [
         {
           "title": "Workload and guarantees",
-          "learn": "Use the high-level design basics to estimate peaks, reads, writes and retained storage.",
-          "practice": "Build a small workload sheet. Split status lookups from seat claims and estimate peak-to-average demand.",
+          "progressId": "workload-and-guarantees",
+          "learn": "Estimate demand separately for browsing and confirming a booking. Name the guarantee and latency target for each path.",
+          "practice": "Build a workload sheet and show how a popular event with twice the browse traffic changes the first limit.",
           "output": "Defend one assumption and show its effect on the budget.",
           "links": [
             {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "Requirements and Quality Goals",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.01 - Design Pattern and System Design - Requirements and Quality Goals",
+              "required": true
+            },
+            {
+              "label": "Capacity Estimates",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates",
+              "required": true
             }
           ]
         },
         {
           "title": "API, data model and indexes",
+          "progressId": "api-data-model-and-indexes",
           "learn": "Choose access patterns before a data model. Define order state, seat identity and operation identity.",
-          "practice": "Draw an API and storage schema for booking and status queries. Make a repeat request explicit.",
+          "practice": "Draw the booking and status APIs and the data model that serves their main queries. Replay the same operation ID with a different seat and explain the response.",
           "output": "Trace where a unique seat or operation identifier prevents incompatible records.",
           "links": [
             {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "Data Models and Access Patterns",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns",
+              "required": true
+            },
+            {
+              "label": "Idempotency and Safe Retries",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.13 - Design Pattern and System Design - Idempotency and Safe Retries",
+              "required": true
             }
           ]
         },
         {
           "title": "Caches and asynchronous work",
-          "learn": "Study latency and asynchronous delivery from the system design basics.",
-          "practice": "Compare a stale-friendly availability view against the authoritative write path. Compare synchronous notification and queued delivery.",
+          "progressId": "caches-and-asynchronous-work",
+          "learn": "Distinguish the authoritative seat state from a cached view and from work queued after confirmation.",
+          "practice": "Delay the cache update and the notification queue. Trace what a buyer can see while a new request tries to confirm the same seat.",
           "output": "Explain which response can lag, which must be current and what happens during a queue delay.",
           "links": [
             {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "Caching and Freshness",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness",
+              "required": true
+            },
+            {
+              "label": "Queues and Reliable Delivery",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery",
+              "required": true
             }
           ]
         },
         {
           "title": "First comparative design",
+          "progressId": "first-comparative-design",
           "learn": "Open the URL Redirection prompt and choose the redirect request as the path to estimate.",
-          "practice": "Draw the request and data path. State a peak redirect rate, cache hit rate and capacity limit for the origin. Double peak demand and calculate the miss traffic against that limit.",
+          "practice": "Draw the redirect path and state a peak rate, cache hit rate and origin limit. Double peak demand and calculate miss traffic. Attempt the prompt before opening its linked worked design.",
           "output": "Defend the first scaling change using a measurable limit.",
           "links": [
             {
-              "label": "URL Redirection Prompt",
-              "id": "Design Pattern and System Design/05 Case Studies/05.02 - Design Pattern and System Design - URL Redirection"
-            },
-            {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "URL Redirection prompt",
+              "id": "Design Pattern and System Design/05 Case Studies/05.02 - Design Pattern and System Design - URL Redirection",
+              "required": true,
+              "anchor": "prompt"
             }
           ]
         }
@@ -132,64 +178,80 @@
     },
     {
       "title": "Distributed systems and recovery",
+      "progressId": "distributed-systems-and-recovery",
       "weeks": [
         {
           "title": "Coordination and agreement",
-          "learn": "Read distributed characterization, mutual exclusion, deadlocks and agreement.",
-          "practice": "Compare a single writer and a coordination step for exclusive holds. Draw a wait cycle between two resources.",
+          "progressId": "coordination-and-agreement",
+          "learn": "Compare a single owner with an exclusive lease and draw a wait cycle between two resources.",
+          "practice": "Let an old lease holder resume after a replacement starts. Identify where the write must reject stale authority.",
           "output": "Describe which invariant needs coordination and what breaks if coordination is unavailable.",
           "links": [
             {
-              "label": "System Characterization and Mutual Exclusion",
-              "id": "Distributed Systems/01 System Characterization and Mutual Exclusion/01.00 - Distributed Systems - System Characterization and Mutual Exclusion"
+              "label": "Mutual Exclusion, Tokens and Leases",
+              "id": "Distributed Systems/01 System Characterization and Mutual Exclusion/01.03 - Distributed Systems - Mutual Exclusion, Tokens and Leases",
+              "required": true
             },
             {
-              "label": "Deadlocks and Agreement",
-              "id": "Distributed Systems/02 Deadlocks and Agreement/02.00 - Distributed Systems - Deadlocks and Agreement"
+              "label": "Resource and Communication Deadlocks",
+              "id": "Distributed Systems/02 Deadlocks and Agreement/02.01 - Distributed Systems - Resource and Communication Deadlocks",
+              "required": true
+            },
+            {
+              "label": "Agreement, Elections and Quorums",
+              "id": "Distributed Systems/02 Deadlocks and Agreement/02.03 - Distributed Systems - Agreement, Elections and Quorums"
             }
           ]
         },
         {
           "title": "Remote failures and retries",
+          "progressId": "remote-failures-and-retries",
           "learn": "Read Timeouts and Safe Retries. Trace an attempt that never runs, an attempt still in flight and a commit whose reply is lost.",
-          "practice": "Trace the same operation ID through each timing scenario.",
+          "practice": "Trace the same operation ID through each timing scenario. For the lost reply, decide when to query status and what a repeated request can safely do.",
           "output": "Explain which result can be confirmed by the server and how a client learns it without booking twice.",
           "links": [
             {
               "label": "Timeouts and Safe Retries",
-              "id": "Distributed Systems/03 Objects and Remote Invocation/03.02 - Distributed Systems - Timeouts and Safe Retries"
+              "id": "Distributed Systems/03 Objects and Remote Invocation/03.02 - Distributed Systems - Timeouts and Safe Retries",
+              "required": true
             }
           ]
         },
         {
           "title": "Transactions and durable state",
-          "learn": "Read distributed transactions and the storage and naming chapters.",
+          "progressId": "transactions-and-durable-state",
+          "learn": "Separate the durable decisions for booking and payment. Place the commit and acknowledgement in order before discussing restart.",
           "practice": "Give payment and booking separate durable states. Trace a successful payment followed by a booking failure.",
           "output": "Name the record that proves each result and the action that reconciles the mismatch.",
           "links": [
             {
-              "label": "Transactions, Shared Memory and CORBA",
-              "id": "Distributed Systems/04 Transactions, Shared Memory and CORBA/04.00 - Distributed Systems - Transactions, Shared Memory and CORBA"
+              "label": "Commit and Crash Recovery",
+              "id": "Distributed Systems/04 Transactions, Shared Memory and CORBA/04.02 - Distributed Systems - Commit and Crash Recovery",
+              "required": true
             },
             {
-              "label": "File and Name Services",
-              "id": "Distributed Systems/05 File and Name Services/05.00 - Distributed Systems - File and Name Services"
+              "label": "Choose a Transaction Boundary",
+              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.01 - Microservices Architecture - Choose a Transaction Boundary",
+              "required": true
             }
           ]
         },
         {
           "title": "Zone failure and routing",
-          "learn": "Study naming, scheduling and load balancing.",
-          "practice": "Change a single network failure into a zone outage. Trace routing, capacity and which writes can be accepted.",
+          "progressId": "zone-failure-and-routing",
+          "learn": "Trace routes, worker readiness and remaining capacity separately.",
+          "practice": "Turn a single network failure into a zone outage. Replay a request that still reaches an old route and decide what writes the remaining workers may accept.",
           "output": "Draw an outage timeline and state which customer guarantees can still be kept.",
           "links": [
             {
-              "label": "File and Name Services",
-              "id": "Distributed Systems/05 File and Name Services/05.00 - Distributed Systems - File and Name Services"
+              "label": "Name Services and Stale Routes",
+              "id": "Distributed Systems/05 File and Name Services/05.03 - Distributed Systems - Name Services and Stale Routes",
+              "required": true
             },
             {
               "label": "Scheduling and Load Balancing",
-              "id": "Distributed Systems/06 Scheduling and Load Balancing/06.00 - Distributed Systems - Scheduling and Load Balancing"
+              "id": "Distributed Systems/06 Scheduling and Load Balancing/06.00 - Distributed Systems - Scheduling and Load Balancing",
+              "required": true
             }
           ]
         }
@@ -199,76 +261,81 @@
     },
     {
       "title": "Service boundaries and contracts",
+      "progressId": "service-boundaries-and-contracts",
       "weeks": [
         {
           "title": "Service boundaries and evolution",
-          "learn": "Read service chapters 01–02. Compare a single owner with independent payment and booking owners.",
+          "progressId": "service-boundaries-and-evolution",
+          "learn": "Compare keeping booking and payment together with placing them under different owners.",
           "practice": "Draw both options and evolve a confirmation response while old clients still exist.",
           "output": "Identify ownership, compatibility and one added failure mode of crossing the boundary.",
           "links": [
             {
-              "label": "Service Boundaries and Ownership",
-              "id": "Microservices Architecture/01 Service Boundaries and Ownership/01.00 - Microservices Architecture - Service Boundaries and Ownership"
+              "label": "Model the Domain",
+              "id": "Microservices Architecture/01 Service Boundaries and Ownership/01.02 - Microservices Architecture - Model the Domain",
+              "required": true
             },
             {
-              "label": "Contracts That Survive a Release",
-              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.00 - Microservices Architecture - Contracts That Survive a Release"
+              "label": "Compatible Contract Changes",
+              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.03 - Microservices Architecture - Compatible Contract Changes",
+              "required": true
             }
           ]
         },
         {
           "title": "Request path and trust",
-          "learn": "Read service chapters 03–04. Follow identity and operation IDs across a request path.",
-          "practice": "Model a replayed confirmation and a lost acknowledgement after a durable state update.",
+          "progressId": "request-path-and-trust",
+          "learn": "Follow user authority, workload identity and the stable operation ID across the request path.",
+          "practice": "Replay a confirmation while the client loses authorization. Explain which owner must recheck permission and what an authorized caller can later verify.",
           "output": "Show what data can be trusted at each hop and how callers discover confirmed status.",
           "links": [
             {
-              "label": "Routing and Trust Across Services",
-              "id": "Microservices Architecture/03 Routing and Trust Across Services/03.00 - Microservices Architecture - Routing and Trust Across Services"
+              "label": "Workload Identity and Tenant Trust",
+              "id": "Microservices Architecture/03 Routing and Trust Across Services/03.03 - Microservices Architecture - Workload Identity and Tenant Trust",
+              "required": true
             },
             {
-              "label": "Workflows Across Data Owners",
-              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.00 - Microservices Architecture - Workflows Across Data Owners"
+              "label": "Failure Contracts and Operation Identity",
+              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.02 - Microservices Architecture - Failure Contracts and Operation Identity",
+              "required": true
             }
           ]
         },
         {
           "title": "Event history and stale views",
-          "learn": "Read service chapters 05–06 on event history and failure isolation.",
-          "practice": "Trace a duplicate and a late event through a booking projection. Add a slow dependency and a workload burst.",
+          "progressId": "event-history-and-stale-views",
+          "learn": "Separate the confirmed booking from the view maintained by events.",
+          "practice": "Trace a duplicate and late event through the projection. Let the consumer fall behind and identify a safe catch-up boundary.",
           "output": "Name the signal that distinguishes a stale view from a failed authoritative write, then propose a repair.",
           "links": [
             {
-              "label": "Queries and Event History",
-              "id": "Microservices Architecture/05 Queries and Event History/05.00 - Microservices Architecture - Queries and Event History"
+              "label": "Keep a Projection Trustworthy",
+              "id": "Microservices Architecture/05 Queries and Event History/05.02 - Microservices Architecture - Keep a Projection Trustworthy",
+              "required": true
             },
             {
-              "label": "Capacity and Failure Isolation",
-              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.00 - Microservices Architecture - Capacity and Failure Isolation"
+              "label": "Bound the Damage",
+              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.02 - Microservices Architecture - Bound the Damage",
+              "required": true
             }
           ]
         },
         {
           "title": "Safe rollout and repair",
-          "learn": "Read service chapters 07–10. Use a worked design or lab to examine change and recovery.",
-          "practice": "Plan a compatible rollout and backfill for a revised booking status. Trigger a rollback in a paper rehearsal.",
+          "progressId": "safe-rollout-and-repair",
+          "learn": "Plan a compatible status change and decide what evidence is needed before moving write ownership.",
+          "practice": "Sketch the rollout and backfill. During a paper rehearsal, fail the comparison and decide what to roll back and which updates must survive.",
           "output": "Explain what to verify after backfill and which evidence tells you the projection is repaired.",
           "links": [
             {
-              "label": "Extraction Testing and Safe Rollout",
-              "id": "Microservices Architecture/07 Extraction Testing and Safe Rollout/07.00 - Microservices Architecture - Extraction Testing and Safe Rollout"
+              "label": "Prove Release Safety",
+              "id": "Microservices Architecture/07 Extraction Testing and Safe Rollout/07.03 - Microservices Architecture - Prove Release Safety",
+              "required": true
             },
             {
-              "label": "Operating a Changing Fleet",
-              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.00 - Microservices Architecture - Operating a Changing Fleet"
-            },
-            {
-              "label": "Worked Designs",
-              "id": "Microservices Architecture/09 Worked Designs/09.00 - Microservices Architecture - Worked Designs"
-            },
-            {
-              "label": "Java Integration Labs",
-              "id": "Microservices Architecture/10 Java Integration Labs/10.00 - Microservices Architecture - Java Integration Labs"
+              "label": "Respond and Restore",
+              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.03 - Microservices Architecture - Respond and Restore",
+              "required": true
             }
           ]
         }
@@ -278,84 +345,82 @@
     },
     {
       "title": "Infrastructure and alternatives",
+      "progressId": "infrastructure-and-alternatives",
       "weeks": [
         {
           "title": "Linux, containers and routing",
-          "learn": "Review platform chapters 01–04. Map host resources and networking to the request path.",
-          "practice": "Sketch the path to a containerized booking worker. Change the link between the load balancer and a pod.",
+          "progressId": "linux-containers-and-routing",
+          "learn": "Follow a request from the load balancer and Service to the container listener.",
+          "practice": "Start from a running pod that is absent from the routing endpoints. Name the next observation that separates a listening-port mismatch from a readiness failure.",
           "output": "Identify how you would distinguish routing failure from app readiness.",
           "links": [
             {
-              "label": "Linux and Compute Fundamentals",
-              "id": "Cloud Infrastructure and Platform Engineering/01 Linux and Compute Fundamentals/01.00 - Cloud Infrastructure and Platform Engineering - Linux and Compute Fundamentals"
+              "label": "Run and Inspect a Container",
+              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.02 - Cloud Infrastructure and Platform Engineering - Run and Inspect a Container",
+              "required": true
             },
             {
-              "label": "Docker and Containerization",
-              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.00 - Cloud Infrastructure and Platform Engineering - Docker and Containerization"
-            },
-            {
-              "label": "Infrastructure Networking",
-              "id": "Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.00 - Cloud Infrastructure and Platform Engineering - Infrastructure Networking"
-            },
-            {
-              "label": "Kubernetes Architecture",
-              "id": "Cloud Infrastructure and Platform Engineering/04 Kubernetes Architecture/04.00 - Cloud Infrastructure and Platform Engineering - Kubernetes Architecture"
+              "label": "Pod Addresses and Service Discovery",
+              "id": "Cloud Infrastructure and Platform Engineering/06 Cluster Networking and Storage/06.01 - Cloud Infrastructure and Platform Engineering - Pod Addresses and Service Discovery",
+              "required": true
             }
           ]
         },
         {
           "title": "Scheduling, storage and capacity",
-          "learn": "Read platform chapters 05–07. Match CPU, memory and queue limits to workload.",
-          "practice": "Compare workload and persistent data placement. Estimate spare worker capacity when a failure domain disappears.",
+          "progressId": "scheduling-storage-and-capacity",
+          "learn": "Match worker placement, queue demand and volume constraints to the booking workload.",
+          "practice": "Remove a failure domain that holds a needed volume. Determine which workers can restart and whether the queue can drain before replacements become ready.",
           "output": "Show when autoscaling is too slow or the bottleneck is storage.",
           "links": [
             {
-              "label": "Workload Management",
-              "id": "Cloud Infrastructure and Platform Engineering/05 Workload Management/05.00 - Cloud Infrastructure and Platform Engineering - Workload Management"
+              "label": "Volumes Claims and Topology",
+              "id": "Cloud Infrastructure and Platform Engineering/06 Cluster Networking and Storage/06.03 - Cloud Infrastructure and Platform Engineering - Volumes Claims and Topology",
+              "required": true
             },
             {
-              "label": "Cluster Networking and Storage",
-              "id": "Cloud Infrastructure and Platform Engineering/06 Cluster Networking and Storage/06.00 - Cloud Infrastructure and Platform Engineering - Cluster Networking and Storage"
-            },
-            {
-              "label": "Scheduling and Autoscaling",
-              "id": "Cloud Infrastructure and Platform Engineering/07 Scheduling and Autoscaling/07.00 - Cloud Infrastructure and Platform Engineering - Scheduling and Autoscaling"
+              "label": "Pod Scaling and Queue Demand",
+              "id": "Cloud Infrastructure and Platform Engineering/07 Scheduling and Autoscaling/07.02 - Cloud Infrastructure and Platform Engineering - Pod Scaling and Queue Demand",
+              "required": true
             }
           ]
         },
         {
           "title": "Compare deployment layouts",
-          "learn": "Review delivery, regional fleets and reliability.",
-          "practice": "Compare single-region multi-zone layout with a regional standby. For each, trace a zone outage and a regional outage.",
+          "progressId": "compare-deployment-layouts",
+          "learn": "Compare keeping spare capacity across zones with maintaining a standby region. Separate data authority from traffic routing.",
+          "practice": "Trace a zone outage and then a regional outage for both layouts. Count how much capacity the surviving location can serve while it takes the new load.",
           "output": "Show what can recover automatically, what needs an operator and the extra capacity each layout needs.",
           "links": [
             {
-              "label": "Infrastructure and Delivery",
-              "id": "Cloud Infrastructure and Platform Engineering/10 Infrastructure and Delivery/10.00 - Cloud Infrastructure and Platform Engineering - Infrastructure and Delivery"
+              "label": "Discovery and Regional Routing",
+              "id": "Cloud Infrastructure and Platform Engineering/11 Fleets and Regions/11.02 - Cloud Infrastructure and Platform Engineering - Discovery and Regional Routing",
+              "required": true
             },
             {
-              "label": "Fleets and Regions",
-              "id": "Cloud Infrastructure and Platform Engineering/11 Fleets and Regions/11.00 - Cloud Infrastructure and Platform Engineering - Fleets and Regions"
-            },
-            {
-              "label": "Production Reliability",
-              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+              "label": "Tenant Capacity and Regional Failover",
+              "id": "Cloud Infrastructure and Platform Engineering/14 Worked Designs/14.05 - Cloud Infrastructure and Platform Engineering - Tenant Capacity and Regional Failover",
+              "required": true
             }
           ]
         },
         {
           "title": "Case comparison under a new load",
-          "learn": "Choose one read-heavy and one write-heavy case from the case index.",
-          "practice": "Draw both from a blank page. Change the traffic mix and identify which architectural choice you would revisit first.",
+          "progressId": "case-comparison-under-a-new-load",
+          "learn": "Reuse your read-heavy URL redirection sketch from Week 8. Attempt the real-time feed prompt as a write-fan-out comparison.",
+          "practice": "Change one load assumption in each case. For the feed, add a high-follower author and a burst of reconnects. For redirects, lower the hit rate. Compare the first components to saturate before opening the feed review.",
           "output": "Use a numerical estimate to defend an old choice or explain the switch.",
           "links": [
             {
-              "label": "Case Study Index",
-              "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+              "label": "URL Redirection prompt",
+              "id": "Design Pattern and System Design/05 Case Studies/05.02 - Design Pattern and System Design - URL Redirection",
+              "anchor": "prompt"
             },
             {
-              "label": "Worked Designs",
-              "id": "Cloud Infrastructure and Platform Engineering/14 Worked Designs/14.00 - Cloud Infrastructure and Platform Engineering - Worked Designs"
+              "label": "Real-Time Feed prompt",
+              "id": "Design Pattern and System Design/05 Case Studies/05.13 - Design Pattern and System Design - Real-Time Feed",
+              "required": true,
+              "anchor": "prompt"
             }
           ]
         }
@@ -365,23 +430,33 @@
     },
     {
       "title": "Rehearse and review an incident",
+      "progressId": "rehearse-and-review-an-incident",
       "weeks": [
         {
           "title": "Run a timed design",
-          "learn": "Use a case from a different domain than booking. State scope and non-goals before drawing.",
-          "practice": "Spend 35 minutes defining requirements, estimating load, drawing a design and tracing one failure.",
+          "progressId": "run-a-timed-design",
+          "learn": "Use Notification Delivery as a timed case away from booking. State the scope and promises before drawing.",
+          "practice": "Spend 35 minutes on the design. After tracing one failure, change a constraint using the prompt’s preference-change follow-up or the interruption list. Compare with the worked design after the attempt.",
           "output": "Pick a rejected alternative and say when you would choose it instead.",
           "links": [
             {
-              "label": "Case Study Index",
-              "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+              "label": "Notification Delivery prompt",
+              "id": "Design Pattern and System Design/05 Case Studies/05.03 - Design Pattern and System Design - Notification Delivery",
+              "required": true,
+              "anchor": "prompt"
+            },
+            {
+              "label": "Choose a design interruption",
+              "id": "Interview Preparation/10.02 - Design Interruptions",
+              "anchor": "pick-the-next-interruption"
             }
           ]
         },
         {
           "title": "Trace a production incident",
+          "progressId": "trace-a-production-incident",
           "learn": "Pick a fictional production scenario from the cold incident round. Write two plausible causes before comparing them with the revealed timeline.",
-          "practice": "Write a timeline from detection through mitigation and customer communication. Name an owner for each step.",
+          "practice": "Choose a case letter. Before revealing its evidence, write two possible causes and the first observation that distinguishes them. Then write the timeline, first reversible step and recovery signal.",
           "output": "Give the earliest reliable sign of serving recovery and a later check for missing or unresolved work.",
           "links": [
             {
@@ -390,46 +465,53 @@
               "anchor": "cold-incident-round"
             },
             {
-              "label": "Production Reliability",
-              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+              "label": "Alerting and Incident Reconstruction",
+              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.03 - Cloud Infrastructure and Platform Engineering - Alerting and Incident Reconstruction",
+              "required": true
             }
           ]
         },
         {
           "title": "Reconcile a delayed payment",
-          "learn": "Change the booking constraint so payment completes after the hold expires.",
-          "practice": "Compare restoring the hold if still available, refunding a late payment and asking an operator to reconcile.",
+          "progressId": "reconcile-a-delayed-payment",
+          "learn": "Return to booking. Compare a late payment with a confirmation that merely lost its reply.",
+          "practice": "Compare restoring the hold, refunding the payment or escalating it. Change the assumption so a later customer has already booked the seat.",
           "output": "State the safe customer message, the durable evidence required and who owns the next action.",
           "links": [
             {
-              "label": "Workflows Across Data Owners",
-              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.00 - Microservices Architecture - Workflows Across Data Owners"
+              "label": "Architecture Boundaries",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.12 - Design Pattern and System Design - Architecture Boundaries",
+              "required": true
             },
             {
-              "label": "Production Reliability",
-              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+              "label": "Recover Unfinished Work",
+              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.03 - Microservices Architecture - Recover Unfinished Work",
+              "required": true
             }
           ]
         },
         {
           "title": "Final architecture and recovery rehearsal",
-          "learn": "Run the timed booking exercise below and change one availability or traffic constraint afterward.",
-          "practice": "Hand over the architecture diagram, limits and a recovery procedure. Ask someone to follow the procedure with a sample timeline.",
-          "output": "Demonstrate a safe first action, a responsible owner and the evidence that confirms recovery.",
+          "progressId": "final-architecture-and-recovery-rehearsal",
+          "usesRehearsal": true,
+          "learn": "Run the timed booking rehearsal below. Use the seat reservation prompt for a warm-up and the regional incident as a reference after the attempt.",
+          "practice": "Hand over your architecture diagram, measured limit and recovery procedure after changing one availability or traffic constraint.",
+          "output": "Hand over a booking diagram and runbook that identify the first safe action, its owner and the evidence needed before resuming confirmation.",
           "links": [
             {
-              "label": "Case Study Index",
-              "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+              "label": "Seat Reservation prompt",
+              "id": "Design Pattern and System Design/05 Case Studies/05.01 - Design Pattern and System Design - Seat Reservation",
+              "anchor": "prompt"
             },
             {
-              "label": "Incident Retrospectives",
-              "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.00 - Cloud Infrastructure and Platform Engineering - Incident Retrospectives"
+              "label": "Failover Overloads the Survivor",
+              "id": "Cloud Infrastructure and Platform Engineering/15 Incident Retrospectives/15.05 - Cloud Infrastructure and Platform Engineering - Failover Overloads the Survivor"
             }
           ]
         }
       ],
-      "outcome": "Hand over a recovery sequence with an owner, a safe first action and evidence that the service recovered.",
-      "retry": "Run the recovery steps with a teammate or narrate them from a blank page. Add the missing decision or evidence to the procedure."
+      "outcome": "Apply the runbook to a fresh incident. A surviving zone can serve only half the peak and a paid booking has no confirmation. Decide which traffic to admit, who reconciles the booking, and what evidence lets you restore normal traffic.",
+      "retry": "Replay the incident with half the original capacity. Add the first decision the runbook leaves ambiguous and the measurement that would resolve it."
     }
   ],
   "challenge": "Design a booking service in 45 minutes. Halfway through, a payment succeeds after its seat hold expires. Decide what the customer sees and who reconciles the payment.",

@@ -240,7 +240,7 @@ Design a checkout that survives a payment outage and a deployment rollback. What
 
 > [!example]- Reasoning and worked example
 >
-> A canary sends payment P7 and loses the response. The release is rolled back. A recovery worker finds P7 already captured and checks reservation R7. If R7 is valid, confirm the order once and enqueue fulfilment. If it expired and stock was reassigned, record the recovery decision and initiate one refund. The customer can follow the same order reference throughout.
+> A canary sends payment P7 and loses the response. The release is rolled back. A recovery worker finds P7 already captured and asks Inventory to confirm reservation R7. Inventory commits the allocation only if R7 still owns the stock and is eligible for confirmation, or returns the allocation it already committed for R7. Orders uses that durable result to confirm once and enqueue fulfilment. If stock was reassigned, record the recovery decision and initiate one refund. The customer can follow the same order reference throughout.
 
 > [!question]- Interviewer follow-ups
 >

@@ -2,7 +2,7 @@
 
 [Master question index](<../../00.01 - Master Question Index.md>) · [All interview routes](<../../00.00 - Start Here.md>) · [AI topic directory](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#ai-agents>)
 
-Protocol examples use MCP revision 2025-11-25. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry. Try the question before opening the answer. Ranks reflect study priority.
+Protocol examples use [MCP revision 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25). Check the revision your client and server support before applying the handshake and capability examples. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry. Try the question before opening the answer. Ranks reflect study priority.
 
 ## Ranks 1 to 10
 

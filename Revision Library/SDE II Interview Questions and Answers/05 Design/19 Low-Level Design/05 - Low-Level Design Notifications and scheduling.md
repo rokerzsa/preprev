@@ -20,7 +20,8 @@ Design notifications with channel preferences and retries. How would you avoid d
 > import java.util.concurrent.ConcurrentHashMap;
 > class Delivery {
 >     enum Status { BLOCKED, SENDING, RETRYABLE, ACCEPTED, UNKNOWN }
->     interface Sender { Status submit(String id); }
+>     enum Submission { RETRYABLE, ACCEPTED, UNKNOWN }
+>     interface Sender { Submission submit(String id); }
 >     private final ConcurrentHashMap<String,Status> log = new ConcurrentHashMap<>();
 >     Status send(String id, boolean allowed, Sender sender) {
 >         if (!allowed) return Status.BLOCKED;
@@ -28,14 +29,20 @@ Design notifications with channel preferences and retries. How would you avoid d
 >         if (old != null && !log.replace(id, Status.RETRYABLE, Status.SENDING))
 >             return log.get(id);
 >         Status result;
->         try { result = sender.submit(id); }
+>         try {
+>             result = switch (sender.submit(id)) {
+>                 case RETRYABLE -> Status.RETRYABLE;
+>                 case ACCEPTED -> Status.ACCEPTED;
+>                 case UNKNOWN -> Status.UNKNOWN;
+>             };
+>         }
 >         catch (RuntimeException uncertain) { result = Status.UNKNOWN; }
 >         log.put(id, result);
 >         return result;
 >     }
 >     public static void main(String[] args) {
 >         int[] calls = {0};
->         Sender fake = id -> ++calls[0] == 1 ? Status.RETRYABLE : Status.ACCEPTED;
+>         Sender fake = id -> ++calls[0] == 1 ? Submission.RETRYABLE : Submission.ACCEPTED;
 >         var worker = new Delivery();
 >         assert worker.send("D", false, fake) == Status.BLOCKED && calls[0] == 0;
 >         assert worker.send("D", true, fake) == Status.RETRYABLE;
@@ -48,7 +55,7 @@ Design notifications with channel preferences and retries. How would you avoid d
 > }
 > ~~~
 >
-> The local worker handles immutable delivery IDs. An opted-out request makes no call. For the allowed request the first result guarantees no submission, the second is accepted and the third invocation observes the existing result. The map protects one JVM. For restart safety, persist claims and reconcile interrupted sends.
+> The local worker handles immutable delivery IDs. The adapter reports submission outcomes, while the worker owns the blocked and sending states. An opted-out request makes no call. For the allowed request the first result guarantees no submission, the second is accepted and the third invocation observes the existing result. An invalid or missing adapter result leaves the outcome unknown. The map protects one JVM. For restart safety, persist claims and reconcile interrupted sends.
 
 > [!question]- Interviewer follow-ups
 >

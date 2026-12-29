@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Stop duplicate submissions and preserve original provider identities. With 300 fresh operations per second and 100 checks per second, 50 per second remain as headroom. Ideal drain takes 900 seconds. Reconcile each capture, conditionally create missing effects and isolate unknowns. Confirm pending age falls and check for duplicate charges or shipments.
+> Stop duplicate submissions and preserve original provider identities. With 300 fresh operations and 100 checks per second, the provider has capacity for 50 more calls per second. At that check rate, one pass takes 900 seconds if each attempt needs one lookup. Attempts still unresolved after that pass remain pending. Slow the replay if fresh checkout latency or provider errors rise. Confirm pending age falls and check for duplicate charges or shipments.
 >
 > **Example update.** New checkouts are recovering. We are reconciling earlier attempts. Customers should check existing order status before resubmitting. Next update at 18:15 UTC.
 >

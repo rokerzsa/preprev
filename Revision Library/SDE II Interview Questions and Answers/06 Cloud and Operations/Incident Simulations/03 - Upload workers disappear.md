@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Reduce large-upload concurrency and restore the streaming path where compatible. Preserve multipart session identities. Verify charged memory, successful resumptions and object integrity through a representative burst. Heap-only tuning could reduce native headroom.
+> Reduce large-upload concurrency and restore the streaming path where compatible. Preserve multipart session identities. If a replacement worker cannot verify the saved part list, keep the upload pending and check its state before completion. Verify charged memory, successful resumptions and object integrity through a representative burst. Raising the heap limit would leave less headroom for native allocations.
 >
 > **Example update.** Large uploads are affected. We have limited concurrent processing and are checking saved parts before resuming. Next update at 14:15 UTC.
 >

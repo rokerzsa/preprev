@@ -210,7 +210,7 @@ Design a document question-answering system that respects access changes and cit
 > Query → access filter → retrieval → current permission check → answer + citations
 > ~~~
 >
-> One million documents averaging 12 chunks produce 12 million vectors. At 768 float32 components each, raw vectors need 36.864 GB in decimal units before indexes, metadata and replicas. If a document is revoked while the index lags, filter it before model context assembly and invalidate affected answer caches.
+> One million documents averaging 12 chunks produce 12 million vectors. At 768 float32 components each, raw vectors need 36.864 GB in decimal units before indexes, metadata and replicas. If access is revoked while the index lags, filter affected passages before model context assembly. Recheck the sources behind a cached answer before reuse and check authorization whenever a citation is opened.
 
 > [!question]- Interviewer follow-ups
 >

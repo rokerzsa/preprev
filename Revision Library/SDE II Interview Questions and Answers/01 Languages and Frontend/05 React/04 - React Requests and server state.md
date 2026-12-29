@@ -84,11 +84,16 @@ Two screens disagree after editing the same customer. What should a server-state
 >   save: () => Promise<Customer>) {
 >   const saved = await save();
 >   cache.put([tenant, "customer", saved.id], saved);
->   await cache.invalidatePrefix([tenant, "customers"]);
+>   try {
+>     await cache.invalidatePrefix([tenant, "customers"]);
+>     return {saved, listsRefreshed: true as const};
+>   } catch (refreshError) {
+>     return {saved, listsRefreshed: false as const, refreshError};
+>   }
 > }
 > ~~~
 >
-> Assume invalidatePrefix marks matching keys stale and refreshes active observers. Rename Ana to Zoe in tenant A. Detail 7 immediately receives Zoe. The A list filtered by An must drop the row and the Zo list may gain it. Tenant B remains untouched. Replacing one list item in place would miss membership and sorting changes.
+> Assume invalidatePrefix marks matching keys stale and then refreshes active observers. Rename Ana to Zoe in tenant A. Detail 7 immediately receives Zoe. After refresh, the A list filtered by An drops the row and the Zo list may gain it. Tenant B remains untouched. If a refresh fails, the result still contains the saved customer. Offer a separate read retry instead of submitting the rename again.
 
 > [!question]- Interviewer follow-ups
 >

@@ -54,6 +54,8 @@ What would you put in a UML class diagram and a sequence diagram for booking a s
 > Show 1 ◆── 1..* ShowSeat
 > ShowSeat 1 ── 0..1 ActiveHold
 > ShowSeat 1 ── 0..1 Booking
+>
+> An active hold and a confirmed booking are mutually exclusive for one ShowSeat. The diagram shows their individual limits. The confirmation transition enforces the combined rule.
 > {active hold and booking are mutually exclusive}
 > ~~~
 >

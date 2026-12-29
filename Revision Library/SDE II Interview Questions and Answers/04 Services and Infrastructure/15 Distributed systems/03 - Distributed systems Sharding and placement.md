@@ -108,7 +108,7 @@ How would you move a live shard to another node without losing writes or serving
 
 > [!success]- Interview answer
 >
-> I’d take a consistent snapshot from the current owner and retain a change stream starting at its boundary. Copy the snapshot, replay later changes and verify the destination while the old owner still serves writes. At cutover, fence the old write path, establish a final committed position and apply through that position. Then activate the new owner under a higher routing generation. Clients using stale routes must refresh or receive a safe rejection.
+> I’d take a consistent snapshot from the current owner and retain a change stream starting at its boundary. Copy the snapshot, replay later changes and verify the destination while the old owner still serves writes. At cutover, fence the old write path and resolve transactions already in flight. Capture the final committed position only after no transaction can commit under the old grant. Apply through that position and activate the new owner under a higher routing generation. Clients using stale routes must refresh or receive a safe rejection.
 
 > [!example]- Reasoning and worked example
 >

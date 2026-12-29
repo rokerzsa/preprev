@@ -74,7 +74,7 @@ Starting at zero, why do three setCount(count + 1) calls in one click show 1? Pr
 > }
 > ~~~
 >
-> The first click processes 0 → 1 → 2 → 1. On the next click the handler starts at 1 and queues replace with 2, increment to 3, replace with 2. The screen shows 2. Changing only the last call to an updater makes the first click end at 3.
+> The first click processes 0 → 1 → 2 → 1. The next click starts at 1 and queues replace with 2, increment to 3, then replace with 2. If you start from zero and change the last line of the displayed example to an updater too, React queues one replacement and two increments, so the result is 3.
 
 > [!question]- Interviewer follow-ups
 >
@@ -211,7 +211,7 @@ Why must rendering be pure if React can interrupt or repeat work? Where would yo
 > }
 > ~~~
 >
-> Call buy from the purchase event handler. A rejected submit produces no conversion. If submit returns order 42 but analytics fails, report that failure and retain the successful receipt. Rendering the receipt three times adds no events. For durable business counts, record the event with the order on the server.
+> Call buy from the purchase event handler. A rejected submit produces no conversion. If submit returns order 42 and analytics fails, the example uses a nonthrowing reporter so the confirmed receipt still reaches the caller. Rendering the receipt three times adds no events. For durable business counts, record the event with the order on the server.
 
 > [!question]- Interviewer follow-ups
 >

@@ -63,7 +63,15 @@ Your ORM object includes a password hash. How can response_model protect the API
 > [!example]- Reasoning and worked example
 >
 > ~~~python
+> from types import SimpleNamespace
+> from fastapi import FastAPI
 > from fastapi.responses import JSONResponse
+> from pydantic import BaseModel
+>
+> app = FastAPI()
+>
+> def load_user():
+>     return SimpleNamespace(id=7, name="Ada", password_hash="fixture")
 >
 > class PublicUser(BaseModel):
 >     id: int
@@ -79,7 +87,7 @@ Your ORM object includes a password hash. How can response_model protect the API
 >     return JSONResponse(view.model_dump(mode="json"))
 > ~~~
 >
-> Make load_user return an object with id 7, name Ada and a synthetic password_hash. Assert the entire JSON object equals the two public fields for both routes. In manual, passing the raw attribute dictionary instead would bypass filtering and might also include nonserializable ORM state. The OpenAPI schema alone cannot detect the disclosure.
+> Run the example and request /user and /manual. Both JSON objects should contain exactly id 7 and name Ada. The synthetic password_hash field stays out. Passing the raw object dictionary directly into JSONResponse would skip this public-field projection and could also include nonserializable ORM state. The OpenAPI schema alone cannot verify the returned fields.
 
 > [!question]- Interviewer follow-ups
 >
@@ -202,7 +210,8 @@ How do field validators and model validators differ in Pydantic v2? Validate a b
 > [!example]- Reasoning and worked example
 >
 > ~~~python
-> from pydantic import AwareDatetime, field_validator, model_validator
+> from datetime import timezone
+> from pydantic import AwareDatetime, BaseModel, field_validator, model_validator
 >
 > class Booking(BaseModel):
 >     room: str
@@ -218,7 +227,7 @@ How do field validators and model validators differ in Pydantic v2? Validate a b
 >
 >     @model_validator(mode="after")
 >     def ordered(self):
->         if self.end <= self.start:
+>         if self.end.astimezone(timezone.utc) <= self.start.astimezone(timezone.utc):
 >             raise ValueError("End must follow start")
 >         return self
 > ~~~

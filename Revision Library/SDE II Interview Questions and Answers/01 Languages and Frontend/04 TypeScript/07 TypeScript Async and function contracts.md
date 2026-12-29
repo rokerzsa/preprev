@@ -1,6 +1,6 @@
 # TypeScript · Async and function contracts
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 31 · TS-039](#ts-039) · [Rank 46 · TS-021](#ts-021)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 31 · TS-039](#ts-039) · [Rank 46 · TS-021](#ts-021)
 
@@ -27,11 +27,13 @@ A callback narrows `event` to one union case and then reads it inside a closure.
 >     tasks.push(() => console.log(stableText));
 >   }
 > }
-> schedule({kind: "message", text: "saved"});
-> tasks[0]!();
+> const notice: NoticeEvent = {kind: "message", text: "saved"};
+> schedule(notice);
+> notice.text = "changed";
+> for (const task of tasks) task();
 > ~~~
 >
-> **Expected:** `saved`. The callback closes over a stable string. If it instead depended on a mutable shared event, a later assignment could make the original narrowed property unavailable or change its meaning.
+> **Expected:** `saved`. The callback closes over a stable string. Reading notice.text after scheduling would instead see the changed value.
 
 > [!question]- Interviewer follow-ups
 >

@@ -172,7 +172,7 @@ How does an orderly TCP close work? Why might one endpoint enter TIME_WAIT?
 
 > [!success]- Interview answer
 >
-> TCP closes the two directions independently. An endpoint sends FIN when it has no more bytes to send. Its peer acknowledges that FIN and can continue sending its own data. When the peer also finishes, it sends FIN and receives an acknowledgement. The endpoint sending the final acknowledgement normally enters TIME_WAIT, allowing it to acknowledge a repeated FIN and letting old segments expire before the connection identity is reused.
+> TCP closes the two directions independently. An endpoint sends FIN when it has no more bytes to send. Its peer acknowledges that FIN and can continue sending its own data. When the peer also finishes, it sends FIN and receives an acknowledgement. In this ordinary active close, the endpoint that sends the first FIN enters TIME_WAIT after acknowledging the peer’s FIN. That lets it acknowledge a repeated FIN and gives old segments time to expire before the connection identity is reused.
 
 > [!example]- Reasoning and worked example
 >

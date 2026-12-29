@@ -1,6 +1,6 @@
 # TypeScript · Type construction and transformations
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 13 · TS-012](#ts-012) · [Rank 14 · TS-008](#ts-008) · [Rank 15 · TS-045](#ts-045)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 13 · TS-012](#ts-012) · [Rank 14 · TS-008](#ts-008) · [Rank 15 · TS-045](#ts-045) · [Rank 23 · TS-018](#ts-018) · [Rank 30 · TS-038](#ts-038) · [Rank 33 · TS-041](#ts-041) · [Rank 42 · TS-014](#ts-014) · [Rank 43 · TS-016](#ts-016) · [Rank 45 · TS-020](#ts-020) · [Rank 50 · TS-030](#ts-030)
 
@@ -61,11 +61,11 @@ Model create, patch and read-only views of a user. When are `Pick`, `Omit`, `Par
 
 > [!success]- Interview answer
 >
-> These utilities transform an existing compile-time shape: Pick selects keys, Omit removes keys, Partial makes properties optional, Required removes optionality and Readonly prevents assignments through that view. They are shallow type transformations and add no runtime validation or immutability. Partial is useful for a patch, but spreading it over an object can still erase a required field if the patch is allowed to contain that field. I usually expose only the keys a particular update can change.
+> Pick selects keys, Omit removes keys, Partial makes properties optional, Required removes optionality and Readonly prevents assignments through that view. These are shallow type transformations. For an update, I define the editable keys and copy only those keys. A structurally assignable object or an unvalidated request can still carry extra properties at runtime.
 
 > [!example]- Reasoning and worked example
 >
-> **Allow a profile patch to change display fields but not identity.** The narrow Pick keeps id outside the accepted patch.
+> **Keep profile edits separate from identity.** The type describes the allowed fields. The update function applies those fields explicitly, including when the supplied object has extra keys.
 >
 > ~~~ts
 > type User = {id: string; name: string; email: string; active?: boolean};
@@ -74,15 +74,22 @@ Model create, patch and read-only views of a user. When are `Pick`, `Omit`, `Par
 > type UserView = Readonly<Omit<User, "email">>;
 > const create: CreateUser = {name: "Ari", email: "a@example.test"};
 > const current: User = {id: "u-7", ...create};
-> const patch: UserPatch = {name: "Aria"};
-> const next: User = {...current, ...patch};
-> const view: UserView = next;
-> console.log(view.id, view.name, next.email);
+> function applyProfile(user: User, patch: UserPatch): User {
+>   const next = {...user};
+>   if (patch.name !== undefined) next.name = patch.name;
+>   if (patch.email !== undefined) next.email = patch.email;
+>   return next;
+> }
+> const patchWithExtraKey = {name: "Aria", id: "u-8"};
+> const next = applyProfile(current, patchWithExtraKey);
+> const {email, ...publicFields} = next;
+> const view: UserView = publicFields;
+> console.log(view.id, view.name, email, "email" in view);
 > // @ts-expect-error identity is not patchable
 > const unsafe: UserPatch = {id: "u-8"};
 > ~~~
 >
-> **Expected:** `u-7 Aria a@example.test`. The patch contains only editable keys. A broad Partial<User> would permit id and a careless merge could replace identity.
+> **Expected:** `u-7 Aria a@example.test false`. The stored patch is structurally assignable even with an extra ID, and the update leaves identity intact. Destructuring removes email from the actual public object. Assigning the original record to UserView would only hide email from type checking.
 
 > [!question]- Interviewer follow-ups
 >
@@ -162,19 +169,19 @@ Construct a `Partial<Record<Status, Handler>>` and then require a complete handl
 >
 > ~~~ts
 > type Status = "queued" | "done";
-> type Handler = () => string;
+> type Handler = (id: string) => string;
 > const partial: Partial<Record<Status, Handler>> = {queued: () => "waiting"};
 > const handlers = {
 >   queued: () => "waiting",
->   done: () => "finished"
+>   done: id => "finished " + id.toUpperCase()
 > } satisfies Record<Status, Handler>;
-> console.log(partial.queued?.());
-> console.log(handlers.done());
+> console.log(partial.queued?.("u-7"));
+> console.log(handlers.done("u-7"));
 > // @ts-expect-error a complete table needs done
 > const incomplete = {queued: () => "waiting"} satisfies Record<Status, Handler>;
 > ~~~
 >
-> **Expected:** `waiting`, `finished`. The complete mapping catches a missing status where the table is declared. Satisfies keeps the concrete callbacks available for inference.
+> **Expected:** `waiting`, `finished U-7`. The complete mapping catches a missing status where the table is declared. The contract supplies the string type of id without replacing the inferred signatures of the individual callbacks.
 
 > [!question]- Interviewer follow-ups
 >
@@ -293,7 +300,7 @@ Create a mapped type that makes selected keys optional while keeping all other k
 
 > [!success]- Interview answer
 >
-> Constrain the selected key type to keyof T. Then combine the untouched properties with a Partial Pick of only the chosen keys, commonly using Required<Omit<T, K>> & Partial<Pick<T, K>>. This keeps other required fields required and rejects a key that is not present on T. The resulting type still needs to match the actual API semantics for omission, null and clearing.
+> Constrain the selected key type to keyof T. Use Required<Omit<T, K>> for the unselected keys and Partial<Pick<T, K>> for the selected keys. The result requires every unselected key, even one that was optional in the source, and rejects a selection outside keyof T. Define the API’s rules for omission, null and clearing separately.
 
 > [!example]- Reasoning and worked example
 >

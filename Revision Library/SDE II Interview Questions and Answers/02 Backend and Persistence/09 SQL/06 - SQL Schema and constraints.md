@@ -118,6 +118,15 @@ How would you find duplicate customer emails, keep the lowest ID per email and p
 >
 > ~~~sql
 > -- Disposable migration rehearsal with non-null, normalized emails.
+> CREATE TEMP TABLE contacts (id integer PRIMARY KEY, email text NOT NULL);
+> CREATE TEMP TABLE purchases (
+>     id integer PRIMARY KEY,
+>     contact_id integer NOT NULL REFERENCES contacts(id)
+> );
+> INSERT INTO contacts VALUES (2, 'ada@example.test'), (5, 'ada@example.test'),
+>                             (7, 'ben@example.test');
+> INSERT INTO purchases VALUES (10, 5), (11, 7);
+>
 > BEGIN;
 > LOCK TABLE contacts, purchases IN SHARE ROW EXCLUSIVE MODE;
 > CREATE TEMP TABLE merge_map ON COMMIT DROP AS
@@ -165,8 +174,19 @@ How do DELETE, TRUNCATE and DROP differ for a PostgreSQL staging table with refe
 
 > [!example]- Reasoning and worked example
 >
+> Run the following setup first and let it commit. Then execute the three transaction blocks in the same session.
+>
 > ~~~sql
 > -- Use only a disposable staging fixture.
+> CREATE TEMP TABLE stage_rows (id integer PRIMARY KEY);
+> CREATE TEMP TABLE stage_links (
+>     row_id integer NOT NULL REFERENCES stage_rows(id)
+> );
+> INSERT INTO stage_rows VALUES (1), (2);
+> INSERT INTO stage_links VALUES (2);
+> ~~~
+>
+> ~~~sql
 > BEGIN;
 > DELETE FROM stage_rows WHERE id = 1;
 > SELECT COUNT(*) FROM stage_rows;

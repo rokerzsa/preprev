@@ -4,7 +4,7 @@
 
 > **Purpose:** Learn the theory in order, use your own practice evidence to choose revisions, and keep cold attempts separate from guided study.
 
-The default course order is data structures, algorithms, then problem solving. This is a reference library rather than a fixed calendar. The notes document what the library covers; they do not certify learner mastery.
+The subject reading order is data structures, algorithms, then problem solving. If you want a weekly plan, choose [Amazon SDE II](/preprev/goals/amazon-sde-2) or [Google SDE II](/preprev/goals/google-sde-2) and open the week's readings from that guide.
 
 ## Choose a route
 
@@ -12,6 +12,8 @@ The default course order is data structures, algorithms, then problem solving. T
 - **Revise:** begin with a skill you struggled with and use [[Topic Coverage and Outcomes]] to find supporting notes. Its statuses describe library material, not your skill level.
 - **Cold attempt.** Choose an unseen title in the [[00.00 - Problem Solving#Cold attempt directory|cold attempt directory]]. Start with the visible contract and examples. Open the technique map after the attempt.
 - **Mixed practice.** Use [[#Mixed practice|Mixed practice]] to combine targeted review with a fresh attempt.
+
+Use the lesson checkboxes to record what you can explain or do. The website saves that progress in the current browser. Use [[99.02 - Practice Quick Capture|Practice Quick Capture]] to record what happened during an attempt, including which hint you used and what to try next.
 
 ## How to follow a problem group
 

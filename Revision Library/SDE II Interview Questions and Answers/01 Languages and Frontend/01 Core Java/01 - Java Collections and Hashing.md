@@ -54,7 +54,7 @@ How does a `HashMap` store and retrieve a key in OpenJDK 21? Walk me through a c
 
 > [!question]- Interviewer follow-ups
 >
-> **Does the eighth collision always produce a tree?** No. On the ordinary OpenJDK 21 `put` path, adding a ninth entry to a list of eight requests treeification. Below capacity 64 the implementation tries resizing instead. This is a performance safeguard, not an API guarantee.
+> **Does a bucket become a tree as soon as it contains eight entries?** No. On the ordinary OpenJDK 21 `put` path, adding a ninth entry to a list of eight requests treeification. Below capacity 64 the implementation tries resizing instead. This is an implementation detail.
 >
 > **Is lookup always constant time?** Expect constant time with suitably distributed hashes and inexpensive key operations. Long bins cost more. Balanced trees help, but identical hashes and keys without a usable ordering can still force a broader search.
 >

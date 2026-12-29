@@ -27,7 +27,7 @@ Walk me through a browser request to a Java API running in private AWS subnets. 
 
 > [!question]- Interviewer follow-ups
 >
-> **Where else is there TLS?** HTTPS to the ALB is a separate connection. Configure HTTPS targets if the last hop must also be encrypted.
+> **Where else is there TLS?** HTTPS to the ALB is a separate connection. An HTTPS target group encrypts the ALB-to-target hop. The ALB accepts target certificates without validating their identity, so choose a separate identity control if the design needs authenticated workloads.
 >
 > **Does a private target need a public address?** No. The ALB reaches its private address and the target security group allows the listener path from the ALB group.
 >

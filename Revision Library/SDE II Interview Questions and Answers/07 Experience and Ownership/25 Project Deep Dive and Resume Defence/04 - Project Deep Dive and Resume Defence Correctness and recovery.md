@@ -120,7 +120,7 @@ How did you keep results consistent while the underlying records changed?
 
 > [!success]- Interview answer · first response
 >
-> **Fictional answer** · Our finance report promised a consistent view as of generation start. I read related tables in one read-only repeatable-read transaction on PostgreSQL and recorded the report boundary. We limited job size because long snapshots increase database pressure.
+> **Fictional answer** · Our finance report promised a consistent view beginning at the first report query. I read related tables in one read-only repeatable-read transaction on PostgreSQL and recorded when the snapshot was established. The queue submission and the SQL BEGIN time could be earlier. We limited job size because long snapshots increase database pressure.
 
 > [!example]- Reasoning and worked example
 >
@@ -270,7 +270,7 @@ How did you reconcile work when two systems disagreed about the outcome?
 >
 > **Interviewer check and answer structure** · Name the authority for each fact. Distinguish repairing a record from repeating an external side effect.
 >
-> **Worked example** · Order A expects 50 USD. The provider shows capture C for that order and amount. Insert the capture reference once and update pending to paid transactionally. A later callback for C should find the existing transition and skip duplicate fulfillment.
+> **Worked example** · Order A expects 50 USD. The provider shows capture C for that order and amount. Record C once and update the payment state transactionally. Create a fulfillment intent only after the necessary allocation is confirmed. A later callback for C finds the recorded capture and any existing intent.
 
 > [!question]- Interviewer follow-ups
 >

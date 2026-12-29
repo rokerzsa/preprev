@@ -258,6 +258,8 @@ Implement `once(fn)` so the first successful synchronous call is cached even if 
 >
 > **Why isn’t the returned wrapper declared async?** An async function returns its own promise. Returning the stored promise from an ordinary function preserves exact identity as well as the shared work.
 >
+> **Can the wrapped async operation await the same wrapper?** That creates a circular dependency. The shared promise cannot settle until the operation finishes, and the operation is waiting for the shared promise. Keep initialization dependencies outside the wrapper.
+>
 > **What if callers request different users?** Use a keyed cache with authorization-aware scope and eviction. A global once wrapper could mix unrelated results.
 >
 > **What if failure occurred after a side effect?** Clearing a rejected promise only allows another attempt. It cannot prove the remote effect did not happen. Use a retry-safe operation or reconcile first.

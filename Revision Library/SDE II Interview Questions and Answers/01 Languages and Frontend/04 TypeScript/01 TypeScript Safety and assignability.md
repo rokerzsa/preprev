@@ -1,6 +1,6 @@
 # TypeScript · Safety and assignability
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 1 · TS-005](#ts-005) · [Rank 2 · TS-011](#ts-011)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 1 · TS-005](#ts-005) · [Rank 2 · TS-011](#ts-011) · [Rank 8 · TS-015](#ts-015) · [Rank 9 · TS-031](#ts-031) · [Rank 28 · TS-036](#ts-036) · [Rank 36 · TS-044](#ts-044) · [Rank 41 · TS-050](#ts-050)
 
@@ -33,7 +33,7 @@ What is the difference between `any`, `unknown` and `never`? An untrusted respon
 > console.log(isUser({id: "7", name: "Ari"}));
 > ~~~
 >
-> **Expected:** `7 Ari`, `true`, `false`. The unchecked method call compiles and throws TypeError. The object and field checks run in JavaScript. The predicate tells TypeScript what those checks prove. A cast such as `fromJson as User` would print nothing and perform no validation.
+> **Expected:** `7 Ari`, `true`, `false`. The unchecked method call compiles and throws TypeError. The object and field checks run in JavaScript. The predicate tells TypeScript what those checks prove. A type assertion such as `fromJson as User` changes the type the compiler sees and performs no runtime validation.
 
 > [!question]- Interviewer follow-ups
 >
@@ -297,23 +297,28 @@ A catch variable is used as an Error without checking. How does `useUnknownInCat
 
 > [!example]- Reasoning and worked example
 >
-> **Handle an Error and a thrown string through one safe formatter.**
+> **Handle an Error, a thrown string and an object whose conversion throws.**
 >
 > ~~~ts
 > function errorMessage(value: unknown): string {
->   return value instanceof Error ? value.message : String(value);
+>   try {
+>     return value instanceof Error ? value.message : String(value);
+>   } catch {
+>     return "Unknown error";
+>   }
 > }
-> for (const fail of [new Error("offline"), "bad response"]) {
+> const unprintable = {toString() { throw new Error("conversion failed"); }};
+> for (const fail of [new Error("offline"), "bad response", unprintable]) {
 >   try { throw fail; }
 >   catch (error) { console.log(errorMessage(error)); }
 > }
 > ~~~
 >
-> **Expected:** `offline`, `bad response`. The catch value remains unknown. The instanceof branch is the only place that reads Error.message directly.
+> **Expected:** `offline`, `bad response`, `Unknown error`. The catch value remains unknown. The final case shows how the formatter keeps error reporting available when conversion itself fails.
 
 > [!question]- Interviewer follow-ups
 >
-> **Can arbitrary stringification throw?** A custom object's toString can throw. For untrusted hostile values, use a guarded formatter with a final constant fallback.
+> **Should these messages go straight to a user or log?** Use a stable public message when the details may expose sensitive data. Preserve the original value as diagnostic context only where the application can handle it safely.
 >
 > **Does narrowing change the caught value?** No. It only changes what the compiler permits in that branch.
 >

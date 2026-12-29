@@ -27,6 +27,7 @@ module.exports = function problemProgressPlugin() {
         if (!chapterTitles.has(number.slice(0, 2))) throw new Error('Missing problem chapter for ' + number);
       }
       const chapters = Array.from(chapterTitles, ([chapter, title]) => ({
+        number: chapter,
         title: chapter + ' · ' + title,
         problems: Array.from(problems)
           .filter(([number]) => number.startsWith(chapter + '.'))

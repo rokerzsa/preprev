@@ -62,6 +62,9 @@ A dependency yields a database session and the endpoint fails. When does cleanup
 > [!example]- Reasoning and worked example
 >
 > ~~~python
+> from fastapi import Depends, HTTPException
+> from fastapi.responses import StreamingResponse
+>
 > async def session():
 >     db = open_session()
 >     try:
@@ -72,9 +75,13 @@ A dependency yields a database session and the endpoint fails. When does cleanup
 > @app.get("/fail")
 > async def fail(db=Depends(session)):
 >     raise HTTPException(status_code=409, detail="conflict")
+>
+> @app.get("/stream")
+> async def stream(db=Depends(session)):
+>     return StreamingResponse(db.rows(), media_type="application/x-ndjson")
 > ~~~
 >
-> Record open and close on a fake session. The failing route must still produce 409 and close once. Next return a StreamingResponse whose generator reads from the session. The default request scope lets it read before close. With Depends(session, scope="function"), the generator starts after teardown. Use function scope only if the generator no longer depends on that resource. If reading slowly would monopolize connections, stream from bounded detached batches.
+> Use a fake session with an async close method and a rows method that yields newline-delimited JSON bytes. The failing route should return 409 and close the session once. For /stream, observe the read before close. Change only the streaming dependency to Depends(session, scope="function") and its body generator starts after teardown. Use function scope when the stream already has independent data. If slow readers would hold connections too long, fetch bounded batches with short-lived sessions instead.
 
 > [!question]- Interviewer follow-ups
 >
@@ -109,7 +116,7 @@ How would you create one reusable HTTP client per worker and close it cleanly? W
 > ~~~python
 > from contextlib import asynccontextmanager
 > import httpx
-> from fastapi import Request
+> from fastapi import FastAPI, Request
 >
 > @asynccontextmanager
 > async def lifespan(app):

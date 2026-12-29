@@ -240,7 +240,7 @@ Why does a transformer need positional information and a causal mask? What break
 
 > [!example]- Reasoning and worked example
 >
-> In “A pays B” versus “B pays A”, a final query attending directly to the same unordered token lookups gets the same weighted mixture without position signals. Position-dependent representations can distinguish the payer. During training the position at “pays” must also be prevented from reading the recipient to its right.
+> Append the same summary token to “A pays B” and “B pays A”. In a single unrestricted attention layer with no position signals, its query stays the same. Swapping A and B just reorders the same key-value pairs, so the weighted sum stays the same. Position-dependent representations can distinguish the payer. During next-token training, causal masking also prevents the position at “pays” from reading the recipient to its right.
 
 > [!question]- Interviewer follow-ups
 >

@@ -16,7 +16,7 @@ A list gains rows after page load. How can one click listener handle every delet
 
 > [!example]- Reasoning and worked example
 >
-> **Browser fixture.** Register before inserting the row. The nested span demonstrates why comparing the target directly to a button misses a legitimate click.
+> **Browser fixture.** Register before inserting the row. Click a nested list’s button first, then click the span inside the parent list’s own button.
 >
 > ~~~html
 > <ul id="items"></ul>
@@ -33,14 +33,20 @@ A list gains rows after page load. How can one click listener handle every delet
 >   row.remove();
 > }
 > list.addEventListener("click", handle);
-> list.innerHTML = '<li data-id="7"><button type="button" data-action="remove"><span>X</span></button></li>';
-> list.querySelector("span").click();
+> list.innerHTML = `
+>   <li data-id="7">
+>     <button type="button" data-action="remove"><span>Remove item 7</span></button>
+>     <ul><li data-id="8"><button type="button" data-action="remove">Remove item 8</button></li></ul>
+>   </li>`;
+> list.querySelector(":scope > li > ul button").click();
+> console.log(list.children.length);
+> list.querySelector(":scope > li > button > span").click();
 > console.log(list.children.length);
 > list.removeEventListener("click", handle);
 > </script>
 > ~~~
 >
-> **Expected:** `7` then `0`. The button is inside the list and its nearest ul is the listener’s root. This example uses a fixed literal fixture. For dynamic user data create nodes and set textContent. In a real application update the source of truth as well as the visible row.
+> **Expected:** `1`, `7`, then `0`. The first button belongs to the nested list, so the outer row stays in place. The span click finds the parent row’s button and removes row 7. This example uses fixed markup. For dynamic user data create nodes and set textContent. In an application update the source of truth as well as the visible row.
 
 > [!question]- Interviewer follow-ups
 >

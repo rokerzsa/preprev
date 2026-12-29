@@ -62,14 +62,16 @@ How would you stream a large CSV without buffering it all or keeping a database 
 > ~~~python
 > import csv
 > import io
+> from fastapi import Depends
 > from fastapi.responses import StreamingResponse
 >
-> async def chunks():
+> async def chunks(actor):
 >     last = 0
 >     yield b"id,name\r\n"
 >     while True:
 >         async with sessions() as db:
->             rows = await page(db, after=last, limit=100)
+>             rows = await page(db, tenant=actor.tenant, customer=actor.customer,
+>                               after=last, limit=100)
 >         if not rows:
 >             return
 >         buf = io.StringIO(newline="")
@@ -78,11 +80,11 @@ How would you stream a large CSV without buffering it all or keeping a database 
 >         yield buf.getvalue().encode("utf-8")
 >
 > @app.get("/export")
-> async def export():
->     return StreamingResponse(chunks(), media_type="text/csv")
+> async def export(actor=Depends(require_export_actor)):
+>     return StreamingResponse(chunks(actor), media_type="text/csv")
 > ~~~
 >
-> Assume positive IDs, ascending order and materialized tuples. With 205 rows expect pages of 100, 100 and 5, followed by an empty lookup. A name containing a comma is quoted by csv.writer. Close the iterator after the first data chunk and verify no session remains open. If cancellation arrives during a read, the session context must unwind. Bound row widths too because a row count alone cannot cap bytes.
+> Assume the dependency authorizes export and each page queries the actor’s tenant and customer, ordered by positive ID. With 205 rows expect pages of 100, 100 and 5, followed by an empty lookup. A name containing a comma is quoted by csv.writer. Close the iterator after the first data chunk and verify no session remains open. If cancellation arrives during a read, the session context must unwind. Bound row widths too because a row count alone cannot cap bytes.
 
 > [!question]- Interviewer follow-ups
 >
@@ -118,7 +120,8 @@ Design a WebSocket endpoint for room updates. Where do you authorize membership,
 > from fastapi import WebSocket, WebSocketDisconnect
 >
 > LIMIT = 100  # per worker, one event loop
-> reserved = set()
+> reserved: set[WebSocket] = set()
+> rooms: dict[str, set[WebSocket]] = {}
 >
 > @app.websocket("/rooms/{room}")
 > async def join(ws: WebSocket, room: str):

@@ -26,10 +26,10 @@ How do you page orders with all their lines without splitting a collection or fe
 >     Purchase.class).setParameter("ids", ids).getResultList();
 > var byId = new HashMap<Long, Purchase>();
 > rows.forEach(p -> byId.put(p.id, p));
-> return ids.stream().map(byId::get).toList();
+> return ids.stream().filter(byId::containsKey).map(byId::get).toList();
 > ~~~
 >
-> Assume a stable dataset. Orders 3, 2 and 1 have two, one and zero lines. A joined-row limit of two could spend the entire page on order 3. The fixture loads IDs [3, 2] then complete line counts [2, 1] in exactly two statements. IN does not preserve input order, so rebuild the page using the ID list. Enable hibernate.query.fail_on_pagination_over_collection_fetch to catch accidental regressions.
+> Start with orders 3, 2 and 1 with two, one and zero lines. A joined-row limit of two could spend the entire page on order 3. The fixture loads IDs [3, 2], then complete line counts [2, 1] in exactly two statements. IN does not preserve input order, so rebuild the page using the ID list. This example allows a short page if a concurrent deletion removes a selected order. Enable hibernate.query.fail_on_pagination_over_collection_fetch to surface collection fetches that would paginate in memory.
 
 > [!question]- Interviewer follow-ups
 >
@@ -169,6 +169,8 @@ Deep offset pagination is slow and new rows shift results. Design a cursor for d
 > **Search terms** · keyset pagination, cursor, offset, tie-breaker
 >
 > [Reference](https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html)
+>
+> [SQL lesson · Offset, keyset and snapshot pagination](<../../../SQL and PostgreSQL Engineering/15 Decision Handbook/15.11 - SQL and PostgreSQL Engineering - Offset, keyset and snapshot pagination.md>)
 >
 > [Related question JPA-031](<05 - JPA and Hibernate Pagination and read models.md#jpa-031>) · [Return to ranked index](<00 - JPA and Hibernate Interview Index.md>)
 

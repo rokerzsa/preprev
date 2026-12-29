@@ -140,7 +140,7 @@ Why should a remote MCP server validate the intended audience of a token? Can it
 
 > [!success]- Interview answer
 >
-> The audience identifies the service a token is intended for. A remote MCP server must verify that the presented access token was issued for it and that the requested operation is allowed. Accepting a token intended for another service breaks that boundary. MCP token passthrough is forbidden. If the server calls a downstream API, it must obtain separate credentials appropriate to that API and the delegated scope.
+> The audience identifies the service a token is intended for. A protected HTTP MCP server must verify that the access token was issued for it and that the requested operation is allowed. If the server calls a downstream API, it must obtain credentials issued for that API and limited to the delegated scope. The incoming MCP token stays with the MCP server.
 
 > [!example]- Reasoning and worked example
 >

@@ -118,7 +118,7 @@ A database migration coincides with write timeouts. How would you restore servic
 
 > [!example]- Evidence and worked resolution · predict the result first
 >
-> A long reporting transaction holds a lock. An ALTER TABLE is queued behind it and subsequent writes queue behind the pending DDL. Verify the blocking chain and whether the migration has committed any earlier steps. Under the approved procedure withdraw the waiting incompatible change or resolve the blocker, then confirm writes and replication recover. Rehearse a phased migration with bounded lock waits.
+> A long reporting transaction holds an ACCESS SHARE lock on the table. An ALTER TABLE needing ACCESS EXCLUSIVE queues behind it. Later writes can queue behind that waiting DDL even though their lock would be compatible with the report. Follow pg_blocking_pids from the writes to the migration, then to the report. Check whether the migration has committed any earlier steps before withdrawing the waiting statement or resolving the blocker. Confirm writes and replication recover.
 
 > [!question]- Interviewer follow-ups
 >
@@ -133,6 +133,8 @@ A database migration coincides with write timeouts. How would you restore servic
 > Trace the blocker chain, preserve committed changes and verify write recovery.
 >
 > **Search terms** · database lock DDL migration timeout backfill schema rollback
+>
+> **After your attempt** · [Inspect the PostgreSQL lock chain](<../../../SQL and PostgreSQL Engineering/06 PostgreSQL Reference/06.07 - SQL and PostgreSQL Engineering - Session and Lock Diagnostics.md>)
 >
 > [Reference](https://www.postgresql.org/docs/current/explicit-locking.html) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >
@@ -254,7 +256,7 @@ Customers see stale data after a successful update. How do you find the stale la
 >
 > **What if search alone is stale?** Check source change delivery and indexing checkpoints rather than flushing unrelated caches.
 >
-> **How would you prevent stale repopulation?** Publish cache fills conditionally against a generation and test an overlapping update.
+> **How would you prevent stale repopulation?** Check the generation and the minimum committed source revision atomically when publishing a fill. Test a read that overlaps invalidation and one that starts afterward but reaches a lagging replica.
 
 > [!hint]- Quick revision
 >

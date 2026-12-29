@@ -135,7 +135,7 @@ Would you replace a fixed platform-thread pool with Java 21 virtual threads for 
 
 > [!example]- Reasoning and worked example
 >
-> **What the interviewer is checking.** Separate task creation from scarce capacity. A 30-connection pool already limits concurrent borrowers. A smaller admission limit can reserve connections for other work. The example scales a two-permit limit down to a deterministic saturation test. All tasks use virtual threads. The main thread holds both permits to simulate existing borrowers.
+> **What the interviewer is checking.** Separate task creation from scarce capacity. A 30-connection pool already limits concurrent borrowers. A smaller admission limit can reserve connections for other work. The example uses two permits to make saturation easy to reproduce. All tasks use virtual threads. The main thread holds both permits to simulate existing borrowers.
 >
 > ~~~java
 > import java.util.concurrent.*;

@@ -60,7 +60,7 @@ Design a payment service that survives timeouts and duplicate callbacks without 
 > Reconciler → provider status → same transition
 > ~~~
 >
-> At 500 attempts per second, a 0.2% ambiguous-response rate creates one unresolved attempt per second, or 3,600 per hour without recovery. Suppose the provider captures A7, the response disappears and two callbacks arrive. One conditional transaction records the capture and balanced ledger postings. The duplicate observes the existing capture.
+> At 500 attempts per second, a 0.2% ambiguous-response rate creates one unresolved attempt per second, or 3,600 per hour without recovery. Suppose the provider captures A7, the response disappears and two callbacks arrive. One conditional transaction records the capture and balanced ledger postings under the provider’s capture ID. A callback or reconciliation result for the same capture observes the existing record even if it carries a different event ID.
 
 > [!question]- Interviewer follow-ups
 >
@@ -93,10 +93,10 @@ How would you design e-commerce checkout across carts, inventory, payment and fu
 > [!example]- Reasoning and worked example
 >
 > ~~~text
-> Cart → order → stock hold → authorization → confirmation
+> Cart → order → stock hold → payment authorization → durable allocation
 >                  ↓ expiry         ↓ failure
 >                release       void or refund
-> Confirmed order → fulfillment outbox → shipment
+> Allocation + required payment state → order confirmation → fulfillment outbox → shipment
 > ~~~
 >
 > With 2,000 checkout attempts per minute and a three-minute hold, up to 6,000 one-unit reservations can accumulate if none complete early and stock permits. For a scarce SKU, enforce remaining units atomically. If authorization succeeds after the hold expires, do not ship. Void the authorization or initiate a refund if already captured.
@@ -136,7 +136,7 @@ Design ride matching for a busy city. How do you prevent two riders getting the 
 > Ride request → matcher → assignment transaction → offer → accept
 > ~~~
 >
-> With 60,000 active drivers updating every three seconds, the index receives 20,000 updates per second. Two matchers can both find driver D near a cell boundary. Only one transaction can claim D while available. The losing ride moves to its next candidate. On acceptance also verify the ride has no other active driver.
+> With 60,000 active drivers updating every three seconds, the index receives 20,000 updates per second. Two matchers can both find driver D near a cell boundary. One transaction verifies that both the ride and D lack an active offer or assignment, then creates the offer against both. The losing matcher tries another driver only if its ride still needs one. Acceptance must match the current offer and deadline.
 
 > [!question]- Interviewer follow-ups
 >

@@ -32,7 +32,7 @@ A function is defined as `def collect(x, seen=[]): seen.append(x); return seen`.
 > def collect(x, seen=_missing):
 >     if seen is _missing:
 >         seen = []
->     if seen is None:
+>     if not isinstance(seen, list):
 >         raise TypeError("expected a list")
 >     seen.append(x)
 >     return seen

@@ -55,9 +55,13 @@ How would you implement a movie seat hold when two customers select the same sea
 >             };
 >             var a = pool.submit(attempt);
 >             var b = pool.submit(attempt);
->             ready.await();
->             go.countDown();
->             Hold x = a.get(), y = b.get();
+>             try {
+>                 if (!ready.await(5, TimeUnit.SECONDS))
+>                     throw new IllegalStateException("workers did not start");
+>             } finally {
+>                 go.countDown();
+>             }
+>             Hold x = a.get(5, TimeUnit.SECONDS), y = b.get(5, TimeUnit.SECONDS);
 >             assert (x == null) != (y == null);
 >             Hold old = x == null ? y : x;
 >             time.set(10);
@@ -365,7 +369,7 @@ A customer paid after the seat hold expired and someone else booked it. How woul
 
 > [!example]- Reasoning and worked example
 >
-> A holds B4 until 10:05. B books it at 10:06. At 10:07 A’s payment confirmation arrives. In one transaction record A’s provider reference, reject the obsolete hold and enqueue a refund intent unique to that capture. A repeated callback finds the same intent. The worker uses the same refund identity after a timeout and checks the provider before another submission. B remains booked.
+> A holds B4 until 10:05. B books it at 10:06. At 10:07 A’s payment confirmation arrives. With one shared database, record A’s provider reference, reject the obsolete hold and enqueue a refund intent unique to that capture in one transaction. Across separate stores, persist the capture first and have a durable workflow record the guarded seat decision before creating the refund intent. A repeated callback finds the same intent. The worker uses the same refund identity after a timeout and checks the provider before another submission. B remains booked.
 
 > [!question]- Interviewer follow-ups
 >

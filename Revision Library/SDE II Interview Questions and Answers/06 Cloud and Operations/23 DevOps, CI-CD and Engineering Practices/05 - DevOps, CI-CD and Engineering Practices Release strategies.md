@@ -48,7 +48,7 @@ How would you change a database column while old and new application versions ar
 
 > [!example]- Reasoning and worked example
 >
-> Rename total_paise to amount_paise. First add the nullable field. While older writers update only total_paise, keep it authoritative and use a compatible writer or database mechanism to synchronize updates. After those writers retire, backfill in bounded batches using current row versions and compare values. Switch readers, keep writing both for rollback and only later drop total_paise.
+> Rename total_paise to amount_paise. First add the nullable field. While older writers update only total_paise, keep that field authoritative. New writers update both together. After the old writers retire, reconcile missing and differing values in bounded batches using current row versions. Switch readers after verifying parity. Keep both fields current during the rollback window. If rollback brings back old writers, restore the old read path and reconcile again before switching forward.
 
 > [!question]- Interviewer follow-ups
 >
@@ -61,6 +61,8 @@ How would you change a database column while old and new application versions ar
 > [!hint]- Quick revision
 >
 > Expand first, establish writer compatibility, verify parity and delay contraction until rollback is safe.
+>
+> **After your attempt** · [Study an online database migration](<../../../SQL and PostgreSQL Engineering/04 Company Case Studies/04.03 - SQL and PostgreSQL Engineering - Stripe Online Migrations.md>)
 >
 > **Search terms** · expand contract migration dual write backfill schema compatibility
 >
@@ -204,7 +206,7 @@ How do you prevent two concurrent pipelines from deploying an older revision ove
 
 > [!success]- Interview answer
 >
-> I’d serialize changes to the same service and environment, then recheck the desired release immediately before the actual write. A queue alone may run an old approved job after a newer one. Use a release generation or conditional update so a stale worker cannot overwrite a newer decision. Model rollback as a new authorized decision selecting an earlier artifact.
+> A deployment queue may run an old approved job after a newer one. Pass the release generation to the component that changes the target and have it check the current desired generation atomically with accepting the change. If the platform lacks a conditional write, use one authoritative reconciler to own both the release decision and application. Model rollback as a new authorized decision selecting an earlier artifact.
 
 > [!example]- Reasoning and worked example
 >

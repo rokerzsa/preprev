@@ -41,6 +41,7 @@ Three independent blocking calls return customer, order and product data. Each t
 >         }, pool);
 >     }
 >     static String load(Executor pool, long budgetMs) throws Exception {
+>         if (budgetMs <= 0) throw new TimeoutException();
 >         long end = System.nanoTime() + MILLISECONDS.toNanos(budgetMs);
 >         var customer = call("customer", 2000, end, pool);
 >         var order = call("order", 2000, end, pool);
@@ -61,7 +62,7 @@ Three independent blocking calls return customer, order and product data. Each t
 > }
 > ~~~
 >
-> **Expected:** `customer/order/product` then `expired` on a normally scheduled machine. Sleep simulates a bounded client. The zero budget tests the expired branch. In production reject expired requests before submitting work, reserve time for serialization and bound concurrent calls to each dependency. Own the executor at service scope. Closing it on every timeout can keep the request waiting for unfinished tasks.
+> **Expected:** `customer/order/product` then `expired` on a normally scheduled machine. Sleep simulates a bounded client. A zero budget is rejected before submission. In production reserve time for serialization and bound concurrent calls to each dependency. Own the executor at service scope. Closing it on every timeout can keep the request waiting for unfinished tasks.
 
 > [!question]- Interviewer follow-ups
 >

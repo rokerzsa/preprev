@@ -82,6 +82,8 @@ A cached invoice lookup takes tenant, invoice ID and locale. How would you choos
 >
 > [Reference](https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html)
 >
+> [SQL lesson · Stale data across service instances](<../../../SQL and PostgreSQL Engineering/22 Spring Persistence Engineering/22.05 - SQL and PostgreSQL Engineering - Stale data across service instances.md>)
+>
 > [Related question SPRING-018](<03 - Spring Boot Proxies and transactions.md#spring-018>) · [Return to ranked index](<00 - Spring Boot Interview Index.md>)
 
 ## SPRING-036

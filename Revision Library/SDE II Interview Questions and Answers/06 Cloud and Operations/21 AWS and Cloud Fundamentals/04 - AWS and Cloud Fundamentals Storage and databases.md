@@ -86,7 +86,7 @@ Design direct browser uploads to S3 that survive an application restart.
 > API → verify parts → complete upload → publish metadata
 > ~~~
 >
-> For a 100 MiB file split into 10 MiB parts, a failure after eight completed parts leaves two parts to upload if the first eight are verified. A replacement API instance retrieves the session, checks stored part numbers and ETags against the upload, then completes the ordered part list. Keep incomplete objects separate from published application records.
+> For a 100 MiB file split into 10 MiB parts, a failure after eight completed parts leaves two parts to upload if the first eight are verified. Keep the part numbers and ETags returned by each successful upload in the session. A replacement API instance can use ListParts to verify that record. Submit the ordered list from the session to CompleteMultipartUpload and publish only after the SDK confirms completion and the expected object is verified.
 
 > [!question]- Interviewer follow-ups
 >
@@ -197,6 +197,8 @@ How do you keep database connections under control when Lambda concurrency spike
 > Count concurrent borrowers and connection hold time. Check proxy reuse against actual transaction behavior.
 >
 > **Search terms** · Lambda RDS Proxy pool multiplexing pinning concurrency
+>
+> **After your attempt** · [Trace application and database connection pools](<../../../SQL and PostgreSQL Engineering/22 Spring Persistence Engineering/22.03 - SQL and PostgreSQL Engineering - HikariCP and transaction pooling.md>)
 >
 > [Reference](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >

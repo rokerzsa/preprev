@@ -66,7 +66,7 @@ Design a create-order endpoint that rejects malformed JSON, invalid nested items
 >     record Failure(int status, String code) {}
 >     @ExceptionHandler(HttpMessageNotReadableException.class)
 >     @ResponseStatus(HttpStatus.BAD_REQUEST)
->     Failure malformed() { return new Failure(400, "INVALID_JSON"); }
+>     Failure unreadable() { return new Failure(400, "UNREADABLE_ORDER"); }
 >
 >     @ExceptionHandler(MethodArgumentNotValidException.class)
 >     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -78,7 +78,7 @@ Design a create-order endpoint that rejects malformed JSON, invalid nested items
 > }
 > ~~~
 >
-> Pair this advice with the POST /orders method in SPRING-023. A truncated object returns 400 INVALID_JSON. A valid reference with one item of quantity zero produces 400 INVALID_ORDER because validation cascades to the item. Neither reaches storage. Submit a valid order twice with the same unique reference and no replay contract. Expect 201 then 409 REFERENCE_EXISTS and exactly one row.
+> Pair this advice with the [POST /orders example](#spring-023). Truncated JSON or a JSON value that cannot bind to the DTO returns 400 UNREADABLE_ORDER. A valid reference with one item of quantity zero produces 400 INVALID_ORDER because validation cascades to the item. Neither reaches storage. Submit a valid order twice with the same unique reference and no replay contract. Expect 201 then 409 REFERENCE_EXISTS and exactly one row.
 
 > [!question]- Interviewer follow-ups
 >

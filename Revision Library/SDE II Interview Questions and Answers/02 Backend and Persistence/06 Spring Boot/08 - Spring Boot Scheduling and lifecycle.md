@@ -80,7 +80,7 @@ A deployment terminates a service while it handles requests and background work.
 
 > [!example]- Reasoning and worked example
 >
-> For a 45-second platform grace period, budget 5 seconds for routing, 20 for HTTP drain, 12 for workers and 8 for cleanup and margin. Stop polling before drain and keep dependencies alive until their users stop. Configure server.shutdown=graceful and account for spring.lifecycle.timeout-per-shutdown-phase applying per phase. Test termination with one in-flight request and one blocked job. Check the request result, exit time and restart behavior for the unfinished job.
+> For a 45-second platform grace period, budget 5 seconds for routing, 20 for HTTP drain, 12 for workers and 8 for cleanup and margin. Stop polling before drain and keep dependencies alive until their users stop. Spring Boot 4 enables graceful web shutdown by default. The spring.lifecycle.timeout-per-shutdown-phase setting applies per phase, so confirm the sum of phase waits fits the platform budget. Check termination with one in-flight request and one blocked job. Observe the request result, exit time and restart behavior for the unfinished job.
 
 > [!question]- Interviewer follow-ups
 >

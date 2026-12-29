@@ -76,7 +76,7 @@ Two doctors independently go off call under snapshot isolation. Why can both tra
 
 > [!success]- Interview answer
 >
-> This is write skew. Under snapshot isolation each transaction sees a consistent starting view, and concurrent updates to the same row normally conflict. Here each doctor reads the shared on-call condition but updates a different row. Both can commit because the conflict is in the predicate across rows. I’d use serializable transactions with retry or make every schedule change coordinate through one shared guard before checking the rule.
+> This is write skew. Under snapshot isolation each transaction sees a consistent starting view, and concurrent updates to the same row normally conflict. Here each doctor reads the shared on-call condition but updates a different row. Both can commit because the conflict is in the predicate across rows. I’d use serializable transactions with retry. In PostgreSQL READ COMMITTED, another option is for every schedule change to lock the same guard row, then check the rule in a separate statement after acquiring the lock. The second statement gets a fresh snapshot. A lock alone does not refresh a transaction-level snapshot.
 
 > [!example]- Reasoning and worked example
 >
@@ -95,6 +95,8 @@ Two doctors independently go off call under snapshot isolation. Why can both tra
 > Look for overlapping reads and disjoint writes that break a shared predicate.
 >
 > **Search terms** · write skew, snapshot isolation, serializable retry
+>
+> **After your attempt** · [Walk through PostgreSQL isolation and write skew](<../../../SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.04 - SQL and PostgreSQL Engineering - Isolation and Write Skew.md>)
 >
 > [Reference](https://jepsen.io/consistency/models/snapshot-isolation)
 >

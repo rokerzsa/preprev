@@ -80,7 +80,7 @@ How would you scale a stateless API for a sudden traffic spike without overwhelm
 
 > [!example]- Reasoning and worked example
 >
-> At a tested 150 requests per second per ready task, a 3,000 request-per-second peak needs 20 tasks before headroom. At 25 connections per task that can mean 500 database connections. If the application budget is 300, cap each pool at 15 or fewer for twenty tasks and reserve additional room for overlapping deployments. Check query throughput separately.
+> At a tested 150 requests per second per ready task, a 3,000 request-per-second peak needs 20 tasks before headroom. At 25 connections per task that can mean 500 database connections. With a 300-connection budget, the pool ceiling is 15 per task if only 20 can run. If a rollout can run 25 tasks at once, the ceiling drops to 12 before any other database users are budgeted. Check query throughput separately.
 
 > [!question]- Interviewer follow-ups
 >

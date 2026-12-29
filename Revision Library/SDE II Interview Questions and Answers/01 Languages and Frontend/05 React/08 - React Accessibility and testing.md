@@ -178,11 +178,11 @@ A modal is hidden behind a header despite a huge z-index. How do stacking contex
 > import {useRef} from "react";
 > export default function Confirm() {
 >   const dialog = useRef<HTMLDialogElement>(null);
->   return <div onClick={e => e.stopPropagation()}>
+>   return <div>
 >     <button type="button" onClick={() => dialog.current?.showModal()}>
 >       Review changes
 >     </button>
->     <dialog ref={dialog} aria-label="Review changes">
+>     <dialog ref={dialog} aria-label="Review changes" onClick={e => e.stopPropagation()}>
 >       <p>Review your edits before saving.</p>
 >       <button type="button" onClick={() => dialog.current?.close()}>Close</button>
 >     </dialog>
@@ -190,7 +190,7 @@ A modal is hidden behind a header despite a huge z-index. How do stacking contex
 > }
 > ~~~
 >
-> Place Confirm under a transformed container behind a fixed header. Open it with the keyboard. The modal should appear above the header, keep background controls inert and return focus to the trigger on close if it remains available. With a custom portal, mount under a body-level host and provide equivalent focus and dismissal behavior.
+> Place Confirm under a transformed container behind a fixed header. Open it with the keyboard. The modal should appear above the header, keep background controls inert and return focus to the trigger on close if it remains available. The propagation guard applies to clicks inside the dialog. If a containing row also handles the opening click, handle that trigger’s propagation separately. With a custom portal, use a body-level host and provide equivalent focus and dismissal behavior.
 
 > [!question]- Interviewer follow-ups
 >
@@ -247,7 +247,7 @@ How would you prove a subscription releases the old room on prop changes and lea
 > }
 > ~~~
 >
-> Use the Chat component from rank 3. Have renderRoom update the same root inside React act with StrictMode surrounding Chat. Wrap root.unmount in act too. If cleanup is omitted, the map can contain two A tokens after the development probe or retain A alongside B. Either violates the assertion.
+> Use the [Chat subscription example](<02 - React Hooks and effects.md#react-008>). Have renderRoom update the same root inside React act with StrictMode surrounding Chat. Wrap root.unmount in act too. If cleanup is omitted, the map can contain two A tokens after the development probe or retain A alongside B. Either violates the assertion.
 
 > [!question]- Interviewer follow-ups
 >

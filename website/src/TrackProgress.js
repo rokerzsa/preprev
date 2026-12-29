@@ -30,7 +30,8 @@ export default function TrackProgress({chapters, criteria, problems = false}) {
   function topicPath(item) {
     const path = byId.get(item.docId);
     if (!path) throw new Error('Missing topic document: ' + item.docId);
-    return goal ? addStudyContext(path, goal.slug, search, item.docId) : path;
+    const destination = item.anchor ? path + '#' + item.anchor : path;
+    return goal ? addStudyContext(destination, goal.slug, search, item.docId) : destination;
   }
 
   return (
@@ -63,7 +64,7 @@ export default function TrackProgress({chapters, criteria, problems = false}) {
             </summary>
             <ul className="studyChapterTopics">
               {visible.map(item => (
-                  <li key={item.docId}>
+                  <li key={item.criteria[0].id}>
                     <Link to={topicPath(item)}>{item.title}</Link>
                     <span className="studyTag">
                       {item.optional && 'Optional'}

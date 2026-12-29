@@ -26,7 +26,7 @@ One slow partner request freezes unrelated endpoints on a single Uvicorn worker.
 >     return {"ok": True}
 > ~~~
 >
-> Start a quote and hold the fake partner on an event. Send a health request on the same loop before releasing the quote. With an awaited nonblocking fetch, health completes first. Replace the await with a synchronous wait on the loop and health cannot run until that wait ends. Use a bounded wait in the failing fixture. In a load test compare event-loop lag, health p95 and partner timeouts at the same concurrency.
+> Start a quote and wait for the fake partner to confirm that it reached an asynchronous event. Send a health request to the same worker before releasing the quote. Health completes while the quote is still pending. For the comparison, use a short, bounded synchronous wait in the quote handler. Health cannot run on that loop until the wait returns. Compare event-loop lag, health p95 and partner timeouts at the same concurrency.
 
 > [!question]- Interviewer follow-ups
 >
@@ -59,6 +59,11 @@ What do FastAPI, Starlette, Pydantic and Uvicorn each do when a JSON request arr
 > [!example]- Reasoning and worked example
 >
 > ~~~python
+> from fastapi import FastAPI
+> from pydantic import BaseModel
+>
+> app = FastAPI()
+>
 > class Item(BaseModel):
 >     quantity: int
 >
@@ -101,7 +106,10 @@ When should a path operation or dependency use def instead of async def? What ha
 >
 > ~~~python
 > from threading import get_ident
+> from fastapi import Depends, FastAPI
 > from fastapi.concurrency import run_in_threadpool
+>
+> app = FastAPI()
 >
 > def helper():
 >     return get_ident()

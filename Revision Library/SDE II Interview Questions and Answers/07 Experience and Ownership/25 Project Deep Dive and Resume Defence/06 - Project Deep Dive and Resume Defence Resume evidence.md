@@ -120,13 +120,13 @@ Can you reconstruct a consequential code change without showing company code?
 
 > [!success]- Interview answer · first response
 >
-> **Fictional answer** · I can recreate the essential state change with an invented order. The old code read pending and later wrote shipped unconditionally. I changed the write to require the same pending state and version. A failed match forced a reread before deciding what to tell the caller.
+> **Fictional answer** · I can recreate the race with an invented order. The old code read a ready order and later granted dispatch unconditionally. I changed that write to require the same ready state and version. The winning transition records a dispatch intent, while a failed match forces a reread before reporting an outcome.
 
 > [!example]- Reasoning and worked example
 >
 > **Interviewer check and answer structure** · Reduce company code to one state transition. Show the old failing schedule and the new observable result.
 >
-> **Worked example** · Toy statement — UPDATE orders SET state='shipped', version=version+1 WHERE id=7 AND state='pending' AND version=3. Cancel moves version 3 to 4 first. Shipping now updates zero rows and must avoid dispatch.
+> **Worked example** · A toy guarded update sets state to dispatch_pending and increments the version only where id = 7, state = ready and version = 3. Cancellation wins and advances version to 4. Dispatch updates zero rows, so it creates no intent. Record shipped only after the carrier confirms dispatch.
 
 > [!question]- Interviewer follow-ups
 >
@@ -163,6 +163,8 @@ You list five technologies here. Which one can you defend in depth?
 > **Interviewer check and answer structure** · Choose one tool and move from vocabulary to a decision, observable evidence and an explicit limit.
 >
 > **Worked example** · The query filtered by account and sorted by time. I compared the actual row counts and sort step before and after indexing, then measured insert overhead. That gives an interviewer a specific mechanism to probe.
+>
+> [Walk through choosing indexes for a workload](<../../../SQL and PostgreSQL Engineering/02 Operating a Growing Database/02.03 - SQL and PostgreSQL Engineering - Choosing Indexes for a Workload.md>)
 
 > [!question]- Interviewer follow-ups
 >

@@ -224,6 +224,8 @@ Design the caching layer for a flash sale. How would you keep the site responsiv
 >
 > **Search terms** · flash sale hot key inventory reservation oversell idempotency
 >
+> **After your attempt** · [Walk through the guarded SQL reservation for the last unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
+>
 > [Reference](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
 >
 > [Related question REDIS-037](<05 - Redis and caching Atomic operations.md#redis-037>) · [Return to ranked index](<00 - Redis and caching Interview Index.md>)

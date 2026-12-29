@@ -22,6 +22,7 @@ An order lists a new line in memory but its foreign key is null. Which side owns
 > List<Line> lines = new ArrayList<>();
 >
 > void addLine(Line line) {
+>     if (line.purchase != null) throw new IllegalArgumentException("Line already has an owner");
 >     lines.add(line);
 >     line.purchase = this;
 > }
@@ -32,7 +33,7 @@ An order lists a new line in memory but its foreign key is null. Which side owns
 > Purchase purchase;
 > ~~~
 >
-> Add line 20 to purchase 2 using only lines.add. With cascade persist and a nullable purchase_id the child can be inserted with a null key. A fresh reload then finds no associated line. With addLine the inserted key is 2. Inspect the child table and read the collection again after clearing. In a schema requiring an owner, make the foreign key non-null so the broken write fails.
+> Add line 20 to purchase 2 using only lines.add. With cascade persist and a nullable purchase_id the child can be inserted with a null key. A fresh reload then finds no associated line. Call addLine with an unowned line and the inserted key is 2. The helper rejects a second owner because these lines use orphan removal. In a schema requiring an owner, make the foreign key non-null so an incomplete write fails.
 
 > [!question]- Interviewer follow-ups
 >
@@ -67,12 +68,14 @@ How do cascade PERSIST, cascade REMOVE and orphanRemoval differ when a line leav
 > ~~~java
 > // Purchase.lines uses cascade ALL and orphanRemoval = true.
 > var p = em.find(Purchase.class, 3L);
-> var line = em.find(Line.class, 30L);
+> var line = p.lines.stream()
+>     .filter(candidate -> Objects.equals(candidate.id, 30L))
+>     .findFirst().orElseThrow();
 > p.lines.remove(line);
 > line.purchase = null;
 > ~~~
 >
-> Purchase 3 starts with lines 30 and 31. Commit the change and look again in a fresh context. Line 30 has been deleted, while purchase 3 and line 31 remain. Delete purchase 3 in the next transaction and line 31 disappears too. With only cascade REMOVE and no orphan removal, unlinking a child while keeping the parent does not itself ask JPA to delete the child.
+> Purchase 3 starts with lines 30 and 31. Resolve line 30 from that purchase so a line belonging to another order cannot be changed here. Commit and reload in a fresh context. Line 30 has been deleted, while purchase 3 and line 31 remain. Delete purchase 3 in the next transaction and line 31 disappears too. With only cascade REMOVE, unlinking a child while keeping the parent does not itself ask JPA to delete the child.
 
 > [!question]- Interviewer follow-ups
 >

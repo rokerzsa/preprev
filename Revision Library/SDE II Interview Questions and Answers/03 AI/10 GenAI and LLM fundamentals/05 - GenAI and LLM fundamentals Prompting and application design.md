@@ -48,7 +48,7 @@ Design an invoice extractor that returns JSON. What should happen when the schem
 
 > [!example]- Reasoning and worked example
 >
-> The invoice shows subtotal USD 100.00, tax USD 8.00 and total USD 108.00. The model returns 10000 cents and cites the subtotal. The type and even the digits match the page, but the label is wrong. Require the total field to match 10800 cents and cross-check the arithmetic when discounts and fees are known.
+> The invoice shows subtotal USD 100.00, tax USD 8.00 and total USD 108.00. The model returns 10,000 cents and cites the subtotal. Resolve the citation and check that it points to the row labeled Total. Parse its currency and amount independently and compare them with the output. Here the total is 10,800 cents in USD. Reconcile the amount with line items, taxes, discounts and fees when those details are available.
 
 > [!question]- Interviewer follow-ups
 >

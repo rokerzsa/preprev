@@ -50,7 +50,7 @@ A reader repopulates stale data just after a successful update and invalidation.
 >
 > Reader A misses and captures generation 7, then reads version 7. Writer B commits version 8, advances the cache generation and deletes the old value together. A now tries to publish version 7. A short script compares 7 with 8 and refuses the fill. A can retry against the primary if its caller needs the latest value.
 >
-> Now C captures generation 8 after invalidation but reads version 7 from a lagging replica. The generation comparison alone passes. Store the minimum committed revision alongside the generation when invalidating. At publication atomically check both the generation and that the loaded revision meets this minimum. Reject 7, reload from the primary and admit 8.
+> Now C captures generation 8 after invalidation but reads version 7 from a lagging replica. The generation comparison alone passes. Store the minimum committed revision alongside the generation and advance it only when an invalidation carries a newer revision. At publication atomically check the generation and require the new value to be at least as recent as both that minimum and any value already cached. Reject 7, reload from the primary and admit 8.
 
 > [!question]- Interviewer follow-ups
 >
@@ -210,7 +210,7 @@ A database commit succeeds but cache invalidation fails. How would you recover r
 
 > [!example]- Reasoning and worked example
 >
-> Product 42 advances to version 9 and the application dies before deleting the cached version 8. A relay later finds the committed event and invalidates it. If the worker dies after deletion, redelivery is safe for correctness. Tracking the highest processed version also stops an old event from replacing newer data.
+> Product 42 advances to version 9 and the application dies before deleting the cached version 8. A relay later finds the committed event and invalidates it. If the worker dies after deletion, a replay of version 9 observes the same revision watermark. When version 8 arrives afterward, it cannot move the watermark backward or invalidate a newer value. Update the watermark and delete any older value atomically.
 
 > [!question]- Interviewer follow-ups
 >

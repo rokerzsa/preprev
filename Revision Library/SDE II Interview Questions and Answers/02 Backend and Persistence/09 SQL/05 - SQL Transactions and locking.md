@@ -2,6 +2,8 @@
 
 [SQL interview index](<00 - SQL Interview Index.md>)
 
+Load the [transaction practice data](<00 - SQL Interview Index.md#transaction-practice-data>) before running the account, stock, job and savepoint examples.
+
 [Rank 9 · SQL-027](#sql-027) · [Rank 10 · SQL-028](#sql-028) · [Rank 15 · SQL-029](#sql-029) · [Rank 21 · SQL-030](#sql-030) · [Rank 27 · SQL-031](#sql-031) · [Rank 32 · SQL-032](#sql-032) · [Rank 40 · SQL-033](#sql-033) · [Rank 47 · SQL-034](#sql-034)
 
 ## SQL-027
@@ -89,6 +91,8 @@ Two clients each read one remaining item from stock(sku, available). How can you
 > **Search terms** · conditional update, row lock, overselling, RETURNING
 >
 > [Reference](https://www.postgresql.org/docs/current/transaction-iso.html)
+>
+> [SQL lesson · Reserving the Last Unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
 >
 > [Related question SQL-027](<05 - SQL Transactions and locking.md#sql-027>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 
@@ -290,7 +294,16 @@ Multiple workers claim jobs(id, status, created_at). How would you use SKIP LOCK
 > RETURNING j.id, j.generation;
 > ~~~
 >
-> Add lease_until and a non-null generation counter starting at zero. Worker A claims job 1 at generation 1. The next claim gets job 2. If A dies and its lease expires, a later claim can take job 1 at generation 2. Require the current generation and running state when recording completion. An old generation-1 completion must affect zero rows. This prevents stale completion, not a repeat external payment.
+> Commit the claim before starting work. Worker A claims job 1 at generation 1 and the next claim gets job 2. To rehearse expiry, set job 1’s lease_until to a past time in the disposable database. The next claim can take job 1 at generation 2. Use the actual job ID and generation returned by your claim when recording completion:
+>
+> ~~~sql
+> UPDATE jobs
+> SET status = 'done', lease_until = NULL
+> WHERE id = 1 AND status = 'running' AND generation = 1
+> RETURNING id;
+> ~~~
+>
+> After job 1 is reclaimed, that generation-1 completion returns no row. A completion with generation 2 succeeds. Use a stable job ID to deduplicate any external effect separately.
 
 > [!question]- Interviewer follow-ups
 >

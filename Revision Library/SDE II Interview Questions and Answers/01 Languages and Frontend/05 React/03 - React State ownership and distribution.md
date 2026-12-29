@@ -12,7 +12,7 @@ Where would you store a search draft, applied filters, selected result, matching
 
 > [!success]- Interview answer
 >
-> I keep unfinished typing local. Applying a filter navigates to a URL that describes the committed search, sort and page. I put the selected ID there too if the detail view must be shareable. The data cache owns results by query, and the visible count comes from the rows. For paginated data the server supplies the total.
+> I keep unfinished typing local. Applying a filter navigates to a URL that describes the committed search, sort, page and selected result if Back must restore it. The data cache owns results by query, and the visible count comes from the rows. For paginated data the server supplies the total.
 
 > [!example]- Reasoning and worked example
 >
@@ -22,12 +22,15 @@ Where would you store a search draft, applied filters, selected result, matching
 >   search: string; rows: readonly Row[];
 > }) {
 >   const params = new URLSearchParams(search);
->   const selected = rows.find(r => r.id === params.get("id"));
->   return <p>{rows.length} on page · {selected?.title ?? "No selection"}</p>;
+>   const selectedId = params.get("id");
+>   const selected = rows.find(row => row.id === selectedId);
+>   const selection = selectedId === null ? "No selection" :
+>     selected?.title ?? `Selected result ${selectedId}`;
+>   return <p>{rows.length} on page · {selection}</p>;
 > }
 > ~~~
 >
-> Start at `?q=tea&id=7` with row 7 titled Green. The summary reads 1 on page · Green. Apply coffee by pushing `?q=coffee` and resetting the page and selection. Back restores the tea URL. The router supplies the previous search and the cache supplies tea rows. Keep coffee rows out of the restored view while tea reloads.
+> Start at `?q=tea&id=7` with row 7 titled Green. The summary reads 1 on page · Green. Apply coffee by pushing `?q=coffee` and resetting the page and selection. Back restores the tea URL. The router supplies the previous search and the cache supplies tea rows. While those rows reload or the selected result is on another page, the summary retains Selected result 7. Keep coffee rows out of the restored view.
 
 > [!question]- Interviewer follow-ups
 >

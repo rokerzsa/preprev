@@ -270,7 +270,7 @@ What process did you remove because it no longer helped?
 >
 > **Interviewer check and answer structure** · Recover the original control objective, demonstrate equivalent evidence and limit the change to redundant work.
 >
-> **Worked example** · During parallel operation a rerun attached results to the wrong build number. I keyed the record by artifact digest and reran the comparison. The owner kept the separate approval step and removed only manual transcription.
+> **Worked example** · During parallel operation a rerun attached results to the wrong build number. I linked each result to the artifact digest, configuration version and check run. The owner could see which evidence supported a release and kept the separate approval step. We removed the manual transcription after the records agreed.
 
 > [!question]- Interviewer follow-ups
 >

@@ -67,7 +67,7 @@ How do you add metrics, retries and logging without changing a payment client? D
 > }
 > ~~~
 >
-> The fake operation returns false once and then succeeds. One composition records one logical call, the other records two attempts. The boolean here models a known retryable outcome. A real payment timeout needs explicit handling of uncertain completion.
+> The fake operation returns false once and then succeeds. The outer counter records one logical request, while the inner counter records both attempts. Here false means a known retryable outcome. A payment timeout with an uncertain outcome requires reconciliation before another submission.
 
 > [!question]- Interviewer follow-ups
 >

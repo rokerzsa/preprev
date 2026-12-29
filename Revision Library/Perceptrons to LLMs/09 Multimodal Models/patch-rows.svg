@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 506" width="840" height="506" role="img" aria-labelledby="title desc">
 <title id="title">How a picture becomes four rows</title>
-<desc id="desc">Four square patches of a four by four image become four rows. Read each patch left to right, top to bottom. The bottom-right patch D maps to row 3.</desc>
+<desc id="desc">Four square patches of a four by four image become four rows. Read each patch left to right, top to bottom. The bottom-right patch D becomes the fourth row, with index 3.</desc>
 <rect x="0" y="0" width="840" height="506" rx="16" fill="#f4f8fc" stroke="none"/>
 <g font-family="Segoe UI, Arial, sans-serif">
 <text x="28" y="40" font-size="24" fill="#142d47" font-weight="700" text-anchor="start">How a picture becomes four rows</text>

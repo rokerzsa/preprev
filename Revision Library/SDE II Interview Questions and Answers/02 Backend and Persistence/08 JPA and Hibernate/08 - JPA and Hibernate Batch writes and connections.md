@@ -66,8 +66,10 @@ A long import exhausts heap even with JDBC batching enabled. Where do you flush,
 >         em.clear();
 >     }
 > }
-> em.flush();
-> recordCheckpoint(em, lastSourceId);
+> if (!chunk.isEmpty()) {
+>     em.flush();
+>     recordCheckpoint(em, lastSourceId);
+> }
 > ~~~
 >
 > With IDs 1–3 already present, the fixture commits 4–103 and 104–203. It flushes 204, clears the context and throws before commit. A fresh transaction sees checkpoint 203 and no row 204. Replaying 204 succeeds. Advance the checkpoint only for a fully processed nonempty chunk and use stable source IDs so another attempt cannot duplicate business effects.

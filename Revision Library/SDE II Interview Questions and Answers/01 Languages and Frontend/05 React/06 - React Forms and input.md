@@ -76,38 +76,43 @@ Design a keyboard-accessible autocomplete. How do focus, highlighted option, sel
 >   const [text, edit] = useState("");
 >   const [chosen, select] = useState("");
 >   const [open, show] = useState(false);
->   const [pos, move] = useState(-1);
+>   const [activeId, highlight] = useState<string | null>(null);
 >   const hits = cities.filter(c => c.name.startsWith(text));
->   const active = open ? hits[pos] : undefined;
->   function close() { show(false); move(-1); }
+>   const active = open ? hits.find(c => c.id === activeId) : undefined;
+>   const optionId = (city: City) => uid + "-" + encodeURIComponent(city.id);
+>   function close() { show(false); highlight(null); }
 >   function choose(c: City) { edit(c.name); select(c.id); close(); }
 >   return <>
 >     <label htmlFor={uid}>City</label>
 >     <input id={uid} role="combobox" value={text} aria-autocomplete="list"
 >       aria-expanded={open} aria-controls={uid+"-list"} onBlur={close}
->       aria-activedescendant={active ? uid+"-"+pos : undefined}
->       onChange={e => { edit(e.target.value); select(""); show(true); move(-1); }}
+>       aria-activedescendant={active ? optionId(active) : undefined}
+>       onChange={e => { edit(e.target.value); select(""); show(true); highlight(null); }}
 >       onKeyDown={e => {
 >         if (e.nativeEvent.isComposing) return;
 >         if (e.key === "Escape") close();
 >         if (e.key === "Enter" && active) { e.preventDefault(); choose(active); }
 >         if (hits.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
 >           e.preventDefault(); show(true);
->           move(e.key === "ArrowDown" ? (pos + 1) % hits.length :
->             pos <= 0 ? hits.length - 1 : pos - 1);
+>           const pos = hits.findIndex(c => c.id === active?.id);
+>           const next = e.key === "ArrowDown" ? (pos + 1) % hits.length :
+>             pos <= 0 ? hits.length - 1 : pos - 1;
+>           highlight(hits[next]?.id ?? null);
 >         }
 >       }} />
 >     <input type="hidden" name="cityId" value={chosen} disabled={!chosen} />
 >     <ul role="listbox" aria-label="Cities" id={uid+"-list"} hidden={!open}>
->       {hits.map((c,i) => <li key={c.id} id={uid+"-"+i} role="option"
->         aria-selected={i === pos} onMouseDown={e => e.preventDefault()}
+>       {hits.map(c => <li key={c.id} id={optionId(c)} role="option"
+>         aria-selected={c.id === active?.id}
+>         style={c.id === active?.id ? {outline: "2px solid currentColor"} : undefined}
+>         onMouseDown={e => e.preventDefault()}
 >         onClick={() => choose(c)}>{c.name}</li>)}
 >     </ul>
 >   </>;
 > }
 > ~~~
 >
-> Use Pune and Paris in that order. Type P and press Down twice. Paris is highlighted, focus stays on the input and FormData has no cityId. Enter selects Paris without submitting the form. Editing back to P removes its ID. Escape closes the suggestions without selecting Pune.
+> Use Pune and Paris with distinct nonempty IDs. Type P and press Down twice. Paris is highlighted, focus stays on the input and FormData has no cityId. Reversing the supplied list leaves Paris highlighted while it remains a match. Enter selects Paris without submitting the form. Editing back to P removes its ID. Escape closes the suggestions without selecting Pune.
 
 > [!question]- Interviewer follow-ups
 >
@@ -251,28 +256,30 @@ A form contains hundreds of fields with async validation. How would you avoid re
 > import {useEffect, useState} from "react";
 > type Check = (s: string, signal: AbortSignal) => Promise<boolean>;
 > export default function Handle({check}: {check: Check}) {
->   const [value, edit] = useState("");
->   const [status, set] = useState("");
+>   const [{value, revision}, edit] = useState({value: "", revision: 0});
+>   const [result, setResult] = useState<{revision: number; status: string}>();
 >   useEffect(() => {
 >     if (!value) return;
 >     const ctl = new AbortController();
 >     const timer = setTimeout(async () => {
 >       try {
 >         const ok = await check(value, ctl.signal);
->         if (!ctl.signal.aborted) set(ok ? "Available" : "Taken");
+>         if (!ctl.signal.aborted) setResult({revision, status: ok ? "Available" : "Taken"});
 >       } catch {
->         if (!ctl.signal.aborted) set("Unable to verify");
+>         if (!ctl.signal.aborted) setResult({revision, status: "Unable to verify"});
 >       }
 >     }, 250);
 >     return () => { clearTimeout(timer); ctl.abort(); };
->   }, [value, check]);
+>   }, [value, revision, check]);
+>   const status = !value ? "" : result?.revision === revision ? result.status : "Checking";
 >   return <><label>Handle<input name="handle" value={value} onChange={e => {
->     edit(e.target.value); set(e.target.value ? "Checking" : "");
+>     const value = e.currentTarget.value;
+>     edit(previous => ({value, revision: previous.revision + 1}));
 >   }} /></label><span role="status">{status}</span></>;
 > }
 > ~~~
 >
-> Use a stable check callback. Type al, wait for its request, then type ali. Resolve ali as available and al as taken afterward. The old signal is aborted, so Available stays visible. Clearing the input clears status. Record commits for an unrelated field to verify it remains independent.
+> Use a stable check callback. Type al, wait for its request, then type ali. Resolve ali as available and al as taken afterward. Available stays visible. Now type al again and confirm it shows Checking until the new request settles. The revision prevents an old result from appearing when the user returns to the same text. Clearing the field clears its status.
 
 > [!question]- Interviewer follow-ups
 >

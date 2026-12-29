@@ -21,6 +21,7 @@ Service objective, mitigation and recovery evidence  ___
 Access checks, tenant scope and sensitive data  ___
 Test, rollout stages, monitoring and rollback trigger  ___
 Baseline, result, unit, denominator, environment and period  ___
+Date I last checked the evidence  ___
 What I cannot claim and how I would measure it  ___
 Diagram to draw and first change I would make today  ___
 ~~~

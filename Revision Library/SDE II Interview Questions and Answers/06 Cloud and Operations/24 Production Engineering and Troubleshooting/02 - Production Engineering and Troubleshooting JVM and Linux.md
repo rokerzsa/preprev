@@ -35,6 +35,8 @@ A Java service is using several cores and requests are slow. How do you find the
 > **What if GC threads dominate?** Inspect allocation rate, GC logs and post-collection occupancy before blaming business logic.
 >
 > **Why be careful with jcmd?** Confirm the correct JVM, permissions and diagnostic impact. Use short approved captures and protect potentially sensitive output.
+>
+> **What if the request runs on a virtual thread?** The native ID identifies the platform carrier. A virtual thread can resume on another carrier, so use a virtual-thread-aware dump or a JFR recording to attribute work to the request.
 
 > [!hint]- Quick revision
 >

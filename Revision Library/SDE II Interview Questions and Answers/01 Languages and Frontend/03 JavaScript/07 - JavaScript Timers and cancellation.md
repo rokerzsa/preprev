@@ -244,6 +244,8 @@ A timeout built with `Promise.race` shows an error but the underlying request ke
 >
 > ~~~js
 > async function bounded(load, ms, clock, caller) {
+>   caller?.throwIfAborted();
+>   if (!Number.isFinite(ms) || ms <= 0) throw new RangeError("positive timeout required");
 >   const controller = new AbortController();
 >   const signal = caller ? AbortSignal.any([caller, controller.signal]) : controller.signal;
 >   const timer = clock.set(() => controller.abort(new Error("deadline")), ms);
@@ -281,9 +283,11 @@ A timeout built with `Promise.race` shows an error but the underlying request ke
 >     return new Response(new ReadableStream(), {status: 503});
 >   }, 500, clock);
 > } catch (error) { console.log(error.message, request.aborted, cleared); }
+> try { await bounded(() => { throw new Error("unexpected request"); }, 0, clock); }
+> catch (error) { console.log(error.message, cleared); }
 > ~~~
 >
-> **Expected:** `deadline 1` then `ok 2` then `HTTP 503 true 3`. The last fixture checks the signal. A real fetch wired to it stops reading the rejected response even if the body stalls. For a browser pass `signal => fetch(url, {signal})` as load and supply timer methods that delegate to setTimeout and clearTimeout. Returning the body promise without awaiting it in this try would enter finally too early and clear the timer before consumption finishes.
+> **Expected:** `deadline 1`, `ok 2`, `HTTP 503 true 3`, then `positive timeout required 3`. The 503 fixture checks the signal. A real fetch wired to it stops reading the rejected response even if the body stalls. A zero budget or an already-aborted caller stops before scheduling a timer or starting a request. For a browser pass `signal => fetch(url, {signal})` as load and use setTimeout and clearTimeout for the clock. Await body consumption inside the try so finally clears the timer after the body settles.
 
 > [!question]- Interviewer follow-ups
 >

@@ -94,7 +94,7 @@ For a past event, give your actual role and evidence. For a hypothetical, state 
 >
 > Reconstruct both endpoints and isolate attribution.
 >
-> “In our fictional staging run all 200 submissions received an ID within two seconds. The previous gateway timed out on 36. Completion is a different event, so I would need a matched file-readiness comparison to claim a faster export.”
+> “In staging all 200 submissions received an ID within two seconds. The previous gateway timed out on 36. To claim users got their exports faster, I’d compare time from submission to a usable download on equivalent reports and account for failures in both runs.”
 
 > [!question]- How would you prove business value?
 >

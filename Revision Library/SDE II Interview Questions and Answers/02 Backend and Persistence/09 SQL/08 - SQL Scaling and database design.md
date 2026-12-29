@@ -67,6 +67,10 @@ A large orders table is usually queried by month and old data expires monthly. W
 >     FOR VALUES FROM ('2026-01-01') TO ('2026-02-01');
 > CREATE TABLE orders_feb PARTITION OF monthly_orders
 >     FOR VALUES FROM ('2026-02-01') TO ('2026-03-01');
+> INSERT INTO monthly_orders VALUES (1, DATE '2026-01-31', 100),
+>                                   (2, DATE '2026-02-01', 100);
+> SELECT id, tableoid::regclass AS partition
+> FROM monthly_orders ORDER BY id;
 > EXPLAIN SELECT id FROM monthly_orders
 > WHERE ordered_on >= DATE '2026-02-01' AND ordered_on < DATE '2026-03-01';
 > ~~~
@@ -163,6 +167,8 @@ How would you enforce tenant isolation for orders(tenant_id, order_id) and lines
 >     FOREIGN KEY (tenant_id, order_id)
 >         REFERENCES tenant_orders(tenant_id, order_id)
 > );
+> INSERT INTO tenant_orders VALUES (1, 7), (2, 7), (2, 8);
+> INSERT INTO tenant_lines VALUES (1, 7, 1), (2, 7, 2);
 > SELECT o.order_id, l.line_no
 > FROM tenant_orders AS o
 > JOIN tenant_lines AS l USING (tenant_id, order_id)
@@ -170,7 +176,7 @@ How would you enforce tenant isolation for orders(tenant_id, order_id) and lines
 > ORDER BY o.order_id, l.line_no;
 > ~~~
 >
-> Insert order 7 for both tenants, with line 1 for tenant 1 and line 2 for tenant 2. The query returns only (7,1). Joining on order_id alone incorrectly brings back both lines even with the parent filter. If only tenant 2 owns order 8, inserting a tenant-1 line for order 8 must fail.
+> The query returns only (7,1). The composite join matches both parts of the order key. Separately try inserting a tenant-1 line for order 8. The foreign key rejects it because tenant 1 has no such order.
 
 > [!question]- Interviewer follow-ups
 >
@@ -208,6 +214,9 @@ A checkout system needs transactional orders, flexible product metadata and fast
 >     price_minor integer NOT NULL CHECK (price_minor >= 0),
 >     attributes jsonb NOT NULL CHECK (jsonb_typeof(attributes) = 'object')
 > );
+> INSERT INTO catalog VALUES
+>     ('shirt', 1200, '{"color":"blue","size":"M"}'),
+>     ('laptop', 85000, '{"memory_gb":16}');
 > SELECT sku, price_minor FROM catalog
 > WHERE attributes @> '{"color":"blue"}'::jsonb
 > ORDER BY sku;

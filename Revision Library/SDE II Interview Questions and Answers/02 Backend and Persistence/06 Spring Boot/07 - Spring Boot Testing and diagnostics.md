@@ -242,7 +242,7 @@ A repository test passes on an embedded database but fails on PostgreSQL. How wo
 
 > [!example]- Reasoning and worked example
 >
-> Suppose the repository filters a jsonb column using a PostgreSQL operator. Start a PostgreSQL Testcontainer for a JPA slice with Boot’s Testcontainers support, annotate the container with @ServiceConnection and select @AutoConfigureTestDatabase(replace = NONE). Include the driver and migration integration. Apply migrations from an empty schema, assert JDBC metadata names PostgreSQL, insert matching and nonmatching rows, flush and clear, then assert exactly the matching ID.
+> Suppose the repository filters a jsonb column using a PostgreSQL operator. In a JPA slice, use a PostgreSQL container with Boot’s spring-boot-testcontainers module and @ServiceConnection. Select @AutoConfigureTestDatabase(replace = NONE) to make the choice of database explicit. Include the PostgreSQL driver and migration integration. Apply migrations from an empty schema, verify JDBC metadata names PostgreSQL, insert matching and nonmatching rows, flush and clear, then check that the repository returns only the matching ID.
 
 > [!question]- Interviewer follow-ups
 >

@@ -142,6 +142,9 @@ For employees(id, manager_id), return the hierarchy below one manager with depth
 > [!example]- Reasoning and worked example
 >
 > ~~~sql
+> CREATE TEMP TABLE employees (id integer PRIMARY KEY, manager_id integer);
+> INSERT INTO employees VALUES (1, NULL), (2, 1), (3, 1), (4, 2);
+>
 > WITH RECURSIVE team(id, depth, path) AS (
 >     SELECT id, 0, ARRAY[id] FROM employees WHERE id = 1
 >     UNION ALL
@@ -153,7 +156,7 @@ For employees(id, manager_id), return the hierarchy below one manager with depth
 > SELECT id, depth FROM team WHERE depth > 0 ORDER BY depth, id;
 > ~~~
 >
-> Manager 1 has reports 2 and 3. Employee 4 reports to 2. The result is (2,1), (3,1), (4,2). Introduce a bad edge by making 4 the manager of 1. The path [1,2,4] already contains 1, so recursion stops on that branch. Report the data defect separately instead of treating the filtered output as proof of a valid tree.
+> The result is (2,1), (3,1), (4,2). Run `UPDATE employees SET manager_id = 4 WHERE id = 1` in the disposable session and rerun only the recursive query. The path [1,2,4] already contains 1, so recursion stops on that branch. Report the data defect separately. The filtered output does not establish that the source is a valid tree.
 
 > [!question]- Interviewer follow-ups
 >
@@ -186,6 +189,9 @@ Which known customers in orders(customer_id, status) have every status in requir
 > [!example]- Reasoning and worked example
 >
 > ~~~sql
+> CREATE TEMP TABLE required (status text PRIMARY KEY);
+> INSERT INTO required VALUES ('paid'), ('pending');
+>
 > WITH candidates AS (
 >     SELECT DISTINCT customer_id FROM orders
 >     WHERE customer_id IS NOT NULL

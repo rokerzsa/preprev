@@ -22,6 +22,9 @@ Would you deploy a vector database for a hundred documents? Show how an exact se
 >         return sum(x*y for x, y in zip(query, row[1], strict=True))
 >     visible = (row for row in rows if row[0] in allowed)
 >     return sorted(visible, key=lambda row: (-score(row), row[0]))[:k]
+>
+> rows = [("A", [0.8, 0.6]), ("B", [0, 1]), ("C", [1, 0])]
+> print([row_id for row_id, _ in search([1, 0], rows, {"A", "B"}, k=2)])
 > ~~~
 >
 > Take query [1, 0] and unit vectors A [0.8, 0.6], B [0, 1] and C [1, 0]. The service supplies an allowed set of A and B. Searching for two hits returns A then B. C has the highest global score but is ineligible. At 1,000 passages of 768 dimensions a scan evaluates 768,000 coordinate products before sorting.
@@ -199,6 +202,8 @@ A vector query requests ten results but returns two after a region filter. How d
 > Count eligible rows, inspect filter placement and compare with filtered exact results.
 >
 > **Search terms** · ANN filtering, selective predicates, iterative scan, underfilled results
+>
+> **After your attempt** · [Compare filtered PostgreSQL vector query plans](<../../../AI Engineering/06 Retrieval/06.01 - AI Engineering - PostgreSQL vector search.md#read-the-query-plans>)
 >
 > [Reference](https://github.com/pgvector/pgvector)
 >

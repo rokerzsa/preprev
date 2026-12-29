@@ -214,7 +214,7 @@ A schema-incompatible checkout release is live and the previous binary cannot re
 > Controlled reopening → monitor pending age and duplicates → later cleanup
 > ~~~
 >
-> Version A knows PAID and DECLINED. B writes PENDING after an uncertain provider response. Rolling back all readers to A would break those rows. Keep B’s compatible reader or patch A to recognize pending without treating it as paid or failed. For each unresolved attempt query its provider reference, then conditionally record the outcome and one fulfillment or compensation intent. Restore intake gradually and monitor pending age, duplicates and successful checkouts.
+> Version A knows PAID and DECLINED. B writes PENDING after an uncertain provider response. Keep B’s compatible reader or patch A to preserve the pending state. For each unresolved attempt, reconcile using its original provider reference or operation ID. Record the verified payment outcome once. Confirm fulfillment only when the stock allocation and other order conditions also hold, or record one compensation intent when they cannot be met. Restore intake gradually and monitor pending age, duplicates and successful checkouts.
 
 > [!question]- Interviewer follow-ups
 >

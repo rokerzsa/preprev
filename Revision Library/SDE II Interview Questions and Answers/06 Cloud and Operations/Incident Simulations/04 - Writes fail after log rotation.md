@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Drain the affected writer and use its supported log-reopen procedure or controlled restart. Verify that the old descriptor closes, allocated space falls and output reaches the intended log. Reconcile jobs whose saves failed before replaying them.
+> Drain the affected writer and use its supported log-reopen procedure. Before restarting, confirm that accepted jobs have a durable record or can be safely resumed. Verify that the old descriptor closes, allocated space falls and output reaches the intended log. Reconcile jobs whose saves failed before replaying them.
 >
 > **Example update.** New results on one host could not be saved. Other workers are taking new work. We are checking affected jobs and will update at 02:30 UTC.
 >

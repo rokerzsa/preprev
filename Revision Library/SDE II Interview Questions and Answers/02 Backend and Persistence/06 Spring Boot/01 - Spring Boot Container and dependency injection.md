@@ -255,7 +255,7 @@ OrderService requires InventoryService and InventoryService requires OrderServic
 > }
 > ~~~
 >
-> Remove the back references. Inventory now reserves by SKU and orders records the purchase. Both can be constructed before CheckoutFlow. With one transactional database, an escaping runtime failure in create rolls back the reservation. If inventory only needed an order lookup, extracting a narrow query service may be a smaller change.
+> Remove the back references. Inventory reserves by SKU and orders records the purchase. Both can be constructed before CheckoutFlow. Call place through the managed proxy and have both writes participate in its transaction. An escaping runtime failure then rolls back the reservation. If inventory only needs an order lookup, extracting a narrow query service may be a smaller change.
 
 > [!question]- Interviewer follow-ups
 >

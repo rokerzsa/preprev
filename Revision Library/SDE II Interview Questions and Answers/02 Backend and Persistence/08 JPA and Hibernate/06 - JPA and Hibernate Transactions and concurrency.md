@@ -126,6 +126,8 @@ For contested inventory, when would you choose optimistic locking, a pessimistic
 >
 > [Reference](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)
 >
+> [SQL lesson · Reserving the Last Unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
+>
 > [Related question JPA-037](<06 - JPA and Hibernate Transactions and concurrency.md#jpa-037>) · [Return to ranked index](<00 - JPA and Hibernate Interview Index.md>)
 
 ## JPA-039

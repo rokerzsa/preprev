@@ -92,7 +92,8 @@ How would you configure environment-specific settings and secrets while keeping 
 > [!example]- Reasoning and worked example
 >
 > ~~~python
-> from pydantic import SecretStr
+> from fastapi import FastAPI
+> from pydantic import Field, SecretStr
 > from pydantic_settings import BaseSettings, SettingsConfigDict
 >
 > class Settings(BaseSettings):
@@ -100,7 +101,7 @@ How would you configure environment-specific settings and secrets while keeping 
 >     timeout_ms: int = Field(gt=0)
 >     api_key: SecretStr
 >
-> def create_app(settings=None):
+> def create_app(settings: Settings | None = None):
 >     instance = FastAPI()
 >     instance.state.settings = settings if settings is not None else Settings()
 >     return instance

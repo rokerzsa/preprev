@@ -9,19 +9,16 @@ import useCourses from './useCourses';
 import {GoalMark, GoalStats} from './GoalMark';
 import goalPractice from './goalPractice';
 import {amazon, amazonWeekOneTasks} from './weekOne';
-import {countChecked, StudyChecklist, StudyStorageNote, useStudyProgress} from './studyProgress';
+import {goalCompletion, useGuideProgress} from './goalProgress';
+import {resetStudyProgress, StudyChecklist, StudyStorageNote} from './studyProgress';
 
-const weekOneChecks = Object.values(amazonWeekOneTasks).flatMap(task => task.criteria);
-
-function AmazonWeekOne({week, lessonPath}) {
-  const progress = useStudyProgress(weekOneChecks);
-  const count = countChecked(weekOneChecks, progress);
+function AmazonWeekOne({week, state, progress, lessonPath}) {
   return (
-    <li id="week-1" className="studyWeek">
+    <li id="week-1" className="studyWeek" tabIndex={-1}>
       <Heading as="h3">Week 1 · {week.title}</Heading>
       <p>{week.learn}</p>
       {progress.ready && <p className="studyStatus" aria-live="polite">
-        {count === weekOneChecks.length ? 'Week 1 complete' : 'Week 1'} · {count} of {weekOneChecks.length} checks done
+        {state.complete ? 'Week 1 complete' : 'Week 1'} · {state.count} of {state.criteria.length} checks done
       </p>}
       {week.links.map(link => {
         const task = amazonWeekOneTasks[link.id];
@@ -36,9 +33,18 @@ function AmazonWeekOne({week, lessonPath}) {
         </div>
         );
       })}
-      <StudyStorageNote progress={progress} />
-      {progress.ready && count === weekOneChecks.length && <a href="#week-2">Continue to Week 2</a>}
+      {progress.ready && state.complete && <a href="#week-2">Continue to Week 2</a>}
     </li>
+  );
+}
+
+function GoalCheck({criterion, progress}) {
+  return (
+    <label className="goalCompletionCheck">
+      <input type="checkbox" disabled={!progress.ready} checked={Boolean(progress.checked[criterion.id])}
+        onChange={event => progress.setChecked(criterion.id, event.currentTarget.checked)} />
+      <span>{criterion.label}</span>
+    </label>
   );
 }
 
@@ -63,12 +69,37 @@ export default function GoalGuide({slug}) {
   const questionBank = courses.find(course => course.key === 'questions');
   const {docs} = useLatestVersion();
   const {hash} = useLocation();
+  const [nativeHash, setNativeHash] = React.useState(hash);
+  const {plans, progress} = useGuideProgress(slug);
+  const plan = plans[slug];
+  const completion = goalCompletion(plan, progress.checked);
   const [openMonths, setOpenMonths] = React.useState({1: true});
+  const [remainingOnly, setRemainingOnly] = React.useState(false);
+  const [resetMessage, setResetMessage] = React.useState('');
   React.useEffect(() => {
-    const match = /^#month-([1-6])$/.exec(hash);
-    const month = match?.[1] ?? (slug === amazon && /^#week-[12]$/.test(hash) ? 1 : undefined);
-    if (month) setOpenMonths(months => ({...months, [month]: true}));
-  }, [hash, slug]);
+    function syncHash() {
+      setNativeHash(window.location.hash);
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [hash]);
+  React.useEffect(() => {
+    const monthLink = /^#(?:month|assessment)-([1-6])$/.exec(nativeHash);
+    const weekLink = /^#week-([1-9]|1\d|2[0-4])$/.exec(nativeHash);
+    const month = monthLink ? Number(monthLink[1]) : weekLink && Math.ceil(Number(weekLink[1]) / 4);
+    if (!month && nativeHash !== '#rehearsal') return;
+    if (month) {
+      setOpenMonths(months => ({...months, [month]: true}));
+      setRemainingOnly(false);
+    }
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(nativeHash.slice(1));
+      target?.focus({preventScroll: true});
+      target?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [nativeHash]);
   const byId = new Map(docs.map(doc => [doc.id, doc]));
   const source = sources[slug];
   const practice = goalPractice[slug];
@@ -80,15 +111,33 @@ export default function GoalGuide({slug}) {
     return doc.path + query + (anchor ? '#' + anchor : '');
   }
 
-  function lessonLinks(links, monthNumber) {
+  function lessonLinks(links, monthNumber, state) {
     return (
       <ul className="goalLessons">
         {links.map(link => {
           const path = lessonPath(link);
-          return <li key={path}><Link to={addGoal(path, slug, monthNumber)}>{link.label}</Link></li>;
+          const chapter = state.practice.find(item => item.docId === link.id);
+          return (
+            <li key={path}>
+              <Link to={addGoal(path, slug, monthNumber, state.number)}>{link.label}</Link>
+              {chapter && progress.ready && <span className="studyTag">
+                {chapter.complete ? ' · Practice complete' : chapter.started ? ' · Practice in progress' : ' · Practice remaining'}
+              </span>}
+            </li>
+          );
         })}
       </ul>
     );
+  }
+
+  function reset(all) {
+    const question = all
+      ? 'Clear all Preprev progress saved in this browser, including shared topics and all goals?'
+      : 'Clear this goal’s deliverables, assessments and final rehearsal? Shared topic checks and other goals will stay checked.';
+    if (!window.confirm(question)) return;
+    setResetMessage(resetStudyProgress(all ? '' : plan.namespace)
+      ? all ? 'All Preprev progress was reset.' : 'Goal progress was reset. Shared topic checks are still saved.'
+      : 'Progress could not be fully cleared in this browser.');
   }
 
   return (
@@ -116,6 +165,22 @@ export default function GoalGuide({slug}) {
         </nav>
         <section id="roadmap" className="goalSection goalRoadmap">
           <Heading as="h2">Six-month study plan</Heading>
+          <div className="goalProgressPanel">
+            <div aria-live="polite">
+              {progress.ready && <>
+                <strong>{completion.weeksDone} of 24 weeks complete · {24 - completion.weeksDone} left</strong>
+                <p>{completion.monthsDone} of 6 months complete · {completion.complete ? 'Goal complete' : 'Goal in progress'}</p>
+              </>}
+            </div>
+            {progress.ready && <div className="goalProgressActions">
+              <Link className="button button--primary" to={'#' + completion.next.target} onClick={() => setRemainingOnly(false)}>
+                {completion.complete ? 'Review final rehearsal' : 'Continue to ' + completion.next.label}
+              </Link>
+              <button type="button" className="button button--secondary" aria-pressed={remainingOnly}
+                onClick={() => setRemainingOnly(value => !value)}>Remaining only</button>
+            </div>}
+            <StudyStorageNote progress={progress} />
+          </div>
           <p className="goalPace">{goal.audience}</p>
           <p className="goalPace"><strong>Before you start</strong> {goal.prerequisites}</p>
           <ul className="goalPace" aria-label="What you will be able to do">
@@ -123,8 +188,12 @@ export default function GoalGuide({slug}) {
           </ul>
           <p className="goalPace">{goal.pace}</p>
           <div className="goalMonths">
-            {goal.months.map((month, index) => (
+            {goal.months.map((month, index) => {
+              const monthState = completion.months[index];
+              if (remainingOnly && monthState.complete) return null;
+              return (
               <details className="goalMonth" key={month.title} id={'month-' + (index + 1)}
+                tabIndex={-1}
                 open={Boolean(openMonths[index + 1])}
                 onToggle={event => {
                   const open = event.currentTarget.open;
@@ -134,27 +203,51 @@ export default function GoalGuide({slug}) {
                 }}>
                 <summary>
                   <span>Month {index + 1}</span>
-                  <strong>{month.title}</strong>
+                  <strong>{month.title}{progress.ready &&
+                    <small className="goalMonthProgress">{monthState.weeks.filter(week => week.complete).length} of 4 weeks · {monthState.complete ? 'Complete' : monthState.assessmentDone ? 'Assessment complete' : 'Assessment remaining'}</small>}</strong>
                 </summary>
                 <div className="goalMonthBody">
                   <ol className="goalWeeks" start={index * 4 + 1}>
-                    {month.weeks.map((week, weekIndex) => slug === amazon && index === 0 && weekIndex === 0
-                      ? <AmazonWeekOne key={week.title} week={week} lessonPath={lessonPath} />
-                      : (
-                      <li key={week.title} id={slug === amazon && index === 0 && weekIndex === 1 ? 'week-2' : undefined}>
-                        <Heading as="h3">Week {index * 4 + weekIndex + 1} · {week.title}</Heading>
+                    {month.weeks.map((week, weekIndex) => {
+                      const state = monthState.weeks[weekIndex];
+                      if (remainingOnly && state.complete) return null;
+                      if (slug === amazon && state.number === 1) {
+                        return <AmazonWeekOne key={week.progressId} week={week} state={state} progress={progress} lessonPath={lessonPath} />;
+                      }
+                      return (
+                      <li key={week.progressId} id={state.target} className="studyWeek" tabIndex={-1}>
+                        <Heading as="h3">Week {state.number} · {week.title}</Heading>
                         <p>{week.learn}</p>
                         <p><strong>Practise</strong> {week.practice}</p>
-                        <p><strong>Show</strong> {week.output}</p>
-                        {lessonLinks(week.links, index + 1)}
+                        {state.practice.length > 0 && <p><strong>Chapter practice</strong> Attempt and review at least one problem in each chapter below.</p>}
+                        {lessonLinks(week.links, index + 1, state)}
+                        {state.shared.map(topic => <StudyChecklist key={topic.id + (topic.anchor ?? '')}
+                          title={'Required topic · ' + topic.label} criteria={topic.criteria} progress={progress} />)}
+                        {state.usesRehearsal && <p>
+                          <a href="#rehearsal">Final rehearsal</a>
+                          {progress.ready && (completion.rehearsalDone ? ' · Complete' : ' · Required')}
+                        </p>}
+                        <p><strong>Deliverable</strong> {week.output}</p>
+                        <GoalCheck criterion={state.deliverable} progress={progress} />
+                        {progress.ready && <p className="studyStatus">
+                          {state.complete ? 'Week complete' : state.started ? 'Week in progress' : 'Week remaining'}
+                        </p>}
                       </li>
-                    ))}
+                      );
+                    })}
                   </ol>
-                  <p className="goalCheck"><strong>Month-end check</strong> {month.outcome}</p>
-                  <p className="goalRetry"><strong>To retry</strong> {month.retry}</p>
+                  {(!remainingOnly || !monthState.assessmentDone) && (
+                    <div id={monthState.target} className="goalAssessment" tabIndex={-1}>
+                      <p className="goalCheck"><strong>Month {monthState.number} assessment</strong> {month.outcome}</p>
+                      <p className="goalRetry"><strong>To retry</strong> {month.retry}</p>
+                      <GoalCheck criterion={monthState.assessment} progress={progress} />
+                    </div>
+                  )}
                 </div>
               </details>
-            ))}
+              );
+            })}
+            {remainingOnly && completion.monthsDone === plan.months.length && <p>All six months are complete.</p>}
           </div>
           {source && <p className="goalRoadmapNote">{source.note} Check your invitation for the format of your rounds. <a href={source.href}>{source.label}</a></p>}
         </section>
@@ -195,10 +288,11 @@ export default function GoalGuide({slug}) {
             ))}
           </ul>
         </section>
-        <section id="rehearsal" className="goalSection goalFinal">
+        <section id="rehearsal" className="goalSection goalFinal" tabIndex={-1}>
           <Heading as="h2">Final rehearsal</Heading>
           <p>{goal.challenge}</p>
           <p><strong>What to demonstrate</strong> {goal.criteria}</p>
+          <GoalCheck criterion={plan.rehearsal} progress={progress} />
         </section>
         {slug !== 'sales-marketing' && (
           <section id="resources" className="goalSection">
@@ -206,6 +300,15 @@ export default function GoalGuide({slug}) {
             <p>Use the question bank for extra practice by topic. <Link to={scoped(questionBank.to)}>{questionBank.label}</Link></p>
           </section>
         )}
+        {progress.ready && <details className="goalReset">
+          <summary>Manage saved progress</summary>
+          <p>Progress is available on this site in this browser. Clearing site data removes it.</p>
+          <div className="goalProgressActions">
+            <button className="button button--secondary" type="button" onClick={() => reset(false)}>Reset this goal</button>
+            <button className="button button--secondary" type="button" onClick={() => reset(true)}>Reset all progress</button>
+          </div>
+          <p role="status">{resetMessage}</p>
+        </details>}
       </main>
     </Layout>
   );

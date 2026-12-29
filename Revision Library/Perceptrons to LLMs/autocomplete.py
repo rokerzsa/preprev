@@ -1,7 +1,7 @@
 """Small CPU course project. Run python autocomplete.py all, or --help.
 
-Five predictors see the same support tickets. See make_data, score, fit,
-supervise and benchmark in that order. No network access or external dataset.
+The bigram, MLP, RNN, LSTM and both GPT variants see the same synthetic
+support tickets. See make_data, score, fit, supervise and benchmark.
 """
 import argparse
 import json

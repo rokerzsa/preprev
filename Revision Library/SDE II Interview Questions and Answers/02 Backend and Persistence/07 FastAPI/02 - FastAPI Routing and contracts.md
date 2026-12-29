@@ -248,7 +248,7 @@ Accept repeated tag query parameters, a hyphenated request header and an optiona
 
 > [!success]- Interview answer
 >
-> I’d declare Query explicitly for a repeated list, Header for the request ID and Cookie for the optional session hint. A bare list can be interpreted as a request body. Header converts underscores in Python names to hyphens by default, or I can specify an alias.
+> I’d declare Query explicitly for repeated tags, Header for the request ID and Cookie for an optional preference such as theme. A bare list can be interpreted as a request body. Header converts underscores in Python names to hyphens by default, or I can specify an alias.
 
 > [!example]- Reasoning and worked example
 >

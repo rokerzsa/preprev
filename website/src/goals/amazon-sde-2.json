@@ -16,9 +16,11 @@
   "months": [
     {
       "title": "Data structures and Java foundations",
+      "progressId": "data-structures-and-java-foundations",
       "weeks": [
         {
           "title": "Shared arrays and decisions you owned",
+          "progressId": "shared-arrays-and-decisions-you-owned",
           "learn": "Trace what happens when two Java variables share an array. Then practise explaining two decisions you owned.",
           "practice": "Predict what each variable sees. Use the story template to outline two real decisions.",
           "output": "Explain the array changes and describe who depended on each decision and what happened.",
@@ -35,13 +37,25 @@
         },
         {
           "title": "Arrays, hashing and lists",
+          "progressId": "arrays-hashing-and-lists",
           "learn": "Follow the array, string, hash table and linked list chapters.",
           "practice": "Implement an insertion in an array and a linked list. Check an empty list and deletion of its last node.",
           "output": "Compare lookup and update costs when reservations must be found by ID.",
           "links": [
             {
-              "label": "Data structures index",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+              "label": "Arrays",
+              "id": "Data Structures and Algorithm/01 Data Structures/01 Arrays and Strings/01.00 - Arrays",
+              "required": true
+            },
+            {
+              "label": "Hash tables",
+              "id": "Data Structures and Algorithm/01 Data Structures/02 Hash Tables/02.00 - Hash Tables",
+              "required": true
+            },
+            {
+              "label": "Singly linked lists in Java",
+              "id": "Data Structures and Algorithm/01 Data Structures/03 Lists/03.03 - Singly Linked List Implementation in Java",
+              "required": true
             },
             {
               "label": "Core Java",
@@ -51,33 +65,49 @@
         },
         {
           "title": "Stacks, queues, trees and heaps",
+          "progressId": "stacks-queues-trees-and-heaps",
           "learn": "Compare LIFO, FIFO, ordered search and priority selection.",
           "practice": "Build a FIFO waitlist, then add urgency and replay tied arrivals and cancellations.",
           "output": "Give costs for adding, cancelling and serving a request under each rule.",
           "links": [
             {
-              "label": "Data structures index",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+              "label": "Stacks and queues",
+              "id": "Data Structures and Algorithm/01 Data Structures/04 Stacks and Queues/04.00 - Stacks and Queues",
+              "required": true
             },
             {
               "label": "Trees and BSTs",
+              "required": true,
               "id": "Data Structures and Algorithm/01 Data Structures/05 Trees/05.00 - Trees and Binary Search Trees"
+            },
+            {
+              "label": "Heaps and priority queues",
+              "id": "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.00 - Heaps and Priority Queues",
+              "required": true
             }
           ]
         },
         {
           "title": "Graphs, tries and disjoint sets",
+          "progressId": "graphs-tries-and-disjoint-sets",
           "learn": "Study adjacency representations, prefix queries and connectivity under edge additions.",
           "practice": "Model task dependencies, autocomplete and incremental connectivity.",
           "output": "Explain which structure each task needs and what breaks if the workload changes.",
           "links": [
             {
               "label": "Graphs",
+              "required": true,
               "id": "Data Structures and Algorithm/01 Data Structures/07 Graphs/07.00 - Graphs"
             },
             {
-              "label": "Tries and disjoint sets",
-              "id": "Data Structures and Algorithm/01 Data Structures/08 Tries and Disjoint Sets/08.00 - Tries"
+              "label": "Tries",
+              "id": "Data Structures and Algorithm/01 Data Structures/08 Tries and Disjoint Sets/08.00 - Tries",
+              "required": true
+            },
+            {
+              "label": "Disjoint sets",
+              "id": "Data Structures and Algorithm/01 Data Structures/08 Tries and Disjoint Sets/08.02 - Disjoint Sets",
+              "required": true
             }
           ]
         }
@@ -87,64 +117,106 @@
     },
     {
       "title": "Algorithms and trade-offs",
+      "progressId": "algorithms-and-trade-offs",
       "weeks": [
         {
           "title": "Recursion, sorting and boundary search",
+          "progressId": "recursion-sorting-and-boundary-search",
           "learn": "Trace recursive calls, compare sorting costs and derive a binary-search boundary.",
           "practice": "Find the first valid position on repeated values, a single element and an empty range.",
           "output": "State your invariant and show why each step shrinks the interval.",
           "links": [
             {
-              "label": "Algorithms index",
-              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+              "label": "Recursion",
+              "id": "Data Structures and Algorithm/02 Algorithms/00 Foundations/00.01 - Recursion",
+              "required": true
+            },
+            {
+              "label": "Comparison sorting patterns",
+              "id": "Data Structures and Algorithm/02 Algorithms/01 Sorting/01.01 - Comparison Sorting Patterns",
+              "required": true
+            },
+            {
+              "label": "Binary search boundaries",
+              "id": "Data Structures and Algorithm/02 Algorithms/02 Binary Search/02.01 - Binary Search Boundaries",
+              "required": true
             }
           ]
         },
         {
           "title": "Range patterns and traversals",
+          "progressId": "range-patterns-and-traversals",
           "learn": "Compare scans and precomputed sums. Study tree traversals, BFS and DFS.",
           "practice": "Trace a range query before and after an update and traverse a disconnected graph.",
           "output": "Defend a range representation and account for memory used by the traversal.",
           "links": [
             {
               "label": "Array and range patterns",
-              "id": "Data Structures and Algorithm/02 Algorithms/03 Array and Range Patterns/03.00 - Array and Range Patterns"
+              "id": "Data Structures and Algorithm/02 Algorithms/03 Array and Range Patterns/03.00 - Array and Range Patterns",
+              "required": true
+            },
+            {
+              "label": "Tree traversals",
+              "id": "Data Structures and Algorithm/02 Algorithms/04 Tree Traversals/04.00 - Tree Traversals"
             },
             {
               "label": "Graph traversals",
-              "id": "Data Structures and Algorithm/02 Algorithms/05 Graph Traversals/05.00 - Graph Traversals"
+              "id": "Data Structures and Algorithm/02 Algorithms/05 Graph Traversals/05.00 - Graph Traversals",
+              "required": true
             }
           ]
         },
         {
           "title": "Backtracking, greedy and weighted graphs",
+          "progressId": "backtracking-greedy-and-weighted-graphs",
           "learn": "Study undoing choices, justifying a greedy step, finding shortest paths and spanning trees.",
           "practice": "Compare a greedy interval rule with enumeration. Use the same graph for a shortest route and a cheapest connecting network.",
           "output": "Give a counterexample to a greedy rule and distinguish what the graph solutions optimize.",
           "links": [
             {
+              "label": "Backtracking",
+              "id": "Data Structures and Algorithm/02 Algorithms/06 Backtracking/06.00 - Backtracking"
+            },
+            {
               "label": "Greedy algorithms",
-              "id": "Data Structures and Algorithm/02 Algorithms/07 Greedy/07.00 - Greedy Algorithms"
+              "id": "Data Structures and Algorithm/02 Algorithms/07 Greedy/07.00 - Greedy Algorithms",
+              "required": true
             },
             {
               "label": "Shortest paths",
-              "id": "Data Structures and Algorithm/02 Algorithms/08 Shortest Paths/08.00 - Shortest Paths"
+              "id": "Data Structures and Algorithm/02 Algorithms/08 Shortest Paths/08.00 - Shortest Paths",
+              "required": true
+            },
+            {
+              "label": "Minimum spanning trees",
+              "id": "Data Structures and Algorithm/02 Algorithms/09 Minimum Spanning Trees/09.00 - Minimum Spanning Trees"
             }
           ]
         },
         {
           "title": "DP, pointers, monotonic structures and bits",
+          "progressId": "dp-pointers-monotonic-structures-and-bits",
           "learn": "Finish the algorithm reading sequence from DP through bits.",
           "practice": "Derive one recurrence from exhaustive choices. Trace a pointer or stack update and verify a bit operation on a tiny input.",
           "output": "Explain the recurrence, base cases and cost without using the worked answer.",
           "links": [
             {
               "label": "Dynamic programming",
-              "id": "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming/10.00 - Dynamic Programming"
+              "id": "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming/10.00 - Dynamic Programming",
+              "required": true
+            },
+            {
+              "label": "Fast and slow pointers",
+              "id": "Data Structures and Algorithm/02 Algorithms/11 Linked List Patterns/11.00 - Fast and Slow Pointers"
             },
             {
               "label": "Monotonic stacks",
-              "id": "Data Structures and Algorithm/02 Algorithms/12 Monotonic Structures/12.00 - Monotonic Stacks"
+              "id": "Data Structures and Algorithm/02 Algorithms/12 Monotonic Structures/12.00 - Monotonic Stacks",
+              "required": true
+            },
+            {
+              "label": "Bit manipulation foundations",
+              "id": "Data Structures and Algorithm/02 Algorithms/13 Bit Manipulation/13.00 - Bit Manipulation Foundations"
             }
           ]
         }
@@ -154,56 +226,106 @@
     },
     {
       "title": "Problem solving · chapters 01–12",
+      "progressId": "problem-solving-chapters-01-12",
       "weeks": [
         {
           "title": "Chapters 01–03 · scanning, rank and counting",
+          "progressId": "chapters-01-03-scanning-rank-and-counting",
           "learn": "Begin the numbered problem sequence. Distinguish lookup, rank and frequency.",
           "practice": "Attempt a problem before seeing the guided solution and note what made the first approach expensive.",
           "output": "Trace the state on an input with duplicates and explain the cost.",
           "links": [
             {
-              "label": "Problem solving index",
-              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+              "label": "01 · Array Scanning and Rank Selection",
+              "id": "Data Structures and Algorithm/03 Problem Solving/01.00 - Array Scanning and Rank Selection Interview Path",
+              "practiceChapter": "01"
+            },
+            {
+              "label": "02 · Frequency Counting and Majority Voting",
+              "id": "Data Structures and Algorithm/03 Problem Solving/02.00 - Frequency Counting and Majority Voting Interview Path",
+              "practiceChapter": "02"
+            },
+            {
+              "label": "03 · Hashing and Missing Values",
+              "id": "Data Structures and Algorithm/03 Problem Solving/03.00 - Hashing and Missing Values Interview Path",
+              "practiceChapter": "03"
             }
           ]
         },
         {
           "title": "Chapters 04–06 · mutation, pairs and signatures",
+          "progressId": "chapters-04-06-mutation-pairs-and-signatures",
           "learn": "Study in-place changes, pair contracts and anagram grouping.",
           "practice": "Solve a pair problem under two output rules. For the behavioral rehearsal, choose a real customer decision and say what you observed that changed your plan.",
           "output": "Explain why input order or duplicate counting changes the solution. In the behavioral answer, name your action and one customer outcome you can verify.",
           "links": [
             {
-              "label": "Chapter 04",
-              "id": "Data Structures and Algorithm/03 Problem Solving/04.00 - In-Place Array Changes Interview Path"
+              "label": "04 · In-Place Array Changes",
+              "id": "Data Structures and Algorithm/03 Problem Solving/04.00 - In-Place Array Changes Interview Path",
+              "practiceChapter": "04"
+            },
+            {
+              "label": "05 · Pair Sum",
+              "id": "Data Structures and Algorithm/03 Problem Solving/05.00 - Pair Sum Interview Path",
+              "practiceChapter": "05"
+            },
+            {
+              "label": "06 · Anagram Recognition and Grouping",
+              "id": "Data Structures and Algorithm/03 Problem Solving/06.00 - Anagram Recognition and Grouping Interview Path",
+              "practiceChapter": "06"
             },
             {
               "label": "Customer Obsession",
-              "id": "Amazon Leadership Principles/02.01 - Amazon Leadership Principles - Customer Obsession"
+              "id": "Amazon Leadership Principles/02.01 - Amazon Leadership Principles - Customer Obsession",
+              "required": true
             }
           ]
         },
         {
           "title": "Chapters 07–09 · ranges, windows and search",
+          "progressId": "chapters-07-09-ranges-windows-and-search",
           "learn": "Compare range sums, window conditions and binary search boundaries.",
           "practice": "Retry a missed problem with signed values or repeated boundaries.",
           "output": "Show where a shrinking window fails and justify the replacement.",
           "links": [
             {
-              "label": "Chapter 07",
-              "id": "Data Structures and Algorithm/03 Problem Solving/07.00 - Contiguous Range Sum Interview Path"
+              "label": "07 · Contiguous Range Sum",
+              "id": "Data Structures and Algorithm/03 Problem Solving/07.00 - Contiguous Range Sum Interview Path",
+              "practiceChapter": "07"
+            },
+            {
+              "label": "08 · Sliding Windows",
+              "id": "Data Structures and Algorithm/03 Problem Solving/08.00 - Sliding Windows Interview Path",
+              "practiceChapter": "08"
+            },
+            {
+              "label": "09 · Binary Search",
+              "id": "Data Structures and Algorithm/03 Problem Solving/09.00 - Binary Search Interview Path",
+              "practiceChapter": "09"
             }
           ]
         },
         {
           "title": "Chapters 10–12 · lists, stacks and trees",
+          "progressId": "chapters-10-12-lists-stacks-and-trees",
           "learn": "Study pointer operations, stack invariants and BST ordering.",
           "practice": "Solve a fresh problem aloud and redo one list problem from a blank page. Retell your customer story with a concrete result.",
           "output": "Trace a safe pointer change and explain the effect of your own decision.",
           "links": [
             {
-              "label": "Chapter 10",
-              "id": "Data Structures and Algorithm/03 Problem Solving/10.00 - Linked-List Pointers and Mutation Interview Path"
+              "label": "10 · Linked-List Pointers and Mutation",
+              "id": "Data Structures and Algorithm/03 Problem Solving/10.00 - Linked-List Pointers and Mutation Interview Path",
+              "practiceChapter": "10"
+            },
+            {
+              "label": "11 · Stacks Deques and Water Problems",
+              "id": "Data Structures and Algorithm/03 Problem Solving/11.00 - Stacks Deques and Water Problems Interview Path",
+              "practiceChapter": "11"
+            },
+            {
+              "label": "12 · Binary Tree and BST",
+              "id": "Data Structures and Algorithm/03 Problem Solving/12.00 - Binary Tree and BST Interview Path",
+              "practiceChapter": "12"
             },
             {
               "label": "Behavioral story bank",
@@ -217,64 +339,121 @@
     },
     {
       "title": "Problems 13–24 and object design",
+      "progressId": "problems-13-24-and-object-design",
       "weeks": [
         {
           "title": "Chapters 13–15 · tries, heaps and traversal",
+          "progressId": "chapters-13-15-tries-heaps-and-traversal",
           "learn": "Practise prefix lookup, priority and grid search. Read the design foundations.",
           "practice": "Compare a map with a trie and sketch a reservation model with a single owner for each hold.",
           "output": "Explain a data structure invariant and who protects the hold.",
           "links": [
             {
-              "label": "Chapter 13",
-              "id": "Data Structures and Algorithm/03 Problem Solving/13.00 - Tries and Dictionary Queries Interview Path"
+              "label": "13 · Tries and Dictionary Queries",
+              "id": "Data Structures and Algorithm/03 Problem Solving/13.00 - Tries and Dictionary Queries Interview Path",
+              "practiceChapter": "13"
+            },
+            {
+              "label": "14 · Heaps Selection and Streams",
+              "id": "Data Structures and Algorithm/03 Problem Solving/14.00 - Heaps Selection and Streams Interview Path",
+              "practiceChapter": "14"
+            },
+            {
+              "label": "15 · Graph and Grid Traversal",
+              "id": "Data Structures and Algorithm/03 Problem Solving/15.00 - Graph and Grid Traversal Interview Path",
+              "practiceChapter": "15"
             },
             {
               "label": "Design foundations",
-              "id": "Design Pattern and System Design/00.01 - Design Pattern and System Design - Start Here"
+              "id": "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations",
+              "required": true
             }
           ]
         },
         {
           "title": "Chapters 16–18 · ordering, intervals and search",
+          "progressId": "chapters-16-18-ordering-intervals-and-search",
           "learn": "Study graph ordering, intervals and backtracking. Read the low-level design entry.",
           "practice": "Draw reservation prerequisites and add expiry to a small state table.",
           "output": "Point to the guard that rejects confirmation after expiry.",
           "links": [
             {
-              "label": "Chapter 16",
-              "id": "Data Structures and Algorithm/03 Problem Solving/16.00 - Graph Ordering Interview Path"
+              "label": "16 · Graph Ordering",
+              "id": "Data Structures and Algorithm/03 Problem Solving/16.00 - Graph Ordering Interview Path",
+              "practiceChapter": "16"
             },
             {
-              "label": "Low-level design",
-              "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+              "label": "17 · Interval Operations and Scheduling",
+              "id": "Data Structures and Algorithm/03 Problem Solving/17.00 - Interval Operations and Scheduling Interview Path",
+              "practiceChapter": "17"
+            },
+            {
+              "label": "18 · Subset Choices",
+              "id": "Data Structures and Algorithm/03 Problem Solving/18.00 - Subset Choices Interview Path",
+              "practiceChapter": "18"
+            },
+            {
+              "label": "Domain models, state, and invariants",
+              "id": "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants",
+              "required": true
             }
           ]
         },
         {
           "title": "Chapters 19–21 · palindromes, ranges and linear DP",
+          "progressId": "chapters-19-21-palindromes-ranges-and-linear-dp",
           "learn": "Compare palindrome expansion, running answers and linear DP.",
           "practice": "Derive a recurrence from the choices. Extend the reservation model with a pending payment state.",
           "output": "Trace a tiny DP table and identify the evidence needed to leave pending.",
           "links": [
             {
-              "label": "Chapter 19",
-              "id": "Data Structures and Algorithm/03 Problem Solving/19.00 - Palindrome Variations Interview Path"
+              "label": "19 · Palindrome Variations",
+              "id": "Data Structures and Algorithm/03 Problem Solving/19.00 - Palindrome Variations Interview Path",
+              "practiceChapter": "19"
             },
             {
-              "label": "Low-level design",
-              "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+              "label": "20 · Contiguous Optimization",
+              "id": "Data Structures and Algorithm/03 Problem Solving/20.00 - Contiguous Optimization Interview Path",
+              "practiceChapter": "20"
+            },
+            {
+              "label": "21 · One-Dimensional DP Foundations",
+              "id": "Data Structures and Algorithm/03 Problem Solving/21.00 - One-Dimensional DP Foundations Interview Path",
+              "practiceChapter": "21"
+            },
+            {
+              "label": "APIs, state transitions, and error behavior",
+              "id": "Design Pattern and System Design/03 Low-Level Design/03.02 - Design Pattern and System Design - APIs, State Transitions, and Error Behavior",
+              "required": true
             }
           ]
         },
         {
           "title": "Chapters 22–24 · coins, grids and sequences",
+          "progressId": "chapters-22-24-coins-grids-and-sequences",
           "learn": "Practise state transitions, grid boundaries and sequence comparisons.",
           "practice": "Retry a DP prompt and trace two buyers claiming one seat, with a payment that arrives after expiry.",
           "output": "Explain which transition wins and how a late payment would be resolved.",
           "links": [
             {
-              "label": "Chapter 22",
-              "id": "Data Structures and Algorithm/03 Problem Solving/22.00 - Coin Choices and Knapsack Interview Path"
+              "label": "22 · Coin Choices and Knapsack",
+              "id": "Data Structures and Algorithm/03 Problem Solving/22.00 - Coin Choices and Knapsack Interview Path",
+              "practiceChapter": "22"
+            },
+            {
+              "label": "23 · Grid Dynamic Programming",
+              "id": "Data Structures and Algorithm/03 Problem Solving/23.00 - Grid Dynamic Programming Interview Path",
+              "practiceChapter": "23"
+            },
+            {
+              "label": "24 · Sequences and Text DP",
+              "id": "Data Structures and Algorithm/03 Problem Solving/24.00 - Sequences and Text DP Interview Path",
+              "practiceChapter": "24"
+            },
+            {
+              "label": "Transactions and concurrent writes",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.06 - Design Pattern and System Design - Transactions and Concurrent Writes",
+              "required": true
             }
           ]
         }
@@ -284,68 +463,133 @@
     },
     {
       "title": "Problems 25–36 and service design",
+      "progressId": "problems-25-36-and-service-design",
       "weeks": [
         {
           "title": "Chapters 25–27 · stock, small structures and bits",
+          "progressId": "chapters-25-27-stock-small-structures-and-bits",
           "learn": "Study stock states and compact structures. Learn to estimate load and assign storage ownership.",
           "practice": "Estimate baseline and peak demand and choose the durable owner of seat availability.",
           "output": "Show how availability reads can lag while the write path prevents double booking.",
           "links": [
             {
-              "label": "Chapter 25",
-              "id": "Data Structures and Algorithm/03 Problem Solving/25.00 - Stock Transaction States Interview Path"
+              "label": "25 · Stock Transaction States",
+              "id": "Data Structures and Algorithm/03 Problem Solving/25.00 - Stock Transaction States Interview Path",
+              "practiceChapter": "25"
             },
             {
-              "label": "System design basics",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "26 · Small Data Structure Design",
+              "id": "Data Structures and Algorithm/03 Problem Solving/26.00 - Small Data Structure Design Interview Path",
+              "practiceChapter": "26"
+            },
+            {
+              "label": "27 · Bit Manipulation Patterns",
+              "id": "Data Structures and Algorithm/03 Problem Solving/27.00 - Bit Manipulation Patterns Interview Path",
+              "practiceChapter": "27"
+            },
+            {
+              "label": "Capacity estimates",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.04 - Design Pattern and System Design - Capacity Estimates",
+              "required": true
+            },
+            {
+              "label": "Data models and access patterns",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns"
             }
           ]
         },
         {
           "title": "Chapters 28–30 · reachability, matrices and connectivity",
+          "progressId": "chapters-28-30-reachability-matrices-and-connectivity",
           "learn": "Practise boundary cases, then study uncertain outcomes in distributed calls.",
           "practice": "Draw separate timelines for an unprocessed payment and a committed payment with a lost reply.",
           "output": "Explain what the customer sees in each timeline and how a stable operation ID helps.",
           "links": [
             {
-              "label": "Chapter 28",
-              "id": "Data Structures and Algorithm/03 Problem Solving/28.00 - Greedy Reachability Interview Path"
+              "label": "28 · Greedy Reachability",
+              "id": "Data Structures and Algorithm/03 Problem Solving/28.00 - Greedy Reachability Interview Path",
+              "practiceChapter": "28"
             },
             {
-              "label": "Distributed systems",
-              "id": "Distributed Systems/00.01 - Distributed Systems - Start Here"
+              "label": "29 · Matrix Traversal and Mutation",
+              "id": "Data Structures and Algorithm/03 Problem Solving/29.00 - Matrix Traversal and Mutation Interview Path",
+              "practiceChapter": "29"
+            },
+            {
+              "label": "30 · Disjoint Sets and Spanning Trees",
+              "id": "Data Structures and Algorithm/03 Problem Solving/30.00 - Disjoint Sets and Spanning Trees Interview Path",
+              "practiceChapter": "30"
+            },
+            {
+              "label": "Timeouts and safe retries",
+              "id": "Distributed Systems/03 Objects and Remote Invocation/03.02 - Distributed Systems - Timeouts and Safe Retries",
+              "required": true
             }
           ]
         },
         {
           "title": "Chapters 31–33 · paths, mutable ranges and strings",
+          "progressId": "chapters-31-33-paths-mutable-ranges-and-strings",
           "learn": "Study weighted paths, range updates and matching.",
           "practice": "Retry a path or range problem. Decide whether to update a seat view synchronously or by event.",
           "output": "Identify authoritative state, what can lag and how to diagnose a stale view.",
           "links": [
             {
-              "label": "Chapter 31",
-              "id": "Data Structures and Algorithm/03 Problem Solving/31.00 - Shortest Paths and Negative Cycles Interview Path"
+              "label": "31 · Shortest Paths and Negative Cycles",
+              "id": "Data Structures and Algorithm/03 Problem Solving/31.00 - Shortest Paths and Negative Cycles Interview Path",
+              "practiceChapter": "31"
             },
             {
-              "label": "System design basics",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
+              "label": "32 · Mutable Range Queries",
+              "id": "Data Structures and Algorithm/03 Problem Solving/32.00 - Mutable Range Queries Interview Path",
+              "practiceChapter": "32"
+            },
+            {
+              "label": "33 · String Searching and Pattern Matching",
+              "id": "Data Structures and Algorithm/03 Problem Solving/33.00 - String Searching and Pattern Matching Interview Path",
+              "practiceChapter": "33"
+            },
+            {
+              "label": "Caching and freshness",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.07 - Design Pattern and System Design - Caching and Freshness",
+              "required": true
+            },
+            {
+              "label": "Queues and reliable delivery",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery"
             }
           ]
         },
         {
           "title": "Chapters 34–36 · critical connections, sorting and trees",
+          "progressId": "chapters-34-36-critical-connections-sorting-and-trees",
           "learn": "Finish the numbered sequence. Review booking recovery and alternative designs.",
           "practice": "Trace a lost payment reply followed by duplicate acknowledgements.",
           "output": "Mark the commit point, the evidence needed to reconcile and the customer-visible result.",
           "links": [
             {
-              "label": "Chapter 34",
-              "id": "Data Structures and Algorithm/03 Problem Solving/34.00 - Graph Structure and Critical Connections Interview Path"
+              "label": "34 · Graph Structure and Critical Connections",
+              "id": "Data Structures and Algorithm/03 Problem Solving/34.00 - Graph Structure and Critical Connections Interview Path",
+              "practiceChapter": "34"
+            },
+            {
+              "label": "35 · Sorting and Order-Based Problems",
+              "id": "Data Structures and Algorithm/03 Problem Solving/35.00 - Sorting and Order-Based Problems Interview Path",
+              "practiceChapter": "35"
+            },
+            {
+              "label": "36 · Advanced Tree and Range Queries",
+              "id": "Data Structures and Algorithm/03 Problem Solving/36.00 - Advanced Tree and Range Queries Interview Path",
+              "practiceChapter": "36"
             },
             {
               "label": "Design cases",
               "id": "Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index"
+            },
+            {
+              "label": "Idempotency and safe retries",
+              "id": "Design Pattern and System Design/04 System Design Basics/04.13 - Design Pattern and System Design - Idempotency and Safe Retries",
+              "required": true
             }
           ]
         }
@@ -355,9 +599,11 @@
     },
     {
       "title": "Mixed interviews and ownership",
+      "progressId": "mixed-interviews-and-ownership",
       "weeks": [
         {
           "title": "Coding rehearsal",
+          "progressId": "coding-rehearsal",
           "learn": "Read the mock format and choose an unfamiliar problem from the cold-attempt directory.",
           "practice": "Clarify, implement and trace under a timer. Record why you missed an edge case.",
           "output": "Demonstrate the boundary case and restate complexity after a constraint changes.",
@@ -367,13 +613,15 @@
               "id": "Interview Preparation/02.01 - Interview Preparation - Java Coding Mock"
             },
             {
-              "label": "Problem solving index",
-              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+              "label": "Cold attempt directory",
+              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving",
+              "anchor": "cold-attempt-directory"
             }
           ]
         },
         {
           "title": "Design rehearsal",
+          "progressId": "design-rehearsal",
           "learn": "Choose a case prompt with a workload different from booking. Keep its worked design closed until after the attempt.",
           "practice": "State guarantees, estimate load and draw the request path. Before opening the solution, have a partner change one constraint or choose an interruption from the linked practice.",
           "output": "Defend a rejected alternative and name evidence that recovery succeeded.",
@@ -390,6 +638,7 @@
         },
         {
           "title": "Leadership and project rehearsal",
+          "progressId": "leadership-and-project-rehearsal",
           "learn": "Connect two real project examples to relevant leadership principles.",
           "practice": "Pick an unfamiliar mixed prompt. Explain your choice, the strongest alternative, the observed outcome and what you would change. Open the matching review row after answering, then try its paired retry or choose a backup story.",
           "output": "Record one personal action, the evidence you can defend and the point at which the follow-up needs a different story.",
@@ -414,6 +663,8 @@
         },
         {
           "title": "Mixed rehearsal and debrief",
+          "progressId": "mixed-rehearsal-and-debrief",
+          "usesRehearsal": true,
           "learn": "Use the final rehearsal and the interview review rubric.",
           "practice": "Repeat the weakest part with an unfamiliar task, failure or follow-up.",
           "output": "Record the specific correction you demonstrated and what to practise next.",

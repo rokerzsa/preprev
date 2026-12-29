@@ -20,7 +20,7 @@ Seat A7 for one show has a two-minute hold. Two buyers see it available. A payme
 >
 > **Evidence** · Exercise two contenders and a stale token.
 >
-> **Decision** · I would model available, held and booked states. Confirm requires the current token and an unexpired hold. Persist the check and transition atomically across instances.
+> **Decision** · I would model available, held and booked states. Confirm requires the authenticated hold owner, the current token and a deadline that has not passed at the store’s decision time. Persist the check and transition atomically across instances.
 >
 > **Go deeper** · [LLD-009](<../05 Design/19 Low-Level Design/02 - Low-Level Design Reservations and parking.md#lld-009>)
 

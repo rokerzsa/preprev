@@ -4,6 +4,24 @@ const prefix = 'preprev:progress:v1:';
 const eventName = 'preprev-progress';
 const temporary = new Map();
 
+export function resetStudyProgress(namespace = '') {
+  const scope = prefix + namespace;
+  const matches = key => key?.startsWith(scope);
+  try {
+    const storage = window.localStorage;
+    const keys = Array.from({length: storage.length}, (_, index) => storage.key(index)).filter(matches);
+    for (const key of keys) storage.removeItem(key);
+  } catch {
+    window.dispatchEvent(new Event(eventName));
+    return false;
+  }
+  for (const key of temporary.keys()) {
+    if (matches(key)) temporary.delete(key);
+  }
+  window.dispatchEvent(new Event(eventName));
+  return true;
+}
+
 export function useStudyProgress(criteria) {
   const [state, setState] = React.useState({ready: false, checked: {}, temporary: false});
 
@@ -82,6 +100,6 @@ export function StudyChecklist({title, criteria, progress}) {
 
 export function StudyStorageNote({progress}) {
   return progress.ready && <p className="studyStorage" role="status">
-    {progress.temporary ? 'Progress is temporary. Changes could not be saved.' : 'Progress is saved in this browser.'}
+    {progress.temporary ? 'Progress is temporary. Changes could not be saved.' : 'Progress is saved in this browser on this device.'}
   </p>;
 }

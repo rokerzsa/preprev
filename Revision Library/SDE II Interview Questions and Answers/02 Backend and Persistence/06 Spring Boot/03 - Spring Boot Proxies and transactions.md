@@ -87,6 +87,8 @@ A proxied checkout writes an order then fails. Compare an escaping checked excep
 >
 > [Reference](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html)
 >
+> [SQL lesson · Transaction boundaries and checked exceptions](<../../../SQL and PostgreSQL Engineering/22 Spring Persistence Engineering/22.02 - SQL and PostgreSQL Engineering - Transaction boundaries and checked exceptions.md>)
+>
 > [Related question SPRING-014](<03 - Spring Boot Proxies and transactions.md#spring-014>) · [Return to ranked index](<00 - Spring Boot Interview Index.md>)
 
 ## SPRING-018
@@ -244,6 +246,8 @@ Two checkouts read the same available stock and both reserve the last item. Why 
 > **Search terms** · lost update, isolation, guarded update, overselling
 >
 > [Reference](https://docs.spring.io/spring-framework/reference/data-access/transaction/strategies.html)
+>
+> [SQL lesson · Reserving the Last Unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
 >
 > [Related question SPRING-018](<03 - Spring Boot Proxies and transactions.md#spring-018>) · [Return to ranked index](<00 - Spring Boot Interview Index.md>)
 

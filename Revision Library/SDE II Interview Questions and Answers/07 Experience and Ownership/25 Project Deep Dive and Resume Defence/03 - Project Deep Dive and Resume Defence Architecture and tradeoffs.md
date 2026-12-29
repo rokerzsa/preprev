@@ -264,7 +264,7 @@ How did you evolve an API without coordinating every client release?
 
 > [!success]- Interview answer · first response
 >
-> **Fictional answer** · I introduced a new response field alongside the legacy one after testing how older clients handled extra fields. I kept the old meaning intact, migrated clients gradually and monitored old-version traffic before discussing removal.
+> **Fictional answer** · I added a detail field for clients that negotiated the new response version. An older decoder rejected unknown fields, so I kept its original response shape. I migrated clients gradually and monitored old-version traffic before discussing removal.
 
 > [!example]- Reasoning and worked example
 >

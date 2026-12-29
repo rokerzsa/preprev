@@ -202,14 +202,17 @@ Returning an ORM object triggers extra queries or an async lazy-loading error du
 > from sqlalchemy import select
 > from sqlalchemy.orm import selectinload
 >
-> async def summaries(db):
->     stmt = select(Order).order_by(Order.id).options(selectinload(Order.items))
+> async def summaries(db, actor):
+>     stmt = (select(Order)
+>             .where(Order.tenant_id == actor.tenant, Order.customer_id == actor.customer)
+>             .order_by(Order.id)
+>             .options(selectinload(Order.items)))
 >     orders = (await db.scalars(stmt)).all()
 >     return [{"id": order.id, "items": [item.name for item in order.items]}
 >             for order in orders]
 > ~~~
 >
-> For two orders with one item each, count SQL statements in a fresh session. Expect a parent query and a second query loading both item collections using the parent IDs. Closing the session before encoding these plain dictionaries requires no further SQL. Compare with a synchronous lazy-loading path that can issue one parent query plus two collection queries. Page the parents before applying this pattern to a large dataset.
+> Use a verified actor with two orders and one item per order. In a fresh session expect one scoped parent query and a second query that loads both item collections using those parent IDs. Closing the session before encoding the plain dictionaries requires no further SQL. A synchronous lazy-loading path can issue one parent query plus two collection queries. Page the parents before loading collections for a large dataset.
 
 > [!question]- Interviewer follow-ups
 >
@@ -226,6 +229,8 @@ Returning an ORM object triggers extra queries or an async lazy-loading error du
 > **Search terms** · selectinload, N+1, MissingGreenlet, response DTO
 >
 > [Reference](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html)
+>
+> [SQL lesson · Fetching a complete page of orders](<../../../SQL and PostgreSQL Engineering/18 Spring Boot and Hibernate/18.03 - SQL and PostgreSQL Engineering - Fetching a complete page of orders.md>)
 >
 > [Related question FASTAPI-035](<06 - FastAPI Persistence and testing.md#fastapi-035>) · [Return to ranked index](<00 - FastAPI Interview Index.md>)
 
@@ -309,6 +314,8 @@ Two clients retry the same POST after a timeout. How would you make order creati
 > **Search terms** · idempotency, unique constraint, timeout, replay
 >
 > [Reference](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html)
+>
+> [SQL lesson · Checkout Transactions](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.08 - SQL and PostgreSQL Engineering - Checkout Transactions.md>)
 >
 > **After your attempt** · [Apply the same rule to a retried consumer](<../../../Design Pattern and System Design/04 System Design Basics/04.09 - Design Pattern and System Design - Queues and Reliable Delivery.md#apply-e1-once-to-the-local-report>) · [AI 1.12](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >

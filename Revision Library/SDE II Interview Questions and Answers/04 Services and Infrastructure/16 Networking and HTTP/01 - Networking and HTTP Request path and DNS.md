@@ -32,6 +32,10 @@ What happens after you enter an HTTPS URL in a browser? Trace a cold visit and a
 >
 > **Search terms** · URL, DNS, TCP, TLS, HTTP, rendering
 >
+> **After your attempt** · [Trace the request through the edge and origin](<../../../Design Pattern and System Design/04 System Design Basics/04.02 - Design Pattern and System Design - Request Lifecycle and HTTP.md#follow-one-request>)
+>
+> **After your attempt** · [Trace the request through the edge and origin](<../../../Design Pattern and System Design/04 System Design Basics/04.02 - Design Pattern and System Design - Request Lifecycle and HTTP.md#follow-one-request>)
+>
 > [Reference](https://www.rfc-editor.org/rfc/rfc9113.html)
 >
 > [Related question NET-007](<02 - Networking and HTTP Transport and TLS.md#net-007>) · [Return to ranked index](<00 - Networking and HTTP Interview Index.md>)

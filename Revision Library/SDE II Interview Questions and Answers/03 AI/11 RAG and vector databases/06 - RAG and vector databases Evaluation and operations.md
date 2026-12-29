@@ -88,11 +88,13 @@ Three passages are relevant. Results begin with a miss, two relevant passages an
 >
 > **What if no source is relevant?** Recall has a zero denominator. Report unanswerable cases separately.
 >
+> **What if fewer than k results are returned?** For fixed-cutoff precision at k, divide by k so missing results earn no credit. If you also report precision among the results actually returned, label it separately.
+>
 > **What if B and C repeat the same rule?** Add coverage by distinct required evidence spans to avoid rewarding redundancy.
 
 > [!hint]- Quick revision
 >
-> Precision divides by returned count. Recall divides by relevant count. Reciprocal rank uses the first hit.
+> Precision at k divides relevant hits by k. Recall divides relevant hits by the number of relevant passages. Reciprocal rank uses the first hit.
 >
 > **Search terms** · precision at k, recall at k, MRR
 >

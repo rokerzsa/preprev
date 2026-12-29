@@ -64,6 +64,10 @@ How would you split an e-commerce application into services? Who owns the order,
 >
 > **Search terms** · bounded context, business invariant, order lifecycle, stock reservation
 >
+> **After your attempt** · [Walk through the guarded update for the last unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
+>
+> **After your attempt** · [Walk through the guarded update for the last unit](<../../../SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit.md>)
+>
 > [Reference](https://martinfowler.com/articles/microservices.html)
 >
 > [Related question MS-001](<01 - Microservices Boundaries and ownership.md#ms-001>) · [Return to ranked index](<00 - Microservices Interview Index.md>)

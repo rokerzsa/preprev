@@ -272,7 +272,7 @@ How does a client know where an HTTP response body ends? Compare Content-Length,
 
 > [!success]- Interview answer
 >
-> I first check whether a body is allowed. HEAD responses, 1xx, 204 and 304 have no message body. For ordinary HTTP/1.1 responses, chunked coding ends with a zero chunk and the trailer section terminator. Otherwise a valid Content-Length counts octets when there is no transfer coding, or closure can delimit the body. HTTP/2 uses END_STREAM on the stream.
+> I first check whether a body is allowed. HEAD responses, 1xx, 204 and 304 have no message body. For ordinary HTTP/1.1 responses, a final chunked transfer coding ends with a zero chunk and the trailer section terminator. Without transfer coding, a valid Content-Length gives the byte count. When the framing rules leave a response close-delimited, connection closure ends it. HTTP/2 uses END_STREAM on the stream.
 
 > [!example]- Reasoning and worked example
 >
@@ -304,7 +304,7 @@ How would you support resuming a large download after interruption without mixin
 
 > [!success]- Interview answer
 >
-> I’d persist the number of contiguous bytes saved and a strong ETag for the selected representation. Request the remaining bytes with Range and send that tag in If-Range. Append only a valid 206 whose Content-Range starts at the expected offset and matches the representation. Treat a 200 as a full replacement and investigate 416 before declaring success.
+> I’d persist the number of contiguous bytes saved and a strong ETag for the selected representation. Request the remaining bytes with Range and send that tag in If-Range. Append only a valid 206 whose Content-Range starts at the saved offset. Verify the representation, content coding and actual byte count against the declared range. Declare completion only when the saved bytes cover the entire representation. Treat a 200 as a full replacement and investigate 416 before declaring success.
 
 > [!example]- Reasoning and worked example
 >

@@ -304,7 +304,7 @@ What are sampling and elicitation in MCP? Who controls model access and user int
 
 > [!example]- Reasoning and worked example
 >
-> During a ticket review the server requests a short summary via sampling/createMessage. The client can approve the permitted text and select the model. If the ticket lacks a delivery region, elicitation/create can request that field from the user. A declined request leaves the region unknown. Neither response authorizes a refund.
+> During a ticket review the server requests a short summary via sampling/createMessage. The host presents the proposed request for user approval, limits the shared text to allowed fields and selects the model. If the ticket lacks a delivery region, elicitation/create can request that field from the user. A declined request leaves the region unknown. A refund still requires its own authorization.
 
 > [!question]- Interviewer follow-ups
 >

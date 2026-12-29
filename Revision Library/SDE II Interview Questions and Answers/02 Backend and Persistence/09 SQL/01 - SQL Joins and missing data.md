@@ -131,6 +131,8 @@ A report joins orders(id, total) to payments(id, order_id, amount). Split paymen
 >
 > [Reference](https://www.postgresql.org/docs/current/functions-aggregate.html)
 >
+> [SQL lesson · Reading and Reporting Patterns](<../../../SQL and PostgreSQL Engineering/07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns.md>)
+>
 > [Related question SQL-001](<01 - SQL Joins and missing data.md#sql-001>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 
 ## SQL-004

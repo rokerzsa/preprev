@@ -62,7 +62,7 @@ An API returns 404 with a JSON body, but the catch around `fetch` never runs. Ho
 >   let response;
 >   try { response = await load(); }
 >   catch (error) {
->     if (error.name === "AbortError") throw error;
+>     if (error?.name === "AbortError") throw error;
 >     throw new Error("transport", {cause: error});
 >   }
 >   if (!response.ok) throw new Error("HTTP " + response.status);
@@ -77,14 +77,16 @@ An API returns 404 with a JSON body, but the catch around `fetch` never runs. Ho
 >   () => new Response(null, {status: 204}),
 >   () => new Response("{}", {status: 404}),
 >   () => new Response("{"),
->   () => Promise.reject(new TypeError("offline"))
+>   () => Promise.reject(new TypeError("offline")),
+>   () => Promise.reject(null),
+>   () => Promise.reject(new DOMException("cancelled", "AbortError"))
 > ]) {
 >   try { console.log(JSON.stringify(await read(load))); }
 >   catch (error) { console.log(error.message); }
 > }
 > ~~~
 >
-> **Expected:** `{"id":7}`, `null`, `HTTP 404`, `invalid JSON`, `transport`. Reading text outside the JSON catch prevents a body stream failure from being mislabeled as malformed syntax. Valid JSON can still have the wrong fields. Validate the response shape at the boundary.
+> **Expected:** `{"id":7}`, `null`, `HTTP 404`, `invalid JSON`, `transport`, `transport`, `cancelled`. The injected loader can reject with null, so the transport wrapper must handle a missing error object. This example recognizes the default abort error by name. If your caller supplies custom abort reasons, pass its signal through and recognize that reason explicitly. Read text outside the JSON catch so a body stream failure keeps its own cause. Validate the parsed response shape at the boundary.
 
 > [!question]- Interviewer follow-ups
 >

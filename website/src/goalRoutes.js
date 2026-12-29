@@ -4,6 +4,7 @@ import ai from './goals/ai-engineer.json';
 import backend from './goals/backend-engineering.json';
 import design from './goals/system-design.json';
 import business from './goals/sales-marketing.json';
+import goalPractice from './goalPractice';
 
 export const goals = [amazon, google, ai, backend, design, business];
 
@@ -12,7 +13,7 @@ export function getGoal(search) {
   return goals.find(goal => goal.slug === slug);
 }
 
-export function addGoal(url, slug, month, week) {
+export function addGoal(url, slug, month, week, practice = false) {
   const hashAt = url.indexOf('#');
   const hash = hashAt < 0 ? '' : url.slice(hashAt);
   const beforeHash = hashAt < 0 ? url : url.slice(0, hashAt);
@@ -22,6 +23,7 @@ export function addGoal(url, slug, month, week) {
   query.set('goal', slug);
   if (month !== undefined) query.set('month', String(month));
   if (week !== undefined) query.set('week', String(week));
+  if (practice) query.set('practice', '1');
   return path + '?' + query.toString() + hash;
 }
 
@@ -33,19 +35,46 @@ export function fromAmazonWeekOne(search, destinationId) {
 }
 
 export function addStudyContext(url, slug, search, destinationId) {
-  return slug === amazon.slug && fromAmazonWeekOne(search, destinationId)
-    ? addGoal(url, slug, 1, 1)
-    : addGoal(url, slug);
+  if (slug === amazon.slug && fromAmazonWeekOne(search, destinationId)) {
+    return addGoal(url, slug, 1, 1);
+  }
+  const goal = getGoal(search);
+  if (goal?.slug !== slug) return addGoal(url, slug);
+  const month = roadmapMonth(goal, search);
+  return addGoal(url, slug, month, month && roadmapWeek(goal, search, destinationId),
+    fromPractice(goal, search, destinationId));
 }
 
-export function roadmapMonth(goal, search, docId) {
-  const value = new URLSearchParams(search).get('month');
-  if (!value || !/^[1-9]\d*$/.test(value)) return undefined;
+function fromPractice(goal, search, id) {
+  return Boolean(id) && new URLSearchParams(search).get('practice') === '1' &&
+    goalPractice[goal.slug].some(({start, review}) => samePath(start.id, id) || samePath(review.id, id));
+}
+
+export function studyReturn(goal, search, id) {
+  const week = fromAmazonWeekOne(search, id) ? 1 : roadmapWeek(goal, search, id);
+  if (week) return {anchor: '#week-' + week, label: 'Week ' + week};
+  const month = roadmapMonth(goal, search);
+  if (month) return {anchor: '#month-' + month, label: 'Month ' + month};
+  if (fromPractice(goal, search, id)) return {anchor: '#practice', label: 'Practice'};
+  return {anchor: '', label: 'Course guide'};
+}
+
+export function roadmapWeek(goal, search, destinationId) {
+  const month = roadmapMonth(goal, search);
+  const raw = new URLSearchParams(search).get('week');
+  if (!month || !destinationId || !/^[1-9]\d*$/.test(raw ?? '')) return undefined;
+  const week = Number(raw);
+  const assigned = goal.months[month - 1].weeks[week - (month - 1) * 4 - 1];
+  const subject = destinationId.split('/')[0];
+  return assigned?.links.some(link => link.id.split('/')[0] === subject) ? week : undefined;
+}
+
+export function roadmapMonth(goal, search) {
+  const params = new URLSearchParams(search);
+  const value = params.get('month');
+  if (params.get('goal') !== goal.slug || !value || !/^[1-9]\d*$/.test(value)) return undefined;
   const number = Number(value);
-  const month = goal.months[number - 1];
-  return month?.weeks.some(week => week.links.some(link => link.id === docId))
-    ? number
-    : undefined;
+  return number <= goal.months.length ? number : undefined;
 }
 
 export function samePath(left, right) {

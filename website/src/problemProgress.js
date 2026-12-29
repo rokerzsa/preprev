@@ -21,7 +21,7 @@ function addChecks(problem) {
 export function useProblemProgressCatalog() {
   const catalog = usePluginData('preprev-problem-progress');
   return React.useMemo(() => {
-    const chapters = catalog.chapters.map(({title, problems}) => ({title, topics: problems.map(addChecks)}));
+    const chapters = catalog.chapters.map(({number, title, problems}) => ({number, title, topics: problems.map(addChecks)}));
     return buildProgressCatalog([{indexId: catalog.indexId, chapters, problems: true}]);
   }, [catalog]);
 }

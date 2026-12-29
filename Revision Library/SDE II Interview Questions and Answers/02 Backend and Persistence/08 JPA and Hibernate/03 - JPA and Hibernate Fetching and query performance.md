@@ -43,6 +43,8 @@ An order list starts issuing one query per order when the mapper reads line item
 >
 > [Reference](https://docs.hibernate.org/orm/7.2/userguide/html_single/Hibernate_User_Guide.html)
 >
+> [SQL lesson · Fetching a complete page of orders](<../../../SQL and PostgreSQL Engineering/18 Spring Boot and Hibernate/18.03 - SQL and PostgreSQL Engineering - Fetching a complete page of orders.md>)
+>
 > [Related question JPA-031](<05 - JPA and Hibernate Pagination and read models.md#jpa-031>) · [Return to ranked index](<00 - JPA and Hibernate Interview Index.md>)
 
 ## JPA-018

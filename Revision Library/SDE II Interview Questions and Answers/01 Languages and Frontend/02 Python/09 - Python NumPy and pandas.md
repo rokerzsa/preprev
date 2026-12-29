@@ -311,4 +311,6 @@ A CSV exceeds available memory. Compute total and mean per account using pandas 
 >
 > [pandas read_csv](https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html)
 >
+> [SQL lesson · Reading and Reporting Patterns](<../../../SQL and PostgreSQL Engineering/07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns.md>)
+>
 > [Related question PY-048](<09 - Python NumPy and pandas.md#py-048>) · [Return to ranked index](<00 - Python Interview Index.md>)

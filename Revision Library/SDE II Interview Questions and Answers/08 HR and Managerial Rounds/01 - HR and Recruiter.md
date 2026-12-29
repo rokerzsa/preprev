@@ -108,7 +108,7 @@ Run this as a conversation. Give a brief answer before opening each example. All
 >
 > “Could you share the budgeted range for this level and how the annual package divides between base, variable pay and equity? For this example I’m targeting ₹24–28 lakh annual fixed pay, depending on scope.”
 
-> [!question]- Would ₹28 lakh total meet that target?
+> [!question]- Would ₹28 lakh, consisting of base and variable pay, meet that target?
 >
 > “I’d need the breakdown. If ₹6 lakh is variable, the ₹22 lakh fixed portion falls below the range I mentioned. Is there flexibility on base?”
 

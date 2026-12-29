@@ -152,7 +152,7 @@ How would you implement a rolling request limit instead of a fixed window?
 >
 > **How large is the active history?** At most the accepted limit per active key if denied attempts are excluded.
 >
-> **What if a request ID repeats?** Define replay handling for trusted operation IDs. Do not let arbitrary caller IDs bypass accounting.
+> **What if a request ID repeats?** Reuse an admission only for a verified retry of the same operation. Bind the ID to the authenticated caller and request, prevent another execution under that ID, and charge distinct operations separately. Once the window entry is pruned, it cannot prove prior admission.
 >
 > **What if exact history is too expensive?** Consider a token bucket if controlled bursts match the contract.
 

@@ -90,7 +90,7 @@ How did you find a customer problem that dashboards hid?
 >
 > **Interviewer check and answer structure** · Find who is absent from a dashboard’s denominator and verify the problem through a second channel.
 >
-> **Worked example** · Of 100 pilot starts, 80 reached the endpoint and 79 succeeded. Server success was almost 99%, yet only 79% of starts completed. I investigated the 20 missing starts separately from the single server failure.
+> **Worked example** · Of 100 pilot starts, 80 reached the endpoint and 79 succeeded. Server success was almost 99%, while 79% of starts completed. I investigated the 20 starts that never reached the server separately from the single server failure.
 
 > [!question]- Interviewer follow-ups
 >

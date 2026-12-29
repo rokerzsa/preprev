@@ -48,7 +48,7 @@ Two threads try to cancel and ship the same order. Can the State pattern prevent
 
 > [!example]- Reasoning and worked example
 >
-> Both callers see PAID at version 7. Shipping updates the row only if status is PAID and version is 7, advancing to SHIPPED at 8. Cancellation’s conditional update then affects zero rows. It reloads SHIPPED and offers a return. If cancellation wins, the shipment task must never be issued.
+> Suppose the order store owns permission to start dispatch. Both callers see PAID at version 7. The shipping request advances it to DISPATCH_PENDING at version 8 and records a dispatch intent in the same transaction. The losing cancellation attempt reloads that pending state and checks the carrier outcome before promising cancellation. If cancellation wins, the stale dispatch attempt creates no intent. Set SHIPPED only after dispatch is confirmed.
 
 > [!question]- Interviewer follow-ups
 >
@@ -63,6 +63,8 @@ Two threads try to cancel and ship the same order. Can the State pattern prevent
 > State defines legality. The authoritative conditional update chooses the winner.
 >
 > **Search terms** · State optimistic locking version race ship cancel
+>
+> **After your attempt** · [Replay the dispatch and cancellation race in PostgreSQL](<../../04 Services and Infrastructure/13 Microservices/03 - Microservices Transactions and recovery.md#ms-025>)
 >
 > [Reference](https://refactoring.guru/design-patterns/state) · [State walkthrough](<../../../Design Pattern and System Design/02 Design Patterns/02.20 - Design Pattern and System Design - State.md>)
 >

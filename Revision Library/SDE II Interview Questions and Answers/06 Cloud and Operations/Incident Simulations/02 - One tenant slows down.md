@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Pause the candidate for this tenant or restore the compatible batched lookup. The serial calls account for roughly 729 ms. Validate result completeness, authorization filtering, query count and tenant tail latency under the original search scope.
+> Pause the candidate for this tenant or restore the compatible batched lookup. The serial calls account for roughly 729 ms. Before widening the change, compare result completeness and access filtering with the original search scope. Stop if the batch changes which records the merchant can see. Verify the SQL call count and p99 at comparable load.
 >
 > **Example update.** Search is slow for the affected merchant on the new release. We are restoring the prior lookup path and will confirm response times and result accuracy by 09:25 UTC.
 >

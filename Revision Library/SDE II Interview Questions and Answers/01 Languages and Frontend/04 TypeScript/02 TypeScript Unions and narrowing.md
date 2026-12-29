@@ -1,6 +1,6 @@
 # TypeScript · Unions and narrowing
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 3 · TS-022](#ts-022) · [Rank 16 · TS-010](#ts-010)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 3 · TS-022](#ts-022) · [Rank 10 · TS-025](#ts-025) · [Rank 16 · TS-010](#ts-010) · [Rank 19 · TS-024](#ts-024) · [Rank 26 · TS-033](#ts-033) · [Rank 39 · TS-048](#ts-048)
 
@@ -77,13 +77,14 @@ Write a type guard for an API response that is either `{ok: true, value}` or `{o
 > ~~~ts
 > type Reply = {ok: true; value: {id: number}} | {ok: false; error: string};
 > function isReply(input: unknown): input is Reply {
->   if (typeof input !== "object" || input === null) return false;
->   const item = input as Record<string, unknown>;
->   if (item.ok === true) {
->     return typeof item.value === "object" && item.value !== null &&
->       "id" in item.value && typeof item.value.id === "number";
+>   if (typeof input !== "object" || input === null || !("ok" in input)) return false;
+>   if (input.ok === true) {
+>     if (!("value" in input)) return false;
+>     const {value} = input;
+>     return typeof value === "object" && value !== null &&
+>       "id" in value && typeof value.id === "number";
 >   }
->   return item.ok === false && typeof item.error === "string";
+>   return input.ok === false && "error" in input && typeof input.error === "string";
 > }
 > const input: unknown = {ok: true, value: {id: 8}};
 > if (isReply(input)) console.log(input.ok ? input.value.id : input.error);
@@ -94,7 +95,7 @@ Write a type guard for an API response that is either `{ok: true, value}` or `{o
 
 > [!question]- Interviewer follow-ups
 >
-> **Should a predicate cast to Record<string, unknown>?** The cast follows an object and non-null check so the code can inspect keys. The assertion itself does not validate the properties.
+> **Why check the object before using in?** The right-hand side must be an object. After the presence check, TypeScript lets you inspect the property while its value is still unknown.
 >
 > **Could the payload contain extra fields?** This guard allows them. If unknown keys are unsafe or forbidden by the contract, validate them explicitly.
 >
@@ -222,11 +223,15 @@ Implement a `Result<T, E>` union and a helper that maps only successful values. 
 > ~~~ts
 > type Result<T, E> = {ok: true; value: T} | {ok: false; error: E};
 > function mapResult<T, U, E>(result: Result<T, E>, map: (value: T) => U): Result<U, E> {
->   if (result.ok) return {ok: true, value: map(result.value)};
->   return {ok: false, error: result.error};
+>   switch (result.ok) {
+>     case true: return {ok: true, value: map(result.value)};
+>     case false: return result;
+>     default: return exhaustive(result);
+>   }
 > }
-> const success = mapResult({ok: true, value: 3} as Result<number, string>, n => String(n * 2));
-> const failure = mapResult({ok: false, error: "offline"} as Result<number, string>, n => String(n));
+> function exhaustive(value: never): never { throw new Error("Unhandled result"); }
+> const success = mapResult<number, string, string>({ok: true, value: 3}, n => String(n * 2));
+> const failure = mapResult<number, string, string>({ok: false, error: "offline"}, n => String(n));
 > console.log(success.ok ? success.value : "failed");
 > console.log(failure.ok ? failure.value : failure.error);
 > ~~~

@@ -2,7 +2,7 @@
 
 [All connected interviews](<00 - Connected Interview Index.md>) · [Start here](<../00.00 - Start Here.md>) · [Round index](<../00.03 - Interview Round Index.md>)
 
-A support assistant tells a customer the return window is 30 days. The current approved policy says 14 days. Save the exact request and evidence version for diagnosis.
+A support assistant tells a customer the return window is 30 days. The current approved policy says 14 days. Record the request reference and evidence version, then reproduce the case with permitted or synthetic input.
 
 ## Turn 1 · Can you blame the model yet?
 

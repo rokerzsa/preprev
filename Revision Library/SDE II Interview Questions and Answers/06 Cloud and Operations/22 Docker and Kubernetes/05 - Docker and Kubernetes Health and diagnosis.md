@@ -12,7 +12,7 @@ How do startup, readiness and liveness probes differ? Should a slow database cau
 
 > [!success]- Interview answer
 >
-> A startup probe gives a slow application time to initialize before liveness and readiness checks begin. Readiness decides whether a container should receive ordinary Service traffic. Liveness asks whether restarting that container is likely to repair a local failure. I’d keep a shared database outage out of liveness so restarting the whole fleet does not worsen it.
+> A startup probe gives a slow application time to initialize before its liveness and readiness checks begin. A failed container readiness probe makes its Pod unready for ordinary Service traffic. Liveness asks whether restarting that container is likely to repair a local failure. I’d keep a shared database outage out of liveness so restarting the whole fleet does not worsen it.
 
 > [!example]- Reasoning and worked example
 >
@@ -21,6 +21,7 @@ How do startup, readiness and liveness probes differ? Should a slow database cau
 > kind: Deployment
 > metadata:
 >   name: orders
+>   namespace: shop
 > spec:
 >   replicas: 4
 >   strategy:

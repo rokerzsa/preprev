@@ -1,6 +1,6 @@
 # TypeScript · Runtime boundaries and validation
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 4 · TS-003](#ts-003) · [Rank 27 · TS-035](#ts-035) · [Rank 40 · TS-049](#ts-049)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 4 · TS-003](#ts-003) · [Rank 27 · TS-035](#ts-035) · [Rank 40 · TS-049](#ts-049)
 
@@ -63,17 +63,30 @@ A JavaScript dependency has no declaration file. What can a `.d.ts` file describ
 
 > [!example]- Reasoning and worked example
 >
-> **A declaration can make a mock look safe without changing the dependency.** The runtime substitute below demonstrates the documented call shape.
+> **Compare a declaration with the JavaScript it describes.** Save these as three adjacent files. Compile consumer.mts with `tsc --strict --module nodenext consumer.mts`, then run `node consumer.mjs` in the same directory.
 >
-> ~~~ts
-> declare const thirdParty: {parse(text: string): number};
-> if (false) console.log(thirdParty.parse("input"));
-> type LegacyApi = {parse(text: string): number};
-> const local: LegacyApi = {parse: text => text.length};
-> console.log(local.parse("abc"));
+> ~~~js
+> // legacy.mjs
+> export function parse(text) {
+>   return text || undefined;
+> }
 > ~~~
 >
-> **Expected:** `3`. The declaration supplies a compile-time shape only. The false branch is not executed because no runtime library was loaded; a real integration test must exercise the actual package.
+> ~~~ts
+> // legacy.d.mts
+> export function parse(text: string): number;
+> ~~~
+>
+> ~~~ts
+> // consumer.mts
+> import {parse} from "./legacy.mjs";
+> const value: number = parse("123");
+> console.log(typeof value);
+> try { console.log(value.toFixed(0)); }
+> catch (error) { console.log(error instanceof TypeError); }
+> ~~~
+>
+> **Expected:** Compilation succeeds. The runtime prints `string` and `true`. Fix the declaration to return `string | undefined` and recompile. The assignment to number now fails. Align declarations with the actual JavaScript and verify representative success, absence and error cases against the package you use.
 
 > [!question]- Interviewer follow-ups
 >
@@ -105,26 +118,44 @@ Model a successful and failed API result with typed error codes. How would you k
 
 > [!example]- Reasoning and worked example
 >
-> **Represent the application result and parse an untrusted failure separately.**
+> **Validate each result variant, then construct an application value from the checked fields.**
 >
 > ~~~ts
 > type User = {id: string};
 > type ApiError = {code: "NOT_FOUND" | "UNAVAILABLE"; message: string};
 > type Result<T> = {ok: true; data: T} | {ok: false; error: ApiError};
-> function parseFailure(input: unknown): Result<User> | undefined {
->   if (typeof input !== "object" || input === null) return undefined;
->   const value = input as Record<string, unknown>;
->   if (value.ok !== false || typeof value.error !== "object" || value.error === null) return undefined;
->   const error = value.error as Record<string, unknown>;
->   if ((error.code !== "NOT_FOUND" && error.code !== "UNAVAILABLE") ||
->       typeof error.message !== "string") return undefined;
->   return {ok: false, error: {code: error.code, message: error.message}};
+> function isObject(value: unknown): value is Record<string, unknown> {
+>   return typeof value === "object" && value !== null && !Array.isArray(value);
 > }
-> const result = parseFailure({ok: false, error: {code: "NOT_FOUND", message: "missing"}});
-> console.log(result?.ok, result?.ok === false ? result.error.code : "invalid");
+> function parseResult(input: unknown): Result<User> | undefined {
+>   if (!isObject(input)) return undefined;
+>   if (input.ok === true) {
+>     const {data} = input;
+>     if (isObject(data) && typeof data.id === "string") {
+>       return {ok: true, data: {id: data.id}};
+>     }
+>   }
+>   if (input.ok === false) {
+>     const {error} = input;
+>     if (isObject(error) && (error.code === "NOT_FOUND" || error.code === "UNAVAILABLE") &&
+>         typeof error.message === "string") {
+>       return {ok: false, error: {code: error.code, message: error.message}};
+>     }
+>   }
+>   return undefined;
+> }
+> for (const input of [
+>   {ok: true, data: {id: "u-7"}},
+>   {ok: false, error: {code: "NOT_FOUND", message: "missing"}},
+>   {ok: false, error: {code: "UNKNOWN", message: "unexpected"}}
+> ]) {
+>   const result = parseResult(input);
+>   console.log(result === undefined ? "invalid response" :
+>     result.ok ? result.data.id : result.error.code);
+> }
 > ~~~
 >
-> **Expected:** `false NOT_FOUND`. The parser inspects unknown input, then constructs the typed failure branch. A malformed response returns undefined rather than being asserted into Result<User>.
+> **Expected:** `u-7`, `NOT_FOUND`, `invalid response`. The parser distinguishes a valid application error from a response that violates the wire contract.
 
 > [!question]- Interviewer follow-ups
 >

@@ -112,7 +112,7 @@ A Spring Kafka listener fails repeatedly. How do you configure recovery without 
 
 > [!example]- Reasoning and worked example
 >
-> A handler fails on a malformed amount. Repeating the same conversion will not fix it. Preserve the source coordinates, payload and error classification in a restricted recovery topic. If the recovery send fails, propagate that failure so the source record remains recoverable. Test restart after both successful and failed recovery sends.
+> A handler fails on a malformed amount. Preserve the source coordinates, payload and error classification in a restricted recovery topic. Configure the recoverer with `setFailIfSendResultIsError(true)` and a bounded wait for the send result. That lets the error handler see a failed recovery publication and keeps the source record recoverable. Check restart behavior after both successful and failed recovery sends.
 
 > [!question]- Interviewer follow-ups
 >
@@ -268,11 +268,11 @@ Design an order-event pipeline for billing, inventory and analytics. What failur
 
 > [!success]- Interview answer
 >
-> I’d define the business sequence before creating topics. Orders records a pending purchase and a durable reservation command. Inventory owns the stock decision. After the required reservation and payment conditions hold, Orders emits OrderConfirmed through an outbox keyed by order ID. Billing, Inventory and Analytics consume that fact in independent groups for invoicing, finalizing the hold and reporting. Each protects its own effects, and a workflow owner reconciles missing outcomes.
+> I’d define the business sequence before creating topics. Orders records a pending purchase and a durable reservation command. Inventory owns the stock decision. Once payment is verified, the workflow asks Inventory to finalize the original hold. Orders emits OrderConfirmed through an outbox keyed by order ID after both conditions are satisfied. Billing, Fulfilment and Analytics consume that fact in independent groups for invoicing, dispatch and reporting. Each protects its own effects, and a workflow owner reconciles missing outcomes.
 
 > [!example]- Reasoning and worked example
 >
-> The relay sends confirmation E7 twice after losing an acknowledgement. Billing produces one invoice by business reference. Inventory finalizes the named hold once. Analytics rebuilds a separate view without sending emails. If the hold expired before finalization, flag an exception and reconcile stock and payment before promising dispatch. Track outstanding business steps separately from group lag.
+> The relay sends confirmation E7 twice after losing an acknowledgement. Billing produces one invoice by business reference, and Fulfilment creates one dispatch job. Analytics rebuilds its view in isolation. If the hold expires before Inventory finalizes it, the workflow keeps the order out of the confirmation path and reconciles any captured payment. Track outstanding business steps separately from group lag.
 
 > [!question]- Interviewer follow-ups
 >

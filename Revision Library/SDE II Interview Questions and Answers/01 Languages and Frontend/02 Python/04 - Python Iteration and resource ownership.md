@@ -132,6 +132,8 @@ A 20 GB log must be scanned for the first ten valid records on a machine with li
 > from itertools import islice
 >
 > def records(source, limit):
+>     if limit < 1:
+>         raise ValueError("limit must be positive")
 >     while chunk := source.readline(limit + 1):
 >         if len(chunk) > limit:
 >             while chunk and not chunk.endswith(b"\n"):

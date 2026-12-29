@@ -128,7 +128,7 @@ The two copies of the contact and task IDs are now identified as training exampl
 
 **What helps** — Copy the starting record three times. Change only the evidence for advancing, waiting or closing. Give each copy its own next action.
 
-T-102 starts a separate queue scenario. An earlier document request does not authorise the new task.
+M12-T-102 identifies the product update in the separate queue scenario. T-102 remains the earlier requested-document task.
 
 ## [[05.00 - Sales - Sales Presentations and Solution Demonstrations|05 · Sales Presentations and Solution Demonstrations]]
 

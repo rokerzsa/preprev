@@ -1,6 +1,6 @@
 # TypeScript · Compiler configuration and debugging
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 22 · TS-034](#ts-034) · [Rank 34 · TS-042](#ts-042)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 22 · TS-034](#ts-034) · [Rank 34 · TS-042](#ts-042) · [Rank 38 · TS-047](#ts-047) · [Rank 48 · TS-028](#ts-028) · [Rank 49 · TS-029](#ts-029)
 
@@ -111,17 +111,21 @@ How do `import type` and `export type` differ from normal imports when the proje
 
 > [!example]- Reasoning and worked example
 >
-> **Keep a shared contract in the type graph only.** The file comments show the two module sides; the checked value uses the same shape without requiring a runtime import.
+> **Keep a shared contract in the type graph only.** Save the two files side by side and run `tsc --strict --module nodenext --verbatimModuleSyntax consumer.mts`. Open the emitted consumer.mjs before running it.
 >
 > ~~~ts
-> // contracts.ts: export type User = {id: string};
-> // consumer.ts: import type {User} from "./contracts.js";
-> type User = {id: string};
+> // contracts.mts
+> export type User = {id: string};
+> console.log("contracts loaded");
+>
+> // consumer.mts
+> import type {User} from "./contracts.mjs";
+> export type {User} from "./contracts.mjs";
 > function label(user: User): string { return "user:" + user.id; }
 > console.log(label({id: "u-7"}));
 > ~~~
 >
-> **Expected:** `user:u-7`. The annotations are needed during checking only. The emitted consumer can contain the label function without loading a contracts module at runtime.
+> **Expected:** `user:u-7`. The emitted consumer contains no import of contracts.mjs, so its top-level message never prints when running the consumer alone.
 
 > [!question]- Interviewer follow-ups
 >

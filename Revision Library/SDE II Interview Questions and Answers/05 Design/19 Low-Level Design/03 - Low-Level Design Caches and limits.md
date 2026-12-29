@@ -184,7 +184,7 @@ How would you coalesce concurrent cache misses without holding a lock during a s
 
 > [!example]- Reasoning and worked example
 >
-> A and B miss product 7 at generation 3. A wins and starts a read. B joins. An update advances the generation to 4. A must compare and publish atomically with respect to invalidation. If generation 3 is obsolete, discard the result and have callers retry under generation 4 if their freshness contract requires it.
+> A and B miss product 7 at generation 3. A wins and starts a read. B joins. An update advances the generation to 4. A compares and publishes atomically with respect to invalidation. When generation 3 is obsolete, it discards the result and followers can retry under generation 4. If generation 4 can still read a lagging replica, require a minimum committed source revision or read the primary before publishing.
 
 > [!question]- Interviewer follow-ups
 >
@@ -199,6 +199,8 @@ How would you coalesce concurrent cache misses without holding a lock during a s
 > Claim a future quickly, load outside the lock and guard publication by generation.
 >
 > **Search terms** · singleflight CompletableFuture cache stampede invalidation
+>
+> **After your attempt** · [Trace a late cache fill and a lagging replica](<../../04 Services and Infrastructure/17 Redis and caching/02 - Redis and caching Freshness and concurrency.md#redis-009>)
 >
 > [Reference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [LLD walkthroughs](<../../../Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index.md>)
 >

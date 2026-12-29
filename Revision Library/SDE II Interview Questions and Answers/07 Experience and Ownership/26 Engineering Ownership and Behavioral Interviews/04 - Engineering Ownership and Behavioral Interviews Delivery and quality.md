@@ -192,7 +192,7 @@ When did you stop a release despite pressure to ship?
 
 > [!success]- Interview answer · first response
 >
-> **Fictional answer** · I stopped promotion when a canary showed duplicate confirmation emails under retry. Marketing had scheduled an announcement, but a duplicate could make users think they were charged twice. I showed the release owner two message IDs for one intent and proposed holding the sender while releasing unrelated content.
+> **Fictional answer** · I stopped promotion when a canary showed duplicate confirmation emails under retry. Marketing had scheduled an announcement, but a duplicate could make users think they were charged twice. I showed the release owner two provider delivery confirmations tied to one intent and proposed holding the sender while releasing unrelated content.
 
 > [!example]- Reasoning and worked example
 >

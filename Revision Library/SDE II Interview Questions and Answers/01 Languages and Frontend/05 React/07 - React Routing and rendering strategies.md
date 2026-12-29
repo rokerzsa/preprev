@@ -206,7 +206,7 @@ How would you choose client rendering, server rendering or static generation for
 
 > [!success]- Interview answer
 >
-> I choose per route based on freshness, personalization and time to useful content. Shared catalog descriptions can be generated ahead of time and refreshed on publication. Request-time rendering can deliver current personalized data when the server has the session. Client rendering suits a private interactive view when a loading shell is acceptable. Authentication and cache isolation are required in every case.
+> I choose per route based on freshness, personalization and time to useful content. A public catalog can be generated ahead of time and refreshed on publication. Request-time rendering can deliver current personalized data when the server has the session. Client rendering suits a private interactive view when a loading shell is acceptable. For either dashboard strategy, authenticate and authorize private reads on the server and prevent shared caches from serving one account’s data to another.
 
 > [!example]- Reasoning and worked example
 >

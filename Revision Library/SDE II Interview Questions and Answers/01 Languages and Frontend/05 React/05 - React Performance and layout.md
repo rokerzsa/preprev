@@ -213,7 +213,7 @@ A flex child with a long filename pushes the page wider than the viewport. How d
 >     padding: 8, border: "1px solid", gap: 8}}>
 >     <span style={{flex: "1 1 auto", minWidth: 0,
 >       overflowWrap: "anywhere"}}>{name}</span>
->     <button type="button" style={{flex: "0 0 72px"}}>Open</button>
+>     <button type="button" style={{flex: "0 0 72px", boxSizing: "border-box"}}>Open</button>
 >   </div>;
 > }
 > ~~~

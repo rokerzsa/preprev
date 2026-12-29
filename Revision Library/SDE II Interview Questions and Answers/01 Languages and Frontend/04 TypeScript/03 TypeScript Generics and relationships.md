@@ -1,6 +1,6 @@
 # TypeScript · Generics and relationships
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 5 · TS-007](#ts-007) · [Rank 18 · TS-017](#ts-017)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 5 · TS-007](#ts-007) · [Rank 7 · TS-009](#ts-009) · [Rank 17 · TS-013](#ts-013) · [Rank 18 · TS-017](#ts-017) · [Rank 21 · TS-032](#ts-032) · [Rank 32 · TS-040](#ts-040) · [Rank 35 · TS-043](#ts-043)
 
@@ -70,7 +70,7 @@ Implement a generic setter for an object. Why can accepting any `keyof T` plus a
 > function loose(user: User, key: keyof User, value: User[keyof User]): void {
 >   Reflect.set(user, key, value);
 > }
-> type Entry<T> = {[K in keyof T]-?: [K, T[K]]}[keyof T];
+> type Entry<T> = {[K in keyof T]-?: [K, Required<T>[K]]}[keyof T];
 > function setter<T extends object>(row: T) {
 >   return (...[key, value]: Entry<T>) => {
 >     if (!Reflect.set(row, key, value)) throw new Error("write failed");
@@ -96,6 +96,8 @@ Implement a generic setter for an object. Why can accepting any `keyof T` plus a
 > [!question]- Interviewer follow-ups
 >
 > **What about readonly properties?** This helper assumes a mutable record. Filter out readonly keys in a general API and handle runtime write failures.
+>
+> **Why use Required<T> for the value type?** With exactOptionalPropertyTypes, reading a missing optional property can yield undefined, but writing undefined is valid only if its declared value type allows it. Required<T>[K] describes the value when the property is present.
 >
 > **Why does TypeScript not simply infer K as the whole key union?** It can infer a union in some calls. For `k: keyof User`, the indexed type becomes `string | number`. The tuple union rejects the ambiguous pair.
 >
@@ -223,8 +225,9 @@ A typed event bus should connect each event name to its own payload. How can a m
 > }
 > emit("created", {id: 7});
 > function invalidPayload() {
->   // @ts-expect-error created does not carry a hard-delete flag
->   emit("created", {id: 7, hard: true});
+>   const created = {id: 7};
+>   // @ts-expect-error deleted requires the hard-delete flag
+>   emit("deleted", created);
 > }
 > ~~~
 >
@@ -232,7 +235,7 @@ A typed event bus should connect each event name to its own payload. How can a m
 
 > [!question]- Interviewer follow-ups
 >
-> **Can the handler map be checked with Record?** Yes. Record can express a handler for every key, while each handler's payload type is indexed by that key.
+> **Can a single Record value type give every handler its exact payload?** A mapped type gives each handler its corresponding argument type, for example `{[K in keyof Payloads]: (payload: Payloads[K]) => void}`. A Record with one shared value type applies that type to every key.
 >
 > **What if emit receives data from a message broker?** Static tuple types do not validate bytes. Parse and validate the event name and payload at the runtime boundary.
 >
@@ -315,14 +318,16 @@ A dictionary read may miss, but its type is declared `Record<string, User>`. How
 > type User = {name: string};
 > const users: Record<string, User> = {"u-7": {name: "Ari"}};
 > function find(id: string): string {
+>   if (!Object.hasOwn(users, id)) return "missing";
 >   const user = users[id];
 >   return user ? user.name : "missing";
 > }
 > console.log(find("u-7"));
 > console.log(find("u-9"));
+> console.log(find("toString"));
 > ~~~
 >
-> **Expected:** `Ari`, `missing`. Under noUncheckedIndexedAccess, user is User | undefined. The runtime branch still decides what the missing key means.
+> **Expected:** `Ari`, `missing`, `missing`. Object.hasOwn excludes inherited keys such as toString. Under noUncheckedIndexedAccess, the indexed read still has type User | undefined, so the value is checked before reading name.
 
 > [!question]- Interviewer follow-ups
 >

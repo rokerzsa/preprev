@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Learn data structures and algorithms from the ground up, with Java examples and interview-style problems. The same sequence supports independent study, technical interview preparation and backend work that requires choosing and explaining data structures.
+Learn data structures and algorithms from the ground up, with Java examples and interview-style problems. Follow [[Overall Roadmap|the subject roadmap]] for independent study, or use the existing [Amazon SDE II](/preprev/goals/amazon-sde-2) and [Google SDE II](/preprev/goals/google-sde-2) study plans to place the same lessons in a six-month schedule.
 
 ## Three ordered tracks
 
@@ -12,7 +12,7 @@ Learn data structures and algorithms from the ground up, with Java examples and 
 2. **Algorithm theory:** study algorithms topic by topic, connecting each to its prerequisites, data structures, invariants, costs, and Java details.
 3. **Problem solving:** connect problems in an interview-like flow. For each problem, trace the baseline approach, useful improvements or alternatives, and follow-up problems that change a constraint or objective.
 
-The order is intentional: establish the structures first, learn the algorithms that use them, then connect both to interview problem solving. This is a long-term library, not a fixed-duration schedule.
+Learn the structures first, then the algorithms that use them, and apply both in problem solving. The subject reading order also works at your own pace.
 
 ## Data structures include Java interview APIs
 

@@ -20,7 +20,7 @@ Order O8 shows two provider transactions, C1 and C2. Support suspects a duplicat
 >
 > **Evidence** · Find the canonical capture and prior refund records.
 >
-> **Decision** · Keep C1 linked to O8. Through the approved refund flow request one reversal for C2 using a stable repair ID. If the response is lost I would inquire by that ID.
+> **Decision** · Suppose reconciliation confirms C1 as the original capture. Keep it linked to O8. Check whether C2 already has a pending or completed refund before requesting one under a stable repair ID. If the response is lost, look up that repair before resubmitting.
 >
 > **Go deeper** · [PROJECT-033](<../07 Experience and Ownership/25 Project Deep Dive and Resume Defence/04 - Project Deep Dive and Resume Defence Correctness and recovery.md#project-033>)
 

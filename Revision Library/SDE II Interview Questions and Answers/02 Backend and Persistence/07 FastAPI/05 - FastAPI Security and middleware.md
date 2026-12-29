@@ -60,22 +60,26 @@ The API works from curl but a browser rejects a credentialed cross-origin reques
 > [!example]- Reasoning and worked example
 >
 > ~~~python
+> from fastapi import FastAPI
 > from fastapi.middleware.cors import CORSMiddleware
 >
-> app.add_middleware(
->     CORSMiddleware,
+> api = FastAPI()
+>
+> @api.post("/cart")
+> def cart():
+>     return {"ok": True}
+>
+> app = CORSMiddleware(
+>     api,
 >     allow_origins=["https://shop.example"],
 >     allow_credentials=True,
 >     allow_methods=["POST"],
 >     allow_headers=["X-CSRF-Token", "Content-Type"],
 > )
 >
-> @app.post("/cart")
-> def cart():
->     return {"ok": True}
 > ~~~
 >
-> Simulate OPTIONS /cart with Origin https://shop.example, Access-Control-Request-Method POST and the requested content-type and x-csrf-token headers. Expect the specific origin and permission for credentials. Repeat from https://other.example and verify no allow-origin grant. On the real POST check those response headers again, including error responses. Separately inspect whether the browser sent the cookie under its credentials and cookie policies.
+> Send OPTIONS /cart with Origin https://shop.example, Access-Control-Request-Method POST and the requested content-type and x-csrf-token headers. Expect the specific origin and permission for credentials. Repeat from https://other.example and verify no allow-origin grant. On the POST, check those headers again. Wrapping the entire FastAPI app lets CORS also decorate a 500 produced by the inner error handler. Separately inspect whether the browser sent the cookie under its credentials and cookie policies.
 
 > [!question]- Interviewer follow-ups
 >

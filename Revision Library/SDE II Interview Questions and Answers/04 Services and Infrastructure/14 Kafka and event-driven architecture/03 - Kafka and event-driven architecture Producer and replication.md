@@ -80,7 +80,7 @@ A partition leader fails just after acknowledging a write. How is a replacement 
 
 > [!example]- Reasoning and worked example
 >
-> Leader A appends E7 and acknowledges with acks=1. A fails before B fetches E7. If B becomes leader, E7 can be missing. In a second run, A and B are in sync, the minimum is two and acks=all succeeds. B has E7. After A fails, B can retain that record but new all-acks writes must wait for another in-sync replica.
+> Leader A appends E7 and acknowledges with acks=1. A fails before B fetches E7. If B becomes leader, E7 can be missing. In a second run, A and B are in sync, the minimum is two and acks=all succeeds. B has E7. After A fails, B can retain that record. New all-acks writes cannot succeed below the minimum. A producer may retry within its delivery deadline while another replica catches up.
 
 > [!question]- Interviewer follow-ups
 >

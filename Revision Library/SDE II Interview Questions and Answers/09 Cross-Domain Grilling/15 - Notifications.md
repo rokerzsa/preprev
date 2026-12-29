@@ -20,7 +20,7 @@ A paid order should trigger one receipt and an optional push alert. The email pr
 >
 > **Evidence** · Inspect event identity, delivery state and provider reference.
 >
-> **Decision** · Deduplicate by order, notification type and channel. A request reference alone does not guarantee deduplication. If the provider times out, keep the send pending and look up that reference if supported. Retry only after confirming non-acceptance or under a documented idempotency guarantee with the same key. Otherwise route it for reconciliation.
+> **Decision** · Give the receipt and optional push separate delivery identities. Claim each intended order, recipient, notification type and channel once. If a provider call times out, keep that send pending and look up its original reference if supported. Retry only after confirming non-acceptance or under a documented idempotency guarantee with the same key. Otherwise route it for reconciliation.
 >
 > **Go deeper** · [MS-023](<../04 Services and Infrastructure/13 Microservices/03 - Microservices Transactions and recovery.md#ms-023>)
 

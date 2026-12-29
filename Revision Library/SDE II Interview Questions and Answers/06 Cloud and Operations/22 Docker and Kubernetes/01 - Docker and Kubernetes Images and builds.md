@@ -60,13 +60,13 @@ How would you package a Java 21 service so the same small image runs in every en
 >
 > FROM eclipse-temurin:21-jre
 > WORKDIR /app
-> COPY --from=build --chown=10001:10001 /src/target/orders.jar /app/orders.jar
+> COPY --from=build --chmod=0444 /src/target/orders.jar /app/orders.jar
 > USER 10001:10001
 > EXPOSE 8080
 > ENTRYPOINT ["java", "-jar", "/app/orders.jar"]
 > ~~~
 >
-> This sketch assumes a single-module Maven project with a pinned build configuration producing an executable target/orders.jar. The image tags make the example readable. For reproducible releases pin approved base digests, lock build inputs and record the final image digest. Test that UID 10001 can read the JAR and write only to required locations.
+> This sketch assumes a Linux build and a single-module Maven project that produces an executable target/orders.jar. The runtime UID can read the root-owned JAR while application writes go to separately designated paths. For reproducible releases pin approved base digests, lock the other build inputs and record the final image digest.
 
 > [!question]- Interviewer follow-ups
 >

@@ -2,62 +2,92 @@
   "slug": "sales-marketing",
   "title": "Sales and Marketing",
   "focus": "Positioning, discovery and forecasting",
-  "summary": "Connect market research and positioning to discovery, sales execution and customer growth.",
+  "summary": "Take one repaint offer from market research and launch through discovery, forecasting and customer handoff.",
   "subjects": [
     "marketing",
     "sales"
   ],
   "start": "marketing",
-  "pace": "Plan about 5–7 hours per week. Use a fictional repaint offer for small property managers through all six months. Keep research, decisions, role-play notes and recalculations in one portfolio. Use Asterline and other course cases to practise the techniques, then apply them to the running offer.",
+  "pace": "Allow about 5–7 hours per week. Use one fictional repaint offer for six months. Keep the research evidence, launch brief, discovery notes, forecast and handoff together. Where a course example uses Asterline or another business, practise the method there, then apply it to your own offer.",
   "months": [
     {
       "title": "Understand the market and buyer",
+      "progressId": "understand-the-market-and-buyer",
       "weeks": [
         {
           "title": "Define the market decision",
-          "learn": "Read Marketing 01. Distinguish the buyer’s job from a feature list for the repaint service.",
+          "progressId": "define-the-market-decision",
+          "learn": "Separate the buyer’s job from a list of repaint features. Use the Marketing M01 promise exercise as a worked comparison.",
           "practice": "Write two plausible problems such as unit turnaround time and avoiding tenant disruption.",
           "output": "Name which buyer, alternative and outcome you will investigate first.",
           "links": [
             {
-              "label": "Foundations",
-              "id": "Marketing/01 Marketing Foundations/01.00 - Marketing - Foundations"
+              "label": "Customer Value",
+              "id": "Marketing/01 Marketing Foundations/01.01 - Marketing - Customer Value",
+              "required": true
+            },
+            {
+              "label": "Marketing M01 · One believable promise",
+              "id": "Marketing/01 Marketing Foundations/01.00 - Marketing - Foundations",
+              "anchor": "m01-module-check--make-one-believable-promise",
+              "required": true,
+              "requiredAnchor": "progress-m01"
             }
           ]
         },
         {
           "title": "Collect usable evidence",
+          "progressId": "collect-usable-evidence",
           "learn": "Use the customer-interview lesson to choose a question or observation that could change the repaint decision.",
           "practice": "Interview three consenting people or create a labelled simulation. Record questions, observations and where the sample may be biased.",
           "output": "Show which evidence supports one decision and what remains uncertain.",
           "links": [
             {
               "label": "Customer Interviews",
+              "required": true,
               "id": "Marketing/02 Marketing Research/02.03 - Marketing - Customer Interviews"
+            },
+            {
+              "label": "Sampling, Bias and Research Ethics",
+              "id": "Marketing/02 Marketing Research/02.02 - Marketing - Sampling, Bias and Research Ethics"
             }
           ]
         },
         {
           "title": "Map the purchase",
-          "learn": "Read Marketing 03. Compare a homeowner purchase with a property manager’s approval process.",
+          "progressId": "map-the-purchase",
+          "learn": "Compare how a homeowner buys with how a property manager gains approval for work on a vacant unit.",
           "practice": "Map the user, payer, decision maker, approver and the trigger for repainting a vacant unit.",
           "output": "Identify what each participant needs to see before taking the next step.",
           "links": [
             {
-              "label": "Buying Behaviour",
-              "id": "Marketing/03 Customer and Organisational Buying Behaviour/03.00 - Marketing - Buying Behaviour"
+              "label": "Consumer Decision Process",
+              "id": "Marketing/03 Customer and Organisational Buying Behaviour/03.01 - Marketing - Consumer Decision Process",
+              "required": true
+            },
+            {
+              "label": "Buying Groups and Roles",
+              "id": "Marketing/03 Customer and Organisational Buying Behaviour/03.03 - Marketing - Buying Groups and Roles",
+              "required": true
             }
           ]
         },
         {
           "title": "Choose a target and position",
-          "learn": "Read Marketing 04. Compare two segments against needs, economics and ability to reach them.",
+          "progressId": "choose-a-target-and-position",
+          "learn": "Compare two reachable buyer groups, the cost of serving each and the alternatives they already use.",
           "practice": "Choose an initial segment, name its existing alternative and write a positioning statement.",
           "output": "Give one evidence-based reason to exclude the other segment and a signal that could reopen it.",
           "links": [
             {
-              "label": "Segmentation and Positioning",
-              "id": "Marketing/04 Segmentation, Targeting and Positioning/04.00 - Marketing - Segmentation and Positioning"
+              "label": "Target Market Selection",
+              "id": "Marketing/04 Segmentation, Targeting and Positioning/04.02 - Marketing - Target Market Selection",
+              "required": true
+            },
+            {
+              "label": "Positioning and Differentiation",
+              "id": "Marketing/04 Segmentation, Targeting and Positioning/04.03 - Marketing - Positioning and Differentiation",
+              "required": true
             }
           ]
         }
@@ -67,56 +97,78 @@
     },
     {
       "title": "Shape and deliver the offer",
+      "progressId": "shape-and-deliver-the-offer",
       "weeks": [
         {
           "title": "Shape the offer",
-          "learn": "Read Marketing 05. Separate the core service promise from optional scope.",
+          "progressId": "shape-the-offer",
+          "learn": "Define the service promise, its limits and the handoffs needed to deliver it.",
           "practice": "Compare fixed-scope turnaround painting with a flexible package. Set the boundary for prep, materials and rework.",
           "output": "Show which problem each option solves and which risks are priced in.",
           "links": [
             {
-              "label": "Product and Service Strategy",
-              "id": "Marketing/05 Product and Service Strategy/05.00 - Marketing - Product and Service Strategy"
+              "label": "Product and Service Offerings",
+              "id": "Marketing/05 Product and Service Strategy/05.01 - Marketing - Product and Service Offerings",
+              "required": true
+            },
+            {
+              "label": "Product-Market Fit",
+              "id": "Marketing/05 Product and Service Strategy/05.02 - Marketing - Product-Market Fit"
             }
           ]
         },
         {
           "title": "Write the message",
-          "learn": "Read Marketing 06. Connect a specific buyer situation to a promise and proof.",
+          "progressId": "write-the-message",
+          "learn": "Connect a specific buying trigger to one promise and evidence you have permission to use.",
           "practice": "Draft a property-manager message and an alternative for a different buying trigger.",
           "output": "Identify the credible proof and remove a claim you cannot substantiate.",
           "links": [
             {
-              "label": "Brand and Communications",
-              "id": "Marketing/06 Brand Management and Marketing Communications/06.00 - Marketing - Brand and Communications"
+              "label": "Messaging and Communication",
+              "id": "Marketing/06 Brand Management and Marketing Communications/06.03 - Marketing - Messaging and Communication",
+              "required": true
+            },
+            {
+              "label": "Campaign and Media Planning",
+              "id": "Marketing/06 Brand Management and Marketing Communications/06.04 - Marketing - Campaign and Media Planning"
             }
           ]
         },
         {
           "title": "Price the offer and channel",
+          "progressId": "price-the-offer-and-channel",
           "learn": "Compare the pricing and channel examples. Separate the seller’s own variable costs from payments between channel partners.",
           "practice": "Choose one order and a contribution target. Subtract labour, materials, expected rework and commission from price, then vary the rework rate. Find the lowest price that still meets your stated target.",
           "output": "Explain which cost could make the preferred channel unattractive and what to measure next.",
           "links": [
             {
               "label": "Pricing and Packaging",
-              "id": "Marketing/07 Pricing and Revenue Models/07.03 - Marketing - Pricing and Packaging"
+              "id": "Marketing/07 Pricing and Revenue Models/07.03 - Marketing - Pricing and Packaging",
+              "required": true
             },
             {
               "label": "Channel Economics",
-              "id": "Marketing/08 Distribution, Channels and Retail/08.02 - Marketing - Channel Economics"
+              "id": "Marketing/08 Distribution, Channels and Retail/08.02 - Marketing - Channel Economics",
+              "required": true
             }
           ]
         },
         {
           "title": "Design a small growth experiment",
-          "learn": "Read Marketing 09. Distinguish acquisition, activation and retention.",
+          "progressId": "design-a-small-growth-experiment",
+          "learn": "Define the first action you want a buyer to take. Separate the group offered the experiment from people who actually see it.",
           "practice": "Specify audience, offer, channel, budget, success measure and early stop condition. Label forecasts and observed results separately.",
           "output": "Explain what would merit spending more and what would stop the experiment.",
           "links": [
             {
-              "label": "Digital Growth and Retention",
-              "id": "Marketing/09 Digital Marketing, Growth and Customer Retention/09.00 - Marketing - Digital Growth and Retention"
+              "label": "Growth Experiments",
+              "id": "Marketing/09 Digital Marketing, Growth and Customer Retention/09.04 - Marketing - Growth Experiments",
+              "required": true
+            },
+            {
+              "label": "Digital Channel Selection",
+              "id": "Marketing/09 Digital Marketing, Growth and Customer Retention/09.01 - Marketing - Digital Channel Selection"
             }
           ]
         }
@@ -126,60 +178,86 @@
     },
     {
       "title": "Build a launch and identify buying signals",
+      "progressId": "build-a-launch-and-identify-buying-signals",
       "weeks": [
         {
           "title": "Build the launch dashboard",
-          "learn": "Read Marketing 10. Build a funnel from visits or contacts through qualified inquiries and signed jobs.",
-          "practice": "Enter sample counts, spend and expected contribution. Reconcile denominators and identify a missing measurement.",
+          "progressId": "build-the-launch-dashboard",
+          "learn": "Build a dashboard that follows distinct accounts from first contact through qualification and accepted orders.",
+          "practice": "Use sample counts and spend. Record the period, stage denominators and contribution for accepted orders. Mark any missing outcome as unknown.",
           "output": "Show how a higher lead count can coincide with lower contribution.",
           "links": [
             {
-              "label": "Analytics and Customer Economics",
-              "id": "Marketing/10 Marketing Analytics and Customer Economics/10.00 - Marketing - Analytics and Customer Economics"
+              "label": "Metrics and Dashboards",
+              "id": "Marketing/10 Marketing Analytics and Customer Economics/10.01 - Marketing - Metrics and Dashboards",
+              "required": true
+            },
+            {
+              "label": "Funnel and Conversion Analysis",
+              "id": "Marketing/09 Digital Marketing, Growth and Customer Retention/09.02 - Marketing - Funnel and Conversion Analysis",
+              "required": true
             }
           ]
         },
         {
           "title": "Write a launch and handoff brief",
-          "learn": "Read Marketing 11–13. Compare what changes between consumer and business purchasing.",
+          "progressId": "write-a-launch-and-handoff-brief",
+          "learn": "Turn the market decision into a launch plan. Use the B2B demand lesson to decide which account is ready to hand over and why.",
           "practice": "Draft a launch with target, promise, constraints and a success measure. For the B2B handoff, record the confirmed use case, buying trigger, consent, owner and agreed next step for each distinct account.",
           "output": "Specify which channel and measure you choose and which assumptions will be checked before scaling.",
           "links": [
             {
-              "label": "Consumer Marketing",
-              "id": "Marketing/11 Consumer Marketing - B2C Applications/11.00 - Marketing - Consumer Marketing"
-            },
-            {
               "label": "B2B Demand Generation",
-              "id": "Marketing/12 Business Marketing - B2B Applications/12.03 - Marketing - B2B Demand Generation"
+              "id": "Marketing/12 Business Marketing - B2B Applications/12.03 - Marketing - B2B Demand Generation",
+              "required": true
             },
             {
               "label": "Market Entry and Go-to-Market",
-              "id": "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.03 - Marketing - Market Entry and Go-to-Market"
+              "id": "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.03 - Marketing - Market Entry and Go-to-Market",
+              "required": true
+            },
+            {
+              "label": "Consumer Segmentation",
+              "id": "Marketing/11 Consumer Marketing - B2C Applications/11.01 - Marketing - Consumer Segmentation"
             }
           ]
         },
         {
           "title": "Identify a credible buying signal",
-          "learn": "Read Sales 01 and use a course case to distinguish interest from intent.",
-          "practice": "Compare a request for generic pricing with a manager who supplies the site, vacancy date and approval context.",
+          "progressId": "identify-a-credible-buying-signal",
+          "learn": "Switch from the launch brief to sales. Use the Sales M01 case to distinguish buyer value from seller economics, then apply the same reasoning to your repaint offer.",
+          "practice": "Compare a generic price inquiry with a property manager who provides the site, vacancy date and approval context. Record the next evidence you need before treating either as a sale.",
           "output": "State where each inquiry belongs in the funnel and why.",
           "links": [
             {
-              "label": "Sales Foundations and Business Value",
-              "id": "Sales/01 Sales Foundations and Business Value/01.00 - Sales - Sales Foundations and Business Value"
+              "label": "Sales M01 · Customer and business value",
+              "id": "Sales/01 Sales Foundations and Business Value/01.02 - Sales - Customer and business value",
+              "anchor": "complete-the-m01-case-exercise",
+              "required": true,
+              "requiredAnchor": "progress-m01"
+            },
+            {
+              "label": "Buying triggers and needs",
+              "id": "Sales/02 Understanding Buyers and Purchase Decisions/02.01 - Sales - Buying triggers and needs"
             }
           ]
         },
         {
           "title": "Qualify the buying group",
-          "learn": "Read Sales 02. Distinguish sponsor, users, decision authority and payer.",
+          "progressId": "qualify-the-buying-group",
+          "learn": "Separate real evidence of need from stated interest. Identify who can approve the job and who owns timing.",
           "practice": "Write a short handoff with the buying trigger, stakeholder map and an unanswered question.",
           "output": "Show why a named next step and approval date matter more than a high interest rating.",
           "links": [
             {
-              "label": "Understanding Buyers and Purchase Decisions",
-              "id": "Sales/02 Understanding Buyers and Purchase Decisions/02.00 - Sales - Understanding Buyers and Purchase Decisions"
+              "label": "Evidence of a buying need",
+              "id": "Sales/02 Understanding Buyers and Purchase Decisions/02.02 - Sales - Evidence of a buying need",
+              "required": true
+            },
+            {
+              "label": "Roles in a purchase",
+              "id": "Sales/02 Understanding Buyers and Purchase Decisions/02.06 - Sales - Roles in a purchase",
+              "required": true
             }
           ]
         }
@@ -189,64 +267,86 @@
     },
     {
       "title": "Run discovery and negotiate",
+      "progressId": "run-discovery-and-negotiate",
       "weeks": [
         {
           "title": "Prospect and run discovery",
-          "learn": "Read Sales 03–04. Use the launch brief to write outreach tailored to a vacancy deadline.",
+          "progressId": "prospect-and-run-discovery",
+          "learn": "Use the launch brief to write outreach around a vacancy deadline. Prepare two questions that could change your qualification decision.",
           "practice": "Role-play discovery and record the buyer’s current process, impact, authority and timing.",
           "output": "Show which buyer evidence would make you qualify the lead or stop pursuing it.",
           "links": [
             {
-              "label": "Prospecting and Sales Outreach",
-              "id": "Sales/03 Prospecting and Sales Outreach/03.00 - Sales - Prospecting and Sales Outreach"
+              "label": "Research hypotheses and meeting questions",
+              "id": "Sales/03 Prospecting and Sales Outreach/03.04 - Sales - Research hypotheses and meeting questions"
             },
             {
-              "label": "Sales Discovery and Qualification",
-              "id": "Sales/04 Sales Discovery and Qualification/04.00 - Sales - Sales Discovery and Qualification"
+              "label": "Listening and exploring a situation",
+              "id": "Sales/04 Sales Discovery and Qualification/04.03 - Sales - Listening and exploring a situation",
+              "required": true
+            },
+            {
+              "label": "Opportunity evidence and fit",
+              "id": "Sales/04 Sales Discovery and Qualification/04.05 - Sales - Opportunity evidence and fit",
+              "required": true
             }
           ]
         },
         {
           "title": "Demonstrate a relevant solution",
-          "learn": "Read Sales 05. Tie every demonstration element to a problem surfaced in discovery.",
+          "progressId": "demonstrate-a-relevant-solution",
+          "learn": "Show one workflow that meets a need discovered in the buyer conversation. Explain the business effect in terms the buyer can verify.",
           "practice": "Prepare a short demonstration of scheduling and quality controls. Remove anything that does not support the buyer’s stated needs.",
           "output": "Explain the value in the buyer’s terms and ask for an observable next step.",
           "links": [
             {
-              "label": "Sales Presentations and Solution Demonstrations",
-              "id": "Sales/05 Sales Presentations and Solution Demonstrations/05.00 - Sales - Sales Presentations and Solution Demonstrations"
+              "label": "Demonstrating a workflow",
+              "id": "Sales/05 Sales Presentations and Solution Demonstrations/05.03 - Sales - Demonstrating a workflow",
+              "required": true
+            },
+            {
+              "label": "Explaining business effect",
+              "id": "Sales/05 Sales Presentations and Solution Demonstrations/05.04 - Sales - Explaining business effect",
+              "required": true
             }
           ]
         },
         {
           "title": "Handle objections and negotiate",
-          "learn": "Read Sales 06–07. Separate a concern about reliability from a request for a lower price.",
+          "progressId": "handle-objections-and-negotiate",
+          "learn": "Separate a concern about reliability from a request for a lower price. Decide what you could trade for better timing or a narrower scope.",
           "practice": "Role-play an objection and make one conditional concession linked to scope or timing. Recalculate contribution.",
           "output": "Show where the concession stops being viable and which approval is still outstanding.",
           "links": [
             {
-              "label": "Handling Sales Objections and Concerns",
-              "id": "Sales/06 Handling Sales Objections and Concerns/06.00 - Sales - Handling Sales Objections and Concerns"
+              "label": "Diagnosing a customer concern",
+              "id": "Sales/06 Handling Sales Objections and Concerns/06.01 - Sales - Diagnosing a customer concern",
+              "required": true
             },
             {
-              "label": "Sales Negotiation and Closing",
-              "id": "Sales/07 Sales Negotiation and Closing/07.00 - Sales - Sales Negotiation and Closing"
+              "label": "Conditional offers and trade-offs",
+              "id": "Sales/07 Sales Negotiation and Closing/07.03 - Sales - Conditional offers and trade-offs",
+              "required": true
             }
           ]
         },
         {
           "title": "Close, hand off or decline",
-          "learn": "Compare the accepted order with the seller’s recap in the handoff exercise. Identify which record authorizes delivery.",
+          "progressId": "close-hand-off-or-decline",
+          "learn": "Use the receiver exercise to compare the accepted order with the seller’s recap. Identify what authorizes each delivery commitment.",
           "practice": "Practise one accepted offer and one poor-fit deal. Record accepted scope, exclusions, timing, approvals and the receiving owner. Keep unresolved work outside the delivery handoff.",
           "output": "Explain when you would stop, renegotiate or propose an alternative.",
           "links": [
             {
               "label": "Handoff commitments and scope",
-              "id": "Sales/08 Account Management and Customer Growth/08.01 - Sales - Handoff commitments and scope"
+              "id": "Sales/08 Account Management and Customer Growth/08.01 - Sales - Handoff commitments and scope",
+              "anchor": "opening-receiver-test--would-you-accept-this-work",
+              "required": true
             },
             {
               "label": "Confirming terms and handoff trigger",
-              "id": "Sales/07 Sales Negotiation and Closing/07.06 - Sales - Confirming terms and handoff trigger"
+              "id": "Sales/07 Sales Negotiation and Closing/07.06 - Sales - Confirming terms and handoff trigger",
+              "required": true
             }
           ]
         }
@@ -256,68 +356,89 @@
     },
     {
       "title": "Manage the sales process",
+      "progressId": "manage-the-sales-process",
       "weeks": [
         {
           "title": "Translate strategy into coverage",
-          "learn": "Read Sales 09–10. Compare demand opportunities with seller and crew capacity.",
+          "progressId": "translate-strategy-into-coverage",
+          "learn": "Use the launch audience to estimate where demand is reachable and how much seller and crew time it will take.",
           "practice": "Assign target properties to coverage groups. Check whether the expected jobs fit travel and delivery limits.",
           "output": "Show a territory or capacity assumption that constrains the goal.",
           "links": [
             {
-              "label": "Sales Strategy and Planning",
-              "id": "Sales/09 Sales Strategy and Planning/09.00 - Sales - Sales Strategy and Planning"
+              "label": "Opportunity and workload estimation",
+              "id": "Sales/10 Sales Territories, Targets and Resource Allocation/10.01 - Sales - Opportunity and workload estimation",
+              "required": true
             },
             {
-              "label": "Sales Territories, Targets and Resource Allocation",
-              "id": "Sales/10 Sales Territories, Targets and Resource Allocation/10.00 - Sales - Sales Territories, Targets and Resource Allocation"
+              "label": "Territory design and account coverage",
+              "id": "Sales/10 Sales Territories, Targets and Resource Allocation/10.03 - Sales - Territory design and account coverage",
+              "required": true
+            },
+            {
+              "label": "Choosing a sales channel",
+              "id": "Sales/09 Sales Strategy and Planning/09.04 - Sales - Choosing a sales channel"
             }
           ]
         },
         {
           "title": "Build an evidence-based forecast",
+          "progressId": "build-an-evidence-based-forecast",
           "learn": "Use the Q2 forecast example to distinguish an accepted order from an eligible open opportunity with a management estimate.",
           "practice": "Calculate the original Q2 forecast. Save that version, then show what changes when the open opportunity moves to Q3.",
           "output": "Report confirmed order value and weighted opportunity value separately. State the approval or timing evidence behind the revision.",
           "links": [
             {
               "label": "Forecast inputs and method",
-              "id": "Sales/11 Sales Pipeline and Forecasting/11.03 - Sales - Forecast inputs and method"
+              "id": "Sales/11 Sales Pipeline and Forecasting/11.03 - Sales - Forecast inputs and method",
+              "required": true
             },
             {
               "label": "Forecast revision from evidence",
-              "id": "Sales/11 Sales Pipeline and Forecasting/11.06 - Sales - Forecast revision from evidence"
+              "id": "Sales/11 Sales Pipeline and Forecasting/11.06 - Sales - Forecast revision from evidence",
+              "required": true
             }
           ]
         },
         {
           "title": "Coach performance and incentives",
-          "learn": "Read Sales 12–13. Compare behaviour, results and the side effects of incentive measures.",
+          "progressId": "coach-performance-and-incentives",
+          "learn": "Coach from an observed conversation and compare incentives by the behavior and outcomes they reward.",
           "practice": "Coach one discovery habit and choose a measure that rewards qualified, viable work.",
           "output": "Explain how a volume-only incentive could harm contribution or customer outcomes.",
           "links": [
             {
-              "label": "Sales Team Leadership and Coaching",
-              "id": "Sales/12 Sales Team Leadership and Coaching/12.00 - Sales - Sales Team Leadership and Coaching"
+              "label": "Coaching from a transcript",
+              "id": "Sales/12 Sales Team Leadership and Coaching/12.05 - Sales - Coaching from a transcript",
+              "required": true
             },
             {
-              "label": "Sales Performance and Compensation",
-              "id": "Sales/13 Sales Performance and Compensation/13.00 - Sales - Sales Performance and Compensation"
+              "label": "Unintended reward effects",
+              "id": "Sales/13 Sales Performance and Compensation/13.05 - Sales - Unintended reward effects",
+              "required": true
             }
           ]
         },
         {
           "title": "Define operations and partner handoffs",
-          "learn": "Read Sales 14–15. Specify routing, mandatory evidence and channel ownership.",
+          "progressId": "define-operations-and-partner-handoffs",
+          "learn": "Write a routing rule for partner referrals. Say where ownership starts, how a lead gets accepted and what to do when routes conflict.",
           "practice": "Design a referral handoff with a partner. Assign who responds, who owns scope and who handles follow-up.",
           "output": "Show how you will detect an unowned lead or a channel conflict.",
           "links": [
             {
-              "label": "Sales Operations and Enablement",
-              "id": "Sales/14 Sales Operations and Enablement/14.00 - Sales - Sales Operations and Enablement"
+              "label": "Routing rules and service response",
+              "id": "Sales/14 Sales Operations and Enablement/14.02 - Sales - Routing rules and service response",
+              "required": true
             },
             {
-              "label": "Channel and Partner Sales",
-              "id": "Sales/15 Channel and Partner Sales/15.00 - Sales - Channel and Partner Sales"
+              "label": "Channel conflict resolution",
+              "id": "Sales/15 Channel and Partner Sales/15.06 - Sales - Channel conflict resolution",
+              "required": true
+            },
+            {
+              "label": "Joint selling roles",
+              "id": "Sales/15 Channel and Partner Sales/15.04 - Sales - Joint selling roles"
             }
           ]
         }
@@ -327,84 +448,104 @@
     },
     {
       "title": "Complete the launch and sales review",
+      "progressId": "complete-the-launch-and-sales-review",
       "weeks": [
         {
           "title": "Compare sales economics and deal shapes",
-          "learn": "Read Sales 16–18. Compare a multi-site property contract with a one-unit consumer job.",
+          "progressId": "compare-sales-economics-and-deal-shapes",
+          "learn": "Compare a multi-site property deal with a one-unit consumer job. Put both on the same basis before allocating crew time.",
           "practice": "Calculate contribution and delivery constraints for both. If capacity is limited, compare contribution per crew-day.",
           "output": "Explain which route you would choose and what a demand or cost change would do.",
           "links": [
             {
-              "label": "Sales Analytics and Economics",
-              "id": "Sales/16 Sales Analytics and Economics/16.00 - Sales - Sales Analytics and Economics"
+              "label": "Contribution and discount effects",
+              "id": "Sales/16 Sales Analytics and Economics/16.05 - Sales - Contribution and discount effects",
+              "required": true
             },
             {
-              "label": "B2B Sales and Complex Deals",
-              "id": "Sales/17 B2B Sales and Complex Deals/17.00 - Sales - B2B Sales and Complex Deals"
+              "label": "Volume and capacity sensitivity",
+              "id": "Sales/16 Sales Analytics and Economics/16.06 - Sales - Volume and capacity sensitivity",
+              "required": true
             },
             {
-              "label": "Consumer Sales and Retail Selling",
-              "id": "Sales/18 Consumer Sales and Retail Selling/18.00 - Sales - Consumer Sales and Retail Selling"
+              "label": "Resource-aware B2B handoff",
+              "id": "Sales/17 B2B Sales and Complex Deals/17.06 - Sales - Resource-aware B2B handoff"
+            },
+            {
+              "label": "Recommending for the consumer’s actual use",
+              "id": "Sales/18 Consumer Sales and Retail Selling/18.04 - Sales - Recommending for the consumer’s actual use"
             }
           ]
         },
         {
           "title": "Rehearse and revise",
-          "learn": "Read Sales 19. Use a simulation or partner role-play to revisit your forecast and offer.",
-          "practice": "Have the buyer reveal a new approval rule after your discovery opening. Update the follow-up and pipeline status.",
+          "progressId": "rehearse-and-revise",
+          "learn": "Save the baseline in the solo rehearsal before revealing the dated buyer change. Use the same method for a changed approval rule in your repaint offer.",
+          "practice": "Record the original forecast and crew allocation. Reveal the buyer update, revise the affected row and preserve the figures and assumptions that did not change.",
           "output": "Name what changed based on evidence and what remains an assumption.",
           "links": [
             {
-              "label": "AI in Sales and Sales Simulations",
-              "id": "Sales/19 AI in Sales and Sales Simulations/19.00 - Sales - AI in Sales and Sales Simulations"
+              "label": "Sales conversation simulation",
+              "id": "Sales/19 AI in Sales and Sales Simulations/19.04 - Sales - Sales conversation simulation",
+              "required": true
             },
             {
-              "label": "Sales Pipeline and Forecasting",
-              "id": "Sales/11 Sales Pipeline and Forecasting/11.00 - Sales - Sales Pipeline and Forecasting"
+              "label": "Save and revise a forecast",
+              "id": "Sales/20 Integrated Sales Management/20.05 - Sales - Adapting the integrated plan to new evidence",
+              "anchor": "solo-rehearsal--save-first-then-reveal-a-change",
+              "required": true
             }
           ]
         },
         {
           "title": "Reconcile the portfolio",
-          "learn": "Use the team reconciliation worksheet to join the seller and manager records by opportunity and period.",
+          "progressId": "reconcile-the-portfolio",
+          "learn": "Join the seller and manager records by opportunity and period. Check duplicate opportunities before comparing the totals.",
           "practice": "Count each eligible opportunity once. Record the basis of forecast value, signed order value and delivery status. If recognised revenue is available, record it separately with its period.",
           "output": "Reconcile figures that share the same basis. Mark missing capacity, delivery or revenue evidence as unknown.",
           "links": [
             {
               "label": "Team plan and reconciliation",
-              "id": "Sales/20 Integrated Sales Management/20.03 - Sales - Team plan and reconciliation"
+              "id": "Sales/20 Integrated Sales Management/20.03 - Sales - Team plan and reconciliation",
+              "required": true
             },
             {
-              "label": "Analytics and Customer Economics",
-              "id": "Marketing/10 Marketing Analytics and Customer Economics/10.00 - Marketing - Analytics and Customer Economics"
+              "label": "Timing, duplicates and delays",
+              "id": "Sales/11 Sales Pipeline and Forecasting/11.02 - Sales - Timing, duplicates and delays",
+              "required": true
             }
           ]
         },
         {
           "title": "Run the integrated launch and sales review",
-          "learn": "Use the integrated marketing plan to connect the original positioning with one decision in the simulated pipeline.",
-          "practice": "Present the launch, role-play discovery, recalculate a proposed concession and write the customer handoff.",
-          "output": "Recommend a next action, name its owner and state which evidence would make you delay or stop.",
+          "progressId": "run-the-integrated-launch-and-sales-review",
+          "usesRehearsal": true,
+          "learn": "Reconcile the marketing plan and seller handoff, then run the integrated rehearsal on this page.",
+          "practice": "Use the saved launch brief and discovery notes. Recalculate one concession and record the commitment the delivery owner can accept.",
+          "output": "Hand over the launch and opportunity record with an owner, next action and the evidence that would make you stop or delay.",
           "links": [
             {
-              "label": "Integrated Sales Management",
-              "id": "Sales/20 Integrated Sales Management/20.00 - Sales - Integrated Sales Management"
+              "label": "Integrated Marketing Plan",
+              "id": "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.04 - Marketing - Integrated Marketing Plan",
+              "anchor": "reconcile-the-plan-before-submission",
+              "required": true
             },
             {
-              "label": "Integrated Marketing Plan",
-              "id": "Marketing/13 Go-to-Market Strategy and Marketing in the AI Era/13.04 - Marketing - Integrated Marketing Plan"
+              "label": "Seller recommendation and handoff",
+              "id": "Sales/20 Integrated Sales Management/20.02 - Sales - Seller recommendation and handoff",
+              "required": true
             }
           ]
         }
       ],
-      "outcome": "Give a recommendation with a clear next owner and tell the difference between measured results and projections.",
-      "retry": "Reconcile a single lead from channel through sale and delivery. Fix any mismatch between the original measure, forecast and observed evidence."
+      "outcome": "Reassess the launch after qualified inquiries rise, one large deal moves to the next quarter and a crew becomes unavailable. Separate the observed results from revised forecasts, then decide what to fund, deliver or hold.",
+      "retry": "Reconcile one account from channel through sale and delivery. Recalculate the forecast and contribution after moving it to the correct period and lowering capacity."
     }
   ],
   "challenge": "Present the repaint launch brief and funnel. Role-play a discovery call with a property manager who arrived through the launch channel. Update qualification, forecast, contribution and handoff using what you learned. Identify one result that would make you pause the launch or disqualify the opportunity.",
   "criteria": "Connect the positioning and channel to the buyer’s stated problem, reconcile the economics on both sides, and distinguish observed evidence from a forecast. Finish with a feasible next action and a named owner.",
   "audience": "For learners who want to connect marketing choices to sales activity, buyer decisions and customer outcomes.",
-  "prerequisites": "Be comfortable with basic percentages and spreadsheet formulas. Choose a fictional offer and a buyer segment before collecting evidence. Label simulated figures and findings.",
+  "prerequisites": "Be comfortable with basic percentages and spreadsheet formulas. Start with the fictional repaint offer or choose an equivalent service. Keep simulated observations separate from evidence you collected with permission.",
   "outcomes": [
     "Research a market segment and develop a positioned offer with defensible pricing and channel choices.",
     "Run discovery, qualify a buyer, negotiate a next step and document the handoff.",

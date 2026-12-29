@@ -144,7 +144,7 @@ How would you coordinate a checkout through events without losing track of an in
 
 > [!example]- Reasoning and worked example
 >
-> Order O8 receives StockReserved for hold H7. No payment result arrives before the deadline. The recovery worker checks payment intent P7 instead of treating silence as a decline. If capture is verified and H7 remains valid, confirm O8. If the hold expired and stock was reassigned, request one refund and track its completion.
+> Order O8 receives StockReserved for hold H7. No payment result arrives before the deadline. The recovery worker checks payment intent P7. If capture is verified, ask Inventory to finalize H7 with an atomic hold and expiry check and confirm O8 after it returns the durable allocation. If stock was reassigned, request one refund and track its completion.
 
 > [!question]- Interviewer follow-ups
 >

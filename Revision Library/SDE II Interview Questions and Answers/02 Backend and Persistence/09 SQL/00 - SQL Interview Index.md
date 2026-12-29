@@ -43,6 +43,43 @@ Use a fresh, empty PostgreSQL practice database. Run this setup once before tryi
 > INSERT INTO payments VALUES (101,10,40), (102,10,60), (103,11,100), (104,13,80), (105,15,80);
 > ~~~
 
+## Transaction practice data
+
+Run this in the same disposable database for the [transactions and locking questions](<05 - SQL Transactions and locking.md>). Open a second connection to that database for the concurrency walkthroughs. Reset any affected rows between examples so each starts with the values below.
+
+> [!example]- Copy the transaction setup
+>
+> ~~~sql
+> CREATE TABLE accounts (
+>     id integer PRIMARY KEY,
+>     balance integer NOT NULL CHECK (balance >= 0),
+>     version integer NOT NULL DEFAULT 4
+> );
+> INSERT INTO accounts (id, balance) VALUES (1, 100), (2, 20);
+>
+> CREATE TABLE stock (
+>     sku text PRIMARY KEY,
+>     available integer NOT NULL CHECK (available >= 0)
+> );
+> INSERT INTO stock VALUES ('A', 1);
+>
+> CREATE TABLE jobs (
+>     id integer PRIMARY KEY,
+>     status text NOT NULL CHECK (status IN ('ready', 'running', 'done')),
+>     created_at timestamptz NOT NULL,
+>     lease_until timestamptz,
+>     generation integer NOT NULL DEFAULT 0
+> );
+> INSERT INTO jobs (id, status, created_at) VALUES
+>     (1, 'ready', TIMESTAMPTZ '2026-01-01 09:00:00+00'),
+>     (2, 'ready', TIMESTAMPTZ '2026-01-01 09:01:00+00');
+>
+> CREATE TABLE incoming (
+>     id integer PRIMARY KEY,
+>     quantity integer NOT NULL CHECK (quantity > 0)
+> );
+> ~~~
+
 ## Ranks 1 to 10
 
 **1.** [SQL-001](<01 - SQL Joins and missing data.md#sql-001>) · Given customers(id, name) and orders(id, customer_id, status), count paid orders for every customer, including those with zero. Why does moving the status filter change the result?

@@ -11,8 +11,11 @@ export function buildProgressCatalog(definitions) {
     for (const {topics} of chapters) {
       for (const topic of topics) {
         for (const docId of [topic.docId, topic.reviewId].filter(Boolean)) {
-          if (byDocId.has(docId)) throw new Error('Duplicate progress document: ' + docId);
-          byDocId.set(docId, topic);
+          const items = byDocId.get(docId) ?? [];
+          if (items.some(item => (item.anchor ?? 'completion') === (topic.anchor ?? 'completion'))) {
+            throw new Error('Duplicate progress document or anchor: ' + docId);
+          }
+          byDocId.set(docId, [...items, topic]);
         }
         for (const criterion of topic.criteria) {
           if (criterionIds.has(criterion.id)) throw new Error('Duplicate progress check: ' + criterion.id);

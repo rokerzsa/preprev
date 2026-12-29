@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Bound new work and coordinate safe resolution of the blocking transaction with its owner. Do not add more borrowers. Check transaction progress, lock waits, acquisition p99 and outstanding checkout results. Size pools below the shared ceiling, including overlap.
+> Bound new work and resolve the blocking transaction with its owner. If the transaction’s effects or rollback cost are uncertain, keep admission limited while the owner checks them. Verify that the lock queue clears, acquisition p99 recovers and outstanding checkouts reach known outcomes. Size pools below the shared ceiling, including overlap.
 >
 > **Example update.** Checkout is delayed by database contention. We are limiting extra load and clearing the blockage. Please check order status before resubmitting. Next update at 11:45 UTC.
 >

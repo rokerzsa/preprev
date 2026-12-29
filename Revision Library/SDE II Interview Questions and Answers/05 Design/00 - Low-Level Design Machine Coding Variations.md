@@ -70,7 +70,7 @@ Use these unranked probes after the linked questions. Name the state owner, writ
 
 > [!success]- Answer and changed requirement
 >
-> Store committed rows with versions and a private write set per transaction. For a fixed set of point keys, validate all observed versions and publish changes under one commit lock. Rollback discards the write set.
+> Store committed rows with versions and a private write set per transaction. For point reads, record the observed version even for an absent key. Keep a deletion version so a create-and-delete cycle cannot appear unchanged. Validate the read versions and any write preconditions under one commit lock before publishing the write set. Rollback discards the private changes.
 >
 > **Is that enough for range reads?** No. A new matching row can appear. Track range changes or narrow the isolation guarantee explicitly.
 
@@ -90,7 +90,7 @@ Use these unranked probes after the linked questions. Name the state owner, writ
 
 > [!success]- Answer and changed requirement
 >
-> Keep independent subscription positions against a retained sequence. If billing acknowledges 18 and email only 16, email resumes at 17. A competing-consumer queue alone would split the work.
+> Keep independent positions in a retained sequence. If billing has completed through record 18, it saves next position 19. If email has completed through 16, it saves 17 and resumes there. Record progress after the required effect, and expect replay if a worker stops before saving it.
 >
 > **What if a subscriber falls behind retention?** Report the gap, rebuild from a snapshot and resume from its checkpoint.
 
@@ -163,6 +163,8 @@ Use these unranked probes after the linked questions. Name the state owner, writ
 > Track available, leased and opening connections under one owner. Reserve a slot before opening outside the lock. Use a lease ID so closing a stale handle twice cannot return a connection that is now in use.
 >
 > **What if opening fails?** Return the reserved slot, signal a waiter and preserve the caller’s deadline.
+>
+> **What if a returned connection still has an open transaction?** Reset it before making it available. If reset fails or the connection’s state is unknown, discard it and release its slot.
 
 ## Workflow and rule engines
 

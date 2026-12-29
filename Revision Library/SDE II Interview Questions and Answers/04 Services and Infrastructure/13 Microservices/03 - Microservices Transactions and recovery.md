@@ -240,7 +240,7 @@ Payment succeeded but the order failed. When do you retry confirmation, void a h
 
 > [!example]- Reasoning and worked example
 >
-> A captured payment C9 belongs to order O8. The database connection dropped while saving confirmation. First read O8 because the commit may have succeeded. If it is pending and stock is still held, conditionally confirm it once. If the seat was reassigned, start one refund tied to C9 and block fulfilment. Keep the customer informed of refund progress.
+> A captured payment C9 belongs to order O8. The database connection dropped while saving confirmation. First read O8 because the commit may have succeeded. If it is pending, have Inventory confirm the original reservation under its current hold ID and expiry check. Orders records confirmation once it has a durable receipt for that allocation. If the seat was reassigned, start one refund tied to C9 and block fulfilment. Keep the customer informed of refund progress.
 
 > [!question]- Interviewer follow-ups
 >
@@ -273,6 +273,38 @@ A cancellation races with shipment dispatch. Which service decides what happened
 > [!example]- Reasoning and worked example
 >
 > Shipment S7 is ready at version 4. A cancellation and a dispatch command both require ready version 4. Cancellation wins and records cancelled version 5. The stale dispatch transition changes zero rows and must not enqueue a carrier job. If dispatch wins first, inspect the carrier commitment before promising cancellation.
+>
+> In a scratch PostgreSQL database, run this example once. The outbox row is inserted only if the guarded transition updates the shipment. Swap the order of the two statements that change the shipment to explore the dispatch-first outcome on a clean fixture.
+>
+> ~~~sql
+> BEGIN;
+> CREATE TEMP TABLE shipment_race (
+>     id text PRIMARY KEY,
+>     status text NOT NULL,
+>     version integer NOT NULL
+> );
+> CREATE TEMP TABLE dispatch_outbox (
+>     shipment_id text PRIMARY KEY
+> );
+> INSERT INTO shipment_race VALUES ('S7', 'ready', 4);
+>
+> UPDATE shipment_race
+> SET status = 'cancelled', version = version + 1
+> WHERE id = 'S7' AND status = 'ready' AND version = 4;
+>
+> WITH claimed AS (
+>     UPDATE shipment_race
+>     SET status = 'dispatch_pending', version = version + 1
+>     WHERE id = 'S7' AND status = 'ready' AND version = 4
+>     RETURNING id
+> )
+> INSERT INTO dispatch_outbox (shipment_id)
+> SELECT id FROM claimed;
+>
+> SELECT status, version FROM shipment_race;
+> SELECT shipment_id FROM dispatch_outbox;
+> ROLLBACK;
+> ~~~
 
 > [!question]- Interviewer follow-ups
 >

@@ -48,7 +48,7 @@ A browser client sends a session cookie while a mobile client explicitly sends a
 
 > [!example]- Reasoning and worked example
 >
-> Suppose app.example calls api.example from JavaScript using cookies. Configure the exact trusted origin and credentials, allow the CSRF header and let CORS processing handle preflight before authentication. A successful OPTIONS response lets the browser attempt the POST. The actual request still needs an eligible cookie, valid CSRF token and authorization. A native app sending Authorization directly skips browser preflight. A browser SPA setting that header across origins usually triggers preflight.
+> Suppose JavaScript at https://app.example.test calls https://api.example.test using cookies. These hosts are same-site and cross-origin. Configure the exact trusted origin and credentials, allow the CSRF header and process preflight before authentication. A successful OPTIONS response lets the browser attempt the POST. The actual request still needs an eligible cookie, valid CSRF token and authorization. A native app sending Authorization directly skips browser preflight. A browser SPA setting that header across origins usually triggers preflight.
 
 > [!question]- Interviewer follow-ups
 >

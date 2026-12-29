@@ -40,7 +40,7 @@ A 12 GB CSV must be aggregated by account with 1 GB of available memory. The cal
 >
 > **Evidence** · Check the input version, chunk identity and applied totals.
 >
-> **Decision** · Commit each chunk’s contribution with its unique marker in one transaction. Replay skips applied chunks. Compare a small run against a single-pass reference including unequal chunk sizes.
+> **Decision** · Tie stable chunk IDs to the input file version and split at complete CSV record boundaries, including records with quoted newlines. Commit each chunk’s contribution with its marker in one transaction. Replay skips applied chunks. Compare a small run against a single-pass reference with unequal chunk sizes and quoted multiline rows.
 >
 > **Go deeper** · [KAFKA-023](<../04 Services and Infrastructure/14 Kafka and event-driven architecture/04 - Kafka and event-driven architecture Consumer groups and offsets.md#kafka-023>)
 

@@ -87,6 +87,8 @@ A customer lookup got slower despite an index on orders(customer_id). How would 
 >
 > [Reference](https://www.postgresql.org/docs/current/using-explain.html)
 >
+> [SQL lesson · Reading Execution Plans](<../../../SQL and PostgreSQL Engineering/06 PostgreSQL Reference/06.05 - SQL and PostgreSQL Engineering - Reading Execution Plans.md>)
+>
 > **After your attempt** · [Trace the work behind the plan](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#from-query-text-to-a-page>) · [AI 1.04](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>)
 >
 > [Related question SQL-018](<04 - SQL Indexes and execution plans.md#sql-018>) · [Return to ranked index](<00 - SQL Interview Index.md>)
@@ -340,20 +342,25 @@ A query is fast for small customers and slow for one large customer. How would y
 > [!example]- Reasoning and worked example
 >
 > ~~~sql
+> BEGIN;
+> CREATE INDEX skew_lookup ON orders(customer_id);
+> INSERT INTO orders (id, customer_id, ordered_on, status, total)
+> SELECT n, 1, DATE '2026-01-04', 'paid', 100
+> FROM generate_series(1001, 6000) AS g(n);
+> ANALYZE orders;
 > PREPARE lookup(int) AS
 >     SELECT id, total FROM orders WHERE customer_id = $1;
-> BEGIN;
 > SET LOCAL plan_cache_mode = force_custom_plan;
 > EXPLAIN (ANALYZE, BUFFERS) EXECUTE lookup(1);
 > EXPLAIN (ANALYZE, BUFFERS) EXECUTE lookup(2);
 > SET LOCAL plan_cache_mode = force_generic_plan;
 > EXPLAIN (ANALYZE, BUFFERS) EXECUTE lookup(1);
 > EXPLAIN (ANALYZE, BUFFERS) EXECUTE lookup(2);
-> COMMIT;
 > DEALLOCATE lookup;
+> ROLLBACK;
 > ~~~
 >
-> Add thousands of orders for customer 1 while customer 2 keeps two. Run ANALYZE after the load to isolate plan selection from stale statistics. A custom plan can see the particular ID. A generic plan has to estimate without that value. Compare the scan types and estimated row counts, then repeat with automatic plan selection. These forced modes are diagnostic controls, not a deployment recommendation.
+> Start with the sample database. The example adds 5,000 orders for customer 1 while customer 2 keeps two. ANALYZE refreshes the statistics before the comparison. In the PostgreSQL 19 rehearsal the custom plans estimated 5,003 and two rows and chose different scan types. The generic plan used one index scan shape and estimated 1,669 for both inputs. Compare your own plan and buffer counts. The rollback removes the experimental data and index.
 
 > [!question]- Interviewer follow-ups
 >

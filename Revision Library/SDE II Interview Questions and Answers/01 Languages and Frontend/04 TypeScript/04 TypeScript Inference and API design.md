@@ -1,6 +1,6 @@
 # TypeScript · Inference and API design
 
-[TypeScript interview index](<00 - TypeScript Interview Index.md>) · [Rank 6 · TS-001](#ts-001) · [Rank 11 · TS-004](#ts-004) · [Rank 12 · TS-002](#ts-002)
+[TypeScript interview index](<00 - TypeScript Interview Index.md>)
 
 [Rank 6 · TS-001](#ts-001) · [Rank 11 · TS-004](#ts-004) · [Rank 12 · TS-002](#ts-002) · [Rank 20 · TS-006](#ts-006) · [Rank 24 · TS-023](#ts-023) · [Rank 25 · TS-026](#ts-026) · [Rank 29 · TS-037](#ts-037) · [Rank 37 · TS-046](#ts-046) · [Rank 44 · TS-019](#ts-019) · [Rank 47 · TS-027](#ts-027)
 
@@ -57,11 +57,11 @@ Should a search function accept `string | RegExp`, use overloads or be generic? 
 
 > [!success]- Interview answer
 >
-> I start with a union parameter and union return if every input has the same result shape. Overloads help when an input category has a meaningfully different return type and callers benefit from that correlation. Generics are useful when the function preserves a relationship between an input type and output type; I would not add a type parameter just to make one implementation look abstract. The implementation signature must still handle every accepted input safely.
+> I start with a union parameter and one shared return type when every input has the same result shape. Overloads help when an input category has a meaningfully different return type and callers benefit from that relationship. A generic works when the signature can express how the result follows the input type. The implementation must handle every accepted input safely.
 
 > [!example]- Reasoning and worked example
 >
-> **Use overloads only for an observable return distinction.** Here strings request literal search and return positions; regular expressions return match records.
+> **Use overloads when callers benefit from distinct return types.** A string returns the first literal match position in an array or an empty array. A regular expression returns all match records.
 >
 > ~~~ts
 > function search(text: string, query: string): number[];
@@ -244,7 +244,7 @@ What is contextual typing? Predict the callback parameter type in an inline hand
 
 > [!success]- Interview answer
 >
-> Contextual typing flows from where an expression is used. If an API expects a handler receiving Item, an inline arrow can infer its parameter as Item. A separately declared callback has no such context unless it is annotated or later assigned through a typed declaration. With noImplicitAny, the compiler reports an untyped parameter instead of silently treating it as any. I would put the type at the boundary where it communicates the contract.
+> Contextual typing flows from where an expression is used. If an API expects a handler receiving Item, an inline arrow can infer its parameter as Item. A stored arrow can get the same context from a type on its variable declaration. Passing an already declared arrow to a typed API does not retroactively type its parameters. With noImplicitAny, the compiler reports a parameter that has neither an annotation nor useful context.
 
 > [!example]- Reasoning and worked example
 >
@@ -304,7 +304,7 @@ Write a generic function with a default type parameter. When is the default used
 >   // @ts-expect-error a type default does not remove this value argument
 >   requiresInput();
 > }
-> console.log(defaultType === undefined, inferred! + 1, explicit);
+> console.log(defaultType === undefined, inferred === undefined ? "missing" : inferred + 1, explicit);
 > ~~~
 >
 > **Expected:** `true 8 true`. With no value evidence, maybe uses its default type string. A supplied number infers number. The separate function still requires its runtime value argument.
@@ -342,16 +342,15 @@ Would you represent a finite set of request states with a string enum, a literal
 > **Derive the type from a runtime lookup object when both are needed.**
 >
 > ~~~ts
-> type State = "queued" | "ready";
 > const labels = {queued: "Queued", ready: "Ready"} as const;
-> type LabelKey = keyof typeof labels;
-> type LabelValue = typeof labels[LabelKey];
+> type State = keyof typeof labels;
+> type LabelValue = typeof labels[State];
 > const state: State = "ready";
 > const label: LabelValue = labels[state];
 > console.log(state, label);
 > ~~~
 >
-> **Expected:** `ready Ready`. State alone emits no runtime definition. Labels is a real object and its literal values create a finite inferred type. A string enum would also emit runtime code.
+> **Expected:** `ready Ready`. The labels object exists at runtime. Its keys define State and its values define LabelValue, so adding a state and label takes one edit. A string enum would also emit runtime code.
 
 > [!question]- Interviewer follow-ups
 >

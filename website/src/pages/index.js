@@ -8,6 +8,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 import useIsBrowser from '@docusaurus/useIsBrowser';
 import {goals} from '../goalRoutes';
 import {GoalMark, GoalStats} from '../GoalMark';
+import {goalCompletion, useGuideProgress} from '../goalProgress';
 
 const icons = {
   'Cloud Infrastructure and Platform Engineering': 'M6 16a4 4 0 1 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 1 1 18 16M12 12v8M8 20h8M9 15l3-3 3 3',
@@ -36,6 +37,7 @@ function Icon({path}) {
 
 export default function Home() {
   const courses = useCourses();
+  const {plans, progress} = useGuideProgress();
   const history = useHistory();
   const {pathname, search} = useLocation();
   const isBrowser = useIsBrowser();
@@ -72,20 +74,26 @@ export default function Home() {
         </nav>
         {!showSubjects && <section className="goalCatalogue">
           <ul className="libraryCourses">
-            {goals.map(goal => (
+            {goals.map(goal => {
+              const completion = goalCompletion(plans[goal.slug], progress.checked);
+              return (
               <li key={goal.slug}>
                 <Link className="libraryCourseCard goalCard" to={'/goals/' + goal.slug}>
                   <GoalMark slug={goal.slug} />
                   <Heading as="h2">{goal.title}</Heading>
                   <p>{goal.summary}</p>
                   <span className="goalCardFocus">{goal.focus}</span>
+                  {progress.ready && <span className="goalCardProgress">
+                    {completion.complete ? 'Goal complete' : completion.weeksDone + ' of 24 weeks complete'}
+                  </span>}
                   <span className="goalCardFoot">
                     <GoalStats goal={goal} />
                     <Icon path="M4 12h16m-7-7 7 7-7 7" />
                   </span>
                 </Link>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </section>}
         {showSubjects && <>

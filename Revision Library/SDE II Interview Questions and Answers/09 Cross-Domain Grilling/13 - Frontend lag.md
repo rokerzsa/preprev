@@ -30,7 +30,7 @@ A React page filters 20,000 records and also requests server suggestions. Typing
 >
 > **Evidence** · Force response completion in reverse order.
 >
-> **Decision** · Guard state changes by the latest request identity, including errors and loading transitions. Cancel outdated requests where supported and test rapid edits.
+> **Decision** · Invalidate the previous suggestion identity as soon as the input changes, even before the next debounced request starts. Guard results, errors and loading transitions with that identity. Test a slow reply that finishes during the debounce delay and one that finishes after the newer reply.
 >
 > **Go deeper** · [REACT-023](<../01 Languages and Frontend/05 React/04 - React Requests and server state.md#react-023>)
 

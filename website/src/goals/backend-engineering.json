@@ -2,7 +2,7 @@
   "slug": "backend-engineering",
   "title": "Backend Engineering",
   "focus": "Java, persistence and service operations",
-  "summary": "Build a checkout service from Java fundamentals through concurrency, persistence, deployment and recovery.",
+  "summary": "Build, run and recover a Java checkout service. Follow its data into PostgreSQL and practise deploying it safely.",
   "subjects": [
     "java",
     "dsa",
@@ -13,68 +13,94 @@
     "cloud"
   ],
   "start": "java",
-  "pace": "Budget about 7–10 hours a week as a starting estimate. Read first, implement or trace one small change, then keep a failure and recovery log. Use the DSA problem bank for coding practice. Follow the assigned PostgreSQL lessons for checkout persistence and use the interview bank for extra SQL and Spring practice.",
+  "pace": "Budget about 7–10 hours a week. In Months 1–2 build the cart and practise algorithms. In Week 10 run the local checkout lab, then use PostgreSQL examples to study data and transactions. In the final three months keep one log of changes, failures and recovery. Use the interview bank to practise explaining your decisions.",
   "months": [
     {
       "title": "Java and data structures",
+      "progressId": "java-and-data-structures",
       "weeks": [
         {
           "title": "Java execution and a first cart",
+          "progressId": "java-execution-and-a-first-cart",
           "learn": "Review Java values, method calls and how the program starts.",
           "practice": "Implement a cart that adds and removes items. Trace two variables that refer to the same line item.",
           "output": "Show one mutation, one reassignment and the effect on the total.",
           "links": [
             {
               "label": "Execution and Language Semantics",
+              "required": true,
               "id": "Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.00 - Core Java - Execution and Language Semantics"
             },
             {
-              "label": "Data Structures",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+              "label": "Values, References, and Equality",
+              "id": "Core Java - Syntax and Basic Coding/01 Execution and Language Semantics/01.01 - Core Java - Values, References, and Equality",
+              "required": true
             }
           ]
         },
         {
           "title": "Object contracts and representations",
+          "progressId": "object-contracts-and-representations",
           "learn": "Compare equality, identity and immutable values. Review arrays, lists and maps.",
           "practice": "Model product identifiers and quantities. Evaluate a list versus a map for duplicate updates and ordered display.",
           "output": "Show where equality matters and state the lookup and update costs.",
           "links": [
             {
               "label": "Objects, Types, and Contracts",
+              "required": true,
               "id": "Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.00 - Core Java - Objects, Types, and Contracts"
             },
             {
-              "label": "Data Structures",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+              "label": "Equality, Hashing, and Ordering",
+              "id": "Core Java - Syntax and Basic Coding/02 Objects Types and Contracts/02.02 - Core Java - Equality, Hashing, and Ordering",
+              "required": true
+            },
+            {
+              "label": "Lists",
+              "id": "Data Structures and Algorithm/01 Data Structures/03 Lists/03.00 - Lists"
             }
           ]
         },
         {
           "title": "Failures, resources and streams",
+          "progressId": "failures-resources-and-streams",
           "learn": "Read exceptions, resource handling and stream evaluation.",
           "practice": "Read a fictional catalogue from a file, reject malformed quantities and close the resource on both success and failure.",
           "output": "Show an intentional error, the message returned to the caller and proof the resource closed.",
           "links": [
             {
+              "label": "Resource Ownership and Try with Resources",
+              "id": "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.01 - Core Java - Resource Ownership and Try with Resources",
+              "required": true
+            },
+            {
               "label": "Exceptions, Resources, and Core API Contracts",
+              "required": true,
               "id": "Core Java - Syntax and Basic Coding/03 Exceptions Resources and Core API Contracts/03.00 - Core Java - Exceptions, Resources, and Core API Contracts"
             },
             {
               "label": "Functional Java and Streams",
+              "required": true,
               "id": "Core Java - Syntax and Basic Coding/04 Functional Java and Streams/04.00 - Core Java - Functional Java and Streams"
             }
           ]
         },
         {
           "title": "Shared state and JVM observations",
+          "progressId": "shared-state-and-jvm-observations",
           "learn": "Study shared state, virtual threads and basic diagnostics. Review queues, heaps, trees and graphs in the DSA index.",
           "practice": "Interleave two reservations for one item. Reproduce the race with a local exercise and add a controlled reservation step.",
           "output": "Show the failed interleaving and explain why changing the thread model alone leaves the race possible.",
           "links": [
             {
               "label": "Threads and Shared State",
+              "required": true,
               "id": "Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.00 - Core Java - Threads and Shared State"
+            },
+            {
+              "label": "Memory Visibility, Locks, and Atomics",
+              "id": "Core Java - Syntax and Basic Coding/05 Threads and Shared State/05.01 - Core Java - Memory Visibility, Locks, and Atomics",
+              "required": true
             },
             {
               "label": "Virtual Threads",
@@ -83,10 +109,6 @@
             {
               "label": "JVM and Diagnostics",
               "id": "Core Java - Syntax and Basic Coding/07 JVM and Diagnostics/07.00 - Core Java - JVM and Diagnostics"
-            },
-            {
-              "label": "Data Structures",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
             }
           ]
         }
@@ -96,60 +118,94 @@
     },
     {
       "title": "Algorithms for service workloads",
+      "progressId": "algorithms-for-service-workloads",
       "weeks": [
         {
           "title": "Recursion, sorting and search",
+          "progressId": "recursion-sorting-and-search",
           "learn": "Follow the algorithms index through recursion, sorting and binary search.",
           "practice": "Sort orders for display and search a sorted price band. Compare scanning with sorting followed by search.",
           "output": "Trace boundary values and defend the approach for a changing catalogue.",
           "links": [
             {
-              "label": "Algorithms",
-              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+              "label": "Binary Search Boundaries",
+              "id": "Data Structures and Algorithm/02 Algorithms/02 Binary Search/02.01 - Binary Search Boundaries",
+              "required": true
+            },
+            {
+              "label": "Comparison Sorting Patterns",
+              "id": "Data Structures and Algorithm/02 Algorithms/01 Sorting/01.01 - Comparison Sorting Patterns",
+              "required": true
+            },
+            {
+              "label": "Recursion",
+              "id": "Data Structures and Algorithm/02 Algorithms/00 Foundations/00.01 - Recursion"
             }
           ]
         },
         {
           "title": "Bounded memory and range patterns",
+          "progressId": "bounded-memory-and-range-patterns",
           "learn": "Read range queries, traversals and priority structures.",
           "practice": "Compare sorting all orders with tracking ten high-value orders in a heap. Define a tie breaker.",
           "output": "State memory cost in terms of the input size and retained items, and show what happens at a tie.",
           "links": [
             {
-              "label": "Algorithms",
-              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+              "label": "Heaps and Priority Queues",
+              "id": "Data Structures and Algorithm/01 Data Structures/06 Heaps and Priority Queues/06.00 - Heaps and Priority Queues",
+              "required": true
             },
             {
-              "label": "Data Structures",
-              "id": "Data Structures and Algorithm/01 Data Structures/00.00 - Data Structures Reading Index"
+              "label": "Array and Range Patterns",
+              "id": "Data Structures and Algorithm/02 Algorithms/03 Array and Range Patterns/03.00 - Array and Range Patterns",
+              "required": true
             }
           ]
         },
         {
           "title": "State, transitions and graph models",
+          "progressId": "state-transitions-and-graph-models",
           "learn": "Continue through backtracking, greedy methods, weighted paths, spanning trees and DP.",
           "practice": "Sketch a dependency graph for fulfilment steps. Derive a simple choice recurrence for a constrained promotion.",
           "output": "Explain why each model fits its problem and which constraint invalidates a greedy shortcut.",
           "links": [
             {
-              "label": "Algorithms",
-              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+              "label": "Topological Sorting",
+              "id": "Data Structures and Algorithm/02 Algorithms/05 Graph Traversals/05.06 - Topological Sorting",
+              "required": true
+            },
+            {
+              "label": "Dynamic Programming",
+              "id": "Data Structures and Algorithm/02 Algorithms/10 Dynamic Programming/10.00 - Dynamic Programming",
+              "required": true
+            },
+            {
+              "label": "Greedy Algorithms",
+              "id": "Data Structures and Algorithm/02 Algorithms/07 Greedy/07.00 - Greedy Algorithms"
             }
           ]
         },
         {
           "title": "Mixed implementation practice",
+          "progressId": "mixed-implementation-practice",
           "learn": "Finish linked list patterns, monotonic structures and bits. Open the numbered problem sequence.",
-          "practice": "Solve one familiar and one fresh problem, then retry the harder one with a changed requirement.",
-          "output": "Trace the code and explain one decision whose cost matters in the checkout service.",
+          "practice": "Choose one problem from each linked chapter. Try at least one cold, then retry the harder one with a changed requirement.",
+          "output": "Trace the revised solution and explain how its lookup or memory cost would affect checkout.",
           "links": [
             {
-              "label": "Algorithms",
-              "id": "Data Structures and Algorithm/02 Algorithms/00.00 - Algorithms Reading Index"
+              "label": "03 · Hashing and Missing Values",
+              "id": "Data Structures and Algorithm/03 Problem Solving/03.00 - Hashing and Missing Values Interview Path",
+              "practiceChapter": "03"
             },
             {
-              "label": "Problem solving",
-              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving"
+              "label": "14 · Heaps Selection and Streams",
+              "id": "Data Structures and Algorithm/03 Problem Solving/14.00 - Heaps Selection and Streams Interview Path",
+              "practiceChapter": "14"
+            },
+            {
+              "label": "Cold attempt directory",
+              "id": "Data Structures and Algorithm/03 Problem Solving/00.00 - Problem Solving",
+              "anchor": "cold-attempt-directory"
             }
           ]
         }
@@ -159,9 +215,11 @@
     },
     {
       "title": "Model checkout and persistence",
+      "progressId": "model-checkout-and-persistence",
       "weeks": [
         {
           "title": "Object design for checkout",
+          "progressId": "object-design-for-checkout",
           "learn": "Study design foundations, patterns and low-level design.",
           "practice": "Separate pricing, reservation and payment. Draw transitions for a cart, a confirmed order and a failed checkout.",
           "output": "Explain which object validates a transition and keep a deliberately invalid transition out of the model.",
@@ -171,68 +229,89 @@
               "id": "Design Pattern and System Design/01 Design Foundations/01.00 - Design Pattern and System Design - Design Foundations"
             },
             {
-              "label": "LLD Reading Index",
-              "id": "Design Pattern and System Design/03 Low-Level Design/03.00 - Design Pattern and System Design - LLD Reading Index"
+              "label": "Domain Models, State, and Invariants",
+              "id": "Design Pattern and System Design/01 Design Foundations/01.02 - Design Pattern and System Design - Domain Models, State, and Invariants",
+              "required": true
+            },
+            {
+              "label": "Feature Design from Requirements to Objects",
+              "id": "Design Pattern and System Design/03 Low-Level Design/03.01 - Design Pattern and System Design - Feature Design from Requirements to Objects",
+              "required": true
             }
           ]
         },
         {
           "title": "HTTP and API contracts",
-          "learn": "Read the Spring MVC revision note and the system design basics on interfaces.",
-          "practice": "Start the local checkout service and submit an order. Inspect status, repeat the same request and try changing its SKU while keeping the key.",
-          "output": "Record the initial acceptance, the repeated order ID and the conflict for changing the request.",
+          "progressId": "http-and-api-contracts",
+          "learn": "Run the single-process Java lab with its embedded database and simulated payment. The separate PostgreSQL exercises start next week.",
+          "practice": "Start the lab on loopback. Check readiness, submit the first LAST order, repeat the same key and body, then try changing the SKU under that key.",
+          "output": "Record readiness 204, first acceptance 202, replay 200 with the same ID and changed-request conflict 409. Fetch status until the order completes and note its simulated receipt.",
           "links": [
             {
-              "label": "Run a Local Checkout Service",
-              "id": "Interview Preparation/07.04 - Run a Local Checkout Service"
+              "label": "Start the local checkout service",
+              "id": "Interview Preparation/07.04 - Run a Local Checkout Service",
+              "anchor": "start-the-service"
             },
             {
-              "label": "Spring MVC and API contracts",
+              "label": "Submit a checkout and inspect its receipt",
+              "id": "Interview Preparation/07.04 - Run a Local Checkout Service",
+              "anchor": "reserve-the-last-unit"
+            },
+            {
+              "label": "Operation Shape",
+              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.01 - Microservices Architecture - Operation Shape",
+              "required": true
+            },
+            {
+              "label": "Interview practice · Spring MVC and API contracts",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/06 Spring Boot/Spring Boot MVC and API contracts"
-            },
-            {
-              "label": "System Design Basics Index",
-              "id": "Design Pattern and System Design/04 System Design Basics/04.00 - Design Pattern and System Design - System Design Basics Index"
             }
           ]
         },
         {
           "title": "Relational model and queries",
+          "progressId": "relational-model-and-queries",
           "learn": "Follow the PostgreSQL checkout schema from an order header to its lines. Then use SQL-003 to compare one order total with several payments.",
-          "practice": "Create local customer, order, line item and payment tables. Write a lookup that retains an order with no payment. Sketch an index for customer history.",
+          "practice": "Use the PostgreSQL examples or their sample rows to model an order, its lines and payments. Write a query that retains an order with no payment, then trace an index for customer history.",
           "output": "Show query output for a missing payment and explain which predicate and sort order the index serves.",
           "links": [
             {
               "label": "PostgreSQL · From spreadsheet to schema",
-              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.01 - SQL and PostgreSQL Engineering - From Spreadsheet to Schema"
+              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.01 - SQL and PostgreSQL Engineering - From Spreadsheet to Schema",
+              "required": true
             },
             {
-              "label": "SQL-003 · Orders with split or missing payments",
+              "label": "Interview practice · SQL-003 · Orders with split or missing payments",
+              "required": true,
+              "requiredQuestion": "sql-003",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/09 SQL/SQL Joins and missing data",
               "anchor": "sql-003"
             },
             {
               "label": "PostgreSQL · Reading and reporting patterns",
-              "id": "SQL and PostgreSQL Engineering/07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns"
+              "id": "SQL and PostgreSQL Engineering/07 SQL Query Patterns/07.01 - SQL and PostgreSQL Engineering - Reading and Reporting Patterns",
+              "required": true
             }
           ]
         },
         {
           "title": "Transactions and the last item",
-          "learn": "Trace the PostgreSQL transaction that protects the final unit, then compare its boundary with the Spring and JPA examples.",
+          "progressId": "transactions-and-the-last-item",
+          "learn": "Use PostgreSQL to reason about the guarded inventory write. The Spring and JPA banks add interview practice on the surrounding transaction boundary.",
           "practice": "Trace two checkouts trying to reserve the final unit. Reproduce the interleaving with two transactions in a disposable database or a written schedule.",
           "output": "Identify the successful write, the failed write and any work left after commit.",
           "links": [
             {
               "label": "PostgreSQL · Reserving the last unit",
-              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit"
+              "id": "SQL and PostgreSQL Engineering/01 Building Correct Databases/01.09 - SQL and PostgreSQL Engineering - Reserving the Last Unit",
+              "required": true
             },
             {
-              "label": "Spring proxies and transactions",
+              "label": "Interview practice · Spring proxies and transactions",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/06 Spring Boot/Spring Boot Proxies and transactions"
             },
             {
-              "label": "JPA transactions and concurrency",
+              "label": "Interview practice · JPA transactions and concurrency",
               "id": "SDE II Interview Questions and Answers/02 Backend and Persistence/08 JPA and Hibernate/JPA and Hibernate Transactions and concurrency"
             }
           ]
@@ -243,84 +322,89 @@
     },
     {
       "title": "Coordinate independent services",
+      "progressId": "coordinate-independent-services",
       "weeks": [
         {
           "title": "Remote calls under uncertainty",
+          "progressId": "remote-calls-under-uncertainty",
           "learn": "Read remote invocation, coordination and agreement.",
           "practice": "Replay a payment request that never reached its provider and one whose reply was lost after commit.",
           "output": "Explain why the same timeout needs a durable way to look up the operation.",
           "links": [
             {
-              "label": "System Characterization and Mutual Exclusion",
-              "id": "Distributed Systems/01 System Characterization and Mutual Exclusion/01.00 - Distributed Systems - System Characterization and Mutual Exclusion"
+              "label": "Timeouts and Safe Retries",
+              "id": "Distributed Systems/03 Objects and Remote Invocation/03.02 - Distributed Systems - Timeouts and Safe Retries",
+              "required": true
             },
             {
-              "label": "Deadlocks and Agreement",
-              "id": "Distributed Systems/02 Deadlocks and Agreement/02.00 - Distributed Systems - Deadlocks and Agreement"
-            },
-            {
-              "label": "Objects and Remote Invocation",
-              "id": "Distributed Systems/03 Objects and Remote Invocation/03.00 - Distributed Systems - Objects and Remote Invocation"
+              "label": "Failure Contracts and Operation Identity",
+              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.02 - Microservices Architecture - Failure Contracts and Operation Identity",
+              "required": true
             }
           ]
         },
         {
           "title": "Service ownership, contracts and trust",
+          "progressId": "service-ownership-contracts-and-trust",
           "learn": "Read microservices chapters 01–03. Decide which component owns orders, inventory and payment status.",
           "practice": "Record one contract change that an older client must tolerate. Pass the stable checkout identifier across the boundary.",
           "output": "Show how a retry reaches the same operation and which component can answer for each status.",
           "links": [
             {
-              "label": "Service Boundaries and Ownership",
-              "id": "Microservices Architecture/01 Service Boundaries and Ownership/01.00 - Microservices Architecture - Service Boundaries and Ownership"
+              "label": "Model the Domain",
+              "id": "Microservices Architecture/01 Service Boundaries and Ownership/01.02 - Microservices Architecture - Model the Domain",
+              "required": true
             },
             {
-              "label": "Contracts That Survive a Release",
-              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.00 - Microservices Architecture - Contracts That Survive a Release"
+              "label": "Compatible Contract Changes",
+              "id": "Microservices Architecture/02 Contracts That Survive a Release/02.03 - Microservices Architecture - Compatible Contract Changes",
+              "required": true
             },
             {
-              "label": "Routing and Trust Across Services",
-              "id": "Microservices Architecture/03 Routing and Trust Across Services/03.00 - Microservices Architecture - Routing and Trust Across Services"
+              "label": "Workload Identity and Tenant Trust",
+              "id": "Microservices Architecture/03 Routing and Trust Across Services/03.03 - Microservices Architecture - Workload Identity and Tenant Trust"
             }
           ]
         },
         {
           "title": "Workflow and event history",
+          "progressId": "workflow-and-event-history",
           "learn": "Read service chapters 04–05 and distributed transactions.",
           "practice": "Advance a simulated order after reservation and payment. Replay a duplicate event and an event that arrives late.",
           "output": "Distinguish source records and projections. Name the evidence that allows the handler to repair the view.",
           "links": [
             {
-              "label": "Workflows Across Data Owners",
-              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.00 - Microservices Architecture - Workflows Across Data Owners"
+              "label": "Recover Unfinished Work",
+              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.03 - Microservices Architecture - Recover Unfinished Work",
+              "required": true
             },
             {
-              "label": "Queries and Event History",
-              "id": "Microservices Architecture/05 Queries and Event History/05.00 - Microservices Architecture - Queries and Event History"
-            },
-            {
-              "label": "Transactions, Shared Memory and CORBA",
-              "id": "Distributed Systems/04 Transactions, Shared Memory and CORBA/04.00 - Distributed Systems - Transactions, Shared Memory and CORBA"
+              "label": "Keep a Projection Trustworthy",
+              "id": "Microservices Architecture/05 Queries and Event History/05.02 - Microservices Architecture - Keep a Projection Trustworthy",
+              "required": true
             }
           ]
         },
         {
           "title": "Names, load balancing and reconciliation",
+          "progressId": "names-load-balancing-and-reconciliation",
           "learn": "Read naming and scheduling. Trace requests across multiple workers during a restarted payment workflow.",
           "practice": "Route the status request to a different worker and use durable status to decide whether to wait, query or reconcile.",
           "output": "Write a short support procedure for a pending payment and justify why each step is safe.",
           "links": [
             {
-              "label": "File and Name Services",
-              "id": "Distributed Systems/05 File and Name Services/05.00 - Distributed Systems - File and Name Services"
+              "label": "Discovery and Endpoint Selection",
+              "id": "Microservices Architecture/03 Routing and Trust Across Services/03.02 - Microservices Architecture - Discovery and Endpoint Selection",
+              "required": true
             },
             {
-              "label": "Scheduling and Load Balancing",
-              "id": "Distributed Systems/06 Scheduling and Load Balancing/06.00 - Distributed Systems - Scheduling and Load Balancing"
+              "label": "Routing and Scaling Workers",
+              "id": "Distributed Systems/06 Scheduling and Load Balancing/06.03 - Distributed Systems - Routing and Scaling Workers",
+              "required": true
             },
             {
-              "label": "Workflows Across Data Owners",
-              "id": "Microservices Architecture/04 Workflows Across Data Owners/04.00 - Microservices Architecture - Workflows Across Data Owners"
+              "label": "Choose the Source of Truth",
+              "id": "Microservices Architecture/05 Queries and Event History/05.03 - Microservices Architecture - Choose the Source of Truth"
             }
           ]
         }
@@ -330,11 +414,13 @@
     },
     {
       "title": "Deploy and scale the service",
+      "progressId": "deploy-and-scale-the-service",
       "weeks": [
         {
           "title": "Capacity and failure isolation",
+          "progressId": "capacity-and-failure-isolation",
           "learn": "Size a dependency graph and study safe rollout. Use the capacity example to estimate how many calls a slow payment provider keeps in flight.",
-          "practice": "In your checkout project, run the same request mix and payment delay with a concurrency limit and with extra workers. Capture queue delay, completed orders per second and occupied worker slots.",
+          "practice": "Run the fixed checkout burst against fresh local databases with one worker and then four. Keep request mix and simulated payment delay fixed. Capture queue delay, throughput and occupied worker slots.",
           "output": "Identify what improves, what bottleneck remains and the evidence for a safe limit.",
           "links": [
             {
@@ -344,42 +430,44 @@
             },
             {
               "label": "Size a Dependency Graph",
-              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.01 - Microservices Architecture - Size a Dependency Graph"
-            },
-            {
-              "label": "Extraction Testing and Safe Rollout",
-              "id": "Microservices Architecture/07 Extraction Testing and Safe Rollout/07.00 - Microservices Architecture - Extraction Testing and Safe Rollout"
+              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.01 - Microservices Architecture - Size a Dependency Graph",
+              "required": true
             },
             {
               "label": "Bound the Damage",
-              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.02 - Microservices Architecture - Bound the Damage"
+              "id": "Microservices Architecture/06 Capacity and Failure Isolation/06.02 - Microservices Architecture - Bound the Damage",
+              "required": true
             }
           ]
         },
         {
           "title": "Fleet operations and a worked design",
+          "progressId": "fleet-operations-and-a-worked-design",
           "learn": "Read Operating a Changing Fleet and compare your checkout flow with the Paid Booking worked design.",
-          "practice": "Interrupt the local service during a burst and restart with the same database. Record downtime, oldest queued age and the time until accepted work completes.",
+          "practice": "Interrupt the local service during a burst and restart with the same database. Track accepted orders, downtime, oldest queued age and time until the queue drains.",
           "output": "Show how to tell local worker trouble from a dependency-wide slowdown.",
           "links": [
             {
-              "label": "Operating a Changing Fleet",
-              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.00 - Microservices Architecture - Operating a Changing Fleet"
+              "label": "Restart after an interrupted burst",
+              "id": "Interview Preparation/07.04 - Run a Local Checkout Service",
+              "anchor": "measure-a-small-burst"
+            },
+            {
+              "label": "Observe a User Outcome",
+              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.02 - Microservices Architecture - Observe a User Outcome",
+              "required": true
             },
             {
               "label": "Paid Booking Worked Design",
               "id": "Microservices Architecture/09 Worked Designs/09.01 - Microservices Architecture - Paid Booking"
-            },
-            {
-              "label": "Java Integration Labs",
-              "id": "Microservices Architecture/10 Java Integration Labs/10.00 - Microservices Architecture - Java Integration Labs"
             }
           ]
         },
         {
           "title": "Containers and network path",
+          "progressId": "containers-and-network-path",
           "learn": "Follow the Java image and listener lessons, then package your checkout service in a local container.",
-          "practice": "Trace a request from the published port to the application and explain how a missing database connection appears.",
+          "practice": "In the container lab or on paper, follow one request from the published loopback port to the application. Trace what changes when the service cannot reach its database.",
           "output": "Document ports, configuration sources and the signal that means the app can receive traffic.",
           "links": [
             {
@@ -389,39 +477,42 @@
             },
             {
               "label": "Build a Java Image",
-              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.01 - Cloud Infrastructure and Platform Engineering - Build a Java Image"
+              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.01 - Cloud Infrastructure and Platform Engineering - Build a Java Image",
+              "required": true
             },
             {
               "label": "Run and Inspect a Container",
-              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.02 - Cloud Infrastructure and Platform Engineering - Run and Inspect a Container"
+              "id": "Cloud Infrastructure and Platform Engineering/02 Docker and Containerization/02.02 - Cloud Infrastructure and Platform Engineering - Run and Inspect a Container",
+              "required": true
             },
             {
-              "label": "Infrastructure Networking",
-              "id": "Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.00 - Cloud Infrastructure and Platform Engineering - Infrastructure Networking"
-            },
-            {
-              "label": "Kubernetes Architecture",
-              "id": "Cloud Infrastructure and Platform Engineering/04 Kubernetes Architecture/04.00 - Cloud Infrastructure and Platform Engineering - Kubernetes Architecture"
+              "label": "DNS TCP and TLS",
+              "id": "Cloud Infrastructure and Platform Engineering/03 Infrastructure Networking/03.02 - Cloud Infrastructure and Platform Engineering - DNS TCP and TLS",
+              "required": true
             }
           ]
         },
         {
           "title": "Workloads, storage and autoscaling",
+          "progressId": "workloads-storage-and-autoscaling",
           "learn": "Use platform chapters 05–07 to model readiness, worker scheduling and persistent state.",
-          "practice": "Compare floor capacity and surge response. Sketch or run a rollout and mark which observations trigger rollback.",
+          "practice": "Plan or run a rollout. Compare queue demand with the capacity of ready replicas, check which storage survives a restart and name the rollback signal.",
           "output": "Explain why adding replicas would or would not fix the bottleneck you measured earlier.",
           "links": [
             {
-              "label": "Workload Management",
-              "id": "Cloud Infrastructure and Platform Engineering/05 Workload Management/05.00 - Cloud Infrastructure and Platform Engineering - Workload Management"
+              "label": "Rollouts Drains and Disruptions",
+              "id": "Cloud Infrastructure and Platform Engineering/05 Workload Management/05.03 - Cloud Infrastructure and Platform Engineering - Rollouts Drains and Disruptions",
+              "required": true
             },
             {
-              "label": "Cluster Networking and Storage",
-              "id": "Cloud Infrastructure and Platform Engineering/06 Cluster Networking and Storage/06.00 - Cloud Infrastructure and Platform Engineering - Cluster Networking and Storage"
+              "label": "Pod Scaling and Queue Demand",
+              "id": "Cloud Infrastructure and Platform Engineering/07 Scheduling and Autoscaling/07.02 - Cloud Infrastructure and Platform Engineering - Pod Scaling and Queue Demand",
+              "required": true
             },
             {
-              "label": "Scheduling and Autoscaling",
-              "id": "Cloud Infrastructure and Platform Engineering/07 Scheduling and Autoscaling/07.00 - Cloud Infrastructure and Platform Engineering - Scheduling and Autoscaling"
+              "label": "Volumes Claims and Topology",
+              "id": "Cloud Infrastructure and Platform Engineering/06 Cluster Networking and Storage/06.03 - Cloud Infrastructure and Platform Engineering - Volumes Claims and Topology",
+              "required": true
             }
           ]
         }
@@ -431,45 +522,49 @@
     },
     {
       "title": "Operate through failure",
+      "progressId": "operate-through-failure",
       "weeks": [
         {
           "title": "Delivery and regional recovery",
+          "progressId": "delivery-and-regional-recovery",
           "learn": "Study the platform delivery and regional chapters.",
           "practice": "Plan draining and restarting a checkout worker. Trace which records outlive the worker and which work is retried.",
           "output": "State how you would verify the new release before removing the old capacity.",
           "links": [
             {
-              "label": "Infrastructure and Delivery",
-              "id": "Cloud Infrastructure and Platform Engineering/10 Infrastructure and Delivery/10.00 - Cloud Infrastructure and Platform Engineering - Infrastructure and Delivery"
+              "label": "Progressive Delivery and Recovery",
+              "id": "Cloud Infrastructure and Platform Engineering/10 Infrastructure and Delivery/10.03 - Cloud Infrastructure and Platform Engineering - Progressive Delivery and Recovery",
+              "required": true
             },
             {
-              "label": "Fleets and Regions",
-              "id": "Cloud Infrastructure and Platform Engineering/11 Fleets and Regions/11.00 - Cloud Infrastructure and Platform Engineering - Fleets and Regions"
+              "label": "Rollout Waves and Evacuation",
+              "id": "Cloud Infrastructure and Platform Engineering/11 Fleets and Regions/11.03 - Cloud Infrastructure and Platform Engineering - Rollout Waves and Evacuation",
+              "required": true
             }
           ]
         },
         {
           "title": "Reliability and operating signals",
+          "progressId": "reliability-and-operating-signals",
           "learn": "Read Production Reliability and follow the PostgreSQL checkout alert. Compare service signals with database evidence.",
           "practice": "Replay degraded payment response against the same workload. Use the database case to explain how one lock wait delays unrelated requests.",
           "output": "Define an alert tied to customer impact. Name the first diagnostic check and a safe mitigation.",
           "links": [
             {
-              "label": "Production Reliability",
-              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+              "label": "Diagnose the Limiting Resource",
+              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.02 - Cloud Infrastructure and Platform Engineering - Diagnose the Limiting Resource",
+              "required": true
             },
             {
               "label": "PostgreSQL · Diagnosing a checkout alert",
-              "id": "SQL and PostgreSQL Engineering/23 Production Database Engineering/23.02 - SQL and PostgreSQL Engineering - Diagnosing a checkout alert"
-            },
-            {
-              "label": "Operating a Changing Fleet",
-              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.00 - Microservices Architecture - Operating a Changing Fleet"
+              "id": "SQL and PostgreSQL Engineering/23 Production Database Engineering/23.02 - SQL and PostgreSQL Engineering - Diagnosing a checkout alert",
+              "required": true
             }
           ]
         },
         {
           "title": "Incident rehearsal and comparison",
+          "progressId": "incident-rehearsal-and-comparison",
           "learn": "Attempt a cold incident, then reveal its evidence and compare your diagnosis with the cloud retrospective. Use the microservices worked designs to revisit your payment flow.",
           "practice": "Replay a zone outage and a delayed payment receipt. Draft a timeline and reconcile order, inventory and payment state.",
           "output": "State what worked, what failed, what customers saw and what evidence proves recovery.",
@@ -480,16 +575,23 @@
               "anchor": "cold-incident-round"
             },
             {
-              "label": "Worked Designs",
-              "id": "Microservices Architecture/09 Worked Designs/09.00 - Microservices Architecture - Worked Designs"
+              "label": "Alerting and Incident Reconstruction",
+              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.03 - Cloud Infrastructure and Platform Engineering - Alerting and Incident Reconstruction",
+              "required": true
+            },
+            {
+              "label": "Paid Booking",
+              "id": "Microservices Architecture/09 Worked Designs/09.01 - Microservices Architecture - Paid Booking"
             }
           ]
         },
         {
           "title": "Hand over the checkout service",
-          "learn": "Use Provider Failures to trace a lost receipt. In your checkout project, rehearse a lost acknowledgement, a worker restart and a duplicate result.",
+          "progressId": "hand-over-the-checkout-service",
+          "usesRehearsal": true,
+          "learn": "Run the lost-receipt lab, then use the final rehearsal to trace the same order from admission through recovery.",
           "practice": "Give another engineer your runbook and sample records. Ask them to distinguish completed orders from unresolved ones.",
-          "output": "Show that recovery protects completed orders and that each unresolved payment has an owner and next action.",
+          "output": "Hand off a runbook with the durable order and receipt, plus an owner and next action for every unresolved payment.",
           "links": [
             {
               "label": "Recover a lost receipt",
@@ -497,8 +599,9 @@
               "anchor": "recover-a-lost-receipt"
             },
             {
-              "label": "Production Reliability",
-              "id": "Cloud Infrastructure and Platform Engineering/12 Production Reliability/12.00 - Cloud Infrastructure and Platform Engineering - Production Reliability"
+              "label": "Respond and Restore",
+              "id": "Microservices Architecture/08 Operating a Changing Fleet/08.03 - Microservices Architecture - Respond and Restore",
+              "required": true
             },
             {
               "label": "Provider Failures",
@@ -508,14 +611,14 @@
           ]
         }
       ],
-      "outcome": "Hand another engineer a recovery procedure that protects completed orders and identifies unresolved ones.",
-      "retry": "Hand a single unresolved payment to someone using only the runbook. Clarify the step they cannot infer."
+      "outcome": "Use the runbook on a fresh case with one completed order and one payment with no definitive receipt. Decide which request may be retried, who owns the uncertain payment and what proves recovery.",
+      "retry": "Ask another engineer to classify the two orders using only the saved records and runbook. Clarify the first step they cannot infer."
     }
   ],
   "challenge": "Draw checkout, lose the payment acknowledgement, restart the worker and receive the same result twice. Explain every durable record from request to customer status.",
   "criteria": "Explain the transaction boundary, keep the operation identity stable and locate the bottleneck before changing capacity.",
   "audience": "For developers who want to build and operate a Java backend, using a checkout service as the project.",
-  "prerequisites": "Be able to run a small program and use a terminal and version control. Start with Core Java if Java is new to you. Use a disposable database and simulated payments for the project.",
+  "prerequisites": "Be able to run a small program and use a terminal and version control. The Week 10 checkout lab uses Java 21, Maven and a local database. PostgreSQL drills use a disposable database or the supplied example rows. Use simulated payments throughout.",
   "outcomes": [
     "Build a checkout API and explain its Java resource ownership, contracts and transaction boundaries.",
     "Keep checkout correct through concurrent requests, retries and delayed events.",

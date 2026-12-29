@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Restore the compatible Service selector through the release mechanism. Pause promotion and verify endpoint discovery, external registration and a controlled public checkout. A target-generated 503 would instead send me to application admission and dependency waits.
+> Pause promotion and restore the compatible Service selector through the release mechanism. Keep checkout traffic paused if the candidate selector picks up Pods from another workload or sends traffic to an incompatible revision. Verify ready endpoints, external target registration and a controlled public checkout. One in four sessions attempts checkout, which measures potential exposure. Use actual checkout outcomes to count failures.
 >
 > **Example update.** Checkout requests are failing while browsing remains available. We paused the release and are restoring the backend route. We will update by 10:20 UTC.
 >

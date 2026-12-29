@@ -40,7 +40,7 @@ A product catalog normally serves 2,000 reads per second. Its database sustains 
 >
 > **Evidence** · Trace a read started before invalidation and completed after it.
 >
-> **Decision** · A late reader can repopulate old data. I would compare versions during refill and retain authoritative checkout verification. Reproduce the interleaving before declaring recovery.
+> **Decision** · A late reader can repopulate old data. Compare the generation and minimum committed source revision atomically before storing a fill. Reproduce both a read that overlaps invalidation and a later read from a lagging replica. Checkout continues to verify price against the authority.
 >
 > **Go deeper** · [REDIS-009](<../04 Services and Infrastructure/17 Redis and caching/02 - Redis and caching Freshness and concurrency.md#redis-009>)
 

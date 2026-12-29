@@ -20,7 +20,7 @@ A directory has tenant-scoped employees, duplicate display names and a paginated
 >
 > **Evidence** · Log request sequence and rendered query.
 >
-> **Decision** · Only the current cat request may update results or errors. Abort superseded requests where possible and guard late completions by identity.
+> **Decision** · Change the active search identity as soon as the applied query changes. Only the current cat request can update results, errors or loading state. If I also debounce requests, I invalidate the prior search before the timer fires.
 >
 > **Go deeper** · [REACT-023](<../01 Languages and Frontend/05 React/04 - React Requests and server state.md#react-023>)
 

@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Refresh the affected credential caches and replace old pooled sessions gradually. Verify new connections and a controlled checkout from every cohort. If the new version had failed directly, pause rotation and reconcile database and secret stages first.
+> Refresh the affected credential caches and replace old pooled sessions gradually. Pause the refresh if the current version fails on a new connection or if connection waits rise. Reconcile database and secret stages before retrying an unsuccessful rotation. Verify a fresh connection and a controlled checkout from every affected cohort.
 >
 > **Example update.** Some checkout workers cannot open new database sessions. We have verified the current credential and are refreshing workers gradually. Next update at 08:00 UTC.
 >

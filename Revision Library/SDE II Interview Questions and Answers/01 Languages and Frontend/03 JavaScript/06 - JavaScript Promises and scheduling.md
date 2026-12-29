@@ -84,7 +84,7 @@ Compare `Promise.all`, `allSettled`, `race` and `any` for a dashboard with requi
 >
 > **Will passing an array of async functions start the work?** Functions are ordinary values until called. Map over the functions to invoke them or use a bounded scheduler when concurrency must be limited.
 >
-> **Can I race fetch calls and expect the first HTTP success?** A fetch can fulfill with an HTTP error response. Check response.ok and reject undesired statuses before asking any for the first successful result.
+> **How do I select the first HTTP success from several mirrors?** A fetch can fulfill with an HTTP error response. Check response.ok in each mirror operation, reject undesired statuses and use Promise.any to select the first successful result.
 
 > [!hint]- Quick revision
 >

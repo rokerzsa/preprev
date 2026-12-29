@@ -24,7 +24,7 @@ What is a large language model? Walk me from typing a question to receiving a pa
 >
 > **Does each reply train the model?** Ordinary inference uses fixed weights. The conversation changes the input.
 >
-> **Why can a fluent answer be false?** Training rewards plausible continuations. Factual claims can require separate evidence.
+> **Why can a fluent answer be false?** Next-token training fits patterns in the text the model saw. Check factual claims against a source that covers the case.
 
 > [!hint]- Quick revision
 >

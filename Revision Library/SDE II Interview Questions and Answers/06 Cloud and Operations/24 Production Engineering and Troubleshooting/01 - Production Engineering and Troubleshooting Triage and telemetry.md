@@ -76,6 +76,8 @@ Average latency is stable but p99 doubled for one tenant. How do you isolate the
 >
 > **Search terms** · p99 tenant regression N+1 trace query count
 >
+> **After your attempt** · [Walk through fetching a complete page of orders](<../../../SQL and PostgreSQL Engineering/18 Spring Boot and Hibernate/18.03 - SQL and PostgreSQL Engineering - Fetching a complete page of orders.md>)
+>
 > [Reference](https://sre.google/sre-book/monitoring-distributed-systems/) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >
 > [Related question PROD-001](<01 - Production Engineering and Troubleshooting Triage and telemetry.md#prod-001>) · [Return to ranked index](<00 - Production Engineering and Troubleshooting Interview Index.md>)
@@ -156,7 +158,7 @@ How do metrics, logs and traces work together during an incident?
 
 > [!example]- Evidence and worked resolution · predict the result first
 >
-> The error-rate chart points to checkout in one zone. A slow trace spends 1.8 seconds waiting for a payment connection and only 40 ms calling the provider. A pool log records local acquisition timeout. That evidence shifts investigation toward the pool and its borrowers. Confirm with waiters, active connections and a comparison zone before tuning anything.
+> The error-rate chart points to checkout in one zone. A completed request waits 1.8 seconds for a payment connection and spends 40 ms calling the provider. A separate failed request times out acquiring a connection and never calls the provider. Together they point toward the pool and its borrowers. Confirm with waiter counts, active connections and a comparison zone before tuning anything.
 
 > [!question]- Interviewer follow-ups
 >
@@ -295,7 +297,7 @@ Two dashboards disagree about the error rate. Which would you trust?
 
 > [!example]- Evidence and worked resolution · predict the result first
 >
-> There are 100 logical checkouts. Ten initial attempts fail and nine of those succeed on one retry. The gateway sees 109 attempts and ten errors, about 9.2%. Customers experience one unresolved checkout out of 100, or 1%. Both numbers are internally consistent. Report customer failure and the extra operational load separately.
+> There are 100 logical checkouts. Ten initial attempts fail. Nine customers retry once and all nine succeed. The tenth checkout remains unresolved without another attempt in this window. The gateway sees 109 attempts and ten errors, about 9.2%. Customers experience one unresolved checkout out of 100, or 1%. Report both customer outcomes and the extra load from retries.
 
 > [!question]- Interviewer follow-ups
 >

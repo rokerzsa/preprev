@@ -84,7 +84,7 @@ Should cancellation rules use State or Strategy? When is a transition table enou
 
 > [!example]- Reasoning and worked example
 >
-> A pending order may cancel immediately. A paid order enters refund pending. A shipped order rejects cancellation and offers a return. Inside refund pending, the chosen payment provider determines the refund strategy. Changing provider does not make a shipped order cancellable.
+> An order awaiting its first payment submission may cancel immediately. If an outstanding payment could already have succeeded, record the cancellation request and reconcile payment before choosing the next transition. A paid order can enter refund pending, where the provider determines the refund strategy. A shipped order uses the returns process.
 
 > [!question]- Interviewer follow-ups
 >

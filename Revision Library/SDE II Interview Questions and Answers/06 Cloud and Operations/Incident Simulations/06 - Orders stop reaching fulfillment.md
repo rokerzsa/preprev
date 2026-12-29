@@ -22,7 +22,7 @@ State the blast radius you can confirm, the harm you would contain immediately a
 
 > [!success]- Worked resolution
 >
-> Prevent a second shipment by reconciling the existing operation first. Restore reader compatibility and finish the missing audit step before moving the offset through normal processing. Verify one shipment per affected order, decreasing oldest age and progress across the partition.
+> Prevent a second shipment by reconciling the existing operation first. Restore reader compatibility and finish the missing audit step before committing progress through normal processing. Keep this partition paused if the carrier outcome remains unknown or a later shipment depends on the failed record. Verify one shipment per affected order, falling oldest age and progress across the partition.
 >
 > **Example update.** Fulfillment is delayed for a subset of orders. We are verifying existing shipments before replay. Next update at 16:25 UTC.
 >

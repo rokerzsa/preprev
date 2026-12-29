@@ -10,7 +10,7 @@ Order O7 has a single payment intent P7. A provider can look up P7. The UI has n
 >
 > **Evidence** · Which record confirms capture?
 >
-> **Decision** · I would keep O7 pending until a verified provider result for P7 is recorded. A request acknowledgement alone cannot authorize fulfillment.
+> **Decision** · I would keep payment pending until a verified capture for P7 is recorded. Before starting fulfillment, check the order’s other conditions, including a valid allocation when stock is involved.
 >
 > **Go deeper** · [HLD-009](<../05 Design/20 High-Level Design/02 - High-Level Design Commerce and booking.md#hld-009>)
 
@@ -60,7 +60,7 @@ Order O7 has a single payment intent P7. A provider can look up P7. The UI has n
 >
 > **Evidence** · Compare provider captures, orders and fulfillment intents.
 >
-> **Decision** · I would assign reconciliation to the order owner, verify one capture and one fulfillment intent, then give support the confirmed customer outcome.
+> **Decision** · I would assign reconciliation to the order owner and verify that the capture is reflected once. Check that O7 has either one valid fulfillment intent or a tracked recovery outcome, then give support the confirmed customer status.
 >
 > **Go deeper** · [PROJECT-033](<../07 Experience and Ownership/25 Project Deep Dive and Resume Defence/04 - Project Deep Dive and Resume Defence Correctness and recovery.md#project-033>)
 

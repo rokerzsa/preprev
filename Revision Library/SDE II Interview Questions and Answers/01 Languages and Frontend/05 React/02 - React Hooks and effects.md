@@ -198,10 +198,11 @@ When should a value live in a ref instead of state? Implement focus after a vali
 > [!example]- Reasoning and worked example
 >
 > ~~~tsx
-> import {useRef, useState} from "react";
+> import {useId, useRef, useState} from "react";
 > export default function NameForm() {
 >   const field = useRef<HTMLInputElement>(null);
 >   const [error, setError] = useState("");
+>   const errorId = useId();
 >   return <form onSubmit={e => {
 >     e.preventDefault();
 >     if (!field.current?.value.trim()) {
@@ -210,14 +211,14 @@ When should a value live in a ref instead of state? Implement focus after a vali
 >     } else setError("");
 >   }}>
 >     <label>Name<input ref={field} aria-invalid={!!error}
->       aria-describedby="name-error" /></label>
->     <p id="name-error" role="alert">{error}</p>
+>       aria-describedby={errorId} /></label>
+>     <p id={errorId} role="alert">{error}</p>
 >     <button>Check</button>
 >   </form>;
 > }
 > ~~~
 >
-> Submit spaces. The input receives focus and the alert region displays Enter your name. Submit Ana and the alert clears. Check both document.activeElement and the accessible description. This fixture assumes one form instance.
+> Submit spaces. The input receives focus and the alert region displays Enter your name. Submit Ana and the alert clears. Mount two forms and submit the second one with spaces. Focus and the accessible description should point to the second form’s input and error.
 
 > [!question]- Interviewer follow-ups
 >
@@ -225,7 +226,7 @@ When should a value live in a ref instead of state? Implement focus after a vali
 >
 > **Why use optional access?** The ref can be null before attachment or after removal.
 >
-> **What changes for several forms?** Generate the description ID with useId in each instance so labels and errors remain unique.
+> **Why use useId here?** Each form needs a distinct ID so its input refers to its own error. The wrapping label already associates itself with its own input.
 
 > [!hint]- Quick revision
 >

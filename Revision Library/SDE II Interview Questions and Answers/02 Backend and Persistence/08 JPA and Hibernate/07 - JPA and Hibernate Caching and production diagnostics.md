@@ -90,16 +90,15 @@ A legacy job updates rows outside Hibernate and cached reads remain stale. How d
 > [!example]- Reasoning and worked example
 >
 > ~~~java
-> var cache = factory.getCache();
-> cache.evict(Purchase.class, id);
 > try (var fresh = factory.createEntityManager()) {
 >     var row = fresh.find(Purchase.class, id,
->         Map.of("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS));
->     inspect(row.status);
+>         Map.of("jakarta.persistence.cache.retrieveMode", CacheRetrieveMode.BYPASS,
+>                "jakarta.persistence.cache.storeMode", CacheStoreMode.BYPASS));
+>     inspect(row == null ? null : row.status);
 > }
 > ~~~
 >
-> Suppose the primary reports paid but the active context says new. If a fresh uncached primary read shows paid, compare normal fresh-context reads with shared cache hits. Evicting a shared entry alone cannot replace an already managed object. If filtered lists still show the old membership, investigate cached query results separately. Arrange invalidation after external commit across all nodes, or disable caching for this externally written data.
+> Suppose the primary reports paid but the active context says new. Compare a normal fresh-context read with a fresh primary read that bypasses shared cache reads and writes. If only the normal fresh read is stale and registers a shared cache hit, evict that entry after the external commit and verify with another fresh context. An existing managed object still needs refresh or detachment. If filtered lists retain old membership, investigate their query cache separately.
 
 > [!question]- Interviewer follow-ups
 >

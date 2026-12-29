@@ -246,7 +246,7 @@ How would you drain long-lived connections during a rolling deployment without d
 >
 > **Why isn’t readiness enough?** Existing pools may bypass new routing decisions.
 >
-> **Which streams may be retried elsewhere?** Streams above the final GOAWAY last-stream ID were not processed by that peer.
+> **Which streams may be retried elsewhere?** The peer guarantees it did not process streams above the final GOAWAY last-stream ID. For streams at or below that ID, use normal retry rules because the outcome can be uncertain.
 >
 > **What if an accepted payment outlives the grace period?** Recover from durable operation state and reconcile before another attempt.
 

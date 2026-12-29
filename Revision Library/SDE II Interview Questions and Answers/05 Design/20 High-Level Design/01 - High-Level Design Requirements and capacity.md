@@ -185,6 +185,10 @@ How would you design cursor pagination for a changing feed without skipping tied
 >
 > **Search terms** · cursor pagination keyset feed stable ordering
 >
+> **After your attempt** · [Compare offset, keyset and snapshot pagination](<../../../SQL and PostgreSQL Engineering/15 Decision Handbook/15.11 - SQL and PostgreSQL Engineering - Offset, keyset and snapshot pagination.md>)
+>
+> **After your attempt** · [Compare offset, keyset and snapshot pagination](<../../../SQL and PostgreSQL Engineering/15 Decision Handbook/15.11 - SQL and PostgreSQL Engineering - Offset, keyset and snapshot pagination.md>)
+>
 > [Reference](https://www.postgresql.org/docs/current/indexes-ordering.html) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
 >
 > [Related question HLD-029](<05 - High-Level Design Media and discovery.md#hld-029>) · [Return to ranked index](<00 - High-Level Design Interview Index.md>)

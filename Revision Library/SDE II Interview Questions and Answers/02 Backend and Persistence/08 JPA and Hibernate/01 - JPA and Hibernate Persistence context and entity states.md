@@ -259,8 +259,8 @@ A client sends a partial detached entity to merge and existing columns become nu
 > [!example]- Reasoning and worked example
 >
 > ~~~java
-> var p = em.find(Purchase.class, id);
-> if (p == null) throw new MissingOrder();
+> var p = purchases.findOwnedById(id, actor.tenantId(), actor.customerId())
+>     .orElseThrow(MissingOrder::new);
 > if (!Objects.equals(p.version, expectedVersion)) throw new StaleOrder();
 > if (patch.hasStatus()) {
 >     validateTransition(p.status, patch.status());
@@ -268,7 +268,7 @@ A client sends a partial detached entity to merge and existing columns become nu
 > }
 > ~~~
 >
-> The fixture stores an order total of 42.00. A partial Purchase with the same ID and version supplies only a paid status. Merging it makes the managed total null before flush. For comparison the test refreshes the original row and changes only status. After commit a new context reads paid and 42.00. The fragment assumes ownership is already verified. In a tenant service scope the lookup itself.
+> The fixture stores an order total of 42.00. A partial Purchase with the same ID and version supplies only a paid status. Merging it makes the managed total null before flush. In the update path shown, the repository scopes the lookup to the verified actor and returns a managed entity in the active transaction. The command changes only status. After commit a new context reads paid and 42.00.
 
 > [!question]- Interviewer follow-ups
 >

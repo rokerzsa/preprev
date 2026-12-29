@@ -237,7 +237,7 @@ How would you migrate a large live table to a new partitioning scheme without lo
 
 > [!success]- Interview answer
 >
-> I’d keep the old table authoritative during backfill. Capture changes from a position consistent with the snapshot, copy rows into the new layout and apply versioned changes including deletes. Compare counts and representative queries at the same watermark. Fence the old writer, drain remaining changes and switch the routing epoch. A rollback after new writes requires a path to bring the old store current.
+> I’d keep the old table authoritative during backfill. Capture changes from a position consistent with the snapshot, copy rows into the new layout and apply versioned changes including deletes. Compare row identities, versions and representative queries at the same watermark. Fence the old writer, resolve transactions still in flight and apply changes through its final committed position before switching the routing epoch. A rollback after new writes requires a path to bring the old store current.
 
 > [!example]- Reasoning and worked example
 >

@@ -96,6 +96,8 @@ An operator deleted production rows. How would you restore the missing data safe
 >
 > **Search terms** · RDS point in time recovery deletion restore reconciliation
 >
+> **After your attempt** · [Walk through recovering corrupted receipts](<../../../SQL and PostgreSQL Engineering/03 Scaling and Recovery/03.08 - SQL and PostgreSQL Engineering - Recovering Corrupted Receipts.md>)
+>
 > [Reference](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html) · [Cloud course](<../../../Cloud Infrastructure and Platform Engineering/00.00 - Cloud Infrastructure and Platform Engineering - Reading Index.md>)
 >
 > [Related question AWS-038](<06 - AWS and Cloud Fundamentals Resilience and recovery.md#aws-038>) · [Return to ranked index](<00 - AWS and Cloud Fundamentals Interview Index.md>)
@@ -214,7 +216,7 @@ Design an AWS order service that remains safe through a zone outage and a delaye
 > Provider → verified callback → conditional order transition
 > ~~~
 >
-> A task in zone A submits P7, then the zone fails before the provider replies. A task in B reads the durable attempt and checks provider status. A delayed verified callback and a polling worker may both see success. One transaction records P7 and a unique fulfillment intent. Duplicate processing finds that record. If inventory expired, initiate compensation instead of shipping. Exercise this sequence during a controlled failure drill.
+> A task in zone A submits P7, then the zone fails before the provider replies. A task in B reads the durable attempt and checks provider status. A delayed verified callback and a polling worker may both see success. The first valid transition records the capture. Create a unique fulfillment intent only after verifying that inventory is allocated to the order. If the hold expired and allocation fails, record one compensation intent for that capture. Exercise both paths during a controlled failure drill.
 
 > [!question]- Interviewer follow-ups
 >

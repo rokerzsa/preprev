@@ -10,7 +10,7 @@ A consumer processes one partition concurrently. Offset 41 finished, 42 wrote a 
 >
 > **Evidence** · Find the first unconfirmed offset in the contiguous sequence.
 >
-> **Decision** · I can commit 42 as the next offset to process. Advancing to 44 could skip the unresolved effect at 42.
+> **Decision** · While assigned the partition, I can commit 42 as the next offset to process if I have confirmed progress through 41. After a crash, the replacement starts from the group’s saved position. Advancing to 44 before checking 42 could skip an unresolved effect.
 >
 > **Go deeper** · [KAFKA-026](<../04 Services and Infrastructure/14 Kafka and event-driven architecture/04 - Kafka and event-driven architecture Consumer groups and offsets.md#kafka-026>)
 
@@ -20,7 +20,7 @@ A consumer processes one partition concurrently. Offset 41 finished, 42 wrote a 
 >
 > **Evidence** · Compare the event ID with the credit ledger.
 >
-> **Decision** · Use a unique event ID recorded atomically with the credit. If it exists with matching data, acknowledge that effect without crediting again. Apply the same guard to 43.
+> **Decision** · Resolve the stable credit ID against a ledger record committed atomically with the balance change. If it exists with matching account and amount, acknowledge the record without crediting again. That same business guard protects a replay of 43, including republication under a different event ID.
 >
 > **Go deeper** · [KAFKA-023](<../04 Services and Infrastructure/14 Kafka and event-driven architecture/04 - Kafka and event-driven architecture Consumer groups and offsets.md#kafka-023>)
 

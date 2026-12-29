@@ -171,7 +171,7 @@ How would you design and test disaster recovery for a regional outage?
 > Detect → fence → restore or promote → validate → reroute
 > ~~~
 >
-> A failure at 10:00 with the latest continuous recovered marker at 09:58 loses two minutes. User probes pass at 10:24, so recovery takes 24 minutes. Against a five-minute recovery point and twenty-minute recovery time, data loss meets target and restoration misses by four minutes. Time each stage to target the slowest one.
+> A failure at 10:00 with the latest continuous recovered marker at 09:58 leaves a two-minute recovery gap. Reconcile acknowledged operations in that window to determine what was actually lost. User probes pass at 10:24, so recovery takes 24 minutes. The recovery point meets a five-minute target and restoration misses a twenty-minute target by four minutes.
 
 > [!question]- Interviewer follow-ups
 >

@@ -21,6 +21,7 @@ A Pod is Running and localhost works, but the API is unreachable. How do you fin
 > kind: Service
 > metadata:
 >   name: orders
+>   namespace: shop
 > spec:
 >   selector:
 >     app: orders
@@ -30,7 +31,7 @@ A Pod is Running and localhost works, but the API is unreachable. How do you fin
 >       targetPort: http
 > ~~~
 >
-> The matching Deployment labels Pods app=orders and names port 8080 http. This Service accepts port 80 and resolves targetPort http to 8080. A JVM bound only to 127.0.0.1 can pass a local curl while failing a Pod-IP request. If the Pod IP works from a permitted peer but the Service fails, inspect endpoint readiness and port mapping first.
+> The matching Deployment is in namespace shop, labels Pods app=orders and names port 8080 http. This Service accepts port 80 and resolves targetPort http to 8080. A JVM bound only to 127.0.0.1 can pass a local curl while failing a Pod-IP request. If the Pod IP works from a permitted peer but the Service fails, inspect endpoint readiness and port mapping first.
 
 > [!question]- Interviewer follow-ups
 >

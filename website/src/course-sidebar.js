@@ -40,7 +40,11 @@ function buildItems(notes, directory) {
   for (const { doc, source } of notes) {
     const slash = source.indexOf('/');
     if (slash === -1) {
-      items.push({ source, item: { type: 'doc', id: doc.id } });
+      items.push({
+        source,
+        position: doc.frontMatter?.sidebar_position,
+        item: { type: 'doc', id: doc.id },
+      });
       continue;
     }
     const chapter = source.slice(0, slash);
@@ -73,7 +77,9 @@ function buildItems(notes, directory) {
       },
     });
   }
-  return items.sort((a, b) => collator.compare(a.source, b.source)).map(({ item }) => item);
+  return items.sort((a, b) =>
+    (a.position ?? 0) - (b.position ?? 0) || collator.compare(a.source, b.source)
+  ).map(({ item }) => item);
 }
 
 // Keep the study groups in reading order, followed by the project reference.

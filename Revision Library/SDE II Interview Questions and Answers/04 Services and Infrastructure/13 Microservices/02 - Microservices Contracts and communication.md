@@ -44,7 +44,7 @@ Walk a mobile request through an API gateway to a healthy service instance durin
 
 > [!success]- Interview answer
 >
-> The mobile client reaches a stable gateway endpoint. The gateway authenticates the request, applies routing and limits, and forwards the relevant identity context. Service discovery provides eligible endpoints and a load balancer selects a ready instance. The receiving service verifies the workload identity and authorizes the user’s action on the target object. During rollout, both versions must honor the live contract while old instances drain.
+> The mobile client reaches a stable gateway endpoint. The gateway authenticates the request, applies routing and limits, removes caller-supplied identity headers and attaches verified identity context. Service discovery provides eligible endpoints and a load balancer selects a ready instance. The receiving service verifies the workload identity and authorizes the user’s action on the target object. During rollout, both versions must honor the live contract while old instances drain.
 
 > [!example]- Reasoning and worked example
 >
