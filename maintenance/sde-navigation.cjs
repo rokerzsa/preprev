@@ -38,7 +38,16 @@ function routes(root,folder,rows,index,others=[]){
   const start=fs.readFileSync(entry,'utf8').replaceAll('\r','').replace(/\n\n\[Master index\].*\n/,'\n');
   const more=['[Core Java · '+rows.length+' questions](<'+dir+index+'>)',...others.map(b=>b.pages[0])].join(' · ');
   save(entry,start.replace('\n','\n\n'+nav.split(' · ').slice(1).join(' · ')+'\n').replace(/## By domain[\s\S]+?## By priority/,'## By domain\n\n'+more+'\n\nEach main question has a permanent ID. Follow-ups belong to that question and carry no separate rank. Check the bank index for language versions.\n\n## By priority'));
-  page(1,'Master question index',more+'\n\nEach ID opens one question with its own answer, worked example and follow-ups. Use the ID when saving a bookmark. Ranks are relative to each bank.\n\n## Core Java\n\n'+
+  const byDomain=new Map();
+  for(const bank of [home,...others.map(b=>b.pages[0])]){
+    const [,title,url,domain]=bank.match(/^\[(.+?)(?: · \d+ questions| bank)\]\(<(\d+ ([^/]+)\/.+)>\)$/);
+    const label=domain.charAt(0)+domain.slice(1).toLowerCase();
+    const group=domain==='AI'?'AI':label;
+    if(!byDomain.has(group))byDomain.set(group,[]);
+    byDomain.get(group).push('['+title+'](<'+url+'>)');
+  }
+  const directory=[...byDomain].map(([label,links])=>'- **'+label+'** · '+links.join(' · ')).join('\n');
+  page(1,'Master question index',directory+'\n\nEach ID opens one question with its own answer, worked example and follow-ups. Use the ID when saving a bookmark. Ranks are relative to each bank.\n\n## Core Java\n\n'+
     rows.map(r=>'**'+r.rank+'.** '+idLink(r)+' · '+r.prompt).join('\n\n'));
   const lookup=new Map([ ...rows.map(r=>[r.id,idLink(r)]), ...others.flatMap(b=>b.rows.map(r=>[r.id,'['+r.id+'](<'+path.relative(root,b.folder).split(path.sep).join('/')+'/'+r.file+'#'+r.id.toLowerCase()+'>)'])) ]);
   const practice=[
@@ -50,6 +59,7 @@ function routes(root,folder,rows,index,others=[]){
     ['Distributed systems','State the consistency requirement, handle replay and reconcile an uncertain effect.','DIST-001 DIST-002 KAFKA-001 KAFKA-023 MS-017 REDIS-008','07 - Kafka recovery'],
     ['Generalist SDE II','Open with a project. Move from a code decision to design, operations and follow-through.','PROJECT-001 PAT-008 LLD-009 HLD-008 PROD-001 OWN-023','03 - Seat booking'],
   ].map(([name,desc,ids,scenario])=>'## '+name+'\n\n'+desc+'\n\n'+ids.split(' ').map(id=>{assert(lookup.has(id),id);return lookup.get(id)}).join(' → ')+'\n\n[Apply it in a connected interview](<09 Cross-Domain Grilling/'+scenario+'.md>)'+
+    (name==='Java backend' ? '\n\nFor more database work, practise query plans, transactions and recovery in [SQL and PostgreSQL Engineering](<../SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>).' : '')+
     (name==='AI engineering' ? '\n\nContinue with [AI Engineering](<../AI Engineering/00.00 - AI Engineering - Reading Index.md>) to trace an incorrect return policy through retrieval, tool authorization and a release review.' : ''));
   const extra='[HR and recruiter](<08 HR and Managerial Rounds/01 - HR and Recruiter.md>) · [Hiring manager](<08 HR and Managerial Rounds/02 - Hiring Manager.md>) · [21 connected interviews](<09 Cross-Domain Grilling/00 - Connected Interview Index.md>) · [Incident simulations](<06 Cloud and Operations/Incident Simulations/00 - Incident Simulation Index.md>)';
   const prep='[Project fact sheet](<10 Preparation Templates/01 - Project Fact Sheet.md>) · [Engineering story bank](<10 Preparation Templates/02 - Engineering Story Bank.md>) · [Resume defence checklist](<10 Preparation Templates/03 - Resume Defence Checklist.md>)';
@@ -76,7 +86,7 @@ function routes(root,folder,rows,index,others=[]){
     '## Project and ownership',
     ['PROJECT-001','PROJECT-003','PROJECT-009','OWN-010','OWN-019','OWN-043'].map(id=>lookup.get(id)).join(' → '),
     '## Java practice',
-    'Use these short Java rounds with a partner. Read only the question before answering. Let the partner reveal one follow-up at a time.',
+    'Use these short Java rounds with a partner. Read only the question before answering. Let the partner reveal one follow-up at a time. To browse all '+rows.length+' questions by exercise type, open [Core Java · By exercise](<'+dir+index+'#by-exercise>).',
     '## Fundamentals',
     chain(4,1,5,6,7)+'\n\nPredict each result before explaining the language rule.',
     '## Coding',

@@ -16,6 +16,8 @@ Design centralized logging for thousands of services. How do you control ingesti
 
 > [!example]- Reasoning and worked example
 >
+> How much can you learn from `ref=Q7 route=checkout revision=R7 attempt=2 elapsed_ms=340 outcome=recovered`? This redacted example records a successful retry. A restricted reference connects the attempts without recording the order body.
+>
 > ~~~text
 > Services → local buffers → collectors → durable stream
 >                                       ├→ indexed hot logs

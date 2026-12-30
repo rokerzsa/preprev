@@ -298,6 +298,8 @@ Two clients retry the same POST after a timeout. How would you make order creati
 > ~~~
 >
 > Two workers receive key K for the same order. Both may initially see no record. Attempt a unique insert in the transaction creating the order and recording its response. The loser waits or conflicts, then re-reads in a valid transaction. Once committed, replay the same order ID and agreed status. If the first transaction rolls back, a new claim can succeed. A reused K with a different quantity gets 409. The helper classifies states only. Storage enforces exclusivity.
+>
+> **Change the scope.** Bind K to the verified tenant, caller and operation. While the record lives, a different quantity under the same scope conflicts. The same caller in another tenant cannot retrieve the first tenant’s result. Check current permission before any replay. If both the record and expiry marker are gone, the original request may create fresh work. Reconcile the business reference before resubmitting.
 
 > [!question]- Interviewer follow-ups
 >

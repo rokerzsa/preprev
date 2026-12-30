@@ -17,6 +17,10 @@ What is tool calling? Walk through a customer asking where their order is, from 
 > [!example]- Reasoning and worked example
 >
 > The user asks “Where is order 42?” The model proposes get_order with order_id 42. The service confirms the caller owns the order and returns status DISPATCHED with no delivery estimate. The assistant can say it has shipped and the arrival date is unavailable. It should avoid inventing a delivery day.
+>
+> Suppose two independent services accept order 42. The host authorizes both reads and dispatches status (`s1`) and delivery estimate (`e2`) together. The estimate times out first. The host sends the model one result per call, using the original IDs even if the protocol requires request order.
+>
+> `{"call_id":"s1","ok":true,"status":"DISPATCHED"}` and `{"call_id":"e2","ok":false,"error":{"code":"TIMEOUT","retryable":true}}` support “Your order has shipped. I couldn’t verify the delivery date.” Retry only the failed read if time and policy allow.
 
 > [!question]- Interviewer follow-ups
 >

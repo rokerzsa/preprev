@@ -26,6 +26,10 @@ An API returns 202 and schedules an email with BackgroundTasks. What happens if 
 > ~~~
 >
 > Record the final ASGI body message and the start of send_receipt for order 42. The application sends the final HTTP response body to the ASGI server before `send_receipt` starts. A crash between the two can lose the email. For a receipt tied to a purchase, insert an outbox record with the order transaction. A worker retries pending entries and uses an event ID to deduplicate provider requests where supported.
+>
+> **Schedule the same receipt nightly.** The customer opts into a nightly receipt summary for order 42 at 21:00 UTC. Monday’s worker loses the acknowledgement. Tuesday’s run is due. Are these two sends or three?
+>
+> **Identify each occurrence.** Store one occurrence per tenant, schedule and planned UTC instant. Both Monday attempts refer to Monday’s occurrence. Reconcile an uncertain send under that identity before retrying. Tuesday has a new occurrence. There are two intended sends. After an outage, check the agreed catch-up policy and reserve capacity for urgent confirmations ahead of summaries.
 
 > [!question]- Interviewer follow-ups
 >

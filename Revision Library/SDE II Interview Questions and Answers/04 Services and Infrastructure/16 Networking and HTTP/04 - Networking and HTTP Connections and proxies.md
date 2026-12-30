@@ -153,6 +153,8 @@ How would you choose between polling, long polling, server-sent events and WebSo
 > **Does EventSource guarantee replay?** It can send the last event ID on reconnect. The server needs retained history and resume logic.
 >
 > **What breaks long polling behind a proxy?** A shorter intermediary idle timeout may close the request before the application responds.
+>
+> **Follow one idle timer.** The proxy closes a stream after 30 seconds without visible bytes on the monitored hop. The application sends a heartbeat every 15 seconds, but a buffer holds the bytes for 40 seconds. The connection can close before the first flush. Verify heartbeat arrival on that hop, then disconnect after event 42. Expect replay from 43 if retained, otherwise request a fresh snapshot.
 
 > [!hint]- Quick revision
 >

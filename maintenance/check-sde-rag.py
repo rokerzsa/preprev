@@ -8,14 +8,18 @@ bank = (Path(__file__).resolve().parents[1] / "Revision Library" /
         "SDE II Interview Questions and Answers" / "03 AI" / "11 RAG and vector databases")
 source = next(bank.glob("*Vector search and indexes.md")).read_text(encoding="utf-8")
 snippet = re.search(r"> ~~~python\n(> def search\(.*?)(?=\n> ~~~)", source, re.S)[1]
+printed = []
 namespace = {}
-exec("\n".join(line.removeprefix("> ") for line in snippet.splitlines()),
-     {"__builtins__": {"sum": sum, "zip": zip, "sorted": sorted}}, namespace)
+exec("\n".join(("" if line == ">" else line.removeprefix("> ")) for line in snippet.splitlines()),
+     {"__builtins__": {"sum": sum, "zip": zip, "sorted": sorted, "print": printed.append}}, namespace)
 search = namespace["search"]
 
 
 class ExactSearch(TestCase):
     rows = [("C", [1, 0]), ("B", [0, 1]), ("A", [.8, .6])]
+
+    def test_printed_example(self):
+        self.assertEqual(printed, [["A", "B"]])
 
     def test_scope_before_limit(self):
         hits = search([1, 0], self.rows, {"A", "B"}, 2)

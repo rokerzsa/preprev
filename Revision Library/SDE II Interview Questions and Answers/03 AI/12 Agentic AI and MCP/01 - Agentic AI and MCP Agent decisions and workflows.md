@@ -49,6 +49,8 @@ How would you stop an agent that keeps calling the same tool without making prog
 > [!example]- Reasoning and worked example
 >
 > A shipment lookup returns the same pending status twice. The model proposes a third identical read immediately. With a two-read no-progress limit, pause and offer a later status check. If the user supplies a different tracking number, that changes the state and may justify a fresh lookup, still within the overall budget.
+>
+> Choose limits from the cost of stale data and another call. A stock display might tolerate a five-minute-old count and one quick refresh within its deadline. A purchase needs a current service-side check. For a refund, stop successfully only after an authoritative receipt matches the intent, order, amount and currency with a completed status. A timeout exhausts an attempt but leaves the effect unknown. Reconcile before any permitted retry.
 
 > [!question]- Interviewer follow-ups
 >
@@ -81,6 +83,8 @@ How does a model decide what to do after a tool returns? Explain the action and 
 > [!example]- Reasoning and worked example
 >
 > A user asks why a parcel is late. Order lookup yields a carrier reference but no delay reason. A tracking lookup reports a weather delay and no revised date. The goal is now satisfied as far as the records allow. Explain the delay and the missing estimate. A replacement order would exceed the request.
+>
+> Try the same loop on the read-only stock task. At 10:03 the first of two attempts returns a 09:40 observation for confirmed part R18 at the east store. The five-minute window starts at 09:58. Keep the part, store and read permission, record one attempt spent and leave the valid count unknown. One refresh remains. The rejected quantity cannot support an answer.
 
 > [!question]- Interviewer follow-ups
 >
@@ -113,6 +117,10 @@ When would a single agent outperform a multi-agent design? What would justify ad
 > [!example]- Reasoning and worked example
 >
 > For a missing receipt, one lookup and a clear response are sufficient. For a complex dispute, independent billing and fulfillment investigations may run concurrently. Each returns a small evidence record. A coordinator resolves contradictions and a single authorized workflow owns any refund. Compare this with a single agent using the same tools.
+>
+> Billing reports two settled USD 25 charges for order 42 and concludes “duplicate”. Fulfillment reports two parcels and concludes “two purchases”. Neither count proves the number of billable purchases. The coordinator matches both charges to one invoice for USD 25 and verifies that the parcel IDs represent a split delivery on that invoice. Escalate the excess USD 25 for approval. Neither worker pays.
+>
+> Remove the fulfillment response and assume the invoice link is unavailable until that worker returns. Keep the discrepancy open, request the missing evidence within the deadline and route unresolved cases to review. Use a handoff when one owner must take over. Use parallel workers for independent evidence when a coordinator can reconcile it.
 
 > [!question]- Interviewer follow-ups
 >
@@ -145,6 +153,8 @@ How would you split planning from execution when booking a multi-leg trip?
 > [!example]- Reasoning and worked example
 >
 > A two-leg itinerary costs 180 and 220 units. The traveler approves that 400-unit itinerary. Before payment the second leg rises to 260. Even if the traveler originally set a 500-unit search limit, the approved quote changed. Refresh both legs, present the 440 total and wait for a new decision. Release temporary holds on expiry.
+>
+> Draw the dependencies as `hold A + hold B → check connection and total → approve exact quote → recheck both holds → commit`. Assume both holds are freely releasable and the first purchase is binding. The last safe exit is just before that purchase. Plan both legs before committing either. Another lookup helps only if a prerequisite is missing or stale. For a refund, replace the holds with verified eligibility and a balance reservation. A changed amount invalidates the approved proposal just as a changed fare does.
 
 > [!question]- Interviewer follow-ups
 >
@@ -241,6 +251,8 @@ Design a support assistant that can investigate a complaint, propose a refund an
 > [!example]- Reasoning and worked example
 >
 > A duplicate-charge complaint shows two payment records but one is only an authorization hold. Explain the distinction and check settlement before proposing a refund. If two charges settle, identify the duplicate, show the exact amount for approval and submit with a stable key. If the provider times out, pass the pending intent and lookup history to support so nobody charges or refunds twice.
+>
+> In a separate R2 handoff, pass tenant A, account A7, order 42, intent I42, USD 25 (2,500 cents), approval reference AP42, one submission of two used, the timeout and the lookup history. Give the recipient scoped status and receipt reads only. They can reconcile and report a matching receipt or flag an unresolved result. They cannot submit a refund, alter approval or reset the counter. Any remaining submission belongs to the authorized workflow.
 
 > [!question]- Interviewer follow-ups
 >

@@ -52,8 +52,9 @@ def note_title(note):
 
 
 def check_course(pages, step_count, lesson_count):
-    checks = re.findall(r"^- \[[ xX]\] (.*)", texts[pages[0]], re.M)
-    assert len(checks) == step_count
+    # Step links are plain bullets. Lesson progress has its own section.
+    checks = re.findall(r"^- (\[\[[^\]\n]+#Step [^\n]+)$", texts[pages[0]], re.M)
+    assert len(checks) == step_count, (pages[0], len(checks), step_count)
     lessons = [p for p in pages if p.parent != pages[0].parent and p.name[3:5] not in ("00", "99")]
     covered = []
     for step, line in enumerate(checks, 1):

@@ -241,7 +241,9 @@ A reader sees older data while a writer updates orders. How does PostgreSQL MVCC
 > ROLLBACK;
 > ~~~
 >
-> Observe order 12 keep its business ID while the update creates a new tuple with a different physical location. This session sees its own write. A separate reader holding an earlier REPEATABLE READ snapshot could still see pending after the writer commits. Long-lived snapshots can therefore delay cleanup, so inspect transaction age, backend_xmin and dead tuple trends before simply scheduling more vacuums.
+> Observe order 12 keep its business ID while the update creates a new tuple with a different physical location. This session sees its own write, then ROLLBACK discards it. Read the row again and expect its original status.
+>
+> **Separate two-session run.** Start with order 12 pending. Follow [SQL-029](#sql-029). Reader A keeps a REPEATABLE READ snapshot while writer B changes the order to paid and commits. A still sees pending. A fresh transaction sees paid. Long-lived snapshots can therefore delay cleanup, so inspect transaction age, backend_xmin and dead tuple trends before simply scheduling more vacuums.
 
 > [!question]- Interviewer follow-ups
 >

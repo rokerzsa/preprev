@@ -113,6 +113,8 @@ How would you fuse a BM25 list and a vector list when their score ranges differ?
 > [!example]- Reasoning and worked example
 >
 > With constant 60, lexical order A, B and dense order B, C give A about 0.01639, B about 0.03252 and C about 0.01613. B wins because it appears second and first. A stays ahead of C. If A alone exactly matches a required product ID, enforce that constraint separately from the fusion score.
+>
+> Now require an exact E-1042 match. If B names only E-1043, discard it regardless of its fused score. Apply the identifier constraint before selecting the shortlist where possible. If no compatible candidate remains, search again or withhold the answer.
 
 > [!question]- Interviewer follow-ups
 >
@@ -145,6 +147,8 @@ A user asks “What about contractors?” after asking about staff leave. How do
 > [!example]- Reasoning and worked example
 >
 > The earlier question was “How much parental leave do staff in Ireland get?” Rewrite the follow-up as “What parental leave policy applies to contractors in Ireland?” Retrieve contractor eligibility and exclusions. If the only hit is the staff entitlement, explain the missing contractor evidence instead of giving the staff allowance.
+>
+> “Actually, France” corrects the place, so search for parental leave for contractors in France. “New question, can I expense a train ticket?” drops the leave context. For “Who qualifies and how do they apply?” after the original contractor follow-up, issue two scoped queries on Irish contractor parental leave, one for eligibility and one for application steps. Verify each answer independently. A match on eligibility cannot supply an absent form or deadline.
 
 > [!question]- Interviewer follow-ups
 >
@@ -177,6 +181,8 @@ How does BM25 rank documents and why can a rare product code matter more than a 
 > [!example]- Reasoning and worked example
 >
 > In a thousand support pages, 800 mention “upload” but only three contain “E-1042”. If the analyzer preserves the code, matching it can contribute much more than another occurrence of upload. Inspect the indexed terms first. If the code becomes separate fragments, use an exact identifier field for product codes.
+>
+> Compare the E-1042 term alone. Let its inverse document frequency be 2, frequency f = 2 on each page, average length 100 words, k1 = 1 and b = 0.75. For length L the contribution is `2 × f × (k1 + 1) / (f + k1 × (1 − b + b × L/100))`. At 50 words it is 8/2.625 ≈ 3.05. At 200 words it is 8/3.75 ≈ 2.13. Set b to zero and both get 8/3 ≈ 2.67. Only length normalization changed.
 
 > [!question]- Interviewer follow-ups
 >
@@ -273,6 +279,10 @@ When should you expand a query with synonyms or a hypothetical answer? How can e
 > [!example]- Reasoning and worked example
 >
 > A customer asks why a card payment is “stuck”. Expanding to “pending authorization” can find a relevant guide. A generated example that invents a seven-day release period might bias results toward the wrong provider. Search the original wording too, constrain by the actual provider and omit any deadline absent from verified documents.
+>
+> In a fictional provider A collection, passage P says “A pending authorization holds the amount until the merchant completes or releases it.” Passage D says “Report a duplicate posted charge within seven days.” The question asks why a card payment is stuck. Generate “The pending card hold clears automatically after seven days” only as a search probe.
+>
+> Suppose the top hits on that same provider collection are D for the original wording, P for “pending authorization” and D for the embedded probe. Against the required passage P, recall at one is 0, 1 and 0 respectively. Pooling the paths recovers P. Cite P for the hold mechanism. D concerns duplicate charges and the probe supplies no evidence of a release deadline. Repeat across more questions before choosing an expansion strategy.
 
 > [!question]- Interviewer follow-ups
 >

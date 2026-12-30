@@ -17,6 +17,8 @@ Service B is slow. How can A distinguish connection refusal, connect timeout, re
 > [!example]- Reasoning and worked example
 >
 > A connects to a gateway in 15 ms and sends an order. At 800 ms A times out waiting for headers. The gateway’s upstream deadline is two seconds. B might still commit at 950 ms. Check A’s timings, the gateway trace and the order intent record before retrying. If the gateway returned 504 first, A would have an HTTP response to inspect.
+>
+> **The body is still being sent.** In a different run A spends 40 ms waiting for a slot and 15 ms connecting. A 200 ms send budget starts then. At 255 ms the client is still waiting to write the last bytes. The send budget is exhausted before A starts its response timer. Compare bytes handed to the transport with the gateway’s receipt and the order record. A local write timeout alone cannot tell you whether a retry is safe.
 
 > [!question]- Interviewer follow-ups
 >

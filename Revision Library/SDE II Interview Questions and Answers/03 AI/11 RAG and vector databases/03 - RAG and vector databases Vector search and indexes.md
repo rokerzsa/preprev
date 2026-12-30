@@ -92,6 +92,8 @@ When do cosine similarity, inner product and Euclidean distance produce the same
 > [!example]- Reasoning and worked example
 >
 > Query [1, 0] scores 0.8 against [0.8, 0.6] and zero against [0, 1]. Squared distances are 0.4 and 2. Now compare [4, 3] with [1, 0]. Dot product prefers the first, 4 versus 1. Cosine prefers the second, 1 versus 0.8. Euclidean distance also prefers the exact match.
+>
+> Equal rankings still leave a cutoff to choose. Suppose held-out relevant pairs score 0.92 and 0.76 by cosine. Irrelevant pairs score 0.81 and 0.35. Accepting scores ≥ 0.80 gives one correct hit out of two returned and loses one relevant pair. At 0.75 both relevant pairs survive among three returns. Prefer the latter if the next stage can reject the extra candidate cheaply. Validate on a separate, representative set before deployment.
 
 > [!question]- Interviewer follow-ups
 >
@@ -124,6 +126,8 @@ Explain HNSW to an engineer who knows graphs. What do construction and query set
 > [!example]- Reasoning and worked example
 >
 > Imagine the upper graph gets us from a general support node to a returns node. The bottom graph contains nearby seasonal and damaged-item policies. A narrow search might stop around the seasonal policy. Keeping additional candidates can expose a path to the damaged-item exception. Check improvement against exact search on the same queries.
+>
+> Try this illustrative replay on one graph with the same filters, top two and 100 queries. Vary only query breadth. At 8, 170 of 200 exact eligible neighbors return, the damaged-item exception is missing on the example query and p95 is 12 ms. At 32, 194 return, including the exception, at 23 ms. At 64, 198 return at 39 ms. For recall ≥ 95% and p95 ≤ 25 ms, choose 32. The three recalls are 85%, 97% and 99%. Repeat on narrow filters before relying on that choice.
 
 > [!question]- Interviewer follow-ups
 >
@@ -156,6 +160,8 @@ Would you keep vectors beside relational data or run a dedicated search service?
 > [!example]- Reasoning and worked example
 >
 > A team already stores product manuals and product permissions in PostgreSQL. Test filtered vector queries while normal order traffic runs. If a rebuild pushes order latency beyond its target, try isolating the workload. If a separate index is justified, measure event-to-search delay and reconcile it with the primary database.
+>
+> Suppose orders must stay at or below 150 ms p95 and filtered search at or below 100 ms p95. On the same replay, shared storage gives 110 ms for orders and 70 ms for search. A rebuild raises these to 210 and 85. An isolated index during rebuild gives 120 and 90. Prefer isolation if publication lag and access enforcement also pass. If throttling the shared rebuild gives 135 and 85 within the rebuild window, keep the simpler shared design.
 
 > [!question]- Interviewer follow-ups
 >

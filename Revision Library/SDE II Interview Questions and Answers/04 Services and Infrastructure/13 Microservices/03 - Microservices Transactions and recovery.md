@@ -150,7 +150,7 @@ Would you orchestrate or choreograph a saga across Orders, Inventory and Payment
 >
 > **Is the orchestrator a single point of failure?** A single in-memory coordinator would be fragile. Persist progress and allow another worker to resume safely.
 >
-> **Can choreography compensate?** Yes. Inventory can react to a decline event, but ownership of missing events and timeouts must be explicit.
+> **Can choreography compensate?** Yes. Inventory can react to a decline event, and Orders can own a durable timer for the missing payment event. For example, when accepting R7, save a check due in 30 seconds or before reservation expiry, whichever comes first. If the event is absent, query Payments by the original attempt ID and reconcile against Inventory. An unknown payment remains unresolved. Under orchestration the coordinator owns this timer.
 >
 > **What belongs outside the coordinator?** Inventory alone decides whether a reservation is valid and Payments owns charge transitions.
 

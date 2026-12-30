@@ -49,6 +49,12 @@ How does a chatbot remember earlier turns? What happens when the conversation ou
 > [!example]- Reasoning and worked example
 >
 > Turn two mentions order 42. Turn thirty corrects it to 43. An earlier summary still says 42. Update the structured selection to 43, invalidate any proposal tied to 42 and include the correction in the next context. Confirm the target before making a consequential change.
+>
+> For turn 31, send `{"order":43,"source_turn":30,"mode":"read_only","proposal":null}` after validating access to 43. Drop order 42’s cached facts and pending proposal from the active request. The selection lasts until the next correction or session end. Preserve any actual receipt in the original workflow ledger. Never transfer approval to 43.
+>
+> Now compress these source turns. T2 says “Check order 42.” T18 says “Explain only. Do not cancel anything.” T30 says “Correction, I meant order 43.” Remove the intervening greetings and draft a summary.
+>
+> “Check 43 (T30 replaces T2). Explain only, no cancellation (T18).” Compare the target with T30, the prohibition with T18 and the available tools with the current host policy. “Cancel 43” keeps the new ID but reverses the instruction. Reject that summary and rebuild from the turns before reuse.
 
 > [!question]- Interviewer follow-ups
 >
@@ -113,6 +119,8 @@ Which facts belong in durable workflow state, conversation history or long-term 
 > [!example]- Reasoning and worked example
 >
 > A user prefers email receipts but asks for a download this time. Keep email as a default, record download for the current request and store the completed document ID in workflow state. After a restart, consult the document record before generating another copy. Don’t infer that the temporary choice permanently changed the preference.
+>
+> Later the user says “Make download my default for future receipts.” If permitted, replace the email preference for that account. Read it only when offering receipt delivery and no current override is present. For this exercise expire the default after 90 days or earlier on deletion. A change replaces the active value and invalidates cached copies. On expiry ask again. Sending a receipt still requires authority.
 
 > [!question]- Interviewer follow-ups
 >

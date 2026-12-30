@@ -83,6 +83,8 @@ A scanned PDF is searchable, but amounts appear under the wrong column. How woul
 > [!example]- Reasoning and worked example
 >
 > On page 4 a row has standard delivery at £5 and express at £12. OCR returns both values correctly. A merged heading shifts the exported headers one column right. Rebuild the header hierarchy, serialize each amount with its service label and compare the indexed row to the source. Searching for express should now find £12.
+>
+> For the same table in structured HTML, read the table cells and their associated headers directly. Resolve row and column spans, then assert that the exported express row still contains £12 before chunking. Reserve OCR for image-only content.
 
 > [!question]- Interviewer follow-ups
 >
@@ -115,6 +117,8 @@ When would you retrieve a small child chunk but show the model its parent sectio
 > [!example]- Reasoning and worked example
 >
 > A travel guide contains “Up to £75 per night” in both domestic and international tables. A hit in one row lacks the header “Domestic trainees only”. Fetch that header, the row and its footnote together. For an international traveler, reject the domestic limit and look for the correct section.
+>
+> Store child rows `(c14, travel/v3/domestic, line 14, £75 limit)` and `(c15, travel/v3/domestic, line 15, receipt footnote)`. The section store maps `travel/v3/domestic` to lines 12–15, including the trainee heading. After filtering both hits for tenant A and the reader’s permissions, group by tenant, permitted scope and versioned parent key. Resolve that single key and recheck access to the full section before packing it once. Preserve c14 and c15 for the two citations. A v2 hit cannot join that group. Withhold a restricted parent even if a child was visible.
 
 > [!question]- Interviewer follow-ups
 >

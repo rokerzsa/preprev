@@ -120,6 +120,8 @@ Implement a rate limiter that lets each tenant burst and then refill gradually.
 > }
 > ~~~
 >
+> Save the example as `Limiter.java`. Run `javac Limiter.java` and then `java -ea Limiter`. A passing run is silent. Without `-ea`, Java skips the assertions and the calls to `allow` inside them.
+>
 > The example uses nonnegative elapsed ticks and allows a burst of three, refilling one token per ten ticks. At tick nine tenant A is still blocked. At ten it earns exactly one permit. B has its own allowance. A single monitor makes ownership clear here. At higher concurrency use one atomic operation per tenant.
 
 > [!question]- Interviewer follow-ups

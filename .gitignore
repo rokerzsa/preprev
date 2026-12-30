@@ -1,5 +1,9 @@
 /memory temp/
 
+# Local audit reports, renders and temporary validation work
+/output/
+/tmp/
+
 # Local interview reference material
 /Revision Library/Amazon Leadership Principles/Consolidated-AIQB-Reference-Guide.pdf
 

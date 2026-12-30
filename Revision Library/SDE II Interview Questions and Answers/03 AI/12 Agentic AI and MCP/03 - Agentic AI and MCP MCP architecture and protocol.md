@@ -81,6 +81,8 @@ How do MCP tools, resources and prompts differ? Give one ticketing example of ea
 > [!example]- Reasoning and worked example
 >
 > A support user selects a draft-reply prompt for ticket 42. The host reads a permitted policy resource by URI. The model proposes a get_ticket tool call to check the current status. The resulting draft can quote the policy and the observed status. Sending that draft would be a separate action.
+>
+> For this fictional server the `get_ticket` input schema is `{"type":"object","properties":{"id":{"type":"integer"}},"required":["id"],"additionalProperties":false}`. The call supplies `{"id":42}`. The policy resource is `policy://support/returns/v7`. The prompt template reads “Draft a reply for ticket {id} using the authorized policy and verified status.” Substitute 42 only after checking scope. None of the three grants permission to send.
 
 > [!question]- Interviewer follow-ups
 >

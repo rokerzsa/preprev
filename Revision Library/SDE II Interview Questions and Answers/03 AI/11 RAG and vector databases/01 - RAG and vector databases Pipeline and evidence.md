@@ -209,6 +209,20 @@ You have 1,200 tokens for evidence and three passages of 700, 500 and 400 tokens
 > [!example]- Reasoning and worked example
 >
 > If labels consume 60 tokens, the usable budget is 1,140. A verified 620-token excerpt of the rule plus the full 500-token exception and labels totals 1,180. That leaves 20 tokens. Count the final serialized text with the target tokenizer and check that the excerpt still includes eligibility, dates and negations.
+>
+> Build a separate order request in a 2,000-token window. The customer corrected order 42 to 43 at turn 30. After checking access and retrieving applicable sources for 43, serialize in this order.
+>
+> `[instructions and wrappers, 200] [verified state and question, 200: order=43, corrected_at=30, mode=explain_only] [source labels, 60] [rule, 620] [exception, 500]`
+>
+> These are assumed token counts for the full fields. The input totals 1,580. Reserve 400 for the reply and 20 remain. If final serialization adds 25 more tokens, remove at least five from optional material and recount. Preserve the corrected target, labels, conditions and output reserve.
+>
+> **Count a literal request.** Use the corrected order and two cited spans. Budget 155 tokens, including 8 assumed wrapper tokens and 24 for the reply.
+>
+> Count each contiguous ASCII letter, digit or underscore run as one token, then each other nonspace character as one token. For this exercise use Python's `re.findall(r"[A-Za-z0-9_]+|\S", payload)`. Count the ASCII JSON below exactly as shown, omitting the surrounding Markdown backticks. This teaching tokenizer has no model-specific special tokens.
+>
+> `{"task":"Explain eligibility only.","state":{"order_id":43,"corrected_at":30,"age_days":5,"engraved":true,"defect":false},"evidence":[{"id":"A-v7-rule","text":"Returns qualify within 14 days."},{"id":"A-v7-exception","text":"Engraved items qualify only if defective."}],"question":"Can I return this item?"}`
+>
+> **Check the count.** The JSON uses 122 tokens. With the wrapper and reply the total is 154, leaving one token. Appending the field `"history":"Order 42."` with its preceding comma increases the JSON to 132, for 164 total. Omit the obsolete history and keep both spans. On a real model recalculate with its tokenizer and exact chat template.
 
 > [!question]- Interviewer follow-ups
 >

@@ -257,6 +257,10 @@ function bank(root,cfg){
     out.push('## Sample database',
       'Use a fresh, empty PostgreSQL practice database. Run this setup once before trying the order and payment queries. Start over in a new database if an exercise changes the sample rows.',
       '> [!example]- Copy the PostgreSQL setup\n>\n> ~~~sql\n'+fixture.replace(/^/gm,'> ')+'\n> ~~~');
+    const transactions=read(path.join(__dirname,'sde-sql','transactions.sql')).trim();
+    out.push('## Transaction practice data',
+      'Run this in the same disposable database for the [transactions and locking questions](<05 - SQL Transactions and locking.md>). Open a second connection to that database for the concurrency walkthroughs. Reset any affected rows between examples so each starts with the values below.',
+      '> [!example]- Copy the transaction setup\n>\n> ~~~sql\n'+transactions.replace(/^(.+)$/gm,'> $1').replace(/^$/gm,'>')+'\n> ~~~');
   }
   for(const [lo,hi] of [[1,10],[11,25],[26,50]]){
     const group=rows.filter(q=>q.rank>=lo&&q.rank<=hi);
@@ -336,7 +340,7 @@ const agent={
   name:'Agentic AI and MCP',key:'AGENT',dir:'03 AI/12 Agentic AI and MCP',
   preview:n=>'QAGENT-'+String(n).padStart(3,'0'),
   roles:'Applied AI · Agent actions {#applied-ai-2}',intro:'Trace the proposed call to a verified effect and explain who can authorize each step.',
-  version:'Protocol examples use MCP revision 2025-11-25. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry.',
+  version:'Protocol examples use [MCP revision 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25). Check the revision your client and server support before applying the handshake and capability examples. Assume synthetic support data and simulated external effects. State the service guarantees before recommending a retry.',
   symptoms:[['A fixed workflow feels too rigid',1],['The model proposes an order lookup',9],
     ['A host needs ticket data',17],['Several clients need one integration',18],['Payment confirmation is missing',35]]
 };

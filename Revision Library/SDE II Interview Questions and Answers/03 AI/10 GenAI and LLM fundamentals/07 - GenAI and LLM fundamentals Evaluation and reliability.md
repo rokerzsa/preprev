@@ -17,6 +17,8 @@ The assistant says 30 days when the current policy says 14. Is this a hallucinat
 > [!example]- Reasoning and worked example
 >
 > Replay the case with a fixed purchase date. If the index returned yesterday’s 30-day policy, fix freshness and rerun. If retrieval returned 14 but the prompt builder dropped that paragraph, fix context selection. If the raw reply said 14 and the UI showed 30, inspect the response cache. Test purchases on each side of the policy change.
+>
+> “Section 9 allows 30 days” adds a second claim. If the applicable document ends at section 6 and contains only a 14-day rule, flag both the invented citation and the unsupported duration. A real earlier section with a 30-day rule instead calls for a version check.
 
 > [!question]- Interviewer follow-ups
 >

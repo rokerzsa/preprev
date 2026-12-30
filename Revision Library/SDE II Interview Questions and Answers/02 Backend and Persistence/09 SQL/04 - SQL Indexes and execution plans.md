@@ -46,7 +46,7 @@ For orders(id, customer_id, status, ordered_on), choose an index for one custome
 >
 > [Reference](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
 >
-> **After your attempt** · [Follow a range scan to its stopping point](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#compare-page-and-log-structured-access>) · [AI 1.05](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 02.04 and 02.09](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#02-database-design-and-internals>)
+> **After your attempt** · [Follow a range scan to its stopping point](<../../../Design Pattern and System Design/04 System Design Basics/04.05 - Design Pattern and System Design - Data Models and Access Patterns.md#walk-the-leaf-pages>) · [AI 1.05](<../../../AI Engineering/00.01 - AI Engineering - Topic directory.md#backend>) · [Design 02.04 and 02.09](<../../../Design Pattern and System Design/00.07 - Design Pattern and System Design - SDE System Design Revision Index.md#02-database-design-and-internals>)
 >
 > [Related question SQL-019](<04 - SQL Indexes and execution plans.md#sql-019>) · [Return to ranked index](<00 - SQL Interview Index.md>)
 

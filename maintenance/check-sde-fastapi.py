@@ -398,7 +398,10 @@ async def csv_pages():
         finally:
             active.remove(token)
 
-    async def page(db, after, limit):
+    actor = SimpleNamespace(tenant="shop", customer="buyer")
+
+    async def page(db, *, tenant, customer, after, limit):
+        assert (tenant, customer) == (actor.tenant, actor.customer)
         assert db in active
         if pause:
             waiting.set()
@@ -407,20 +410,20 @@ async def csv_pages():
         sizes.append(len(batch))
         return batch
 
-    env = snippet(25, sessions=sessions, page=page)
+    env = snippet(25, sessions=sessions, page=page, require_export_actor=lambda: actor)
     chunks = env["chunks"]
     async with AsyncClient(transport=ASGITransport(app=env["app"]), base_url="http://test") as client:
         result = await client.get("/export")
         rows = list(csv.reader(io.StringIO(result.text)))
         assert len(rows) == 206 and rows[-1] == ["205", "A,B"]
         assert sizes == [100, 100, 5, 0] and not active
-    stream = chunks()
+    stream = chunks(actor)
     await anext(stream)
     await anext(stream)
     assert not active
     await stream.aclose()
     pause = True
-    stream = chunks()
+    stream = chunks(actor)
     await anext(stream)
     read = asyncio.create_task(anext(stream))
     await asyncio.wait_for(waiting.wait(), 2)
@@ -506,8 +509,8 @@ def routers():
     async def permitted(ws, room):
         return room == "blue"
 
-    rooms = {}
-    sockets = snippet(33, permitted=permitted, rooms=rooms)
+    sockets = snippet(33, permitted=permitted)
+    rooms = sockets["rooms"]
     sockets["LIMIT"] = 1
     with TestClient(sockets["app"]) as client:
         try:
@@ -553,6 +556,8 @@ async def eager_load():
     class Order(Base):
         __tablename__ = "orders"
         id = Column(Integer, primary_key=True)
+        tenant_id = Column(String, nullable=False)
+        customer_id = Column(String, nullable=False)
         items = relationship("Item", lazy="raise")
 
     class Item(Base):
@@ -567,12 +572,16 @@ async def eager_load():
             await conn.run_sync(Base.metadata.create_all)
         sessions = async_sessionmaker(engine)
         async with sessions.begin() as db:
-            db.add_all([Order(id=i, items=[Item(name=str(i))]) for i in (1, 2)])
+            actor = SimpleNamespace(tenant="shop", customer="buyer")
+            db.add_all([Order(id=i, tenant_id=actor.tenant, customer_id=actor.customer,
+                              items=[Item(name=str(i))]) for i in (1, 2)])
+            db.add_all([Order(id=3, tenant_id="other", customer_id=actor.customer),
+                        Order(id=4, tenant_id=actor.tenant, customer_id="other")])
         statements = []
         event.listen(engine.sync_engine, "before_cursor_execute",
                      lambda conn, cursor, statement, *args: statements.append(statement))
         async with sessions() as db:
-            result = await snippet(29, Order=Order)["summaries"](db)
+            result = await snippet(29, Order=Order)["summaries"](db, actor)
         assert result == [{"id": i, "items": [str(i)]} for i in (1, 2)]
         assert len(statements) == 2
     finally:

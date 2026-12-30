@@ -4,6 +4,11 @@
 
 A 12 GB CSV must be aggregated by account with 1 GB of available memory. The caller may disconnect. Every valid row contributes once to a sum and count.
 
+**Before aggregating** · Assume columns account, amount and memo. A quoted memo for A starts on one physical line and closes on the next. A second record for B has a valid quoted multiline memo but its amount reads “twelve”. A third quoted memo never closes before end of file. What may the worker count? Would ten million accounts at 128 bytes of state each fit?
+
+> [!success]- Check record boundaries before advancing
+> Let the parser finish the quoted field and count A once if its amount is valid. Record B as rejected under the file and logical record ID with a reason code. Exclude it from both sum and count. If the parser cannot recover the last boundary, stop at the last durable checkpoint, isolate the remainder and request corrected input. Keep effects and progress consistent on replay. Ten million entries need 1.28 GB before parser buffers, beyond the 1 GB limit. Partition by account or spill partial sums and counts.
+
 ## Turn 1 · Can you calculate means without loading the file?
 
 > [!example]- Evidence and worked response

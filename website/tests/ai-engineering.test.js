@@ -105,6 +105,7 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
     assert.deepEqual(archives, []);
     const stats = {pages: notes.length, links: 0, fragments: 0, archives: archives.length, answers: 0, code: 0, tables: 0};
     const hubLinks = [];
+    const timingDownloads = new Set();
     for (const [i, note] of notes.entries()) {
       const source = read(note);
       const matches = titles.filter(doc => decodeURIComponent(doc.u) === url(note));
@@ -130,8 +131,17 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
         const label = note + ' → ' + route + target.hash;
         assert.ok(route.startsWith('/preprev/'), label);
         const file = path.join(build, route.slice('/preprev/'.length));
-        if (note === localLab && /^\/preprev\/assets\/files\/policy_assistant-[\da-f]+\.py$/i.test(route)) {
+        const localLabAsset = note === localLab
+          && /^\/preprev\/assets\/files\/policy_assistant-[\da-f]+\.py$/i.test(route);
+        const timingAsset = path.posix.basename(note) === '04.05 - AI Engineering - vLLM serving.md'
+          && /^\/preprev\/assets\/files\/(?:vllm_timing-[\da-f]+\.py|vllm-timing-fixture-[\da-f]+\.csv)$/i.test(route);
+        if (localLabAsset || timingAsset) {
           assert.ok(fs.existsSync(file), label);
+          if (timingAsset) {
+            const name = route.endsWith('.py') ? 'vllm_timing.py' : 'vllm-timing-fixture.csv';
+            assert.deepEqual(fs.readFileSync(file), fs.readFileSync(path.join(vaultRoot, path.dirname(note), name)), label);
+            timingDownloads.add(name);
+          }
           continue;
         }
         const rendered = route.endsWith('/') ? path.join(file, 'index.html') : file + '.html';
@@ -166,6 +176,7 @@ if (process.env.AI_ENGINEERING_SITE === '1') {
         else assert.equal(anchor, undefined, note + ' ' + direction);
       }
     }
+    assert.deepEqual(timingDownloads, new Set(['vllm_timing.py', 'vllm-timing-fixture.csv']));
     for (const question of ['agent-035', 'hld-040', 'genai-039', 'rag-049', 'agent-048']) {
       assert.ok(hubLinks.some(link => link.endsWith('#' + question)), question);
     }

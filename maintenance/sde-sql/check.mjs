@@ -11,22 +11,27 @@ for (const file of await readdir(folder)) {
   const note = (await readFile(new URL(file, folder), 'utf8')).replaceAll('\r','');
   for (const section of note.split(/^## SQL-\d+$/m).slice(1)) {
     const rank = Number(section.match(/\*Rank (\d+) ·/)[1]);
-    const code = section.replace(/^> ?/gm,'').match(/~~~sql\n([\s\S]*?)\n~~~/);
+    const code = [...section.replace(/^> ?/gm,'').matchAll(/~~~sql\n([\s\S]*?)\n~~~/g)];
     assert(!blocks.has(rank));
-    if (code) blocks.set(rank, code[1]);
+    if (code.length) blocks.set(rank, code.map(m=>m[1]));
   }
 }
-const sample = rank => {
+const sample = (rank, block = 0) => {
   assert(blocks.has(rank), 'Missing SQL at rank '+rank);
-  return blocks.get(rank);
+  assert(blocks.get(rank)[block], 'Missing SQL block '+block+' at rank '+rank);
+  return blocks.get(rank)[block];
 };
 const plan = async sql => (await db.exec(sql)).at(-1).rows.map(r=>r['QUERY PLAN']).join('\n');
 try {
   console.log(await rows('SHOW server_version'));
   const index = await readFile(new URL('00 - SQL Interview Index.md', folder), 'utf8');
-  const setup = index.replaceAll('\r','').replace(/^> ?/gm,'').match(/~~~sql\n([\s\S]*?)\n~~~/)[1];
+  const [setup, transactions] = [...index.replaceAll('\r','').replace(/^> ?/gm,'')
+    .matchAll(/~~~sql\n([\s\S]*?)\n~~~/g)].map(m=>m[1]);
   assert.equal(setup,(await readFile(new URL('fixture.sql', import.meta.url), 'utf8')).replaceAll('\r','').trim());
+  assert.equal(transactions,(await readFile(new URL('transactions.sql', import.meta.url), 'utf8')).replaceAll('\r','').trim());
   await db.exec(setup);
+  await db.exec(transactions);
+  assert.deepEqual(await rows('SELECT id,balance FROM accounts ORDER BY id'), [[1,100],[2,20]]);
   assert.deepEqual(await rows('SELECT id FROM orders ORDER BY total DESC, id LIMIT 2'), [[10],[11]]);
   assert.deepEqual(await rows('SELECT id FROM customers WHERE NOT EXISTS (SELECT 1 FROM orders WHERE customer_id=customers.id)'), [[3]]);
   assert.deepEqual(await rows('SELECT id FROM customers WHERE id NOT IN (SELECT customer_id FROM orders)'), []);
@@ -47,19 +52,17 @@ try {
   console.log(analyzed);
   assert.match(analyzed, /rows=3 .*actual .*rows=3(?:\.00)? loops=1/);
   assert.match(analyzed, /Rows Removed by Filter: 4/);
-  await db.exec('CREATE TABLE accounts(id int primary key, balance int not null check(balance>=0)); INSERT INTO accounts VALUES(1,100),(2,20)');
   const balances = 'SELECT balance FROM accounts ORDER BY id';
   await db.exec('DELETE FROM accounts WHERE id=2');
   await assert.rejects(db.exec(sample(9)), /Recipient missing/);
   assert.deepEqual(await rows(balances), [[100]]);
-  await db.exec('INSERT INTO accounts VALUES(2,20)');
+  await db.exec('INSERT INTO accounts(id,balance) VALUES(2,20)');
   assert.deepEqual(await rows(balances), [[100],[20]]);
   await db.exec(sample(9));
   assert.deepEqual(await rows(balances), [[70],[50]]);
   await db.exec('UPDATE accounts SET balance=10 WHERE id=1');
   await assert.rejects(db.exec(sample(9)), /Debit rejected/);
   assert.deepEqual(await rows(balances), [[10],[50]]);
-  await db.exec("CREATE TABLE stock(sku text primary key, available int check(available>=0)); INSERT INTO stock VALUES('A',1)");
   assert.deepEqual(await rows(sample(10)), [['A',0]]);
   assert.deepEqual(await rows(sample(10)), []);
   await db.exec(`BEGIN;
@@ -120,7 +123,13 @@ try {
     CREATE TABLE purchases(id int PRIMARY KEY, contact_id int REFERENCES contacts);
     INSERT INTO contacts VALUES(2,'a@example.org'),(5,'a@example.org'),(7,'b@example.org');
     INSERT INTO purchases VALUES(1,2),(2,5),(3,7)`);
-  const merge = await db.exec(sample(23));
+  // The lesson creates temporary tables that shadow the additional test fixture.
+  const worked = await db.exec(sample(23));
+  assert.deepEqual(worked.flatMap(s=>s.rows), [{old_id:5,keep_id:2}]);
+  assert.deepEqual(await rows('SELECT * FROM purchases ORDER BY id'), [[10,2],[11,7]]);
+  await assert.rejects(db.exec("INSERT INTO contacts VALUES(8,'ada@example.test')"), {code:'23505'});
+  await db.exec('DROP TABLE pg_temp.purchases, pg_temp.contacts');
+  const merge = await db.exec(sample(23).slice(sample(23).indexOf('BEGIN;')));
   assert.deepEqual(merge.flatMap(s=>s.rows), [{old_id:5,keep_id:2}]);
   assert.deepEqual(await rows('SELECT * FROM purchases ORDER BY id'), [[1,2],[2,2],[3,7]]);
   assert.deepEqual(await rows('SELECT id FROM contacts ORDER BY id'), [[2],[7]]);
@@ -134,20 +143,17 @@ try {
   const extract = 'SELECT id FROM orders WHERE EXTRACT(year FROM ordered_on)=2026 AND EXTRACT(month FROM ordered_on)=1 ORDER BY id';
   assert.deepEqual(await rows(extract), await rows(sample(26)));
   for (const sql of [extract,sample(26)]) console.log(await plan('EXPLAIN (ANALYZE, BUFFERS) '+sql));
-  await db.exec('ROLLBACK; ALTER TABLE accounts ADD COLUMN version int NOT NULL DEFAULT 4; UPDATE accounts SET balance=100 WHERE id=1');
+  await db.exec('ROLLBACK; UPDATE accounts SET balance=100 WHERE id=1');
   assert.deepEqual(await rows(sample(27)), [[70,5]]);
   assert.deepEqual(await rows(sample(27)), []);
-  await db.exec(`CREATE TABLE stage_rows(id int PRIMARY KEY);
-    CREATE TABLE stage_links(parent_id int REFERENCES stage_rows);
-    INSERT INTO stage_rows VALUES(1),(2);
-    INSERT INTO stage_links VALUES(2);
-    CREATE TABLE stage_audit(op text);
+  await db.exec(sample(28));
+  await db.exec(`CREATE TABLE stage_audit(op text);
     CREATE FUNCTION record_stage() RETURNS trigger LANGUAGE plpgsql AS $$
     BEGIN INSERT INTO stage_audit VALUES(TG_OP); RETURN NULL; END $$;
     CREATE TRIGGER del AFTER DELETE ON stage_rows FOR EACH ROW EXECUTE FUNCTION record_stage();
     CREATE TRIGGER trunc AFTER TRUNCATE ON stage_rows EXECUTE FUNCTION record_stage()`);
   await assert.rejects(db.exec('TRUNCATE stage_rows'), {code:'0A000'});
-  const stage = await db.exec(sample(28));
+  const stage = await db.exec(sample(28, 1));
   assert.deepEqual(stage.flatMap(s=>s.rows.map(row=>Object.values(row)[0])), [1,0,null]);
   assert.deepEqual(await rows('SELECT * FROM stage_rows ORDER BY id'), [[1],[2]]);
   assert.deepEqual(await rows('SELECT * FROM stage_links'), [[2]]);
@@ -187,14 +193,18 @@ try {
   assert.deepEqual(await streaks(), [[1,2],[2,2],[4,1]]);
   await db.exec("BEGIN; INSERT INTO orders VALUES (17,1,'2026-01-04','paid',99)");
   assert.deepEqual(await streaks(), [[1,2],[1,1],[2,2],[4,1]]);
-  await db.exec('ROLLBACK; CREATE TABLE employees(id int primary key,manager_id int); INSERT INTO employees VALUES(1,NULL),(2,1),(3,1),(4,2)');
-  assert.deepEqual(await rows(sample(34)),[[2,1],[3,1],[4,2]]);
+  await db.exec('ROLLBACK');
+  const [employees,recursive] = sample(34).split('WITH RECURSIVE');
+  await db.exec(employees);
+  assert.deepEqual(await rows('WITH RECURSIVE'+recursive),[[2,1],[3,1],[4,2]]);
   await db.exec('UPDATE employees SET manager_id=4 WHERE id=1');
-  assert.deepEqual(await rows(sample(34)),[[2,1],[3,1],[4,2]]);
+  assert.deepEqual(await rows('WITH RECURSIVE'+recursive),[[2,1],[3,1],[4,2]]);
   assert.deepEqual(await rows(sample(35)),[[1,12],[2,14],[3,null],[4,16]]);
   const pruning = await plan(sample(36));
   assert.match(pruning,/orders_feb/);
   assert.doesNotMatch(pruning,/orders_jan/);
+  assert.deepEqual(await rows('SELECT id,tableoid::regclass::text FROM monthly_orders ORDER BY id'),[[1,'orders_jan'],[2,'orders_feb']]);
+  await db.exec("TRUNCATE monthly_orders");
   await db.exec("INSERT INTO monthly_orders VALUES(1,'2026-01-31',10),(1,'2026-02-01',20)");
   assert.deepEqual(await rows('SELECT tableoid::regclass::text FROM monthly_orders ORDER BY ordered_on'),[['orders_jan'],['orders_feb']]);
   await assert.rejects(db.exec("INSERT INTO monthly_orders VALUES(2,'2026-03-01',30)"),{code:'23514'});
@@ -208,8 +218,6 @@ try {
   assert.match(joined,/actual .*rows=6(?:\.00)? loops=1/);
   assert.deepEqual(await rows(sample(39)),[['paid',360],['pending',50]]);
   await assert.rejects(rows(sample(39).replace('total > 0','gross >= 50')),{code:'42703'});
-  await db.exec(`CREATE TABLE jobs(id int primary key,status text,created_at date,lease_until timestamptz,generation int not null default 0);
-    INSERT INTO jobs(id,status,created_at) VALUES(1,'ready','2026-01-01'),(2,'ready','2026-01-01')`);
   assert.deepEqual(await rows(sample(40)),[[1,1]]);
   assert.deepEqual(await rows(sample(40)),[[2,1]]);
   assert.deepEqual(await rows(sample(40)),[]);
@@ -238,13 +246,13 @@ try {
     const result = (await rows(sample(45).replace('NULL::int',key)))[0];
     assert.deepEqual(result.map(x=>x==null?null:Number(x)),expected);
   }
-  await db.exec("CREATE TABLE required(status text PRIMARY KEY); INSERT INTO required VALUES ('paid'),('pending')");
-  assert.deepEqual(await rows(sample(46)),[[1]]);
+  const [required,candidates] = sample(46).split('WITH candidates');
+  await db.exec(required);
+  assert.deepEqual(await rows('WITH candidates'+candidates),[[1]]);
   await db.exec("INSERT INTO required VALUES ('cancelled')");
-  assert.deepEqual(await rows(sample(46)),[]);
+  assert.deepEqual(await rows('WITH candidates'+candidates),[]);
   await db.exec("DELETE FROM required");
-  assert.deepEqual(await rows(sample(46)),[[1],[2],[4]]);
-  await db.exec("CREATE TABLE incoming(id int PRIMARY KEY, quantity int CHECK(quantity>0))");
+  assert.deepEqual(await rows('WITH candidates'+candidates),[[1],[2],[4]]);
   const steps = sample(47).replace(/^--.*$/gm,'').split(';').map(x=>x.trim()).filter(Boolean);
   for (const [index,step] of steps.entries()) {
     if (index === 3) await assert.rejects(db.exec(step),{code:'23514'});
@@ -252,18 +260,24 @@ try {
   }
   assert.deepEqual(await rows('SELECT * FROM incoming ORDER BY id'),[[1,2],[3,4]]);
   await db.exec(sample(48));
-  await db.exec('INSERT INTO tenant_orders VALUES (1,7),(2,7),(2,8); INSERT INTO tenant_lines VALUES(1,7,1),(2,7,2)');
+  assert.deepEqual(await rows('SELECT * FROM tenant_orders ORDER BY 1,2'), [[1,7],[2,7],[2,8]]);
   const tenant = sample(48).slice(sample(48).indexOf('SELECT'));
   assert.deepEqual(await rows(tenant),[[7,1]]);
   assert.deepEqual(await rows(tenant.replace('USING (tenant_id, order_id)','USING (order_id)')),[[7,1],[7,2]]);
   await assert.rejects(db.exec('INSERT INTO tenant_lines VALUES(1,8,1)'),{code:'23503'});
-  await db.exec("INSERT INTO orders(id,customer_id,ordered_on,status,total) SELECT n,1,'2026-01-01','paid',10 FROM generate_series(100,10099) n; ANALYZE orders");
-  const plans = (await db.exec(sample(49))).filter(x=>x.rows.length).map(x=>x.rows[0]['QUERY PLAN']);
-  assert.equal(plans.length,4);
-  console.log(plans);
-  for (let i=0;i<4;i++) assert.match(plans[i], i%2 ? /actual .*rows=2(?:\.00)? loops=1/ : /actual .*rows=10003(?:\.00)? loops=1/);
+  // Run the published distribution and a second, larger skew. Each sample rolls back.
+  for (const [end,expected] of [[6000,5003],[11000,10003]]) {
+    const batch = sample(49).replace('generate_series(1001, 6000)', 'generate_series(1001, '+end+')');
+    const plans = (await db.exec(batch)).filter(x=>x.rows.length).map(x=>x.rows[0]['QUERY PLAN']);
+    assert.equal(plans.length,4);
+    console.log(plans);
+    for (const [i,plan] of plans.entries()) {
+      const match = plan.match(/actual .*rows=(\d+)(?:\.00)? loops=1/);
+      assert(match,plan);
+      assert.equal(Number(match[1]),i%2 ? 2 : expected);
+    }
+  }
   await db.exec(sample(50));
-  await db.exec(`INSERT INTO catalog VALUES ('shirt',1200,'{"color":"blue"}'),('laptop',99000,'{"ram":16}')`);
   assert.deepEqual(await rows(sample(50).slice(sample(50).indexOf('SELECT'))),[['shirt',1200]]);
   await assert.rejects(db.exec("INSERT INTO catalog VALUES('bad',10,'[]')"),{code:'23514'});
   assert.equal(blocks.size,50);

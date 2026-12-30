@@ -17,6 +17,8 @@ A support assistant needs a changing return policy, a consistent tone and a live
 > [!example]- Reasoning and worked example
 >
 > An order has a balance of £25 and a policy permits returns for 14 days. The service supplies the balance and the policy lookup supplies the rule and its effective date. If the service times out, explain the return rule if applicable and say the balance is unavailable. Never derive the balance from a similar order in an example.
+>
+> Suppose blinded reviewers score the same 20 unseen replies per system against a fixed tone rule, such as acknowledging inconvenience without promising a refund. The best prompt passes 16 and a tuned model passes 18, a gain of 10 percentage points. If one new reply invents a payment, block release. Otherwise replicate the comparison on more tickets and weigh the gain against maintenance cost. Lower training loss alone cannot establish that gain.
 
 > [!question]- Interviewer follow-ups
 >
@@ -49,6 +51,12 @@ Design an invoice extractor that returns JSON. What should happen when the schem
 > [!example]- Reasoning and worked example
 >
 > The invoice shows subtotal USD 100.00, tax USD 8.00 and total USD 108.00. The model returns 10,000 cents and cites the subtotal. Resolve the citation and check that it points to the row labeled Total. Parse its currency and amount independently and compare them with the output. Here the total is 10,800 cents in USD. Reconcile the amount with line items, taxes, discounts and fees when those details are available.
+>
+> For a USD-only form, use this JSON Schema. A missing total requires a null source too.
+>
+> `{"type":"object","required":["currency","cents","row"],"additionalProperties":false,"properties":{"currency":{"const":"USD"},"cents":{"type":["integer","null"]},"row":{"type":["string","null"]}},"oneOf":[{"properties":{"cents":{"type":"integer"},"row":{"type":"string"}}},{"properties":{"cents":{"type":"null"},"row":{"type":"null"}}}]}`
+>
+> `{"currency":"USD","cents":10800,"row":"p1:Total"}` matches the labeled row. If that row is unreadable, return `{"currency":"USD","cents":null,"row":null}` for review. The string `"10800"` fails the integer branch. Re-extract from the source as integer cents and validate again. Changing the integer to `10000` passes shape validation but contradicts that row. Reject it even if the cited location exists.
 
 > [!question]- Interviewer follow-ups
 >

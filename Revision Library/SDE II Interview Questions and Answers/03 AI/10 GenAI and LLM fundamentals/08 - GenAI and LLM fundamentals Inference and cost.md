@@ -147,6 +147,8 @@ When do batching, streaming and response caching improve user experience? Which 
 > [!example]- Reasoning and worked example
 >
 > At midnight a single request waits 100 ms for a batch that never fills. Shorten the wait when traffic is sparse. Stream a long tutorial, but buffer structured output until validation finishes. Cache a public help answer by language and policy version. A personalized balance needs a fresh authorized read.
+>
+> Time a read-only policy reply from 0 ms. Event 1 at 120 ms says “Hello”. Event 2 at 380 ms gives the 14-day window. The connection drops at 410 ms before the exception arrives. Mark the attempt interrupted and the reply incomplete. First useful output took 380 ms and there is no completion time. On reconnect, resume after event 2 if the stream is durable. If the user explicitly cancels at 450 ms instead, propagate cancellation, suppress late events and keep the partial reply out of the completed-answer cache.
 
 > [!question]- Interviewer follow-ups
 >
