@@ -21,7 +21,7 @@ How do you turn a vague system design prompt into a defensible architecture in 4
 >                          ↘ derived view → reads
 > ~~~
 >
-> For a 45-minute ticketing round, spend five minutes defining scope, five estimating demand, ten drawing the contract and ownership, fifteen testing holds and payment failure, and ten discussing recovery and trade-offs. I’d explicitly exclude resale unless the interviewer says transfers matter, because they change entitlement ownership.
+> For a 45-minute ticketing round, spend five minutes defining scope, five estimating demand, ten drawing the contract and ownership, fifteen testing holds and payment failure, and ten discussing recovery and trade-offs. I’d explicitly exclude resale unless the interviewer says transfers matter, because they change entitlement ownership. Suppose browsing permits five-second-old maps and the protected source handles 200 reads/s. At 100 reads/s start with direct reads. At 1,000/s a cache needs at least 80% hits with one read per miss. Test a cold start, cap misses and shed excess browse requests. Keep confirmation on the authoritative seat guard.
 
 > [!question]- Interviewer follow-ups
 >
@@ -132,11 +132,11 @@ When should an API return synchronously and when should it return an operation I
 > 202 + operation URL → GET /operations/{id} → status or result
 > ~~~
 >
-> A report takes 90 seconds while the gateway allows 15. Create the job once per customer request ID and return 202 with a status URL. With 30,000 active clients polling every five seconds, status traffic alone averages 6,000 requests per second. Add backoff, jitter and a completion notification for interested clients.
+> A report takes 90 seconds while the gateway allows 15. Commit the job and dispatch intent together under a customer-scoped request ID bound to the export filters and fields. Return 202 with a status URL after commit. Recheck current access on replay, status and download. With 30,000 active clients polling every five seconds, status traffic alone averages 6,000 requests per second. Add backoff, jitter and a completion notification for interested clients.
 
 > [!question]- Interviewer follow-ups
 >
-> **What if the first 202 is lost?** Repeating creation with the same identity returns the existing operation.
+> **What if the first 202 is lost?** During retention an authorized matching retry returns the same receipt. Reject changed filters under that key. Verify a revoked caller cannot recover the export through its URL.
 >
 > **What if work is too backed up?** Reject before promising acceptance when the queue cannot meet the service contract.
 >
@@ -245,7 +245,7 @@ Would you start with a modular monolith or microservices for a new product?
 >                   ↘ durable events → optional worker
 > ~~~
 >
-> Orders and inventory share a transaction at 200 writes per second. Image conversion consumes 80% of CPU during imports and can tolerate delay. Move conversion behind a queue to independently scaled workers while keeping the transaction local. Splitting orders and inventory first would introduce a new consistency problem without relieving that CPU load.
+> Orders and inventory share a transaction at 200 writes per second. Image conversion consumes 80% of CPU during imports and can tolerate delay. Move conversion behind a queue to independently scaled workers while keeping the transaction local. Splitting orders and inventory first would introduce a new consistency problem without relieving that CPU load. Replay the same import at 200 order writes/s with a small cohort routed to the worker. Compare checkout p95, order failures and oldest conversion age against the agreed limits. Stop expanding if latency regresses or the queue grows without draining. Route new work back while draining already accepted jobs once by ID.
 
 > [!question]- Interviewer follow-ups
 >

@@ -22,7 +22,7 @@ Design a URL shortener for a billion redirects a day. How do you handle hot link
 >                    ↘ click stream → analytics
 > ~~~
 >
-> One billion redirects per day averages about 11,574 per second. A tenfold peak is about 115,741 per second. With a 99% effective hit rate, roughly 1,157 peak lookups per second reach storage. Ten million creations per day average only 116 per second. A viral code still needs edge distribution and coalesced refills.
+> One billion redirects per day averages about 11,574 per second. A tenfold peak is about 115,741 per second. With a 99% effective hit rate, roughly 1,157 peak lookups per second reach storage. Ten million creations per day average only 116 per second. A viral code still needs edge distribution and coalesced refills. This workload is larger than the URL case study. Test a cold edge against its own measured origin cap. For a five-second tolerance, cache mapping data with the earlier of absolute expiry and conservative source start plus five seconds. At that boundary revalidate or return 503 without Location if no decision is available. Send redirects with `Cache-Control: no-store`. Limit generated-code retries to five attempts here, then report temporary failure without overwriting another mapping.
 
 > [!question]- Interviewer follow-ups
 >
@@ -69,7 +69,7 @@ How would you enforce per-customer API limits across a fleet of gateways?
 >
 > **Does this enforce a rolling minute?** No. Fixed-window boundaries allow bursts. A rolling requirement changes the accounting algorithm.
 >
-> **Can two isolated gateways each reuse the last grant after a lost reply?** Bind it to one spender and window. The other gateway must recover the decision or decline. Retry at both and count at most one admitted job.
+> **Can two isolated gateways each reuse the last permit of a grant after a lost reply?** Bind it to one spender and window. Persist consumption before forwarding, or abandon the remaining grant after a restart. Stop spending when the window cannot be proven current. The other gateway must recover the decision or decline. Test that the last permit is spent at most once. For one job across retries using different valid permits, also enforce a unique scoped request ID at job admission.
 
 > [!hint]- Quick revision
 >
@@ -137,7 +137,7 @@ How would you choose a partition key and handle a tenant that outgrows one shard
 >                          ↘ large tenant → bucket by account
 > ~~~
 >
-> One tenant contributes 40,000 of 100,000 writes per second. Each shard safely handles 8,000. Five dedicated shards would leave no headroom under perfect balance. Eight evenly loaded buckets average 5,000 each. A single account producing 12,000 writes per second still breaks this arrangement and needs a different ownership model.
+> One tenant contributes 40,000 of 100,000 writes per second. Each shard safely handles 8,000. Five dedicated shards would leave no headroom under perfect balance. Eight evenly loaded buckets average 5,000 each. A single account producing 12,000 writes per second still breaks this arrangement. If two independent subaccounts each own half its writes, route them to distinct shards with 6,000/s of demand each. For one indivisible balance, keep a single ordering point and cap or queue the 4,000/s excess only within a bounded burst budget. Sustained demand requires higher measured capacity or fewer writes.
 
 > [!question]- Interviewer follow-ups
 >
@@ -145,7 +145,7 @@ How would you choose a partition key and handle a tenant that outgrows one shard
 >
 > **What happens to a tenant-wide report?** It may require aggregation across buckets or a separate read model.
 >
-> **How do you move a bucket safely?** Backfill, replay changes, verify progress and fence the previous writer before switching authority.
+> **How do you move a bucket safely?** Backfill and replay, then fence the old writer and record the final commit position. Catch up through that position including deletes, compare state and switch the directory version. Test a write just before the fence and reject a stale route after it.
 
 > [!hint]- Quick revision
 >
@@ -165,7 +165,7 @@ How do you provide read-your-writes when routing reads to replicas?
 
 > [!success]- Interview answer
 >
-> I’d return a committed version with the write and let subsequent reads specify a minimum acceptable version for that object or session. A replica may serve the read only after reaching that position. Otherwise wait briefly, route to a suitable authoritative node or tell the client the update is still propagating. The cache must honor the same minimum.
+> I’d return a committed version with the write and let subsequent reads specify a minimum acceptable version for that object or session. Bind the token to the original committed history and entry. Serve from a fresh snapshot only after the replica has applied that entry or a successor on the same history. Receiving log bytes alone is insufficient. Otherwise wait briefly, route to a suitable authoritative node or tell the client the update is still propagating. The cache must honor the same minimum.
 
 > [!example]- Reasoning and worked example
 >
@@ -182,7 +182,7 @@ How do you provide read-your-writes when routing reads to replicas?
 >
 > **Is sticking to the primary for a fixed time enough?** A fixed delay cannot guarantee that replicas have caught up afterward.
 >
-> **What if failover loses the acknowledged write?** A read token can detect the gap but cannot restore missing data. Strengthen the write guarantee.
+> **What if failover loses the acknowledged write?** A new owner may reuse 42 for a different edit. Reject that history even when the number matches. If no copy can prove coverage, report unavailable and reconcile the lost write. Strengthen the write guarantee.
 
 > [!hint]- Quick revision
 >
@@ -241,7 +241,7 @@ How would you migrate a large live table to a new partitioning scheme without lo
 
 > [!success]- Interview answer
 >
-> I’d keep the old table authoritative during backfill. Capture changes from a position consistent with the snapshot, copy rows into the new layout and apply versioned changes including deletes. Compare row identities, versions and representative queries at the same watermark. Fence the old writer, resolve transactions still in flight and apply changes through its final committed position before switching the routing epoch. A rollback after new writes requires a path to bring the old store current.
+> I’d keep the old table authoritative during backfill. Capture changes from a position consistent with the snapshot, copy rows into the new layout and apply versioned changes including deletes. Compare row identities, versions and representative queries at the same watermark. Fence the old writer, resolve transactions still in flight and apply changes through its final committed position before switching the routing epoch. Before cutover, test reverse replay. After a write on the new layout, fence that writer, replay through its last commit into the old layout and verify the write and all deletes before switching back under a fresh epoch. If reverse replay is unsafe, keep the new owner and repair forward.
 
 > [!example]- Reasoning and worked example
 >
@@ -257,7 +257,7 @@ How would you migrate a large live table to a new partitioning scheme without lo
 >
 > **Why not write independently to both stores?** A failure between writes can leave no reliable account of what diverged.
 >
-> **What if the change rate beats replay throughput?** Increase safe replay capacity or throttle migration before log retention runs out.
+> **What if the change rate beats replay throughput?** At 600 changes/s and 500 applied/s, lag grows by 100/s. Free enough replay capacity to exceed arrivals, reduce incoming writes by agreement or halt the cutover and preserve the log. Slowing backfill helps only if replay gains capacity.
 >
 > **How do old clients behave after cutover?** Reject obsolete routing epochs and refresh their mapping before retrying eligible requests.
 

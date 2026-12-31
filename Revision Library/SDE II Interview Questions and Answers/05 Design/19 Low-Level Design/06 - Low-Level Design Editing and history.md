@@ -16,6 +16,8 @@ How would you implement undo and redo in a document editor?
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Editor.java` and run `java -ea Editor.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.ArrayDeque;
 > class Editor {
@@ -43,6 +45,7 @@ How would you implement undo and redo in a document editor?
 >         e.append("A"); assert e.text.equals("A");
 >         e.append("B"); assert e.text.equals("AB");
 >         e.undo(); assert e.text.equals("A");
+>         e.append(""); assert e.text.equals("A") && e.past.size() == 1;
 >         e.redo(); assert e.text.equals("AB");
 >         e.undo(); assert e.text.equals("A");
 >         e.append("C"); assert e.text.equals("AC");
@@ -149,7 +152,7 @@ Two users edit the same document version. Can you still apply a local undo stack
 
 > [!example]- Reasoning and worked example
 >
-> Both users load AB at version 7. A inserts X between the letters, producing AXB at version 8. B’s stale deletion of index one intended to remove B but would remove X. Reject the stale version. If the product supports rebasing, map the target to B’s new position and preserve X.
+> Both users load AB at version 7. A inserts X between the letters, producing AXB at version 8. B’s stale deletion of index one intended to remove B but would remove X. Reject the stale version. If the product supports rebasing, map the target to B’s new position and preserve X. The result is AX at version 9. Now undo the first user’s insertion by removing the element identified as X against version 9. Expect A at version 10. Restoring AB would resurrect the other user’s deletion. If X has already disappeared, report a no-op under this policy.
 
 > [!question]- Interviewer follow-ups
 >

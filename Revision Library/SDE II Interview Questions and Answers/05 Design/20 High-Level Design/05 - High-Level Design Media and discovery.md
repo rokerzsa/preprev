@@ -21,7 +21,7 @@ Design a social feed. How does the design change when one author has millions of
 > Reader → merge inbox + high-fanout authors → rank → hydrate
 > ~~~
 >
-> At 1,000 ordinary posts per second and 200 eligible followers each, push costs 200,000 inbox inserts per second. A single celebrity post to ten million followers would occupy 50 seconds of that entire capacity. Pulling that author avoids the burst but adds read work. Choose the cutoff from measured active readership and freshness targets.
+> At 1,000 ordinary posts per second and 200 eligible followers each, push costs 200,000 inbox inserts per second. If measured capacity is also 200,000 inserts/s, one celebrity post to ten million followers represents 50 seconds of exclusive work. With ordinary arrivals continuing, there is no spare capacity to clear the extra backlog. At 250,000 inserts/s, the spare 50,000/s clears it in 200 seconds. Pulling that author avoids the burst but adds read work. Choose the cutoff from measured active readership and freshness targets.
 
 > [!question]- Interviewer follow-ups
 >
@@ -58,7 +58,7 @@ Design a video streaming service from upload to playback.
 > Player → CDN → origin storage on miss
 > ~~~
 >
-> With 100,000 viewers averaging 4 Mb/s, delivery needs 400 Gb/s. At a 95% byte hit rate the origin still supplies about 20 Gb/s, ignoring overhead. If a worker fails halfway through one rendition, keep it out of the published manifest and reuse verified segments on retry.
+> With 100,000 viewers averaging 4 Mb/s, delivery needs 400 Gb/s. At a 95% byte hit rate the origin still supplies about 20 Gb/s, ignoring overhead. If a required rendition fails halfway, leave the previous version active or show processing on a first upload. An optional incomplete rendition may be omitted. Verify every referenced segment, then switch the manifest pointer only if the source version is still current. Finish an older retry last and check that playback stays on the newer version.
 
 > [!question]- Interviewer follow-ups
 >
@@ -95,7 +95,7 @@ Design low-latency search autocomplete with frequent popularity updates.
 > Keystroke → debounce → prefix lookup → filter and rank
 > ~~~
 >
-> Two million popular prefixes with ten eight-byte candidate IDs each need 160 MB for IDs alone. Scores, strings, index nodes and replicas add overhead. If updates arrive faster than rebuilding the base, refresh the overlay every minute and publish a new consistent base periodically. Ignore older replies when the user has already typed more.
+> Two million popular prefixes with ten eight-byte candidate IDs each need 160 MB for IDs alone. Scores, strings, index nodes and replicas add overhead. If updates arrive faster than rebuilding the base, refresh the overlay every minute and publish a new consistent base periodically. For cumulative scores, publish a base and matching overlay as one generation. Base score 10 through position 100 plus one hit each at 101 and 102 gives 12. A new base through 102 already contains both hits. Apply only deltas after its cutoff and verify the score stays 12. Ignore older replies when the user has already typed more.
 
 > [!question]- Interviewer follow-ups
 >
@@ -125,7 +125,7 @@ Design product search and rebuild the index while live updates continue.
 
 > [!success]- Interview answer
 >
-> I’d keep product records authoritative and serve full-text queries from a versioned search projection. For a rebuild, establish a consistent snapshot and corresponding change-log position. Build the next index while retaining later events, replay through a known checkpoint and compare counts, deletions, relevance and lag. Switch the read alias as one operation once the new view is ready.
+> I’d keep product records authoritative and serve full-text queries from a versioned search projection. For a rebuild, establish a consistent snapshot and corresponding change-log position. Build the next index while retaining later events, replay through a known checkpoint and compare counts, deletions, relevance and lag. For the comparison, pause both indexers at a shared contiguous barrier while the log retains new writes. Refresh both indexes and verify searchable IDs and revisions against the same source cut. Replace one expected ID with an unrelated ID in a test. Equal counts must still block promotion. Switch the read alias as one operation after validation, inspect the actual target on a lost reply and resume both feeds.
 
 > [!example]- Reasoning and worked example
 >
@@ -206,10 +206,10 @@ A viral video overwhelms the origin despite a CDN. What would you change?
 >
 > ~~~text
 > Player → authorized edge → regional shield → object origin
->                  ↘ cache key by content version and rendition
+>                  ↘ cache key by asset, version, rendition and segment
 > ~~~
 >
-> One million viewers at 3 Mb/s demand 3 Tb/s. A 98% byte hit rate still leaves 60 Gb/s for the origin before shielding. Raising it to 99.8% cuts that to about 6 Gb/s. Compare misses for identical bytes across tokens and monitor origin traffic when a new rendition first publishes.
+> One million viewers at 3 Mb/s demand 3 Tb/s. A 98% byte hit rate still leaves 60 Gb/s for the origin before shielding. Raising it to 99.8% cuts that to about 6 Gb/s. For byte ranges, cache the whole object and slice correctly or include the range in the identity. Verify segments 7 and 8 never alias and an expired token cannot read a warm segment. Compare misses for identical bytes across tokens and monitor origin traffic when a new rendition first publishes.
 
 > [!question]- Interviewer follow-ups
 >

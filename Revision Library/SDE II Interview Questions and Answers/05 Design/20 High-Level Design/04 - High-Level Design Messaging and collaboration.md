@@ -12,7 +12,7 @@ Design a real-time chat service with offline delivery and ordered conversations.
 
 > [!success]- Interview answer
 >
-> I’d keep live connections at gateways and route sends to a conversation owner. Store messages by conversation and sequence, deduplicate a sender’s client message ID and acknowledge after the promised durable commit. Publish committed messages to recipient gateways. Offline devices resume from their own cursor. I’d promise ordering inside a conversation and explicitly distinguish stored, delivered and read.
+> I’d keep live connections at gateways and route sends to a conversation owner. Store messages by conversation and sequence, deduplicate a sender’s client message ID and acknowledge after the promised durable commit. Dispatch from the committed log with a durable checkpoint so a crash after acknowledgement cannot strand the message. Recheck membership before live delivery and replay. Offline devices resume from their own cursor. I’d promise ordering inside a conversation and explicitly distinguish stored, delivered and read.
 
 > [!example]- Reasoning and worked example
 >
@@ -23,7 +23,7 @@ Design a real-time chat service with offline delivery and ordered conversations.
 > Reconnect → history API → messages after cursor
 > ~~~
 >
-> At 20,000 messages per second and an average of four recipient devices, live fan-out can reach 80,000 deliveries per second before retries. A device last saw sequence 71 and receives 74. It requests 72 onward, merges by sequence and discards the duplicate 74. A lost sender acknowledgement is retried with the same client ID.
+> At 20,000 messages per second and an average of four recipient devices, live fan-out can reach 80,000 deliveries per second before retries. A device last saw sequence 71 and receives 74. Buffer 74 and keep the durable cursor at 71. Request 72 onward, merge by sequence and discard the duplicate 74. Advance only through the contiguous applied range. If 72 has aged out, signal a history gap and reset from an authorized snapshot with an explicit base cursor and visible history limit. A lost sender acknowledgement is retried with the same client ID.
 
 > [!question]- Interviewer follow-ups
 >
@@ -61,7 +61,7 @@ Design a multi-channel notification platform for transactional alerts and bulk c
 > Workers → provider → delivery events → status
 > ~~~
 >
-> A million campaign messages at 500 submissions per second take at least 2,000 seconds, about 33 minutes. If the provider supports 600 per second, reserve 100 for urgent alerts. A delayed one-time code past its useful deadline should expire instead of joining an indefinite retry loop.
+> A million campaign messages at 500 submissions per second take at least 2,000 seconds, about 33 minutes. If the provider supports 600 per second, reserve 100 for urgent alerts. For a single-alert policy, bind SMS and email attempts to one recipient intent with distinct channel IDs. A definitive SMS refusal can authorize one email fallback after checking consent and remaining time. A timeout alone leaves SMS unresolved. Replay the refusal and require one email intent. A delayed one-time code past its useful deadline should expire instead of joining an indefinite retry loop.
 
 > [!question]- Interviewer follow-ups
 >
@@ -103,7 +103,9 @@ Design a file synchronization service across laptops and phones.
 
 > [!question]- Interviewer follow-ups
 >
-> **What if upload succeeds but commit fails?** Keep unreferenced chunks temporarily and collect them safely after pending sessions expire.
+> **What if upload succeeds but commit fails?** Pin chunks during upload. After pins expire, mark a chunk retiring only if no live reference or pin remains. Serialize that decision with manifest commits, which must reject retiring chunks and create references with the change record. Delete only the marked object version. Race both paths and check that every committed manifest remains readable.
+>
+> **What if a laptop deletes a file while a phone edits it offline?** Publish a versioned tombstone. Reject the stale edit and offer a separate conflict copy with current permission. Never recreate the deleted file silently.
 >
 > **What if the change cursor is too old?** Supply a consistent metadata snapshot and resume from its corresponding log position.
 >
@@ -136,7 +138,7 @@ Design a collaborative document editor with offline edits and undo.
 > Offline resume → snapshot + missing operations → merge
 > ~~~
 >
-> A room with 100 people making two edits per second produces 200 incoming operations and up to 19,800 peer deliveries per second before batching. If Alice inserts X while Bob deletes a nearby character offline, resolve the delete by stable target identity. Undo should reverse Alice’s contribution without restoring an old snapshot over Bob’s work.
+> A room with 100 people making two edits per second produces 200 incoming operations and up to 19,800 peer deliveries per second before batching. Start with AB. Alice inserts X after the element A while offline Bob deletes the original element B by ID. Persist each accepted operation once before acknowledging. Deliver both orders and repeat the insert ID. Both replicas must show AX. Undo Alice’s insertion by targeting X. Both now show A, preserving Bob’s deletion.
 
 > [!question]- Interviewer follow-ups
 >
@@ -201,7 +203,7 @@ How would you implement deletion across primary records, replicas, caches, index
 
 > [!success]- Interview answer
 >
-> I’d inventory authoritative and derived copies, define the retention policy and prevent new reads from the point of accepted deletion. Record a durable versioned deletion intent and propagate it to caches, replicas, search and object storage. Require progress evidence per destination. For retained backups, document expiry and enforce deletion replay before restored data can serve users.
+> I’d inventory authoritative and derived copies, define the retention policy and prevent new reads from the point of accepted deletion. Commit a serving restriction with the durable versioned deletion intent before acknowledging acceptance. Require a current authoritative check ordered after any prior deletion on every read path, including cache hits and downloads. Withhold data if that check is unavailable. Propagate the removal to caches, replicas, search and object storage. Require progress evidence per destination. For retained backups, document expiry and enforce deletion replay before restored data can serve users.
 
 > [!example]- Reasoning and worked example
 >
@@ -210,7 +212,7 @@ How would you implement deletion across primary records, replicas, caches, index
 > Restore snapshot → replay applicable deletions → verify → enable reads
 > ~~~
 >
-> Profile 8 is removed at version 12. A stalled indexer later receives an update at version 11. A deletion watermark blocks re-creation. A backup taken before version 12 still contains the profile. Restore it in isolation and apply the independent deletion history before exposing the repaired service.
+> Profile 8 is removed at version 12. A stalled indexer later receives an update at version 11. A deletion watermark blocks re-creation. Pause downstream processing and force a version 11 cache hit after acceptance. The caller must receive no profile, snippet or download grant. A backup taken before version 12 still contains the profile. Restore it in isolation and apply the independent deletion history before exposing the repaired service.
 
 > [!question]- Interviewer follow-ups
 >

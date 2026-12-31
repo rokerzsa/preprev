@@ -16,6 +16,8 @@ How would you implement a movie seat hold when two customers select the same sea
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Seat.java` and run `java -ea Seat.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.concurrent.*;
 > import java.util.concurrent.atomic.AtomicLong;
@@ -30,6 +32,7 @@ How would you implement a movie seat hold when two customers select the same sea
 >     Seat(LongSupplier clock) { this.clock = clock; }
 >
 >     synchronized Hold acquire(String owner) {
+>         if (owner == null || owner.isBlank()) throw new IllegalArgumentException("owner");
 >         long now = clock.getAsLong();
 >         if (booked || current != null && now < current.until()) return null;
 >         return current = new Hold(++sequence, owner, Math.addExact(now, 10));
@@ -68,6 +71,7 @@ How would you implement a movie seat hold when two customers select the same sea
 >             assert !seat.confirm(old.owner(), old.id());
 >             Hold fresh = seat.acquire("new");
 >             assert !seat.confirm(old.owner(), old.id());
+>             assert !seat.confirm("new", old.id());
 >             assert !seat.confirm("wrong", fresh.id());
 >             assert seat.confirm("new", fresh.id());
 >             assert seat.acquire("late") == null;
@@ -108,6 +112,8 @@ Design a parking lot that assigns a suitable spot and issues a ticket. How would
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Parking.java` and run `java -ea Parking.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.*;
 > class Parking {
@@ -127,6 +133,12 @@ Design a parking lot that assigns a suitable spot and issues a ticket. How would
 >     }
 >     synchronized boolean exit(Ticket t) { return active.remove(t.spot(), t); }
 >     public static void main(String[] args) {
+>         var chargingFirst = new Parking();
+>         var first = chargingFirst.enter(true).orElseThrow();
+>         assert first.spot().charger();
+>         var deniedCharge = chargingFirst.enter(true);
+>         var spareRegular = chargingFirst.enter(false);
+>         assert deniedCharge.isEmpty() && spareRegular.isPresent();
 >         var lot = new Parking();
 >         var regular = lot.enter(false).orElseThrow();
 >         assert !regular.spot().charger();
@@ -209,7 +221,7 @@ How would you reserve multiple seats together without partial success or deadloc
 
 > [!example]- Reasoning and worked example
 >
-> A asks for B1 and B2 while B asks for B2 and B1. Both acquire locks in B1 then B2 order. If A wins, B observes both held and gets a conflict. If B2 had already been booked, A must leave B1 free. Give the successful group one deadline and release it as a unit.
+> A asks for B1 and B2 while B asks for B2 and B1. Both acquire locks in B1 then B2 order. If A wins, B observes both held and gets a conflict. If B2 had already been booked, A must leave B1 free. Compare the locked show-seat IDs with the entire requested set before changing any row. If B1 exists and B9 is missing, the query may return only free B1. Reject the group and verify B1 remains free. Give the successful group one deadline and release it as a unit.
 
 > [!question]- Interviewer follow-ups
 >
@@ -307,7 +319,7 @@ A customer wants to move a confirmed booking to another show. How do you preserv
 
 > [!example]- Reasoning and worked example
 >
-> A has show 1 seat B4 and wants show 2 seat C8. B wins C8 before A’s update. The move returns unavailable while B4 remains confirmed for A. If a surcharge requires a remote call, hold C8 temporarily while preserving B4, then exchange only after rechecking both and handling payment outcome.
+> A has show 1 seat B4 and wants show 2 seat C8. B wins C8 before A’s update. The move returns unavailable while B4 remains confirmed for A. If a surcharge requires a remote call, hold C8 temporarily while preserving B4, then exchange only after rechecking both and handling payment outcome. If a captured surcharge is confirmed after C8 expires, first resolve any uncertain move commit by its command ID. On definitive failure, persist the failed move and a unique refund intent for that charge together. Replay the callback and verify B4 is unchanged, no later C8 holder is disturbed and only one refund intent exists.
 
 > [!question]- Interviewer follow-ups
 >
@@ -347,7 +359,7 @@ How would you find the nearest eligible parking spot without scanning every floo
 >
 > **What if there is only one small floor?** A simple scan can be easier and fast enough.
 >
-> **What if distance changes with blocked ramps?** Refresh the affected routes or treat the index as a candidate generator and verify the actual route.
+> **What if distance changes with blocked ramps?** Refresh the affected ranking before promising the nearest spot, or compare current routes for all eligible candidates under a consistent map version. If spot 12 moves from 20 to 70 metres and 14 stays at 30, choose 14 even though 12 is still reachable. Recheck the map version at claim time.
 >
 > **Can equal distances produce unstable allocation tests?** Define a secondary order by spot ID. Insert two equidistant eligible spots in reversed orders and require the same winner from both indexes.
 
@@ -373,7 +385,7 @@ A customer paid after the seat hold expired and someone else booked it. How woul
 
 > [!example]- Reasoning and worked example
 >
-> A holds B4 until 10:05. B books it at 10:06. At 10:07 A’s payment confirmation arrives. With one shared database, record A’s provider reference, reject the obsolete hold and enqueue a refund intent unique to that capture in one transaction. Across separate stores, persist the capture first and have a durable workflow record the guarded seat decision before creating the refund intent. A repeated callback finds the same intent. The worker uses the same refund identity after a timeout and checks the provider before another submission. B remains booked.
+> A holds B4 until 10:05. B books it at 10:06. At 10:07 A’s payment confirmation arrives. With one shared database, record A’s provider reference, reject the obsolete hold and enqueue a refund intent unique to that capture in one transaction. Across separate stores, persist the capture first and have a durable workflow record the guarded seat decision before creating the refund intent. A repeated callback finds the same intent. After a timeout, reconcile by the original refund identity. Resend the same payload and key only under provider coverage for both attempts or after definitive proof the prior request cannot take effect and has not succeeded. An inconclusive lookup outside coverage leaves the refund pending for review without a second send. B remains booked.
 
 > [!question]- Interviewer follow-ups
 >

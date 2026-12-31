@@ -22,7 +22,7 @@ Design ticket sales for a popular show. How do you keep browsing fast without se
 > Checkout → payment provider → callback → booking or refund
 > ~~~
 >
-> Suppose 120,000 buyers arrive in 30 seconds, or 4,000 per second. If testing supports 800 hold attempts per second and each buyer attempts once, 96,000 remain queued after 30 seconds with no abandonment. POST /holds carries the show, seats and request ID. A stale green seat on the map can yield a conflict, never a second booking.
+> Suppose 120,000 buyers arrive in 30 seconds, or 4,000 per second. If testing supports 800 hold attempts per second and each buyer attempts once, 96,000 remain queued after 30 seconds with no abandonment. POST /holds carries the show, seats and request ID. Keep seats for this show in one transactional store. For a group, lock distinct seat rows in ID order, verify the full set and availability at one decision time, and commit one group token and deadline or none. Confirm the whole group under the same guard. A booked B2 must leave free B1 unchanged. Measure the 800/s limit with the expected mix of group sizes. A stale green seat on the map can yield a conflict, never a second booking.
 
 > [!question]- Interviewer follow-ups
 >
@@ -52,7 +52,7 @@ Design a payment service that survives timeouts and duplicate callbacks without 
 
 > [!success]- Interview answer
 >
-> I’d persist a payment attempt scoped to merchant, order and request identity, including amount and currency. Reuse a stable provider key for that operation and record the provider reference. A timeout means unknown. A verified callback or reconciliation worker advances the attempt and posts the matching ledger entry once. I’d expose pending while the outcome is unresolved.
+> I’d persist a payment attempt scoped to merchant, order and request identity, including amount and currency. Assume one full payment per order. Serialize admission on the merchant and order. While A7 is pending or captured, a different request key must not start another charge. Test two different keys concurrently and require one dispatch intent. Permit a new attempt only after definitive failure with no possible later capture. Reuse a stable provider key for that operation and record the provider reference. A timeout means unknown. A verified callback or reconciliation worker advances the attempt and posts the matching ledger entry once. I’d expose pending while the outcome is unresolved.
 
 > [!example]- Reasoning and worked example
 >
@@ -98,12 +98,12 @@ How would you design e-commerce checkout across carts, inventory, payment and fu
 >
 > ~~~text
 > Cart → order → stock hold → payment authorization → durable allocation
->                  ↓ expiry         ↓ failure
->                release       void or refund
+>                  ↓ expiry         ↓ decline
+>                release       release hold
 > Allocation + required payment state → order confirmation → fulfillment outbox → shipment
 > ~~~
 >
-> With 2,000 checkout attempts per minute and a three-minute hold, up to 6,000 one-unit reservations can accumulate if none complete early and stock permits. For a scarce SKU, enforce remaining units atomically. If authorization succeeds after the hold expires, do not ship. Void the authorization or initiate a refund if already captured.
+> With 2,000 checkout attempts per minute and a three-minute hold, up to 6,000 one-unit reservations can accumulate if none complete early and stock permits. For a scarce SKU, enforce remaining units atomically. In this example capture after durable allocation and before fulfillment. A definitive capture failure releases the allocation once and resolves any remaining authorization. An unknown capture keeps the order pending and allocation reserved for reconciliation. Test that a timeout creates no shipment and that a confirmed capture with a valid allocation commits one fulfillment intent with order confirmation. If authorization succeeds after the hold expires, do not ship. Void the authorization or initiate a refund if already captured.
 
 > [!question]- Interviewer follow-ups
 >
@@ -178,7 +178,7 @@ Design a food delivery platform from restaurant acceptance to live courier track
 > Courier GPS → live tracking view → customer
 > ~~~
 >
-> At 30,000 couriers sending positions every five seconds, tracking receives 6,000 updates per second. A delayed location update must not roll the display back or imply delivery. If a courier cancels before pickup, release that assignment and redispatch. After pickup, initiate a separate recovery workflow because custody has changed.
+> At 30,000 couriers sending positions every five seconds, tracking receives 6,000 updates per second. Accept only a newer sequence for the current assignment. A delayed location update from a former courier must not roll the display back or imply delivery. Serialize pickup and pre-pickup cancellation at the order owner against the same active assignment and order version. Dispatch waits for that committed decision before replacing a courier. If a courier cancels before pickup, release that assignment and redispatch. After pickup, keep the custody record and require a verified return or transfer before clearing it. Race both commands in each order. Either cancellation wins and pickup fails, or pickup wins and ordinary redispatch is blocked.
 
 > [!question]- Interviewer follow-ups
 >
@@ -256,7 +256,7 @@ Revisit ticketing for a global sale. What changes when the write region becomes 
 > Recovered booking state → confirm, compensate or review
 > ~~~
 >
-> Region A records hold H7 and starts charge P7, then loses connectivity before replying. Region B must verify its committed state and ownership epoch before handling a retry. If P7 succeeded and H7 is still valid, confirm it once. If another valid owner now holds the seat, create one refund obligation. With 24,000 pending checks and 200 spare provider lookups per second, recovery needs at least 120 seconds.
+> Region A records hold H7 and starts charge P7, then loses connectivity before replying. Region B must verify its committed state and ownership epoch before handling a retry. First replay any proven committed booking for P7. If no booking committed and P7 was captured, confirm only under the exact live H7 guard. When that guard definitively fails, record one refund obligation even if the seat is free after expiry. If the commit history is incomplete, block conflicting work and reconcile before either refunding or reselling. With 24,000 pending checks and 200 spare provider lookups per second, recovery needs at least 120 seconds.
 
 > [!question]- Interviewer follow-ups
 >

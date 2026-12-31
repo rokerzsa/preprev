@@ -16,6 +16,8 @@ Implement a bounded LRU cache. How would you add TTL and thread safety?
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Cache.java` and run `java -ea Cache.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.*;
 > import java.util.function.LongSupplier;
@@ -54,6 +56,15 @@ Implement a bounded LRU cache. How would you add TTL and thread safety?
 >         assert c.get("B").isEmpty();
 >         tick[0] = 5;
 >         assert c.get("A").isEmpty() && c.get("C").orElseThrow() == 3;
+>         tick[0] = 10;
+>         c.put("A", 1);
+>         tick[0] = 12;
+>         c.put("C", 3);
+>         assert c.get("A").isPresent();
+>         tick[0] = 15;
+>         c.put("D", 4);
+>         assert c.get("C").isPresent() && c.get("D").isPresent();
+>         assert c.get("A").isEmpty();
 >     }
 > }
 > ~~~
@@ -116,13 +127,16 @@ Implement a rate limiter that lets each tenant burst and then refill gradually.
 >         assert !l.allow("A");
 >         tick[0] = 10;
 >         assert l.allow("A") && !l.allow("A");
+>         tick[0] = 110;
+>         for (int i = 0; i < 3; i++) assert l.allow("A");
+>         assert !l.allow("A");
 >     }
 > }
 > ~~~
 >
 > Save the example as `Limiter.java`. Run `javac Limiter.java` and then `java -ea Limiter`. A passing run is silent. Without `-ea`, Java skips the assertions and the calls to `allow` inside them.
 >
-> The example uses nonnegative elapsed ticks and allows a burst of three, refilling one token per ten ticks. At tick nine tenant A is still blocked. At ten it earns exactly one permit. B has its own allowance. A single monitor makes ownership clear here. At higher concurrency use one atomic operation per tenant.
+> The example uses nonnegative elapsed ticks and allows a burst of three, refilling one token per ten ticks. At tick nine tenant A is still blocked. At ten it earns exactly one permit. B has its own allowance. A single monitor makes ownership clear here. At higher concurrency use one atomic operation per tenant. For a fixed plan, remove an idle bucket under the same guard only once elapsed credit would refill it completely. Recreating a partially spent bucket as full grants extra requests.
 
 > [!question]- Interviewer follow-ups
 >
@@ -186,7 +200,7 @@ How would you coalesce concurrent cache misses without holding a lock during a s
 
 > [!example]- Reasoning and worked example
 >
-> A and B miss product 7 at generation 3. A wins and starts a read. B joins. An update advances the generation to 4. A compares and publishes atomically with respect to invalidation. When generation 3 is obsolete, it discards the result and followers can retry under generation 4. If generation 4 can still read a lagging replica, require a minimum committed source revision or read the primary before publishing.
+> A and B miss product 7 at generation 3. A wins and starts a read. B joins. An update advances the generation to 4. A compares and publishes atomically with respect to invalidation. When generation 3 is obsolete, it completes the shared future with a retry outcome and discards the old value. If B pauses after a successful fill and resumes after invalidation, B must recheck the generation at handoff too. Test both orderings. Neither may leave B waiting indefinitely or serving the known obsolete value. Bound any retry under generation 4 by the original deadline. If generation 4 can still read a lagging replica, require a minimum committed source revision or read the primary before publishing.
 
 > [!question]- Interviewer follow-ups
 >

@@ -76,7 +76,7 @@ How do you persist an order change and notify listeners without losing an event 
 
 > [!success]- Interview answer
 >
-> I’d persist the state transition and a uniquely identified event record in the same local transaction. A relay reads committed outbox records, publishes them and marks progress. If the relay crashes after publication, delivery can repeat. Consumers must make their business operation idempotent, ideally recording the event ID with the effect.
+> I’d persist the state transition and a uniquely identified event record in the same local transaction. A relay reads committed outbox records and marks a row sent only after the broker confirms durable acceptance. Lose that reply in a test. The row must remain eligible for retry under the same event ID. If the relay crashes after publication, delivery can repeat. Consumers must make their business operation idempotent, ideally recording the event ID with the effect.
 
 > [!example]- Reasoning and worked example
 >
@@ -122,7 +122,7 @@ A payment call times out while an order lock is held. How would you redesign the
 >
 > **How do you handle cancellation during payment?** Record cancellation intent and reconcile any successful charge through the allowed refund transition.
 >
-> **Can one payment key identify every financial effect?** Correlate by payment, but record captures and refunds by their own provider operation IDs. Replay capture C twice, then refunds R1 and R2. Expect one capture and two refunds.
+> **Can one payment key identify every financial effect?** Correlate by payment, but record captures and refunds by their own provider operation IDs. Replay capture C of 100 minor units twice, then request R1 for 40 and R2 for 60 in the same currency. Atomically reserve each refund against the remaining captured amount, counting pending and completed refunds. Expect one capture and two refund intents. Reject R3 for one more unit even if R2 is unresolved.
 
 > [!hint]- Quick revision
 >
@@ -210,7 +210,7 @@ What test suite would convince you that an in-memory implementation is correct b
 
 > [!example]- Reasoning and worked example
 >
-> Generate put, get and clock-advance operations for a cache of capacity two. The reference model uses a list ordered oldest first and filters expired entries explicitly. Compare returned values and future evictions after each step. If a mismatch appears, retain the seed and shrink to the shortest reproducing history.
+> Generate put, get and clock-advance operations for a cache of capacity two. The reference model uses a list ordered oldest first and filters expired entries explicitly. Compare returned values and future evictions after each step. With a five-tick lifetime, put A then B at zero, get A at two and put C at two. Expect oldest-first order B,A after the hit and A,C after eviction. Advance to five. Only C remains eligible. Replay the prefix on disposable copies for extra probes so test reads cannot change the next eviction. If a mismatch appears, retain the seed and shrink to the shortest reproducing history.
 
 > [!question]- Interviewer follow-ups
 >

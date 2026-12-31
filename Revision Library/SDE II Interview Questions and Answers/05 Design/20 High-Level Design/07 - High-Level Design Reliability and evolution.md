@@ -60,7 +60,7 @@ How would you keep a service available across regions without losing acknowledge
 >                   commit on a majority
 > ~~~
 >
-> With three voters, one per region, a majority needs two. If remote round trips from A are 45 ms and 90 ms, a healthy steady-state replication round can take roughly the faster 45 ms plus processing and durability costs. Losing B leaves the slower path. An isolated A cannot safely keep acknowledging on its own.
+> With three voters, one per region, a majority needs two. If remote round trips from A are 45 ms and 90 ms, a healthy steady-state replication round can take roughly the faster 45 ms plus processing and durability costs. Losing B leaves the slower path. In a separate Raft example, A and B durably store current-term entry X and A acknowledges it before C receives it. Lose A. C has an older log and cannot win B’s vote. Elect B with C, replicate and commit a current-term entry, confirm leadership for a new read and wait for application through its read position. Verify the acknowledged X survives even if B had yet to learn the old commit position. An isolated A cannot safely keep acknowledging on its own.
 
 > [!question]- Interviewer follow-ups
 >
@@ -162,7 +162,7 @@ How would you design and test disaster recovery for a regional outage?
 
 > [!success]- Interview answer
 >
-> I’d define the recovery point as allowable data loss and the recovery time as the allowed disruption. Choose backups, warm standby or synchronous replication per workload. Inventory dependencies such as identity, routing, configuration and provider callbacks. During recovery establish a single writer, validate recovered state and test real user actions before declaring service restored.
+> I’d define the recovery point objective as the tolerable data loss measured in time and the recovery time objective as the allowed disruption. Choose backups, warm standby or synchronous replication per workload. Inventory dependencies such as identity, routing, configuration and provider callbacks. During recovery establish a single writer, validate recovered state and test real user actions before declaring service restored.
 
 > [!example]- Reasoning and worked example
 >
@@ -171,7 +171,7 @@ How would you design and test disaster recovery for a regional outage?
 > Detect → fence → restore or promote → validate → reroute
 > ~~~
 >
-> A failure at 10:00 with the latest continuous recovered marker at 09:58 leaves a two-minute recovery gap. Reconcile acknowledged operations in that window to determine what was actually lost. User probes pass at 10:24, so recovery takes 24 minutes. The recovery point meets a five-minute target and restoration misses a twenty-minute target by four minutes.
+> A failure at 10:00 with the latest continuous recovered marker at 09:58 leaves a two-minute recovery gap. Compare independent evidence through the final write fence, including committed operations whose replies were lost. If coverage is uncertain, keep affected writes paused. In this drill reconciliation succeeds and authorized read and write probes pass at 10:24, so recovery takes 24 minutes. The recovery point meets a five-minute target and restoration misses a twenty-minute target by four minutes.
 
 > [!question]- Interviewer follow-ups
 >
@@ -245,7 +245,7 @@ Your cloud bill doubled with only modest traffic growth. How would you redesign 
 >                               → hypothesis → canary → compare
 > ~~~
 >
-> Spend rises from $10,000 for ten million successful requests to $20,000 for twelve million. Cost per thousand rises from $1 to about $1.67, a 67% increase. If logs now average 10 KB instead of 2 KB per request, the current volume produces 96 GB of extra raw logs per period. Price that against the actual invoice before attributing the entire difference to logging.
+> Spend rises from $10,000 for ten million successful requests to $20,000 for twelve million. Cost per thousand rises from $1 to about $1.67, a 67% increase. Assume one diagnostic record per successful request with retries counted separately. If logs now average 10 KB instead of 2 KB per request, the current volume produces 96 GB of extra raw logs per period. Price that against the actual invoice before attributing the entire difference to logging. Canary a compact 4 KB record while preserving required audit events. At twelve million successes that saves 72 GB versus 10 KB, or USD 36 at an illustrative USD 0.50/GB ingestion rate. Compare cost per success and the ability to diagnose the same failed requests. Even a successful change leaves most of the bill increase unexplained.
 
 > [!question]- Interviewer follow-ups
 >

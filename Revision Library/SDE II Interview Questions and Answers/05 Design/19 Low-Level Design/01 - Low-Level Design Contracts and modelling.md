@@ -16,7 +16,7 @@ You have 45 minutes for a machine-coding round. How do you take a vague requirem
 
 > [!example]- Reasoning and worked example
 >
-> For a 45-minute seat exercise I’d spend five minutes on hold and confirm semantics, five on the API and state, twenty implementing, ten testing race and deadline cases and five discussing persistence. A first demonstration can be as small as hold B4, reject the second owner and confirm the first.
+> For a 45-minute seat exercise I’d spend five minutes on hold and confirm semantics, five on the API and state, twenty implementing, ten testing race and deadline cases and five discussing persistence. A first demonstration can be as small as hold B4, reject the second owner and confirm the first. For the deadline test inject a `LongSupplier` for monotonic ticks. In separate runs with expiry at tick 10, expect confirmation at 9 to succeed and at 10 to fail without allocating the seat.
 
 > [!question]- Interviewer follow-ups
 >
@@ -65,8 +65,8 @@ What would you put in a UML class diagram and a sequence diagram for booking a s
 >
 > ~~~text
 > Buyer → BookingService → SeatStore.confirm(showSeat, owner, token)
->   alt live token matches → store booking → return booking ID
->   else stale token → no change → return conflict
+>   alt owner and live token match → atomically replace hold with booking → return booking ID
+>   else owner mismatch or stale token → no change → return safe denial or conflict
 > ~~~
 
 > [!question]- Interviewer follow-ups
@@ -131,7 +131,7 @@ How would you design a public API that distinguishes invalid requests, business 
 
 > [!example]- Reasoning and worked example
 >
-> A negative hold duration fails validation. A live hold belonging to another buyer returns unavailable. If the database connection drops after a commit request, an attempt lookup may reveal a successful booking. A client that interprets every exception as a failed reservation could create duplicates.
+> Have the caller persist key K before sending. Scope K to caller and operation and bind it to the intended inputs. A negative hold duration fails validation. A live hold belonging to another buyer returns unavailable. If checkout fails before the first transaction starts, report a temporary failure with no write from that attempt. Retry within budget using K. If the database connection drops after a commit request, an attempt lookup may reveal a successful booking. A client that interprets every exception as a failed reservation could create duplicates. Drop a successful reply in a test. An authorized retry of the same intent under K within retention must recover one booking ID and leave one booking row.
 
 > [!question]- Interviewer follow-ups
 >
@@ -261,7 +261,7 @@ How would you add a new payment channel without scattering conditionals or build
 
 > [!example]- Reasoning and worked example
 >
-> Adding a second card brand can be one configuration entry. Adding a channel that initially returns pending requires a new outcome if the system previously assumed immediate completion. Translate vendor replies in an adapter, persist pending and issue a receipt only on confirmation. A routing abstraction alone cannot fix a missing lifecycle state.
+> Adding a second card brand can be one configuration entry. Adding a channel that initially returns pending requires a new outcome if the system previously assumed immediate completion. Translate vendor replies in an adapter, persist pending and return an attempt ID. Match a verified callback or status lookup to the attempt, amount and currency. Commit the pending-to-confirmed transition and a unique payment receipt together. Test two identical confirmations followed by an old pending reply. Expect one receipt and a confirmed attempt. A routing abstraction alone cannot fix a missing lifecycle state.
 
 > [!question]- Interviewer follow-ups
 >

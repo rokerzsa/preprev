@@ -16,6 +16,8 @@ Design expense sharing for unequal splits. How do you handle rounding and duplic
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Expenses.java` and run `java -ea Expenses.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.*;
 > class Expenses {
@@ -30,6 +32,7 @@ Design expense sharing for unequal splits. How do you handle rounding and duplic
 >     record Posted(Request request, List<Long> shares) {}
 >     private final Map<String,Posted> log = new HashMap<>();
 >     synchronized List<Long> post(String id, Request r) {
+>         if (id == null || id.isBlank()) throw new IllegalArgumentException("id");
 >         var old = log.get(id);
 >         if (old != null) {
 >             if (!old.request().equals(r)) throw new IllegalArgumentException("conflict");
@@ -62,6 +65,13 @@ Design expense sharing for unequal splits. How do you handle rounding and duplic
 >         assert book.post("E", req).equals(List.of(51L,25L,25L));
 >         assert book.post("E", req).equals(List.of(51L,25L,25L));
 >         assert book.log.size() == 1;
+>         assert book.post("T", new Request(0, 2, List.of(1,1,1))).equals(List.of(1L,1L,0L));
+>         try {
+>             book.post("X", new Request(0, Long.MAX_VALUE, List.of(2,1)));
+>             throw new AssertionError();
+>         } catch (ArithmeticException expected) {
+>             assert !book.log.containsKey("X");
+>         }
 >         try {
 >             book.post("E", new Request(1,101,List.of(2,1,1)));
 >             throw new AssertionError();
@@ -104,6 +114,8 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Vend.java` and run `java -ea Vend.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > class Vend {
 >     enum State { PAID, DISPENSING, DONE, REFUND_DUE, REVIEW }
@@ -115,8 +127,15 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >         state = State.DISPENSING;
 >         return true;
 >     }
+>     synchronized void reconcile(Evidence verified) {
+>         if (state != State.REVIEW || verified == Evidence.UNKNOWN) return;
+>         settle(verified);
+>     }
 >     synchronized void report(Evidence e) {
 >         if (state != State.DISPENSING) return;
+>         settle(e);
+>     }
+>     private void settle(Evidence e) {
 >         state = switch (e) {
 >             case DELIVERED -> State.DONE;
 >             case RETAINED -> { available++; yield State.REFUND_DUE; }
@@ -137,6 +156,9 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >         u.report(Evidence.UNKNOWN);
 >         boolean retry = u.begin();
 >         assert u.state == State.REVIEW && u.available == 0 && !retry;
+>         u.reconcile(Evidence.DELIVERED);
+>         u.report(Evidence.RETAINED);
+>         assert u.state == State.DONE && u.available == 0;
 >     }
 > }
 > ~~~
@@ -147,7 +169,7 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >
 > **Why not immediately retry a motor timeout?** It may already have delivered an item.
 >
-> **What if refund submission fails?** Keep the refund due and retry under one durable refund identity.
+> **What if refund submission fails?** Keep the refund due. Reconcile uncertain acceptance and retry under one durable identity only within provider guarantees.
 >
 > **How do you protect the last item?** Reserve it in one conditional inventory operation before starting payment.
 
@@ -237,7 +259,7 @@ How would you simplify expense settlements without changing anyone’s net balan
 
 > [!example]- Reasoning and worked example
 >
-> A owes B ₹60 and B owes C ₹40. The net positions are A minus 60, B plus 20 and C plus 40. A can pay B ₹20 and C ₹40. Every position becomes zero. Keep the original entries for audit and store proposed settlements separately from completed payments.
+> A owes B ₹60 and B owes C ₹40. The net positions are A minus 60, B plus 20 and C plus 40. A can pay B ₹20 and C ₹40. Every position becomes zero after payment. This changes the route but still uses two transfers. Now let both original debts be ₹40. B nets to zero, so one permitted A-to-C payment of ₹40 replaces both transfers. If direct payment is forbidden, keep A-to-B and B-to-C at ₹40 each. Keep the original entries for audit and store proposed settlements separately from completed payments.
 
 > [!question]- Interviewer follow-ups
 >

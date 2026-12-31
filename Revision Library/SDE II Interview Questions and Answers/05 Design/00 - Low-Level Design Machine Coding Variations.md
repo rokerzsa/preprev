@@ -101,7 +101,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Expand occurrences within a stated horizon. Lock room calendars in stable order. For each room, reject an interval if an existing start precedes its end and its start precedes the existing end.
 >
-> **One occurrence conflicts. What now?** Return the conflict list and commit none under an all-or-nothing contract. Offer explicit partial booking separately.
+> **One occurrence conflicts. What now?** Return the conflicting occurrences (report the later input for a clash inside the series) and commit none under an all-or-nothing contract. Offer explicit partial booking separately.
 
 **Java exercise.** Can a series collide with itself? Save as `Rooms.java` and run `java Rooms.java`. Predict each check before running it.
 
@@ -114,17 +114,19 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > public class Rooms {
 >     record Meeting(String room,int start,int end) {}
 >     List<Meeting> booked = new ArrayList<>();
->     synchronized boolean book(Meeting... series) {
+>     synchronized List<Meeting> book(Meeting... series) {
+>         if (series.length == 0) throw new IllegalArgumentException("empty series");
+>         var conflicts = new ArrayList<Meeting>();
 >         var next = new ArrayList<>(booked);
 >         for (var m : series) {
->             if (m.start >= m.end) return false;
+>             if (m.start >= m.end) throw new IllegalArgumentException("invalid interval");
 >             for (var x : next)
 >                 if (x.room.equals(m.room) && m.start < x.end && x.start < m.end)
->                     return false;
+>                     { conflicts.add(m); break; }
 >             next.add(m);
 >         }
->         booked = next;
->         return true;
+>         if (conflicts.isEmpty()) booked = next;
+>         return List.copyOf(conflicts);
 >     }
 >
 >     static void check(boolean condition) {
@@ -133,8 +135,12 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 >     void test() {
 >         var a = new Meeting("A",1,3);
->         check(!book(a,new Meeting("A",2,4)));
->         check(booked.isEmpty() && book(a,new Meeting("A",3,5)));
+>         var clash = new Meeting("A",2,4);
+>         check(book(a,clash).equals(List.of(clash)));
+>         var b = new Meeting("B",1,3);
+>         check(booked.isEmpty() && book(a,new Meeting("A",3,5),b).isEmpty());
+>         check(book(clash,b,new Meeting("C",1,2)).equals(List.of(clash,b)));
+>         check(booked.size() == 3);
 >     }
 >
 >     public static void main(String[] args) {
@@ -166,6 +172,11 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >     Claim active;
 >     long generation;
 >     synchronized Claim assign(int car) {
+>         if (active != null) return null;
+>         return active = new Claim(car,++generation);
+>     }
+>     synchronized Claim replaceFailed(Claim failed, int car) {
+>         if (active == null || !active.equals(failed)) return null;
 >         return active = new Claim(car,++generation);
 >     }
 >     synchronized boolean arrive(Claim c) {
@@ -180,7 +191,9 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 >     void test() {
 >         var old = assign(1);
->         var now = assign(2);
+>         check(assign(2) == null);
+>         var now = replaceFailed(old,2);
+>         check(now != null && replaceFailed(old,3) == null);
 >         check(!arrive(old) && arrive(now) && !arrive(now));
 >     }
 >
@@ -244,7 +257,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > The cache owns entries and capacity. A policy owns ordering metadata through insert, access, removal and victim selection hooks under the same lock. With capacity two, write A and B, read A and insert C.
 >
-> **Which entry leaves?** LRU drops B. FIFO drops A. Rebuild policy metadata under a defined migration rule before switching a live cache.
+> **Which entry leaves?** Least recently used (LRU) drops B. First in, first out (FIFO) drops A. For a live switch, rebuild under the cache lock and install the replacement before unlocking. Here the current eviction order becomes the starting order for the new policy. Original insertion order would require extra history.
 
 **Java exercise.** Which victim changes after a hit? Save as `Eviction.java` and run `java Eviction.java`. Predict each check before running it.
 
@@ -271,6 +284,14 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >     void test() {
 >         check(victim(true).equals("B"));
 >         check(victim(false).equals("A"));
+>         var live = new LinkedHashMap<String,Integer>(4,0.75f,true);
+>         live.put("A",1);
+>         live.put("B",2);
+>         live.get("A"); // B then A
+>         live = new LinkedHashMap<>(live); // Preserve iteration order, switch to FIFO.
+>         live.get("B");
+>         live.put("C",3);
+>         check(live.pollFirstEntry().getKey().equals("B"));
 >     }
 >
 >     public static void main(String[] args) {
@@ -292,7 +313,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 **Java exercise.** Can an absent key change and disappear again? Save as `VersionedStore.java` and run `java VersionedStore.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Keep a version across deletion. This exercise commits one conditional write.
+> Keep a version across deletion. Start with one conditional write. Then commit several point writes together, requiring expected versions for all written keys. Here null marks deletion. The small example copies the table to avoid exposing partial writes even on arithmetic failure.
 >
 > ~~~java
 > import java.util.*;
@@ -308,6 +329,15 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         rows.put(k,new Row(Math.incrementExact(expected),value));
 >         return true;
 >     }
+>     synchronized boolean commit(Map<String,Long> expected, Map<String,String> writes) {
+>         if (!expected.keySet().containsAll(writes.keySet())) return false;
+>         for (var e : expected.entrySet())
+>             if (read(e.getKey()).version() != e.getValue()) return false;
+>         var next = new HashMap<>(rows);
+>         writes.forEach((k,v) -> next.put(k,new Row(Math.incrementExact(expected.get(k)),v)));
+>         rows = next;
+>         return true;
+>     }
 >
 >     static void check(boolean condition) {
 >         if (!condition) throw new AssertionError();
@@ -317,6 +347,11 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         long seen = read("k").version;
 >         check(write("k",seen,"x") && write("k",1,null));
 >         check(!write("k",seen,"obsolete"));
+>         var writes = Map.of("b","first","k","second");
+>         check(!commit(Map.of("b",0L,"k",seen),writes));
+>         check(read("b").version()==0);
+>         check(commit(Map.of("b",0L,"k",2L),writes));
+>         check(read("b").value().equals("first") && read("k").value().equals("second"));
 >     }
 >
 >     public static void main(String[] args) {
@@ -338,7 +373,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 **Java exercise.** Does shutdown lose track of rejected records? Save as `LogBuffer.java` and run `java LogBuffer.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Close admission before draining. Count overflow and late submissions separately.
+> Close admission before draining. Count overflow and late submissions separately. This models one diagnostic level. A single writer polls with takeNext and writes outside the lock. On shutdown that writer must finish its current record before draining the returned batch. Cap input during formatting too. The limit below bounds retained UTF-16 units, not exact heap bytes.
 >
 > ~~~java
 > import java.util.*;
@@ -346,9 +381,11 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > public class LogBuffer {
 >     Queue<String> queue = new ArrayDeque<>();
 >     boolean closed;
->     int overflow, late;
+>     int overflow, late, oversized;
+>     synchronized String takeNext() { return queue.poll(); }
 >     synchronized void log(String line) {
 >         if (closed) late++;
+>         else if (line.length() > 1024) oversized++;
 >         else if (queue.size() == 2) overflow++;
 >         else queue.add(line);
 >     }
@@ -364,6 +401,9 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >     }
 >
 >     void test() {
+>         log("x".repeat(1025));
+>         log("first");
+>         check(oversized == 1 && "first".equals(takeNext()));
 >         log("a"); log("b"); log("c");
 >         check(close().equals(List.of("a","b")));
 >         log("d");
@@ -384,12 +424,12 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Keep independent positions in a retained sequence. If billing has completed through record 18, it saves next position 19. If email has completed through 16, it saves 17 and resumes there. Record progress after the required effect, and expect replay if a worker stops before saving it.
 >
-> **What if a subscriber falls behind retention?** Report the gap, rebuild from a snapshot and resume from its checkpoint.
+> **What if a subscriber falls behind retention?** For derived state, restore a snapshot whose checkpoint connects to retained history. If an email must actually be sent, reconcile the missing events with a durable delivery ledger or archive. A snapshot alone cannot prove delivery. Escalate any uncovered gap.
 
 **Java exercise.** Can an out-of-order completion skip a gap? Save as `Offsets.java` and run `java Offsets.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Only advance a subscriber at its next expected position. Retry refused acknowledgements after the gap closes.
+> Only advance a subscriber at its next expected position. Retry a later acknowledgement once the gap closes. Ignore a duplicate below the cursor. A replayed effect needs its own stable identity.
 >
 > ~~~java
 > import java.util.*;
@@ -410,6 +450,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         check(!ack("mail",2) && ack("bill",1) && ack("bill",2));
 >         check(ack("mail",1) && !ack("mail",1));
 >         check(next.get("mail")==2 && next.get("bill")==3);
+>         check(ack("mail",2) && !ack("mail",1) && next.get("mail")==3);
 >     }
 >
 >     public static void main(String[] args) {
@@ -431,7 +472,7 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 **Java exercise.** What if a return scan repeats after reassignment? Save as `Loans.java` and run `java Loans.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Allocate a fresh loan ID on every handoff of this copy.
+> One Loans instance owns a title and a queue of already eligible members. Each handoff gets a fresh loan ID within that title.
 >
 > ~~~java
 > import java.util.*;
@@ -439,10 +480,17 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > public class Loans {
 >     Queue<String> waiters = new ArrayDeque<>(List.of("Maya","Ravi"));
 >     record Loan(long id,String member) {}
->     Loan current = new Loan(1,"Ali");
->     synchronized boolean giveBack(long id) {
+>     Map<String,Loan> active = new HashMap<>(Map.of(
+>             "A",new Loan(1,"Ali"),"B",new Loan(2,"Bo")));
+>     long last = 2;
+>     synchronized boolean giveBack(String copy,long id) {
+>         Loan current = active.get(copy);
 >         if (current == null || current.id != id) return false;
->         current = waiters.isEmpty() ? null : new Loan(id+1,waiters.remove());
+>         if (waiters.isEmpty()) active.remove(copy);
+>         else {
+>             last = Math.incrementExact(last);
+>             active.put(copy,new Loan(last,waiters.remove()));
+>         }
 >         return true;
 >     }
 >
@@ -451,8 +499,11 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >     }
 >
 >     void test() {
->         check(giveBack(1) && !giveBack(1));
->         check(current.equals(new Loan(2,"Maya")) && waiters.size()==1);
+>         check(giveBack("A",1) && !giveBack("A",1));
+>         check(giveBack("B",2) && waiters.isEmpty());
+>         check(active.get("A").equals(new Loan(3,"Maya")));
+>         check(active.get("B").equals(new Loan(4,"Ravi")));
+>         check(giveBack("A",3) && !active.containsKey("A"));
 >     }
 >
 >     public static void main(String[] args) {
@@ -474,17 +525,22 @@ How would you implement rename and prevent directory cycles?
 **Java exercise.** Can two valid-looking moves create a cycle? Save as `TreeMove.java` and run `java TreeMove.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Serialize the ancestor walk with the move. IDs double as immutable unique names in this simplified tree rooted at zero.
+> Serialize the ancestor walk with the move. Use stable IDs and simple case-sensitive path components. The root is zero. For this small tree scan siblings instead of maintaining a second index. See [[05.08 - Design Pattern and System Design - File Synchronization Worked Design|file identity across edits]].
 >
 > ~~~java
 > import java.util.*;
 >
 > public class TreeMove {
 >     Map<Integer,Integer> parent = new HashMap<>(Map.of(1,0,2,1,3,0));
->     synchronized boolean move(int node,int to) {
+>     Map<Integer,String> names = new HashMap<>(Map.of(1,"a",2,"b",3,"c"));
+>     synchronized boolean move(int node,int to,String name) {
+>         if (name.isBlank() || name.contains("/") || name.equals(".") || name.equals("..")) return false;
+>         for (int id : parent.keySet())
+>             if (id!=node && parent.get(id)==to && names.get(id).equals(name)) return false;
 >         if (!parent.containsKey(node) || (to!=0 && !parent.containsKey(to))) return false;
 >         for (int p=to; p!=0; p=parent.get(p)) if (p==node) return false;
 >         parent.put(node,to);
+>         names.put(node,name);
 >         return true;
 >     }
 >
@@ -493,8 +549,10 @@ How would you implement rename and prevent directory cycles?
 >     }
 >
 >     void test() {
->         check(!move(1,2) && parent.get(1)==0);
->         check(move(1,3) && !move(3,2));
+>         check(!move(1,2,"new") && !move(1,0,"c"));
+>         check(parent.get(1)==0 && names.get(1).equals("a"));
+>         check(move(1,3,"new") && names.get(1).equals("new"));
+>         check(!move(3,2,"c") && parent.get(3)==0);
 >     }
 >
 >     public static void main(String[] args) {
@@ -516,23 +574,26 @@ How would you implement rename and prevent directory cycles?
 **Java exercise.** Can old expiry release a later reservation? Save as `Stock.java` and run `java Stock.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Use a fresh reservation ID per hold and match it on expiry.
+> Use a fresh reservation ID per hold and match it on expiry. Pass a controlled clock tick for testing. In service code sample time under the guard. Each reservation lasts five ticks. Failed attempts do not consume an ID.
 >
 > ~~~java
 > import java.util.*;
 >
 > public class Stock {
 >     String held;
+>     long until;
 >     Set<String> used = new HashSet<>();
->     synchronized boolean reserve(String id) {
+>     synchronized boolean reserve(String id,long now) {
 >         Objects.requireNonNull(id);
+>         if (now >= until) held = null;
 >         if (id.equals(held)) return true;
 >         if (held != null || !used.add(id)) return false;
+>         until = Math.addExact(now,5);
 >         held = id;
 >         return true;
 >     }
->     synchronized void expire(String id) {
->         if (id.equals(held)) held=null;
+>     synchronized void expire(String id,long now) {
+>         if (id.equals(held) && now >= until) held=null;
 >     }
 >
 >     static void check(boolean condition) {
@@ -540,11 +601,14 @@ How would you implement rename and prevent directory cycles?
 >     }
 >
 >     void test() {
->         check(reserve("a") && !reserve("b"));
->         expire("a");
->         check(reserve("b"));
->         expire("a");
->         check(held.equals("b") && !reserve("a"));
+>         check(reserve("a",0) && !reserve("b",1));
+>         expire("a",3);
+>         check(reserve("a",4) && until==5);
+>         check(reserve("b",5));
+>         expire("a",6);
+>         check(held.equals("b"));
+>         expire("b",10);
+>         check(held==null && !reserve("a",11));
 >     }
 >
 >     public static void main(String[] args) {
@@ -561,7 +625,7 @@ How would you implement rename and prevent directory cycles?
 >
 > The dispatch owner checks driver availability and ride status in one transition. Assign the pair and offer generation together. When two accepts race, the loser requests another match.
 >
-> **What if an old offer expires after a reassignment?** Compare both ride and generation before clearing the driver.
+> **What if an old offer expires after a reassignment?** Expire only the matching pending offer. An acceptance consumes the offer. Even its own timer must leave the accepted ride intact. End an assignment through a separate completion or cancellation decision.
 
 **Java exercise.** Can one driver hold two rides? Save as `Ride.java` and run `java Ride.java`. Predict each check before running it.
 
@@ -575,6 +639,7 @@ How would you implement rename and prevent directory cycles?
 >     record Offer(String driver,String ride,int generation) {}
 >     Map<String,Offer> offers = new HashMap<>();
 >     Map<String,Offer> assigned = new HashMap<>();
+>     synchronized boolean expire(Offer o) { return offers.remove(o.ride,o); }
 >     synchronized boolean accept(Offer o) {
 >         if (!o.equals(offers.get(o.ride)) || assigned.containsKey(o.driver)) return false;
 >         offers.remove(o.ride);
@@ -592,6 +657,7 @@ How would you implement rename and prevent directory cycles?
 >         offers.put("A",a); offers.put("B",b);
 >         check(!accept(new Offer("D","A",1)));
 >         check(accept(a) && !accept(b) && offers.containsKey("B"));
+>         check(!expire(a) && expire(b) && assigned.get("D").equals(a));
 >     }
 >
 >     public static void main(String[] args) {
@@ -620,7 +686,15 @@ How would you implement rename and prevent directory cycles?
 >
 > public class Custody {
 >     enum Phase { ASSIGNED, READY_FOR_DISPATCH, PICKED_UP, RECOVERY }
->     Phase phase = Phase.ASSIGNED;
+>     // One instance per assignment. Route commands by assignment ID.
+>     private Phase phase = Phase.ASSIGNED;
+>     private String receipt;
+>     synchronized boolean pickup(String evidence) {
+>         if (phase != Phase.ASSIGNED || evidence == null || evidence.isBlank()) return false;
+>         receipt = evidence;
+>         phase = Phase.PICKED_UP;
+>         return true;
+>     }
 >     synchronized void cancelCourier() {
 >         phase = switch (phase) {
 >             case ASSIGNED -> Phase.READY_FOR_DISPATCH;
@@ -635,10 +709,11 @@ How would you implement rename and prevent directory cycles?
 >
 >     void test() {
 >         cancelCourier();
->         check(phase == Phase.READY_FOR_DISPATCH);
->         phase = Phase.PICKED_UP;
->         cancelCourier(); cancelCourier();
->         check(phase == Phase.RECOVERY);
+>         check(phase == Phase.READY_FOR_DISPATCH && !pickup("stale"));
+>         var other = new Custody();
+>         check(other.pickup("P7"));
+>         other.cancelCourier(); other.cancelCourier();
+>         check(other.phase == Phase.RECOVERY && other.receipt.equals("P7"));
 >     }
 >
 >     public static void main(String[] args) {
@@ -710,7 +785,7 @@ How would you implement rename and prevent directory cycles?
 **Java exercise.** Can an old lease return the same slot twice? Save as `PoolSlot.java` and run `java PoolSlot.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Issue distinct handles for one slot. A failed reset removes it from use until replacement.
+> Issue distinct handles for one slot. A failed reset removes it from use until replacement. The timed path takes an absolute deadline from System.nanoTime. Waiting releases the monitor. Recheck both readiness and remaining time after each wake. Monitor entry and scheduling can delay return past the deadline. This model controls admission only.
 >
 > ~~~java
 > import java.util.*;
@@ -723,10 +798,24 @@ How would you implement rename and prevent directory cycles?
 >         sequence = Math.incrementExact(sequence);
 >         return leased = sequence;
 >     }
+>     synchronized long borrowUntil(long deadline) throws InterruptedException {
+>         while (true) {
+>             long remaining = deadline - System.nanoTime();
+>             if (remaining <= 0) return 0;
+>             if (healthy && leased==0) return borrow();
+>             java.util.concurrent.TimeUnit.NANOSECONDS.timedWait(this,remaining);
+>         }
+>     }
+>     synchronized void replacementReady() {
+>         if (healthy || leased!=0) throw new IllegalStateException();
+>         healthy = true;
+>         notifyAll();
+>     }
 >     synchronized boolean release(long id,boolean resetOk) {
 >         if (id==0 || leased!=id) return false;
 >         healthy = resetOk;
 >         leased = 0;
+>         notifyAll();
 >         return true;
 >     }
 >
@@ -734,15 +823,19 @@ How would you implement rename and prevent directory cycles?
 >         if (!condition) throw new AssertionError();
 >     }
 >
->     void test() {
+>     void test() throws InterruptedException {
+>         check(borrowUntil(System.nanoTime())==0);
 >         long a = borrow();
+>         check(borrowUntil(System.nanoTime()+1_000_000)==0);
 >         check(release(a,true));
 >         long b = borrow();
 >         check(b!=0 && !release(a,true) && borrow()==0);
 >         check(release(b,false) && borrow()==0);
+>         replacementReady();
+>         check(borrowUntil(System.nanoTime()+1_000_000_000L)>b);
 >     }
 >
->     public static void main(String[] args) {
+>     public static void main(String[] args) throws InterruptedException {
 >         new PoolSlot().test();
 >     }
 > }
@@ -814,7 +907,7 @@ How would you implement rename and prevent directory cycles?
 **Java exercise.** Can a timeout free money for another refund? Save as `Refunds.java` and run `java Refunds.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Keep unknown reservations charged against the original capture. Reject changed amounts for a reused ID.
+> Keep unknown reservations charged against the original capture. Reject changed amounts for an admitted ID. Pre-admission refusals do not reserve an ID in this example. A true return means the original reservation was accepted. Never dispatch a second refund on replay. Resolve only from verified final evidence.
 >
 > ~~~java
 > import java.util.*;
@@ -822,6 +915,14 @@ How would you implement rename and prevent directory cycles?
 > public class Refunds {
 >     Map<String,Long> reservations = new HashMap<>();
 >     long available = 100;
+>     Map<String,Boolean> finalResults = new HashMap<>();
+>     synchronized void resolve(String id,boolean succeeded) {
+>         Long amount = reservations.get(id);
+>         if (amount == null) throw new IllegalArgumentException();
+>         Boolean prior = finalResults.putIfAbsent(id,succeeded);
+>         if (prior != null && prior != succeeded) throw new IllegalStateException();
+>         if (prior == null && !succeeded) available += amount;
+>     }
 >     synchronized boolean reserve(String id,long amount) {
 >         if (reservations.containsKey(id)) return reservations.get(id)==amount;
 >         if (amount<=0 || amount>available) return false;
@@ -838,6 +939,10 @@ How would you implement rename and prevent directory cycles?
 >         check(reserve("r",70) && reserve("r",70));
 >         check(!reserve("r",71) && !reserve("s",70));
 >         check(reserve("s",30) && available==0);
+>         resolve("s",true);
+>         resolve("r",false);
+>         resolve("r",false);
+>         check(available==70 && reserve("new",70) && available==0);
 >     }
 >
 >     public static void main(String[] args) {

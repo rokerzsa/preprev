@@ -16,11 +16,13 @@ Design notifications with channel preferences and retries. How would you avoid d
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Delivery.java` and run `java -ea Delivery.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > import java.util.concurrent.ConcurrentHashMap;
 > class Delivery {
->     enum Status { BLOCKED, SENDING, RETRYABLE, ACCEPTED, UNKNOWN }
->     enum Submission { RETRYABLE, ACCEPTED, UNKNOWN }
+>     enum Status { BLOCKED, SENDING, RETRYABLE, REJECTED, ACCEPTED, UNKNOWN }
+>     enum Submission { RETRYABLE, REJECTED, ACCEPTED, UNKNOWN }
 >     interface Sender { Submission submit(String id); }
 >     private final ConcurrentHashMap<String,Status> log = new ConcurrentHashMap<>();
 >     Status send(String id, boolean allowed, Sender sender) {
@@ -32,6 +34,7 @@ Design notifications with channel preferences and retries. How would you avoid d
 >         try {
 >             result = switch (sender.submit(id)) {
 >                 case RETRYABLE -> Status.RETRYABLE;
+>                 case REJECTED -> Status.REJECTED;
 >                 case ACCEPTED -> Status.ACCEPTED;
 >                 case UNKNOWN -> Status.UNKNOWN;
 >             };
@@ -48,6 +51,8 @@ Design notifications with channel preferences and retries. How would you avoid d
 >         assert worker.send("D", true, fake) == Status.RETRYABLE;
 >         assert worker.send("D", true, fake) == Status.ACCEPTED;
 >         assert worker.send("D", true, fake) == Status.ACCEPTED && calls[0] == 2;
+>         assert worker.send("F", true, id -> Submission.REJECTED) == Status.REJECTED;
+>         assert worker.send("F", true, fake) == Status.REJECTED && calls[0] == 2;
 >         Sender timeout = id -> { throw new IllegalStateException(); };
 >         assert worker.send("E", true, timeout) == Status.UNKNOWN;
 >         assert worker.send("E", true, fake) == Status.UNKNOWN && calls[0] == 2;
@@ -87,6 +92,8 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 
 > [!example]- Reasoning and worked example
 >
+> Save as `Schedule.java` and run `java -ea Schedule.java` on Java 21. A passing run is silent. Without `-ea`, Java skips the assertions.
+>
 > ~~~java
 > class Schedule {
 >     record Ticket(long generation, int attempt) {}
@@ -95,6 +102,20 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 >     private Ticket running;
 >     private boolean cancelled;
 >     synchronized Ticket ticket() { return new Ticket(generation, next); }
+>     private Ticket queuedRetry;
+>     private long due;
+>     synchronized void queueRetry(long tick) {
+>         if (cancelled || queuedRetry != null || running == null)
+>             throw new IllegalStateException();
+>         queuedRetry = ticket();
+>         due = tick;
+>     }
+>     synchronized boolean dispatch(long now) {
+>         if (queuedRetry == null || now < due || running != null) return false;
+>         Ticket candidate = queuedRetry;
+>         queuedRetry = null;
+>         return start(candidate);
+>     }
 >     synchronized boolean start(Ticket t) {
 >         if (cancelled || running != null || !ticket().equals(t)) return false;
 >         running = t;
@@ -111,16 +132,25 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 >         var first = s.ticket();
 >         assert s.start(first);
 >         var queued = s.ticket();
->         assert !s.start(queued);
+>         s.queueRetry(5);
+>         assert !s.dispatch(5);
 >         s.cancel();
 >         assert s.stopRequested() && s.running != null;
 >         s.exited(first);
->         assert s.running == null && !s.start(queued);
+>         assert s.running == null && !s.dispatch(6) && !s.start(queued);
+>         var other = new Schedule();
+>         var prior = other.ticket();
+>         assert other.start(prior);
+>         other.queueRetry(8);
+>         other.exited(prior);
+>         assert !other.dispatch(7) && other.dispatch(8);
+>         other.exited(prior);
+>         assert other.running != null && other.running.attempt() == 2;
 >     }
 > }
 > ~~~
 >
-> This example isolates the scheduler’s admission gate for one job. A retry ticket can wait while the previous attempt exits. Cancellation invalidates that ticket. A late callback clears the running marker but cannot resurrect the job. A production worker checks the stop signal between safe steps and reports its final outcome separately.
+> This example models one job with one queued retry and a worker calling dispatch on monotonic ticks. The scheduler uses start internally for the initial attempt and through dispatch for retries. A retry ticket can wait while the previous attempt exits. Cancellation invalidates that ticket. A late callback clears the running marker but cannot resurrect the job. A production worker checks the stop signal between safe steps and reports its final outcome separately.
 
 > [!question]- Interviewer follow-ups
 >

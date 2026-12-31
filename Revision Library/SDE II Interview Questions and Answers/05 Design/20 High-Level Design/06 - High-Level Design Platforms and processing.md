@@ -24,7 +24,7 @@ Design centralized logging for thousands of services. How do you control ingesti
 >                                       └→ compressed archive
 > ~~~
 >
-> At 2,000 instances emitting 50 records per second at 500 bytes each, ingestion is 50 MB/s or 4.32 TB/day before compression. Thirty days would be 129.6 TB before indexes and replicas. Limit searchable dimensions and measure the cost per retained gigabyte and per query.
+> At 2,000 instances emitting 50 records per second at 500 bytes each, ingestion is 50 MB/s or 4.32 TB/day before compression. Thirty days would be 129.6 TB before indexes and replicas. Limit searchable dimensions and measure the cost per retained gigabyte and per query. Partition by tenant and time. Give interactive queries a byte limit and a deadline, and cap concurrent scans per tenant. With an illustrative 5 GB limit, reject a 60 GB estimate before scanning or offer a separately budgeted archive job. Stop an underestimated scan at the limit and mark the result incomplete.
 
 > [!question]- Interviewer follow-ups
 >
@@ -64,7 +64,7 @@ Design a distributed job scheduler for millions of reminders with retries and ca
 >                               worker → result and next occurrence
 > ~~~
 >
-> Twelve million reminders per day average about 139 per second. If 600,000 fall in the same minute, the peak is 10,000 per second. Spread that minute across 100 balanced shards for about 100 due items per shard per second. A worker dying after delivery leaves an ambiguous effect even though the lease can expire.
+> Twelve million reminders per day average about 139 per second. If 600,000 fall in the same minute, the minute averages 10,000 per second, or 100 per balanced shard across 100 shards. If all fall in one second, test 6,000 per shard in that second. Spread work only within the promised delivery window. A worker dying after delivery leaves an ambiguous effect even though the lease can expire. Reconcile the original occurrence with the provider. Without proven non-acceptance or valid provider deduplication coverage, keep it under review. Bound transient retries by attempt count and reminder expiry, rechecking cancellation at every dispatch.
 
 > [!question]- Interviewer follow-ups
 >
@@ -140,13 +140,13 @@ Design an online assessment platform for a synchronized exam start and submissio
 > Submit → frozen answer snapshot → grading queue → isolated runner
 > ~~~
 >
-> With 100,000 candidates saving every 30 seconds, uniformly spread traffic averages about 3,333 saves per second. Synchronized timers could instead create 100,000 requests in one second. Use jitter, local unsent indicators and acknowledgements carrying saved revisions. Include the final answer delta or its expected version in the submit transaction so a delayed autosave cannot overwrite it.
+> With 100,000 candidates saving every 30 seconds, uniformly spread traffic averages about 3,333 saves per second. Synchronized timers could instead create 100,000 requests in one second. Opening 100,000 attempts over ten seconds averages 10,000 starts/s. Load-test the final second with 100,000 submissions competing with saves and reserve separate submission capacity. Use jitter, local unsent indicators and acknowledgements carrying saved revisions. Include the final answer delta or its expected version in the submit transaction so a delayed autosave cannot overwrite it.
 
 > [!question]- Interviewer follow-ups
 >
 > **What if the submit response is lost?** A repeated submission with the same identity returns the recorded receipt and snapshot version.
 >
-> **Whose clock decides the deadline?** Use a published server-side rule and an auditable incident policy for connectivity failures.
+> **Whose clock decides the deadline?** For this example lock the attempt and sample server time. Accept new changes only from the assigned start through strictly before the individual deadline. At equality reject a fresh submission, even one delayed in a queue. An authorized matching replay of an earlier commit still returns its receipt. Audit connectivity incidents under the published accommodation policy.
 >
 > **How do you protect submissions if grading stalls?** Reserve write capacity and isolate grading queues, resource pools and execution environments.
 
@@ -216,7 +216,7 @@ Design a document question-answering system that respects access changes and cit
 > Query → access filter → retrieval → current permission check → answer + citations
 > ~~~
 >
-> One million documents averaging 12 chunks produce 12 million vectors. At 768 float32 components each, raw vectors need 36.864 GB in decimal units before indexes, metadata and replicas. If access is revoked while the index lags, filter affected passages before model context assembly. Recheck the sources behind a cached answer before reuse and check authorization whenever a citation is opened.
+> One million documents averaging 12 chunks produce 12 million vectors. At 768 float32 components each, raw vectors need 36.864 GB in decimal units before indexes, metadata and replicas. If access is revoked while the index lags, filter affected passages before model context assembly. For a strict release check, buffer the answer and reauthorize every passage used in context at the disclosure decision. Revoke one during generation and verify no derived text or cache entry is released. If D4 version 3 paragraph 2 says “closes Friday”, cite that passage for Friday and reject a claim that a Monday extension exists without separate evidence. Recheck the sources behind a cached answer before reuse and check authorization whenever a citation is opened.
 
 > [!question]- Interviewer follow-ups
 >
@@ -253,7 +253,7 @@ Design a web crawler that stays within per-site budgets and avoids repeated work
 >                  ↑ discovered links ← parser ← retained response
 > ~~~
 >
-> With 2,000 eligible hosts allowing one request every two seconds each, the upper bound is 1,000 fetches per second if each has enough work. At 100 KB per response that is 100 MB/s before overhead. A single host containing most pending URLs cannot use another host’s allowance.
+> With 2,000 eligible hosts allowing one request every two seconds each, the sustained ceiling is 1,000 fetches/s. All 2,000 could start in the same second, so enforce a separate global dispatch cap. At the shared outbound gate serialize each host’s actual starts. Race two workers at second 0 and retry at second 1. Only one start is allowed before second 2. Recheck scope, policy and the destination host budget for every redirect. At 100 KB per response that is 100 MB/s before overhead. A single host containing most pending URLs cannot use another host’s allowance.
 
 > [!question]- Interviewer follow-ups
 >
@@ -290,7 +290,7 @@ Design a webhook delivery platform for slow or unavailable customer endpoints.
 > Worker → endpoint → success, delayed retry or review
 > ~~~
 >
-> At 5,000 events per second with four subscribed endpoints each, initial demand is 20,000 deliveries per second. If 10% need exactly one extra attempt, demand rises to 22,000 attempts per second. A destination taking ten seconds per call with ten allowed in flight completes only about one per second. Isolate its backlog.
+> At 5,000 events per second with four subscribed endpoints each, initial demand is 20,000 deliveries per second. If 10% need exactly one extra attempt, demand rises to 22,000 attempts per second. A destination taking ten seconds per call with ten allowed in flight completes only about one per second. Isolate its backlog. At five new deliveries/s and one completion/s, 240 empty waiting slots fill in 60 seconds. At the cap, pause that destination’s expansion at a durable cursor and alert before retained history expires. Route exhausted attempts to durable review with the original event ID. Test that a healthy destination still progresses and that replay after a lost acknowledgement produces one receiver effect.
 
 > [!question]- Interviewer follow-ups
 >
