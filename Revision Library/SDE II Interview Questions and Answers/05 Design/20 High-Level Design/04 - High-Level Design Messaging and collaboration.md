@@ -24,6 +24,8 @@ Design a real-time chat service with offline delivery and ordered conversations.
 > ~~~
 >
 > At 20,000 messages per second and an average of four recipient devices, live fan-out can reach 80,000 deliveries per second before retries. A device last saw sequence 71 and receives 74. Buffer 74 and keep the durable cursor at 71. Request 72 onward, merge by sequence and discard the duplicate 74. Advance only through the contiguous applied range. If 72 has aged out, signal a history gap and reset from an authorized snapshot with an explicit base cursor and visible history limit. A lost sender acknowledgement is retried with the same client ID.
+>
+> For a small support room that accepts five seconds of delay, start with cursor polls every three seconds if the read completes within the remaining two. At 60,000 idle devices that costs 20,000 polls/s. If those reads strain storage or users need subsecond delivery, add live push while keeping the same history API. Disconnect push and verify replay from 71 still works.
 
 > [!question]- Interviewer follow-ups
 >
@@ -62,6 +64,8 @@ Design a multi-channel notification platform for transactional alerts and bulk c
 > ~~~
 >
 > A million campaign messages at 500 submissions per second take at least 2,000 seconds, about 33 minutes. If the provider supports 600 per second, reserve 100 for urgent alerts. For a single-alert policy, bind SMS and email attempts to one recipient intent with distinct channel IDs. A definitive SMS refusal can authorize one email fallback after checking consent and remaining time. A timeout alone leaves SMS unresolved. Replay the refusal and require one email intent. A delayed one-time code past its useful deadline should expire instead of joining an indefinite retry loop.
+>
+> One FIFO queue works while even the last alert meets its deadline. Behind a million bulk jobs at 600/s, an alert could wait over 27 minutes. Split dispatch before that backlog builds. If urgent demand rises to 150/s, reserving 100 is insufficient. Reduce bulk to at most 450/s and verify worker capacity and alert age as well as the provider rate.
 
 > [!question]- Interviewer follow-ups
 >
@@ -100,6 +104,8 @@ Design a file synchronization service across laptops and phones.
 > ~~~
 >
 > A 100 MiB file split into 4 MiB chunks has 25 chunks. A same-length edit entirely within one chunk can require 4 MiB of upload plus metadata. Two devices edit revision 7 offline. The first commits revision 8. The second must merge or save a conflict copy instead of silently replacing 8.
+>
+> Keep one immutable object per revision for small files. Adopt chunk manifests when repeated large uploads justify the extra requests and reference tracking. Inserting a byte at the front can shift every fixed boundary and erase most savings. Measure uploaded bytes on actual edits. Teach readers both formats first, then write new large revisions as manifests while old revisions remain readable.
 
 > [!question]- Interviewer follow-ups
 >
@@ -176,6 +182,8 @@ How do you deliver live updates to a million connected clients during a reconnec
 > ~~~
 >
 > At one million connections and 32 KiB of application state each, budget roughly 30.5 GiB before socket buffers and runtime overhead. Reconnecting everyone in ten seconds demands 100,000 handshakes per second. Spreading them uniformly over 100 seconds reduces the mean to 10,000 per second. Enforce admission because jitter alone cannot guarantee that rate.
+>
+> If each returning device needs 40 events, 10,000 reconnects/s demand 400,000 replay events/s. With 100,000/s spare, pace those recoveries below 2,500/s for headroom. A latest-score screen can use one authorized snapshot and resume after its watermark. For an audit stream requiring every event, keep replay and extend the recovery window. Recheck access on reconnect.
 
 > [!question]- Interviewer follow-ups
 >
@@ -213,6 +221,8 @@ How would you implement deletion across primary records, replicas, caches, index
 > ~~~
 >
 > Profile 8 is removed at version 12. A stalled indexer later receives an update at version 11. A deletion watermark blocks re-creation. Pause downstream processing and force a version 11 cache hit after acceptance. The caller must receive no profile, snippet or download grant. A backup taken before version 12 still contains the profile. Restore it in isolation and apply the independent deletion history before exposing the repaired service.
+>
+> Ask whether an old direct download URL still works. For an immediate cutoff, route downloads through a current access check and restrict direct origin access. Retire or revoke existing bypass grants before offering that promise. If an old grant cannot be revoked, block new grants and distinguish request receipt from effective cutoff until it expires. Retest the old URL after acceptance.
 
 > [!question]- Interviewer follow-ups
 >

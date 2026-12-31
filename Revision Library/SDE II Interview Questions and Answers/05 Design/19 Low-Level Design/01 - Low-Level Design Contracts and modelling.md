@@ -17,6 +17,8 @@ You have 45 minutes for a machine-coding round. How do you take a vague requirem
 > [!example]- Reasoning and worked example
 >
 > For a 45-minute seat exercise I’d spend five minutes on hold and confirm semantics, five on the API and state, twenty implementing, ten testing race and deadline cases and five discussing persistence. A first demonstration can be as small as hold B4, reject the second owner and confirm the first. For the deadline test inject a `LongSupplier` for monotonic ticks. In separate runs with expiry at tick 10, expect confirmation at 9 to succeed and at 10 to fail without allocating the seat.
+>
+> **Change the deployment.** In one process, serialize hold and confirm on the same seat map. Give two instances private maps and both can accept B4. Keep the API, move the guarded transition to one shared store and run the same two-owner race through different instances. Require exactly one winner while the hold is live.
 
 > [!question]- Interviewer follow-ups
 >
@@ -68,6 +70,8 @@ What would you put in a UML class diagram and a sequence diagram for booking a s
 >   alt owner and live token match → atomically replace hold with booking → return booking ID
 >   else owner mismatch or stale token → no change → return safe denial or conflict
 > ~~~
+>
+> **Ask how many seats one booking covers.** Keep the diagram for single-seat sales. For an all-or-nothing pair, give a booking two seat lines, each pointing to a distinct ShowSeat. Lock both seats in stable ID order and check both holds before committing either change in the same transaction. A stale second token must leave the first hold untouched.
 
 > [!question]- Interviewer follow-ups
 >
@@ -197,7 +201,7 @@ How would you decide which classes own rules and which belong in a service layer
 
 > [!example]- Reasoning and worked example
 >
-> A parking ticket accepts one close operation after payment. A fee policy calculates the amount using the entry plan and exit time. The exit service loads the ticket, obtains the quote and persists a conditional transition. A new weekend rate changes the policy while duplicate closure stays impossible.
+> A parking ticket accepts one close operation after payment. For one fixed rate, a pure ticket method can quote the fee. Extract a fee policy when weekday and weekend plans change independently, using the plan agreed at entry and the exit time. The exit service loads the ticket and quote, verifies payment for that ticket and amount, then persists the guarded close against the expected ticket version. Test that a quote alone leaves the ticket open and two exits with the same payment close it once.
 
 > [!question]- Interviewer follow-ups
 >

@@ -48,6 +48,16 @@ Implement a bounded LRU cache. How would you add TTL and thread safety?
 >     }
 >     public static void main(String[] args) {
 >         long[] tick = {0};
+>         var rewrite = new Cache(1, () -> tick[0]);
+>         rewrite.put("A", 1);
+>         tick[0] = 4;
+>         rewrite.put("A", 2);
+>         tick[0] = 5;
+>         assert rewrite.get("A").orElseThrow() == 2;
+>         tick[0] = 9;
+>         assert rewrite.get("A").isEmpty();
+>
+>         tick[0] = 0;
 >         var c = new Cache(2, () -> tick[0]);
 >         c.put("A", 1); c.put("B", 2);
 >         tick[0] = 2;
@@ -69,7 +79,7 @@ Implement a bounded LRU cache. How would you add TTL and thread safety?
 > }
 > ~~~
 >
-> At capacity two, accessing A after inserting A and B makes B the eviction candidate. Adding C evicts B. At tick five A is expired despite the earlier hit. This implementation uses fixed lifetime from write, expected constant-time lookup and a linear expiry sweep on writes. A deadline index can replace that sweep at additional cost.
+> At capacity two, accessing A after inserting A and B makes B the eviction candidate. Adding C evicts B. At tick five A is expired despite the earlier hit. This implementation uses fixed lifetime from write, expected constant-time lookup and a linear expiry sweep on writes. Keep the sweep while writes meet their latency target. If profiling shows it dominates lock time, maintain a second ordered index of deadline and key under the same lock. Remove the old pair on overwrite or eviction to bound memory. In a separate run, rewrite A at tick 4. The old deadline at 5 must leave A readable until the new cutoff at 9.
 
 > [!question]- Interviewer follow-ups
 >
@@ -137,6 +147,8 @@ Implement a rate limiter that lets each tenant burst and then refill gradually.
 > Save the example as `Limiter.java`. Run `javac Limiter.java` and then `java -ea Limiter`. A passing run is silent. Without `-ea`, Java skips the assertions and the calls to `allow` inside them.
 >
 > The example uses nonnegative elapsed ticks and allows a burst of three, refilling one token per ten ticks. At tick nine tenant A is still blocked. At ten it earns exactly one permit. B has its own allowance. A single monitor makes ownership clear here. At higher concurrency use one atomic operation per tenant. For a fixed plan, remove an idle bucket under the same guard only once elapsed credit would refill it completely. Recreating a partially spent bucket as full grants extra requests.
+>
+> Ask whether the tenant may start three at zero and another at ten. This bucket allows it. A contract of at most three starts in every rolling 30 ticks forbids it. For that rule keep the last three accepted timestamps per tenant, expire entries at or before now minus 30 and test that the fourth start waits until 30.
 
 > [!question]- Interviewer follow-ups
 >
@@ -201,6 +213,8 @@ How would you coalesce concurrent cache misses without holding a lock during a s
 > [!example]- Reasoning and worked example
 >
 > A and B miss product 7 at generation 3. A wins and starts a read. B joins. An update advances the generation to 4. A compares and publishes atomically with respect to invalidation. When generation 3 is obsolete, it completes the shared future with a retry outcome and discards the old value. If B pauses after a successful fill and resumes after invalidation, B must recheck the generation at handoff too. Test both orderings. Neither may leave B waiting indefinitely or serving the known obsolete value. Bound any retry under generation 4 by the original deadline. If generation 4 can still read a lagging replica, require a minimum committed source revision or read the primary before publishing.
+>
+> Measure overlapping misses first. At 20 distinct keys with capacity for 30 reads, bounded independent loads may suffice. If 100 callers miss the same product together, one shared load saves up to 99 reads. Give the origin call its own deadline. If the loader ignores cancellation, let callers time out but count the running load against capacity until it exits. Verify that a follower timing out leaves the other waiters intact.
 
 > [!question]- Interviewer follow-ups
 >
@@ -235,6 +249,8 @@ How would you change a burst-friendly limiter to enforce a strict rolling quota?
 > [!example]- Reasoning and worked example
 >
 > Allow three admissions per sixty seconds in the interval open at the left and closed at the right. Admit two at second zero and one at second 30. Reject at 59. At 60 both zero entries expire and two more calls may pass. Rejected calls consume no entries in this contract.
+>
+> Do not start with an empty deque on a live tenant. Mirror accepted starts for a full minute under the same guard before switching. If more than three starts are still in the window, pause new admissions until the count is at most three before advertising compliance. The latest three timestamps suffice to decide when another start is safe. Without history, pause admissions for a full window after fencing old grants or delay the new promise.
 
 > [!question]- Interviewer follow-ups
 >
@@ -267,6 +283,8 @@ What changes when a cache is bounded by bytes instead of entry count?
 > [!example]- Reasoning and worked example
 >
 > With a ten-unit budget, A weighs four and B weighs five. Replacing A with weight eight promotes it and makes the total thirteen. Evict B and finish at eight. An attempted replacement of A with weight eleven is rejected and A stays at eight under this policy.
+>
+> Keep a count cap for uniformly sized pages. When thumbnails and full images share the cache, measure their sizes and reweigh existing entries under the owner lock before enabling the byte limit. Evict oldest entries until the total fits. Require positive weights or keep a count cap too, since empty payloads still consume metadata.
 
 > [!question]- Interviewer follow-ups
 >
@@ -301,6 +319,8 @@ Millions of inactive tenants leave rate-limit state behind. When can you safely 
 > [!example]- Reasoning and worked example
 >
 > Capacity is three with one token every ten seconds. An empty bucket at second zero is still short of full at 29. Removing it would grant an extra request. At 30 it can be replaced by a fresh full bucket if no request intervened. If a request spends a token first, the cleanup must see that updated state.
+>
+> Start with a paced scan. If a full pass takes longer than the memory budget permits, schedule one indexed cleanup deadline per tenant at its projected full-refill time. Treat it as a hint. At 30, a spend just before cleanup leaves two tokens, so recheck under the key guard and move the deadline to 40. The index saves scans but adds work on spends.
 
 > [!question]- Interviewer follow-ups
 >

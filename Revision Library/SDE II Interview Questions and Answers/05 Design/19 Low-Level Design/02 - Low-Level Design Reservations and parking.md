@@ -133,6 +133,10 @@ Design a parking lot that assigns a suitable spot and issues a ticket. How would
 >     }
 >     synchronized boolean exit(Ticket t) { return active.remove(t.spot(), t); }
 >     public static void main(String[] args) {
+>         var overflow = new Parking();
+>         overflow.enter(false).orElseThrow();
+>         var second = overflow.enter(false);
+>         assert second.orElseThrow().spot().charger();
 >         var chargingFirst = new Parking();
 >         var first = chargingFirst.enter(true).orElseThrow();
 >         assert first.spot().charger();
@@ -157,7 +161,7 @@ Design a parking lot that assigns a suitable spot and issues a ticket. How would
 > }
 > ~~~
 >
-> The example preserves the scarce charger for an EV by preferring the ordinary spot for a regular car. Releasing a ticket checks both spot and ticket identity. A delayed duplicate exit therefore cannot free a spot that has already been reassigned. Scanning the ordered list is linear and adequate for the small lot.
+> The example prefers the ordinary spot but lets a second regular car take the last charger. That improves occupancy at the cost of turning away the next charging request. If chargers are reserved, reject a charger for a noncharging request in the eligibility check and change the overflow test to expect an empty result. Releasing a ticket checks both spot and ticket identity. A delayed duplicate exit therefore cannot free a spot that has already been reassigned. Scanning the ordered list is linear and adequate for the small lot.
 
 > [!question]- Interviewer follow-ups
 >
@@ -190,6 +194,8 @@ A hold expires just as confirmation and another hold arrive. Which operation win
 > [!example]- Reasoning and worked example
 >
 > A holds until tick 10. A confirmation checked at 9 can book the seat and B must fail. At 10, A is already ineligible even if B has not arrived. If B acquires at 10, a delayed expiry event for A must compare the old token and leave B alone.
+>
+> If the business promises priority at admission, record commands with trusted time and sequence at one durable seat owner and process them in order. A valid confirmation admitted at 9 but processed at 11 must precede B’s admission at 10. This queues B behind earlier work. Keep the simpler decision-time rule if that wait is unacceptable and explain it to buyers.
 
 > [!question]- Interviewer follow-ups
 >
@@ -259,11 +265,11 @@ Parking fees now depend on time bands and vehicle type. Where should pricing liv
 >
 > **How do you avoid rounding twice?** Work in integer duration units and apply the specified ceiling once per band.
 >
-> **What if the plan changes mid-stay?** This contract pins the entry plan. A split-rate contract needs effective intervals instead.
+> **What if the plan changes mid-stay?** Pinning the entry plan makes the quote predictable. If new tariffs apply to future bands, retain effective intervals. Suppose the extra band rises to ₹20 exactly at minute 60. A 91-minute stay then costs ₹80 instead of ₹70. Define which rate covers a band that straddles the change before implementing it.
 >
 > **Which clock handles daylight saving?** Measure elapsed time between instants. Apply a zone only for local tariff rules.
 >
-> **How do you catch started-hour rounding errors?** Test stays of 59, 60 and 61 minutes. Only the last enters the second band. Use exact elapsed units before rounding once.
+> **How do you catch started-band rounding errors?** Test stays of 59, 60 and 61 minutes. Only the last enters the second band. At 90 the total is still ₹55. At 91 it rises to ₹70 under the entry plan. Use exact elapsed units before rounding once.
 
 > [!hint]- Quick revision
 >
@@ -288,6 +294,8 @@ Two parking exits scan the same paid ticket. How do you prevent duplicate releas
 > [!example]- Reasoning and worked example
 >
 > Ticket T7 owns spot 12. Exit A claims T7 and B sees an exit already in progress. Departure confirmation clears the assignment only if it still points to T7. A new car gets T8. A delayed T7 sensor message now affects zero assignments and cannot free T8’s spot.
+>
+> At a staffed gate, an attendant can confirm departure against the pending attempt. Add a sensor for unattended exits and route both confirmations through the same conditional close. A scan alone would make a jammed lane look vacant. Drop the sensor event and verify that the spot stays occupied until an attendant verifies departure.
 
 > [!question]- Interviewer follow-ups
 >

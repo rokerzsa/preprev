@@ -83,6 +83,8 @@ Design expense sharing for unequal splits. How do you handle rounding and duplic
 > ~~~
 >
 > For 101 paise with weights 2, 1 and 1, the exact shares are 50.5, 25.25 and 25.25. Floors total 100. The first participant has the largest remainder and receives the last paise. If that participant paid all 101, the other two each owe 25. The code models one currency and uses list positions as stable participant IDs.
+>
+> For occasional expenses, fixed order makes ties reproducible. Across three identical two-paise bills it yields totals of 3, 3 and 0. If the group wants equal treatment over time, rotate the first tied participant for each new bill. The totals become 2, 2 and 2. Commit the group cursor with the shares and never advance it on replay.
 
 > [!question]- Interviewer follow-ups
 >
@@ -119,7 +121,7 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 > ~~~java
 > class Vend {
 >     enum State { PAID, DISPENSING, DONE, REFUND_DUE, REVIEW }
->     enum Evidence { DELIVERED, RETAINED, UNKNOWN }
+>     enum Evidence { DELIVERED, RETAINED, DAMAGED, UNKNOWN }
 >     private State state = State.PAID;
 >     private int available;
 >     synchronized boolean begin() {
@@ -139,6 +141,7 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >         state = switch (e) {
 >             case DELIVERED -> State.DONE;
 >             case RETAINED -> { available++; yield State.REFUND_DUE; }
+>             case DAMAGED -> State.REFUND_DUE;
 >             case UNKNOWN -> State.REVIEW;
 >         };
 >     }
@@ -150,6 +153,11 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 >         v.report(Evidence.RETAINED);
 >         v.report(Evidence.RETAINED);
 >         assert v.state == State.REFUND_DUE && v.available == 1;
+>         var jam = new Vend();
+>         jam.begin();
+>         jam.report(Evidence.DAMAGED);
+>         jam.report(Evidence.RETAINED);
+>         assert jam.state == State.REFUND_DUE && jam.available == 0;
 >         var u = new Vend();
 >         boolean paid = u.begin();
 >         assert paid;
@@ -163,7 +171,7 @@ Design a vending machine. What happens if payment succeeds but dispensing fails?
 > }
 > ~~~
 >
-> The code models one paid sale with one reserved item. A confirmed failure here means the item is safely available. A missing sensor result instead enters review. Duplicate reports after a terminal transition cannot increment stock again. A real device needs durable state and separate reconciliation for review cases.
+> The code models one paid sale with one reserved item. For confirmed non-delivery, RETAINED means the unit is safe to sell again. DAMAGED still requires a refund but keeps the unit out of available stock. A missing sensor result instead enters review. Duplicate reports after a terminal transition cannot increment stock again. A real device needs durable state and separate reconciliation for review cases.
 
 > [!question]- Interviewer follow-ups
 >
@@ -263,7 +271,7 @@ How would you simplify expense settlements without changing anyone’s net balan
 
 > [!question]- Interviewer follow-ups
 >
-> **How many transfers can this produce?** For n nonzero balances summing to zero it needs at most n minus one, because the last transfer clears two.
+> **How many transfers can this produce?** With unrestricted matching and n ≥ 2 nonzero balances summing to zero, at most n minus one transfers suffice because the last clears two. An already settled group needs zero. The bound can fail with restricted payees, as the two payments through B show.
 >
 > **What if A cannot pay C directly?** Preserve permitted edges and use a constrained settlement model.
 >
@@ -287,7 +295,7 @@ A vending machine restarts between commanding its motor and recording delivery. 
 
 > [!success]- Interview answer
 >
-> I’d persist a dispense attempt ID and the reserved slot before commanding the motor. On restart I’d query the device’s last completed command or trustworthy sensor evidence. If it supports durable deduplication, reuse the same command identity. Without reliable evidence, keep the sale in review and quarantine the unit instead of guessing.
+> I’d persist a dispense attempt ID and the reserved slot before commanding the motor. On restart I’d query the device’s last completed command or trustworthy sensor evidence. Retry the same command for the same slot only if the device durably deduplicates that command across restart and its guarantee covers both the original and every delayed copy. If its record has aged out, a missing record cannot prove the motor never turned. Without reliable evidence, keep the sale in review and quarantine the unit instead of guessing.
 
 > [!example]- Reasoning and worked example
 >
@@ -324,6 +332,8 @@ Expense sharing now supports multiple currencies. What changes in the model and 
 > [!example]- Reasoning and worked example
 >
 > A user owes USD 10 and is owed INR 500. Those cannot be netted as raw minor units. Under an agreed rate of INR 83 per USD the debit converts to INR 830, leaving INR 330 owed. Preserve both original entries and the conversion evidence so a future rate change cannot rewrite the settlement.
+>
+> If members settle each currency separately, stop at USD 10 due and INR 500 receivable. Convert only by agreement. When upgrading an old ledger, tag past entries from the documented currency and unit of that ledger, reconcile totals before switching reads and isolate ambiguous rows. A member’s current country cannot establish a past currency.
 
 > [!question]- Interviewer follow-ups
 >

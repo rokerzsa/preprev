@@ -76,7 +76,7 @@ How would you keep a service available across regions without losing acknowledge
 >
 > **Search terms** · multi region consensus synchronous replication quorum latency
 >
-> [Reference](https://www.postgresql.org/docs/current/warm-standby.html) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
+> [Raft elections and reads](https://raft.github.io/raft.pdf) · [Standby replication](https://www.postgresql.org/docs/current/warm-standby.html) · [System case studies](<../../../Design Pattern and System Design/05 Case Studies/05.00 - Design Pattern and System Design - Case Study Index.md>)
 >
 > [Related question HLD-009](<02 - High-Level Design Commerce and booking.md#hld-009>) · [Return to ranked index](<00 - High-Level Design Interview Index.md>)
 
@@ -135,6 +135,8 @@ Average latency looks fine, but users complain about slow pages. How would you f
 > ~~~
 >
 > Suppose each of 50 independent calls has a 1% probability of taking over 500 ms. A page waiting for all of them has a 1 − 0.99⁵⁰ chance of at least one slow call, about 39.5%. Measure the joint distribution when calls share a dependency because independence can fail.
+>
+> If only ten calls are required, render after those and defer the other forty. Under the same independent model the chance of a slow required call falls to about 9.6%. Pilot this only if the page remains useful. Restore the original ordering if critical information disappears. If all fifty are required, investigate shared stalls and batch related reads instead.
 
 > [!question]- Interviewer follow-ups
 >
@@ -172,6 +174,8 @@ How would you design and test disaster recovery for a regional outage?
 > ~~~
 >
 > A failure at 10:00 with the latest continuous recovered marker at 09:58 leaves a two-minute recovery gap. Compare independent evidence through the final write fence, including committed operations whose replies were lost. If coverage is uncertain, keep affected writes paused. In this drill reconciliation succeeds and authorized read and write probes pass at 10:24, so recovery takes 24 minutes. The recovery point meets a five-minute target and restoration misses a twenty-minute target by four minutes.
+>
+> Break down the 24 minutes before buying a standby. If restoring data on the critical path takes ten minutes and promotion takes four with all other timings unchanged, a warm standby could bring recovery to 18 minutes. If access approvals dominate and restore already runs in parallel, rehearse the approved emergency access path first. Repeat the outage drill and keep the original failure on record.
 
 > [!question]- Interviewer follow-ups
 >

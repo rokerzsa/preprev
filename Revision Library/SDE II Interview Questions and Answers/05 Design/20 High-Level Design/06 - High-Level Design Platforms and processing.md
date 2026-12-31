@@ -25,6 +25,8 @@ Design centralized logging for thousands of services. How do you control ingesti
 > ~~~
 >
 > At 2,000 instances emitting 50 records per second at 500 bytes each, ingestion is 50 MB/s or 4.32 TB/day before compression. Thirty days would be 129.6 TB before indexes and replicas. Limit searchable dimensions and measure the cost per retained gigabyte and per query. Partition by tenant and time. Give interactive queries a byte limit and a deadline, and cap concurrent scans per tenant. With an illustrative 5 GB limit, reject a 60 GB estimate before scanning or offer a separately budgeted archive job. Stop an underestimated scan at the limit and mark the result incomplete.
+>
+> For disposable diagnostics with one sink, send from bounded collectors directly if measured loss meets the agreed limit. A requirement to survive five minutes of sink downtime at 50 MB/s needs at least 15 GB of buffering before overhead. Add durable replay if local buffers cannot cover that outage. At 75 MB/s downstream, the 25 MB/s spare drains it in ten minutes. Test mandatory audit delivery separately.
 
 > [!question]- Interviewer follow-ups
 >
@@ -65,6 +67,8 @@ Design a distributed job scheduler for millions of reminders with retries and ca
 > ~~~
 >
 > Twelve million reminders per day average about 139 per second. If 600,000 fall in the same minute, the minute averages 10,000 per second, or 100 per balanced shard across 100 shards. If all fall in one second, test 6,000 per shard in that second. Spread work only within the promised delivery window. A worker dying after delivery leaves an ambiguous effect even though the lease can expire. Reconcile the original occurrence with the provider. Without proven non-acceptance or valid provider deduplication coverage, keep it under review. Bound transient retries by attempt count and reminder expiry, rechecking cancellation at every dispatch.
+>
+> Begin with one indexed due table and bounded claim batches. If it sustains 2,000 claims/s, the daily mean fits but a 600,000-job minute takes at least five minutes. Partition when the window cannot stretch. Copy pending occurrences with unchanged IDs. Fence the old dispatcher and schedule writers, replay changes including cancellations through the fence and reconcile in-flight claims before enabling new owners. Verify worker and provider throughput separately.
 
 > [!question]- Interviewer follow-ups
 >
@@ -101,7 +105,7 @@ Design real-time analytics for a dashboard showing the last five minutes.
 >              ↘ retained events → replay or corrections
 > ~~~
 >
-> At 50,000 events per second, five minutes contain 15 million events. A count grouped into 30 ten-second buckets per active key can answer a ten-second-aligned window without scanning those events. An event timestamped 12:03 arriving at 12:05 updates its original bucket if the allowed lateness permits it.
+> At 50,000 events per second, five minutes contain 15 million events. A count grouped into 30 ten-second buckets per active key can answer a ten-second-aligned window without scanning those events. For an occasional report, keep an indexed range query while it meets latency and load targets. When repeated scans compete with ingestion, compare bucket totals against that query at the same input position before switching. A sale timestamped 12:03 arriving at 12:05 updates the 12:03 sales bucket if lateness permits. A dashboard measuring collector arrivals counts it at 12:05 instead.
 
 > [!question]- Interviewer follow-ups
 >
@@ -141,6 +145,8 @@ Design an online assessment platform for a synchronized exam start and submissio
 > ~~~
 >
 > With 100,000 candidates saving every 30 seconds, uniformly spread traffic averages about 3,333 saves per second. Synchronized timers could instead create 100,000 requests in one second. Opening 100,000 attempts over ten seconds averages 10,000 starts/s. Load-test the final second with 100,000 submissions competing with saves and reserve separate submission capacity. Use jitter, local unsent indicators and acknowledgements carrying saved revisions. Include the final answer delta or its expected version in the submit transaction so a delayed autosave cannot overwrite it.
+>
+> Ask whether a candidate must be protected from processing delays after receipt. The lock-time rule is simpler. For a receipt-time guarantee, durably sequence authorized saves and the final payload at a trusted intake before the cutoff. Make that intake the owner of admission and reject later edits once the final command is recorded. Delay grading and processing past the cutoff in a test. The accepted snapshot must still match the receipt.
 
 > [!question]- Interviewer follow-ups
 >
@@ -217,6 +223,8 @@ Design a document question-answering system that respects access changes and cit
 > ~~~
 >
 > One million documents averaging 12 chunks produce 12 million vectors. At 768 float32 components each, raw vectors need 36.864 GB in decimal units before indexes, metadata and replicas. If access is revoked while the index lags, filter affected passages before model context assembly. For a strict release check, buffer the answer and reauthorize every passage used in context at the disclosure decision. Revoke one during generation and verify no derived text or cache entry is released. If D4 version 3 paragraph 2 says “closes Friday”, cite that passage for Friday and reject a claim that a Monday extension exists without separate evidence. Recheck the sources behind a cached answer before reuse and check authorization whenever a citation is opened.
+>
+> Start with text search for exact policy numbers. If paraphrases such as “last day to apply” miss the passage about applications closing Friday, compare hybrid retrieval on the same authorized questions. Measure relevant passages in the first five, latency and unsupported answers. Keep the text path if vectors add cost without improving recall. Apply the same release checks to both.
 
 > [!question]- Interviewer follow-ups
 >
@@ -254,6 +262,8 @@ Design a web crawler that stays within per-site budgets and avoids repeated work
 > ~~~
 >
 > With 2,000 eligible hosts allowing one request every two seconds each, the sustained ceiling is 1,000 fetches/s. All 2,000 could start in the same second, so enforce a separate global dispatch cap. At the shared outbound gate serialize each host’s actual starts. Race two workers at second 0 and retry at second 1. Only one start is allowed before second 2. Recheck scope, policy and the destination host budget for every redirect. At 100 KB per response that is 100 MB/s before overhead. A single host containing most pending URLs cannot use another host’s allowance.
+>
+> Confirm what the site owner groups together. A host timer suffices for independent limits. If two approved hosts share one site allowance of a request every two seconds, independent timers could spend it twice at zero. Enforce both site and host eligibility together at dispatch. After one starts at zero, the other must wait until at least two even if its own timer is clear.
 
 > [!question]- Interviewer follow-ups
 >
@@ -291,6 +301,8 @@ Design a webhook delivery platform for slow or unavailable customer endpoints.
 > ~~~
 >
 > At 5,000 events per second with four subscribed endpoints each, initial demand is 20,000 deliveries per second. If 10% need exactly one extra attempt, demand rises to 22,000 attempts per second. A destination taking ten seconds per call with ten allowed in flight completes only about one per second. Isolate its backlog. At five new deliveries/s and one completion/s, 240 empty waiting slots fill in 60 seconds. At the cap, pause that destination’s expansion at a durable cursor and alert before retained history expires. Route exhausted attempts to durable review with the original event ID. Test that a healthy destination still progresses and that replay after a lost acknowledgement produces one receiver effect.
+>
+> Pausing expansion moves work into retained history. Count that work too. If the endpoint recovers to five completions/s, five new arrivals/s still leave no room for replay. At eight completions/s, 240 total outstanding deliveries take at least 80 seconds to drain. Resume gradually within the agreed rate and pause again if throttling returns.
 
 > [!question]- Interviewer follow-ups
 >

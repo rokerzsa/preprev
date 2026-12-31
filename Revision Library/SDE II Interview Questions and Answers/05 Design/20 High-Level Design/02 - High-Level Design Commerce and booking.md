@@ -23,6 +23,8 @@ Design ticket sales for a popular show. How do you keep browsing fast without se
 > ~~~
 >
 > Suppose 120,000 buyers arrive in 30 seconds, or 4,000 per second. If testing supports 800 hold attempts per second and each buyer attempts once, 96,000 remain queued after 30 seconds with no abandonment. POST /holds carries the show, seats and request ID. Keep seats for this show in one transactional store. For a group, lock distinct seat rows in ID order, verify the full set and availability at one decision time, and commit one group token and deadline or none. Confirm the whole group under the same guard. A booked B2 must leave free B1 unchanged. Measure the 800/s limit with the expected mix of group sizes. A stale green seat on the map can yield a conflict, never a second booking.
+>
+> At 300 attempts/s with the same tested mix, use direct guarded holds with an admission cap. During the surge, reject excess attempts with retry guidance if customers accept losing their place. Add the waiting room when preserving turn order matters. If admitted buyers average two attempts, budget about 400 buyers/s before headroom and still meter actual attempts. A queue token grants no seat.
 
 > [!question]- Interviewer follow-ups
 >
@@ -63,6 +65,8 @@ Design a payment service that survives timeouts and duplicate callbacks without 
 > ~~~
 >
 > At 500 attempts per second, a 0.2% ambiguous-response rate creates one unresolved attempt per second, or 3,600 per hour without recovery. Suppose the provider captures A7, the response disappears and two callbacks arrive. One conditional transaction records the capture and balanced ledger postings under the provider’s capture ID. A callback or reconciliation result for the same capture observes the existing record even if it carries a different event ID.
+>
+> If split tender is required, replace the single-attempt gate with an atomic amount check against the order total in its fixed currency. Reject a different currency before reserving funds. On an order for 100, reserve 60 before dispatch. A timeout still leaves at most 40 available for a second method. Convert reserved amounts to captured amounts once, release only proven failures and reject 41 while the first 60 is unresolved.
 
 > [!question]- Interviewer follow-ups
 >
@@ -104,6 +108,8 @@ How would you design e-commerce checkout across carts, inventory, payment and fu
 > ~~~
 >
 > With 2,000 checkout attempts per minute and a three-minute hold, up to 6,000 one-unit reservations can accumulate if none complete early and stock permits. For a scarce SKU, enforce remaining units atomically. In this example capture after durable allocation and before fulfillment. A definitive capture failure releases the allocation once and resolves any remaining authorization. An unknown capture keeps the order pending and allocation reserved for reconciliation. Test that a timeout creates no shipment and that a confirmed capture with a valid allocation commits one fulfillment intent with order confirmation. If authorization succeeds after the hold expires, do not ship. Void the authorization or initiate a refund if already captured.
+>
+> Prefer authorization first when supported because a failed allocation can often be handled by releasing an authorization. If the only method debits immediately, secure the allocation before debit where possible. Otherwise explain the refund risk before accepting payment. Replay a successful debit after the hold was lost and require one refund obligation and zero fulfillment intents.
 
 > [!question]- Interviewer follow-ups
 >
@@ -141,6 +147,8 @@ Design ride matching for a busy city. How do you prevent two riders getting the 
 > ~~~
 >
 > With 60,000 active drivers updating every three seconds, the index receives 20,000 updates per second. Two matchers can both find driver D near a cell boundary. One transaction verifies that both the ride and D lack an active offer or assignment, then creates the offer against both. The losing matcher tries another driver only if its ride still needs one. Acceptance must match the current offer and deadline.
+>
+> For a depot with 40 drivers, scan their latest eligible positions. When that scan misses the pickup-search deadline, build the cell index alongside it. Compare candidates and pickup times on the same fresh positions, especially across borders. Keep the assignment transaction unchanged. If the index falls behind, widen the search only with fresh evidence or report no reliable match.
 
 > [!question]- Interviewer follow-ups
 >
@@ -217,6 +225,8 @@ How would you reconcile an internal payment ledger against a provider settlement
 > ~~~
 >
 > A batch contains ₹10,000 in captures, ₹1,200 in refunds and ₹200 in fees. Expected net settlement is ₹8,600. A deposit of ₹8,400 leaves a ₹200 difference. Look for a fee, chargeback or timing item before making a correction. Reimporting the identical file must not post anything twice.
+>
+> Suppose the provider lists 200 as deferred to tomorrow’s payout. Carry the reference forward and close the timing exception only when the later deposit matches. If the provider instead proves a separate unrecorded fee of 200, submit one balanced adjustment for approval. Without evidence keep the difference open. Replay tomorrow’s file to check that neither path posts twice.
 
 > [!question]- Interviewer follow-ups
 >

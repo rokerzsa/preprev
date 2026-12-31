@@ -48,7 +48,7 @@ How would you test a race condition without relying on sleeps?
 
 > [!example]- Reasoning and worked example
 >
-> The seat program starts two tasks against one instance and checks exactly one non-null token. That demonstrates a contested execution without promising every possible schedule. A stronger regression harness forces both reads in an unprotected implementation, then checks that the fixed code admits only one owner. Avoid waiting for two parties inside an exclusive lock.
+> The seat program starts two tasks against one instance and checks exactly one non-null token. That checks the outcome under possible contention. One worker can still finish before the other reads. A stronger regression harness forces both reads in an unprotected implementation, then checks that the fixed code admits only one owner. In the broken fixture both read free, wait at a timed barrier and independently publish tokens. Expect two successes even though only one token remains stored. For the fixed version move the barrier before lock acquisition, then compare the one successful token with the stored hold. Avoid waiting for two parties inside an exclusive lock.
 
 > [!question]- Interviewer follow-ups
 >
@@ -81,6 +81,8 @@ How do you persist an order change and notify listeners without losing an event 
 > [!example]- Reasoning and worked example
 >
 > Order 7 changes from pending to paid at version 4. The same commit adds event order7-paid-4. A crash before publication leaves a discoverable outbox row. A crash after publication but before marking can resend it. The invoice consumer’s unique paid-order constraint prevents a second invoice.
+>
+> If the invoice is the only effect and shares the order database, insert it in the payment transaction. When an independent invoicing service needs the event, switch new payments to outbox publication. Reconcile paid orders against existing invoices at cutover and retain the same unique paid-order key so a replay cannot invoice an older order twice.
 
 > [!question]- Interviewer follow-ups
 >
@@ -147,6 +149,8 @@ How would you introduce persistence behind an in-memory repository without chang
 > [!example]- Reasoning and worked example
 >
 > A caller loads held seat B4 at version 7. Another process releases it and acquires version 8. A generic save of the old object can overwrite the new hold. A conditional confirm against version 7 and the old token changes zero rows. Both implementations should report the same conflict and preserve version 8.
+>
+> For a small live store, pause admissions and drain writers. Copy versions, hold identities and deadlines expressed on a shared time basis. If local ticks cannot be translated safely, let those holds expire under their original owner first. Compare state before enabling database writes. Once the database accepts changes, the frozen memory copy is stale and cannot be used for immediate rollback.
 
 > [!question]- Interviewer follow-ups
 >

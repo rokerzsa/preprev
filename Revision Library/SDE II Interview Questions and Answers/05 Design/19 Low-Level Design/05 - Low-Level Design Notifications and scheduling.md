@@ -49,6 +49,7 @@ Design notifications with channel preferences and retries. How would you avoid d
 >         var worker = new Delivery();
 >         assert worker.send("D", false, fake) == Status.BLOCKED && calls[0] == 0;
 >         assert worker.send("D", true, fake) == Status.RETRYABLE;
+>         assert worker.send("D", false, fake) == Status.BLOCKED && calls[0] == 1;
 >         assert worker.send("D", true, fake) == Status.ACCEPTED;
 >         assert worker.send("D", true, fake) == Status.ACCEPTED && calls[0] == 2;
 >         assert worker.send("F", true, id -> Submission.REJECTED) == Status.REJECTED;
@@ -61,6 +62,8 @@ Design notifications with channel preferences and retries. How would you avoid d
 > ~~~
 >
 > The local worker handles immutable delivery IDs. The adapter reports submission outcomes, while the worker owns the blocked and sending states. An opted-out request makes no call. For the allowed request the first result guarantees no submission, the second is accepted and the third invocation observes the existing result. An invalid or missing adapter result leaves the outcome unknown. The map protects one JVM. For restart safety, persist claims and reconcile interrupted sends.
+>
+> If the promise is one accepted channel per reminder, start with the preferred channel only. To add SMS fallback, serialize channel selection on a durable reminder and recipient record. Recheck consent before each attempt. Switch only after definitive email non-acceptance and closure of email retries. An email timeout leaves SMS blocked because the two channel IDs cannot deduplicate each other.
 
 > [!question]- Interviewer follow-ups
 >
@@ -116,7 +119,8 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 >         queuedRetry = null;
 >         return start(candidate);
 >     }
->     synchronized boolean start(Ticket t) {
+>     private synchronized boolean start(Ticket t) {
+>         if (queuedRetry != null) return false;
 >         if (cancelled || running != null || !ticket().equals(t)) return false;
 >         running = t;
 >         next++;
@@ -143,6 +147,7 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 >         assert other.start(prior);
 >         other.queueRetry(8);
 >         other.exited(prior);
+>         assert !other.start(other.ticket());
 >         assert !other.dispatch(7) && other.dispatch(8);
 >         other.exited(prior);
 >         assert other.running != null && other.running.attempt() == 2;
@@ -150,7 +155,7 @@ Build a job scheduler. How would cancellation interact with a running attempt an
 > }
 > ~~~
 >
-> This example models one job with one queued retry and a worker calling dispatch on monotonic ticks. The scheduler uses start internally for the initial attempt and through dispatch for retries. A retry ticket can wait while the previous attempt exits. Cancellation invalidates that ticket. A late callback clears the running marker but cannot resurrect the job. A production worker checks the stop signal between safe steps and reports its final outcome separately.
+> This example models one job with one queued retry and a worker calling dispatch on monotonic ticks. The scheduler uses start internally for the initial attempt and through dispatch for retries. A retry ticket can wait while the previous attempt exits. Cancellation invalidates that ticket. Only a matching exit callback clears the running marker. It cannot undo cancellation. A production worker checks the stop signal between safe steps and reports its final outcome separately.
 
 > [!question]- Interviewer follow-ups
 >
@@ -190,7 +195,7 @@ How would a scheduler select the next due job when an earlier job arrives during
 >
 > **What if a worker rejects submission?** Retain the job identity and apply a bounded retry or visible rejection policy.
 >
-> **Could Java handle the waiting for me?** DelayQueue can manage delayed availability when elements implement a consistent delay and ordering contract.
+> **Could Java handle the waiting for me?** Start with DelayQueue for immutable deadlines with consistent ordering and delay. It is unbounded. If admission must atomically replace the latest job when a fixed queue fills, use a guarded ordered set with access to both ends. Signal when replacement changes the earliest deadline and report the displaced job.
 
 > [!hint]- Quick revision
 >
@@ -215,6 +220,8 @@ When a user opts out after a message is queued, should the worker still send it?
 > [!example]- Reasoning and worked example
 >
 > A marketing email queues at preference version 4. The user opts out at version 5 before a worker claims the send. The worker checks version 5 and marks the delivery suppressed. If version 5 arrives after provider acceptance, attempt cancellation only if the provider supports it and avoid claiming the message was recalled.
+>
+> Pause a version 4 send after local approval, commit version 5, then let the provider accept it. The local cutoff permits this. If the promise forbids later acceptance, require the provider to serialize acceptance with revocation, or delay opt-out confirmation until outstanding submissions are conclusively settled and new sends are blocked. Without either capability, offer only the local cutoff.
 
 > [!question]- Interviewer follow-ups
 >
@@ -310,7 +317,7 @@ How do fixed-rate and fixed-delay jobs behave when execution takes longer than t
 
 > [!example]- Reasoning and worked example
 >
-> A job starts at second zero, runs for eight seconds and has a five-second interval. With fixed rate the next intended starts are five and ten, but actual starts can be eight and sixteen under continuous overrun. With fixed delay, starts are zero, thirteen and twenty-six. For polling I’d usually avoid back-to-back catch-up.
+> A job starts at second zero, runs for eight seconds and has a five-second interval. With fixed rate the next intended starts are five and ten, but actual starts can be eight and sixteen under continuous overrun. With fixed delay, starts are zero, thirteen and twenty-six. Use fixed delay for a current-state poll when old snapshots have no value and the dependency needs breathing room. If each five-second billing interval must be processed, persist the last completed interval and resume from it. Lag grows by three seconds per run here. Reduce the work or partition independent intervals before promising catch-up.
 
 > [!question]- Interviewer follow-ups
 >

@@ -59,6 +59,8 @@ How do you estimate peak QPS, bandwidth, storage and concurrent work from daily 
 > ~~~
 >
 > Assume 8.64 million daily users making ten requests each. That averages 1,000 requests per second. A fivefold peak at 20 KB per reply means 100 MB/s or 800 Mb/s before overhead. At 200 ms average latency, about 1,000 requests are in flight at peak. One million daily writes of 2 KB retained 30 days use 60 GB before replicas and indexes. Units are decimal.
+>
+> Give the origin 1 Gb/s of usable payload capacity. The fivefold estimate fits at 800 Mb/s. Now put all 86.4 million requests evenly into two hours. That is 12,000/s and 1.92 Gb/s without another peak multiplier. Offloading half the bytes at the edge leaves 960 Mb/s with little margin. Test cold misses before rollout. For private, unshareable replies, reduce payloads or add origin bandwidth instead.
 
 > [!question]- Interviewer follow-ups
 >
@@ -209,6 +211,8 @@ How do you define availability and latency objectives that reflect real user act
 > ~~~
 >
 > With two million eligible submissions in 30 days and a 99.9% objective, the budget is 2,000 bad events. A release causing 600 failures spends 30% of the budget. An immediate 200 response that later loses the order must not count as successful just because the server responded quickly.
+>
+> Assume these are the only failures. Global success is 99.97%, but if all 600 occur among 1,000 submissions in one region, that region succeeds only 40% of the time. Pause expansion. Compare the new and previous versions in that region and roll back a confirmed regression if safe. If both versions fail together, investigate their shared dependency. Add a regional gate before resuming.
 
 > [!question]- Interviewer follow-ups
 >

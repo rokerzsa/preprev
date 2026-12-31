@@ -121,6 +121,8 @@ How would you group a sequence of editor commands into one undoable action?
 > [!example]- Reasoning and worked example
 >
 > Start with abc. Delete b to get ac, then insert XY at index one to get aXYc. Group undo removes XY first, then reinserts b and restores abc. If the insert uses an invalid index, discard the working copy so the user never sees a half-completed replacement.
+>
+> For the example alone, one replace operation storing the old and new text suffices. Use a composite when a macro also changes formatting or selection and the user expects one undo. Force the formatting step to fail and verify the text, selection and redo stack are unchanged and no observer saw a partial edit.
 
 > [!question]- Interviewer follow-ups
 >

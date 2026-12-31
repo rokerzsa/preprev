@@ -14,6 +14,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Use one inventory record per room and local night. Lock the requested nights in date order, check all and commit them together. A stay from Monday to Thursday occupies Monday through Wednesday. Thursday check-in is valid.
 >
+> **Why expand a stay?** For one room with a short booking list, store one interval and reject overlaps under one lock. A Monday departure and Monday arrival can coexist. Now block only Tuesday for repairs. Nightly records let repairs and bookings compete for the same inventory. A 90-night stay touches 90 rows, so reconsider an indexed interval model if long stays dominate. Either model must protect the check and write together.
+>
 > **What if Tuesday is sold out?** Release the entire tentative set. Return alternatives without leaving Monday reserved.
 
 **Java exercise.** Can a failed stay consume Monday? Save as `Hotel.java` and run `java Hotel.java`. Predict each check before running it.
@@ -57,6 +59,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Store a per-vehicle calendar of half-open intervals plus turnaround time. For a return at 14:00 and 30 minutes of cleaning, the next pickup can start at 14:30. Serialize conflict checks per vehicle.
 >
+> **Can one ready time work?** For walk-ins processed in order, compare pickup with the car’s next ready time. Now book 10:00 first, then request 08:00 to 09:30. The car fits both after cleaning. A single latest timestamp rejects the earlier rental. Keep the calendar when customers can fill gaps. Test the earlier booking second and extend its return by one minute.
+>
 > **What if the vehicle breaks down?** Block the affected interval and offer a confirmed replacement before releasing the original commitment.
 
 **Java exercise.** Does cleaning occupy the return boundary? Save as `Rental.java` and run `java Rental.java`. Predict each check before running it.
@@ -85,6 +89,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         check(rent(600,840));
 >         check(!rent(869,900));
 >         check(rent(870,900));
+>         check(!rent(480,571));
+>         check(rent(480,570));
 >     }
 >
 >     public static void main(String[] args) {
@@ -100,6 +106,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > [!success]- Answer and changed requirement
 >
 > Expand occurrences within a stated horizon. Lock room calendars in stable order. For each room, reject an interval if an existing start precedes its end and its start precedes the existing end.
+>
+> **Which dates are guaranteed?** Start with one meeting. For three mandatory exams, a clash on date two should leave all three unbooked. For optional study sessions, let the organizer explicitly accept dates one and three after seeing the clash. Recheck those dates when accepting. For an indefinite series, show the last guaranteed date and report each failed extension. A calendar rule alone reserves no future room.
 >
 > **One occurrence conflicts. What now?** Return the conflicting occurrences (report the later input for a clash inside the series) and commit none under an all-or-nothing contract. Offer explicit partial booking separately.
 
@@ -157,6 +165,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > A dispatcher owns pending floor and direction pairs. Each car owns its ordered stops and door state. Prefer a car approaching in the requested direction and age waiting calls to avoid starvation.
 >
+> **Which car reaches five first?** With idle cars at four and seven, choose four. Now the car at four must descend to one before reversing. It travels seven floors to reach five, while the descending car at seven travels two for a down call. Compare pickup times including stops. If fresh calls keep winning, prioritize the oldest feasible overdue call and measure the longest wait. The code tests ownership after selection.
+>
 > **Two cars claim floor five. Who serves it?** Assign a generation to one car. Requeue on failure and ignore an obsolete completion.
 
 **Java exercise.** Can a delayed arrival clear a new assignment? Save as `Dispatch.java` and run `java Dispatch.java`. Predict each check before running it.
@@ -195,6 +205,9 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         var now = replaceFailed(old,2);
 >         check(now != null && replaceFailed(old,3) == null);
 >         check(!arrive(old) && arrive(now) && !arrive(now));
+>         var first = assign(1);
+>         var again = replaceFailed(first,1);
+>         check(!arrive(first) && arrive(again));
 >     }
 >
 >     public static void main(String[] args) {
@@ -210,6 +223,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > [!success]- Answer and changed requirement
 >
 > Reserve the amount against a withdrawal ID, persist a dispense intent and give the device that identity. Capture after delivery evidence and release on confirmed failure. Keep uncertain outcomes pending.
+>
+> **What can the device prove?** With an immediate receipt the caller can finish in one visit. Lose the reply after the notes leave. Releasing funds on timeout gives away cash, while dispensing again risks paying twice. Query a durable device journal by ID. If the device has no reliable lookup, keep the reservation visible and escalate for balancing. A missing reply alone proves neither outcome.
 >
 > **The ATM restarts after dispensing. What do you test?** Replay the same ID against the device journal and assert one debit and no second dispense.
 
@@ -241,6 +256,10 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         reconcile(Result.DISPENSED);
 >         reconcile(Result.DISPENSED);
 >         check(debits == 1);
+>         var failed = new Withdrawal();
+>         failed.reconcile(Result.FAILED);
+>         failed.reconcile(Result.FAILED);
+>         check(failed.state == Result.FAILED && failed.debits == 0);
 >     }
 >
 >     public static void main(String[] args) {
@@ -258,6 +277,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > The cache owns entries and capacity. A policy owns ordering metadata through insert, access, removal and victim selection hooks under the same lock. With capacity two, write A and B, read A and insert C.
 >
 > **Which entry leaves?** Least recently used (LRU) drops B. First in, first out (FIFO) drops A. For a live switch, rebuild under the cache lock and install the replacement before unlocking. Here the current eviction order becomes the starting order for the new policy. Original insertion order would require extra history.
+>
+> **Which policy earns its cost?** Read A again after inserting C. LRU keeps A and avoids a reload. Now replay a scan of distinct keys with no repeat reads. Neither policy earns a hit, and FIFO avoids updating order on reads. Measure hit rate and lock wait on a representative trace before switching. During a live switch, decide whether preserving original insertion times is worth maintaining another index.
 
 **Java exercise.** Which victim changes after a hit? Save as `Eviction.java` and run `java Eviction.java`. Predict each check before running it.
 
@@ -308,6 +329,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Store committed rows with versions and a private write set per transaction. For point reads, record the observed version even for an absent key. Keep a deletion version so a create-and-delete cycle cannot appear unchanged. Validate the read versions and any write preconditions under one commit lock before publishing the write set. Rollback discards the private changes.
 >
+> **Why track versions?** A short in-memory update can read and write entirely under one lock. If an expensive calculation would block unrelated keys, compute privately and validate before publishing. Suppose the price stored at k determines a quote at b. A change to k must invalidate the quote even when only b is written. Include k in the expected versions. If nearly every attempt retries, serialize that hot calculation or shorten it.
+>
 > **Is that enough for range reads?** No. A new matching row can appear. Track range changes or narrow the isolation guarantee explicitly.
 
 **Java exercise.** Can an absent key change and disappear again? Save as `VersionedStore.java` and run `java VersionedStore.java`. Predict each check before running it.
@@ -347,6 +370,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >         long seen = read("k").version;
 >         check(write("k",seen,"x") && write("k",1,null));
 >         check(!write("k",seen,"obsolete"));
+>         check(!commit(Map.of("b",0L,"k",seen),Map.of("b","old quote")));
+>         check(read("b").version()==0);
 >         var writes = Map.of("b","first","k","second");
 >         check(!commit(Map.of("b",0L,"k",seen),writes));
 >         check(read("b").version()==0);
@@ -367,6 +392,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > [!success]- Answer and changed requirement
 >
 > Use immutable records, a bounded queue, one writer per ordered sink and a level-based overflow policy. At 1,200 incoming and 1,000 drained each second, 2,000 empty slots fill in ten seconds.
+>
+> **Can the caller wait?** Use a direct write for a low-rate tool that can wait for its sink. A latency-sensitive service can buffer a short burst. Double the queue here and sustained overload still fills it in twenty seconds. For expendable diagnostics, sample or discard excess records and expose the count. If a business action requires a durable audit entry, save that entry with the action before acknowledging it. A crash immediately after acknowledgement should leave the entry recoverable.
 >
 > **What happens on shutdown?** Stop producers, drain to a deadline and report loss. Durable audit events need a stronger path than discardable diagnostics.
 
@@ -424,6 +451,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 >
 > Keep independent positions in a retained sequence. If billing has completed through record 18, it saves next position 19. If email has completed through 16, it saves 17 and resumes there. Record progress after the required effect, and expect replay if a worker stops before saving it.
 >
+> **Who needs record 17?** If two replicas send the same kind of email, one work queue can divide jobs between them. Replace one replica with billing and let it take 17. Email now misses that record. Give each business function a subscription, then share work only among replicas of that function. Separate queues also work if publication to both is recoverable. A retained log lets a new subscriber replay earlier records within retention.
+>
 > **What if a subscriber falls behind retention?** For derived state, restore a snapshot whose checkpoint connects to retained history. If an email must actually be sent, reconcile the missing events with a durable delivery ledger or archive. A snapshot alone cannot prove delivery. Escalate any uncovered gap.
 
 **Java exercise.** Can an out-of-order completion skip a gap? Save as `Offsets.java` and run `java Offsets.java`. Predict each check before running it.
@@ -466,6 +495,8 @@ The Java 21 exercises isolate one decision each. Each check runs even when JVM a
 > [!success]- Answer and changed requirement
 >
 > A title groups physical copies. Each copy can have one active loan. The title owns ordered reservations and lends a returned copy to the first eligible waiting member through one guarded transition.
+>
+> **Can any copy satisfy a reservation?** A title count can answer a browsing query. For lending, track each barcode. If Maya queues only for A and B returns first, an interchangeable copy sits idle. Use one title queue when either copy works. If Maya needs large print and B is standard, skip her for B without losing her place for A. Test both return orders with the same waiting list.
 >
 > **What if the return is scanned twice?** Close by loan ID. A late duplicate cannot release the next member’s loan.
 
@@ -520,12 +551,14 @@ How would you implement rename and prevent directory cycles?
 >
 > Store nodes by stable ID and directories as name-to-child maps. Validate destination uniqueness and walk the proposed parent chain before updating both parent maps under one namespace lock.
 >
+> **When is the extra index worthwhile?** A three-node tree can scan every node and compare names only under the target parent. If lookups dominate in a large tree, add a child map per directory. Move /a to /c/new and check that /a/b disappears while /c/new/b still reaches node 2. Keeping both old and new names by accident gives one node two paths. Update both indexes under the same lock.
+>
 > **Can /a move under /a/b?** No. The parent walk reaches the moving node. Verify both original paths remain intact on rejection.
 
 **Java exercise.** Can two valid-looking moves create a cycle? Save as `TreeMove.java` and run `java TreeMove.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Serialize the ancestor walk with the move. Use stable IDs and simple case-sensitive path components. The root is zero. For this small tree scan siblings instead of maintaining a second index. See [[05.08 - Design Pattern and System Design - File Synchronization Worked Design|file identity across edits]].
+> Serialize the ancestor walk with the move. Use stable IDs and simple case-sensitive path components. The root is zero. For this small tree scan all nodes for matching siblings instead of maintaining a second index. See [[05.08 - Design Pattern and System Design - File Synchronization Worked Design|file identity across edits]].
 >
 > ~~~java
 > import java.util.*;
@@ -569,6 +602,8 @@ How would you implement rename and prevent directory cycles?
 >
 > The cart stores desired quantities. The inventory owner conditionally reserves stock against a checkout ID. With one unit and two checkouts, exactly one succeeds. Expiry releases only the matching reservation.
 >
+> **What if the first shopper walks away?** A saves the last unit in a cart at tick zero. B checks out at tick one. Under checkout-only reservation B wins. Under a five-tick cart guarantee B must wait or choose another item, even if A never pays. Offer the timer only when the customer needs that guarantee and measure how much stock sits idle.
+>
 > **Does adding to the cart promise stock?** Only under an explicit cart-hold contract. Otherwise recheck quantity and price at checkout.
 
 **Java exercise.** Can old expiry release a later reservation? Save as `Stock.java` and run `java Stock.java`. Predict each check before running it.
@@ -587,8 +622,10 @@ How would you implement rename and prevent directory cycles?
 >         Objects.requireNonNull(id);
 >         if (now >= until) held = null;
 >         if (id.equals(held)) return true;
->         if (held != null || !used.add(id)) return false;
->         until = Math.addExact(now,5);
+>         if (held != null || used.contains(id)) return false;
+>         long deadline = Math.addExact(now,5);
+>         used.add(id);
+>         until = deadline;
 >         held = id;
 >         return true;
 >     }
@@ -609,6 +646,8 @@ How would you implement rename and prevent directory cycles?
 >         check(held.equals("b"));
 >         expire("b",10);
 >         check(held==null && !reserve("a",11));
+>         try { reserve("c",Long.MAX_VALUE); throw new AssertionError(); }
+>         catch (ArithmeticException expected) { check(!used.contains("c")); }
 >     }
 >
 >     public static void main(String[] args) {
@@ -625,12 +664,14 @@ How would you implement rename and prevent directory cycles?
 >
 > The dispatch owner checks driver availability and ride status in one transition. Assign the pair and offer generation together. When two accepts race, the loser requests another match.
 >
+> **When does a driver become busy?** These offers are invitations. D can see A and B but accepting A prevents accepting B. If drivers must never see competing offers, reserve D when creating A and release that reservation only on its matching timeout or cancellation. This stronger promise can leave D idle while the invitation waits. In both versions, reject a new offer for an already assigned ride.
+>
 > **What if an old offer expires after a reassignment?** Expire only the matching pending offer. An acceptance consumes the offer. Even its own timer must leave the accepted ride intact. End an assignment through a separate completion or cancellation decision.
 
 **Java exercise.** Can one driver hold two rides? Save as `Ride.java` and run `java Ride.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Validate the current offer and both sides of the assignment together.
+> Validate the current offer and both sides of the assignment together. The dispatcher supplies fresh generations. The lab ends before completion and keeps accepted ride IDs.
 >
 > ~~~java
 > import java.util.*;
@@ -639,9 +680,14 @@ How would you implement rename and prevent directory cycles?
 >     record Offer(String driver,String ride,int generation) {}
 >     Map<String,Offer> offers = new HashMap<>();
 >     Map<String,Offer> assigned = new HashMap<>();
+>     Set<String> taken = new HashSet<>();
+>     synchronized boolean offer(Offer o) {
+>         return !taken.contains(o.ride) && offers.putIfAbsent(o.ride,o) == null;
+>     }
 >     synchronized boolean expire(Offer o) { return offers.remove(o.ride,o); }
 >     synchronized boolean accept(Offer o) {
 >         if (!o.equals(offers.get(o.ride)) || assigned.containsKey(o.driver)) return false;
+>         if (!taken.add(o.ride)) return false;
 >         offers.remove(o.ride);
 >         assigned.put(o.driver,o);
 >         return true;
@@ -654,10 +700,15 @@ How would you implement rename and prevent directory cycles?
 >     void test() {
 >         var a = new Offer("D","A",2);
 >         var b = new Offer("D","B",1);
->         offers.put("A",a); offers.put("B",b);
+>         check(offer(a) && offer(b));
 >         check(!accept(new Offer("D","A",1)));
 >         check(accept(a) && !accept(b) && offers.containsKey("B"));
+>         var late = new Offer("E","A",3);
+>         check(!offer(late) && !accept(late));
 >         check(!expire(a) && expire(b) && assigned.get("D").equals(a));
+>         var replacement = new Offer("E","B",4);
+>         check(offer(replacement) && !expire(b) && accept(replacement));
+>         check(assigned.get("E").equals(replacement) && assigned.get("D").equals(a));
 >     }
 >
 >     public static void main(String[] args) {
@@ -673,6 +724,8 @@ How would you implement rename and prevent directory cycles?
 > [!success]- Answer and changed requirement
 >
 > The order owns preparation and handoff state. Dispatch owns courier offers. A courier cancellation before pickup releases the offer without cancelling a prepared meal.
+>
+> **When should dispatch start?** A meal takes twelve minutes and the courier needs eight to arrive. Calling at readiness gives pickup at minute twenty. Calling at minute four can align both at twelve. Now let cooking take twenty minutes. The early courier waits eight minutes. Use early dispatch only when the time saved justifies that wait. In either case require verified pickup before transferring custody.
 >
 > **What if cancellation comes after pickup?** Preserve custody evidence and start a recovery flow. A simple reassignment could create two deliveries.
 
@@ -730,6 +783,8 @@ How would you implement rename and prevent directory cycles?
 >
 > A policy evaluator checks actor, tenant, action and resource against current grants. Give grants a version and authorize again at the agreed execution boundary. A revoked editor cannot publish a previously queued draft.
 >
+> **Does a new grant revive old work?** If access pauses a scheduled report, a fresh authorization check can let it resume after regrant. Publishing an old draft may require fresh approval. Revoke at version 2 and restore access at 3. A current-permission check alone would now publish the version 1 request. Require the original approval version to match for this draft.
+>
 > **What about inherited roles?** Reject cycles on change and test effective permissions after removing a parent grant.
 
 **Java exercise.** Can an old queued grant survive revocation and regrant? Save as `Publish.java` and run `java Publish.java`. Predict each check before running it.
@@ -759,7 +814,7 @@ How would you implement rename and prevent directory cycles?
 >
 >     void test() {
 >         grant(false);
->         check(!publish(1));
+>         check(!publish(1) && !publish(2));
 >         grant(true);
 >         check(!publish(1) && publish(3) && !publish(3));
 >     }
@@ -777,6 +832,8 @@ How would you implement rename and prevent directory cycles?
 > [!success]- Answer and changed requirement
 >
 > Track available, leased and opening connections under one owner. Reserve a slot before opening outside the lock. Use a lease ID so closing a stale handle twice cannot return a connection that is now in use.
+>
+> **Should a pool exist?** For one nightly report open a connection, finish and close it. For repeated small queries measure time spent opening sessions. If reuse helps, divide the available budget across replicas. With 32 sessions left for this service, four replicas may hold eight each. A fifth would bring the total to 40. Lower the per-replica cap before scaling or coordinate admissions centrally. Measure borrow waits and database saturation before increasing capacity.
 >
 > **What if opening fails?** Return the reserved slot, signal a waiter and preserve the caller’s deadline.
 >
@@ -849,6 +906,8 @@ How would you implement rename and prevent directory cycles?
 >
 > A versioned rule set maps immutable input to a decision. A workflow instance owns current step, decision version and pending effects. Save the decision and next step together before dispatching effects.
 >
+> **When is a rule engine excessive?** Start with a threshold comparison. If managers only change the number, store a versioned limit. Add a persisted workflow when a human review can span restarts. For a mandatory policy change, supersede the pending decision before dispatch and record both versions. Once dispatched, reconcile the existing effect first. Two approvals for the same action must share one effect identity.
+>
 > **A rule changes while approval is pending. Which version wins?** Pin the original unless policy requires an explicit audited re-evaluation. Test both paths.
 
 **Java exercise.** Does replay use the originally approved rules? Save as `Approval.java` and run `java Approval.java`. Predict each check before running it.
@@ -881,7 +940,7 @@ How would you implement rename and prevent directory cycles?
 >         resume();
 >         resume();
 >         check(approved && effects == 1);
->         // An explicit re-evaluation creates a separate decision.
+>         // Alternative history from before dispatch. The original was superseded while pending.
 >         Approval revised = new Approval();
 >         revised.saved = new Request(saved.amount,limit);
 >         revised.resume();
@@ -901,6 +960,8 @@ How would you implement rename and prevent directory cycles?
 > [!success]- Answer and changed requirement
 >
 > Store the capture and separately identified refunds in minor units. Reserve refund capacity atomically. Against a capture of 100, two simultaneous refunds of 70 cannot both be accepted.
+>
+> **Can one refunded flag suffice?** For a single full refund keep one operation ID and its state. Now issue two legitimate refunds of 30. A repeated 30 might also be the first reply getting lost. Amount alone cannot distinguish them. Give each new refund its own ID and reuse that ID on retries. If a reservation later fails, replay the original admission and read its final status separately.
 >
 > **What if the first refund times out?** Keep its 70 reserved until reconciliation, leaving at most 30 for a second operation.
 
@@ -942,6 +1003,9 @@ How would you implement rename and prevent directory cycles?
 >         resolve("s",true);
 >         resolve("r",false);
 >         resolve("r",false);
+>         check(reserve("r",70) && !finalResults.get("r") && available==70);
+>         try { resolve("r",true); throw new AssertionError(); }
+>         catch (IllegalStateException expected) { check(!finalResults.get("r")); }
 >         check(available==70 && reserve("new",70) && available==0);
 >     }
 >

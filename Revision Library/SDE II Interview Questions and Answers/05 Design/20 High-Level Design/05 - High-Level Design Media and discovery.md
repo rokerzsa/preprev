@@ -59,6 +59,8 @@ Design a video streaming service from upload to playback.
 > ~~~
 >
 > With 100,000 viewers averaging 4 Mb/s, delivery needs 400 Gb/s. At a 95% byte hit rate the origin still supplies about 20 Gb/s, ignoring overhead. If a required rendition fails halfway, leave the previous version active or show processing on a first upload. An optional incomplete rendition may be omitted. Verify every referenced segment, then switch the manifest pointer only if the source version is still current. Finish an older retry last and check that playback stays on the newer version.
+>
+> For short internal clips on reliable links, start with one compatible file if startup and buffering meet targets. Add adaptive renditions when slower clients stall, and edge delivery when origin traffic becomes limiting. Pilot the new manifest with a viewer cohort and compare rebuffering and startup delay. Keep the previous playable version available for rollback under the same access rules.
 
 > [!question]- Interviewer follow-ups
 >
@@ -136,6 +138,8 @@ Design product search and rebuild the index while live updates continue.
 > ~~~
 >
 > At 10,000 documents per second, 100 million products take 10,000 seconds to index. If 2,000 changes per second accumulate during the build, there are 20 million changes to catch up. A replay path consuming 7,000 per second has 5,000 per second net capacity, requiring another 4,000 seconds under steady load.
+>
+> An indexed SKU lookup can stay on the product store. Add a projection if measured ranking quality or query isolation requires it. Before rebuilding, check replay capacity under dual indexing. At 2,000 changes/s applied, this backlog never shrinks. Postpone the switch. After cutover, if v1 falls behind, catch it up and repeat the shared comparison before reversing the alias.
 
 > [!question]- Interviewer follow-ups
 >

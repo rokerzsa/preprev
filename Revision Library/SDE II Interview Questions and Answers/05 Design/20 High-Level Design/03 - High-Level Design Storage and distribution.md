@@ -22,7 +22,7 @@ Design a URL shortener for a billion redirects a day. How do you handle hot link
 >                    ↘ click stream → analytics
 > ~~~
 >
-> One billion redirects per day averages about 11,574 per second. A tenfold peak is about 115,741 per second. With a 99% effective hit rate, roughly 1,157 peak lookups per second reach storage. Ten million creations per day average only 116 per second. A viral code still needs edge distribution and coalesced refills. This workload is larger than the URL case study. Test a cold edge against its own measured origin cap. For a five-second tolerance, cache mapping data with the earlier of absolute expiry and conservative source start plus five seconds. At that boundary revalidate or return 503 without Location if no decision is available. Send redirects with `Cache-Control: no-store`. Limit generated-code retries to five attempts here, then report temporary failure without overwriting another mapping.
+> One billion redirects per day averages about 11,574 per second. A tenfold peak is about 115,741 per second. With a 99% effective hit rate, roughly 1,157 peak lookups per second reach storage. Ten million creations per day average only 116 per second. If a regional cache already meets latency and storage safely handles 2,000 reads/s, that 99% result fits. At 95% hits about 5,787 reads/s reach storage. Try coalescing concurrent misses for a viral code and pilot edge mapping caches where network latency or regional load still exceeds budget. Preserve the original expiry across layers and bound refills even when the edge is bypassed. This workload is larger than the URL case study. Test a cold edge against its own measured origin cap. For a five-second tolerance, cache mapping data with the earlier of absolute expiry and conservative source start plus five seconds. At that boundary revalidate or return 503 without Location if no decision is available. Send redirects with `Cache-Control: no-store`. Limit generated-code retries to five attempts here, then report temporary failure without overwriting another mapping.
 
 > [!question]- Interviewer follow-ups
 >
@@ -101,6 +101,8 @@ Design a distributed cache for a read-heavy product catalogue. How would it surv
 > ~~~
 >
 > At 100,000 reads per second with 99% hits, the origin normally handles 1,000. Lose one of ten equally loaded shards with no warm replacement. Its 10,000 reads plus 900 misses elsewhere could generate 10,900 database reads per second. If the safe budget is 3,000, absorb or shed at least 7,900 per second before retries.
+>
+> If most misses repeat one key, first measure coalescing under shard loss. Distinct misses cannot share a load. If shedding 7,900/s violates the browse target, warm a replica in another failure domain and test it before routing traffic. Serving 90% of the lost shard’s requests there leaves 1,900/s at the origin including other misses. If freshness checks fail, stop using that replica and keep the origin cap.
 
 > [!question]- Interviewer follow-ups
 >
@@ -137,7 +139,7 @@ How would you choose a partition key and handle a tenant that outgrows one shard
 >                          ↘ large tenant → bucket by account
 > ~~~
 >
-> One tenant contributes 40,000 of 100,000 writes per second. Each shard safely handles 8,000. Five dedicated shards would leave no headroom under perfect balance. Eight evenly loaded buckets average 5,000 each. A single account producing 12,000 writes per second still breaks this arrangement. If two independent subaccounts each own half its writes, route them to distinct shards with 6,000/s of demand each. For one indivisible balance, keep a single ordering point and cap or queue the 4,000/s excess only within a bounded burst budget. Sustained demand requires higher measured capacity or fewer writes.
+> One tenant contributes 40,000 of 100,000 writes per second. Each shard safely handles 8,000. Five dedicated shards would leave no headroom under perfect balance. Eight evenly loaded buckets average 5,000 each. A single account producing 12,000 writes per second still breaks this arrangement. If two independent subaccounts each own half its writes, route them to distinct shards with 6,000/s of demand each. Reserve two of the eight shards for them and balance the other 28,000/s across six, about 4,667/s each. Adding 6,000/s to a shard already handling 5,000/s would exceed its limit. Verify the busiest combined load before moving traffic. For one indivisible balance, keep a single ordering point and cap or queue the 4,000/s excess only within a bounded burst budget. Sustained demand requires higher measured capacity or fewer writes.
 
 > [!question]- Interviewer follow-ups
 >
@@ -292,7 +294,7 @@ How would you decide whether to precompute a dashboard or calculate it on demand
 
 > [!question]- Interviewer follow-ups
 >
-> **What if users need five-second freshness?** Use incremental updates or more frequent refreshes and include their cost.
+> **What if users need five-second freshness?** With current snapshots every four seconds and at most one second to publish, worst-case age reaches five seconds if no run slips. That costs 15 scans or 30 million source rows per minute. At two seconds to publish the bound fails. Try incremental updates or fall back to a current query and check the actual watermark before serving.
 >
 > **How do late corrections appear?** Recompute affected buckets from retained facts and expose the freshness watermark.
 >
