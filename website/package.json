@@ -5,7 +5,7 @@
   "scripts": {
     "clear": "docusaurus clear",
     "start": "docusaurus start",
-    "prebuild": "docusaurus clear",
+    "prebuild": "node ../maintenance/library-ids.cjs check && docusaurus clear",
     "build": "node --max-old-space-size=4096 node_modules/@docusaurus/core/bin/docusaurus.mjs build",
     "postbuild": "node src/interview-pages.js && node src/course-redirects.js",
     "test": "node --test",

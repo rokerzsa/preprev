@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrepPrev · Reference finder</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;background:#f6f8fa;color:#142f42;font:16px/1.5 system-ui;padding:clamp(16px,4vw,52px)}
+header{display:flex;justify-content:space-between;color:#096b61;font-weight:700;font-size:13px;letter-spacing:.09em}
+h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:24px 0 6px}
+p{margin:6px 0 24px;color:#445b6e}form{display:flex;gap:8px;flex-wrap:wrap}input,select,button{font:inherit;background:white;border:1px solid #b6c6cd;border-radius:7px;padding:10px;color:inherit;max-width:100%}input{flex:1;min-width:min(320px,100%)}button{cursor:pointer;color:#08655b;font-weight:600}button:hover{background:#e2f6ef}button:disabled{opacity:.45;cursor:default}
+nav{display:flex;gap:8px;align-items:center;margin:20px 0 12px}output{flex:1}section{background:white;border-radius:10px;border:1px solid #d6dfe4}article{padding:17px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:10px;align-items:start}article+article{border-top:1px solid #d6dfe4}article button{font:600 14px monospace;background:#edf8f5;border:0;text-align:left;overflow-wrap:anywhere}small{display:block;color:#52687b;overflow-wrap:anywhere;margin:4px 0}b{overflow-wrap:anywhere}a{color:#00665f} @media(max-width:680px){article{display:block}article button{margin-bottom:8px}nav{font-size:14px}}
+</style>
+<header><span>PREPREV / LIBRARY</span><span>OFFLINE</span></header>
+<h1>Reference finder</h1>
+<p>Search by topic, file or existing ID. Select a green ID to copy it. Source locations are relative to Revision Library.</p>
+<form><input type="search" aria-label="Search" placeholder="Try SD-CS-014-W, HLD-023 or seat reservation" autofocus>
+<select aria-label="Course"><option value="">All courses</option></select>
+<select aria-label="Type"><option value="">All entries</option><option value="F">Files</option><option value="T">Topics and sections</option></select></form>
+<nav><output aria-live="polite"></output><button id="back">Previous</button><button id="next">Next</button></nav>
+<section></section>
+<script>
+const data=/*DATA*/;
+const [query,course,type]=document.querySelector('form').elements;
+const results=document.querySelector('section'),out=document.querySelector('output');
+const back=document.querySelector('#back'),next=document.querySelector('#next');
+for (const name of [...new Set(data.map(r=>r[1].split('/')[0]))].sort()) course.add(new Option(name,name));
+const search=data.map(r=>r.join(' ').toLowerCase());
+let page=0,hits=[];
+function filter(){
+  page=0;
+  const text=query.value.trim().toLowerCase(),words=text.split(/\s+/);
+  hits=data.filter(([id,file],i)=>(!course.value||file.startsWith(course.value+'/'))&&
+    (!type.value||id.split('-')[1]===type.value)&&words.every(w=>search[i].includes(w)));
+  const exact=hits.filter(r=>r[0].toLowerCase()===text||r[4].toLowerCase().split(' ').includes(text));
+  if(text&&exact.length)hits=exact;
+  render();
+}
+function render(){
+ results.replaceChildren();
+ const start=page*25;
+ out.textContent=hits.length?(start+1)+'–'+Math.min(start+25,hits.length)+' of '+hits.length.toLocaleString():'No matches. Try a shorter name or clear the filters.';
+ back.disabled=page===0;next.disabled=start+25>=hits.length;
+ for(const [id,file,line,label,aliases] of hits.slice(start,start+25)){
+  const row=document.createElement('article'),btn=document.createElement('button'),info=document.createElement('div');
+  btn.textContent=id;btn.title='Copy '+id;
+  btn.onclick=async()=>{try{await navigator.clipboard.writeText(id);btn.textContent='Copied';setTimeout(()=>btn.textContent=id,900)}catch{prompt('Copy reference',id)}};
+  const title=document.createElement('b');title.textContent=label;info.append(title);
+  for(const text of [file+(line?' · '+(/^\d+$/.test(line)?'line ':'')+line:''),aliases].filter(Boolean)){
+    const el=document.createElement('small');el.textContent=text;info.append(el)
+  }
+  row.append(btn,info);results.append(row);
+ }
+}
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+for(const x of [query,type,course])x.oninput=filter;
+back.onclick=()=>{page--;render()};next.onclick=()=>{page++;render()};
+query.value=location.hash.slice(1);filter();
+</script></html>

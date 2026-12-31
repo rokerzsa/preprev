@@ -4,6 +4,17 @@ Browse the [Revision Library online](https://rokerzsa.github.io/preprev/) or ope
 
 Follow the [SQL and PostgreSQL Engineering syllabus](<Revision Library/SQL and PostgreSQL Engineering/00.00 - SQL and PostgreSQL Engineering - Reading Index.md>) from the first checkout schema through transactions, query plans and production recovery. The Backend Engineering goal links to selected lessons and SQL interview practice.
 
+## Stable references
+
+Use a permanent ID to refer to a file or a topic across edits. For example, run
+`node maintenance/library-ids.cjs find SD-CS-014-W` for the Payments worked design or
+`node maintenance/library-ids.cjs find HLD-023` for an interview question. Find IDs by name
+with `node maintenance/library-ids.cjs search "Ride Matching"`. Use Node 24 after running
+`npm ci` in `website`.
+
+See the [central registry](maintenance/library-ids.jsonl) and [reference rules for course authors](maintenance/library-ids.md).
+The website build checks coverage automatically.
+
 ## Take a mock interview
 
 Choose **General practice** for a recruiter screen, technical discussion, code review, live debugging, product architecture or hiring manager interview. Try “General practice, SDE II, 15-minute code review in chat.” The online interviewer requires the published prompts. For offline practice, use [live interview rehearsals](<Revision Library/Interview Preparation/13.01 - Live Interview Rehearsals.md>).
