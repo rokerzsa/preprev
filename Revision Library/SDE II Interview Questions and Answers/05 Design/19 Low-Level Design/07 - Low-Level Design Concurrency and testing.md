@@ -121,6 +121,8 @@ A payment call times out while an order lock is held. How would you redesign the
 > **What if the process dies before sending?** Recover outstanding claims with the same provider identity and check whether submission already happened.
 >
 > **How do you handle cancellation during payment?** Record cancellation intent and reconcile any successful charge through the allowed refund transition.
+>
+> **Can one payment key identify every financial effect?** Correlate by payment, but record captures and refunds by their own provider operation IDs. Replay capture C twice, then refunds R1 and R2. Expect one capture and two refunds.
 
 > [!hint]- Quick revision
 >

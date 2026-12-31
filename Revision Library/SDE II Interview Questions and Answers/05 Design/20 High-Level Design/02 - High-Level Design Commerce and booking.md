@@ -31,6 +31,8 @@ Design ticket sales for a popular show. How do you keep browsing fast without se
 > **What if payment succeeds after reassignment?** Preserve the new booking and record one refund or reversal obligation against the old capture.
 >
 > **How does this differ from LLD?** LLD implements the guarded transition. Here I choose its owner, admission capacity and recovery path.
+>
+> **If all 120,000 buyers need one attempt, what backlog remains after thirty seconds at 800 per second?** At most 24,000 pass. The remaining 96,000 need another 120 seconds with no arrivals. Expire stale queue entries and show an estimate separately from a seat guarantee.
 
 > [!hint]- Quick revision
 >
@@ -69,6 +71,8 @@ Design a payment service that survives timeouts and duplicate callbacks without 
 > **Is provider deduplication permanent?** Respect the provider’s retention window. Resolve old attempts before trying again.
 >
 > **What if the provider cannot confirm a result?** Keep the uncertainty visible and escalate for reconciliation instead of issuing another blind charge.
+>
+> **What if the capture callback and a reconciliation file describe the same charge with different message IDs?** Match the provider account, effect type and capture reference. Compare amount and currency. Record one balanced posting or quarantine conflicting details. A refund under the same payment gets its own identity.
 
 > [!hint]- Quick revision
 >
@@ -221,6 +225,8 @@ How would you reconcile an internal payment ledger against a provider settlement
 > **How do you handle partial refunds?** Track each refund identity against its capture and cumulative amount.
 >
 > **What if a correction runs twice?** Give each approved adjustment a unique operation ID and keep its evidence.
+>
+> **What if a file replaces capture A for 50 with a second copy of B for 50?** Gross totals still match. Report missing A and duplicate B by reference. Reimport the batch and assert no automatic second posting for B.
 
 > [!hint]- Quick revision
 >

@@ -68,6 +68,8 @@ How would you enforce per-customer API limits across a fleet of gateways?
 > **What should clients receive?** Return 429 for a known quota rejection with useful retry timing. Distinguish an unavailable limiter.
 >
 > **Does this enforce a rolling minute?** No. Fixed-window boundaries allow bursts. A rolling requirement changes the accounting algorithm.
+>
+> **Can two isolated gateways each reuse the last grant after a lost reply?** Bind it to one spender and window. The other gateway must recover the decision or decline. Retry at both and count at most one admitted job.
 
 > [!hint]- Quick revision
 >
@@ -218,6 +220,8 @@ How would you allocate globally unique IDs without a central call for every writ
 > **What about time-based IDs under clock rollback?** Define monotonic behavior and sequence exhaustion, or use a vetted generator with the needed guarantees.
 >
 > **Can clients sort by ID to infer payment order?** Use an authoritative ledger sequence when order matters.
+>
+> **What happens if a VM image containing an unused ID block is cloned?** Do not resume a copied block. Obtain a fresh durable allocation for each incarnation before serving. Start two clones from one snapshot and check their emitted ID sets are disjoint.
 
 > [!hint]- Quick revision
 >

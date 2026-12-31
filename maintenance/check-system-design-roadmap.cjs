@@ -170,7 +170,9 @@ const guideLinks = [
   ['D04.00', 'Basics'], ['D05.00', 'All case studies'],
   ['D04.19', 'Choose a technology'], ['D04.20', 'Measure a critical path'],
   ['D05.25', 'Scale the chat design'], ['I10.03', 'All eleven decisions'],
-  ['I04.01', 'Review an Interview Attempt'], ['I10.02', 'Design Interruptions'],
+  ['I04.01', 'Review an Interview Attempt'],
+  ['D05.27', 'Payments'], ['D05.29', 'Rate Limiter'],
+  ['I10.02', 'Design Interruptions'],
   ['D05.01', 'Seat Reservation'], ['D05.09', 'Undoable Document Editing'],
   ['D05.15', 'Active-Active Multi-Region'],
 ];

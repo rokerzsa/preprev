@@ -110,6 +110,8 @@ Design real-time analytics for a dashboard showing the last five minutes.
 > **Can you sum distinct-user counts?** A returning user crosses buckets. Merge sets or suitable sketches instead.
 >
 > **What if a worker restarts?** Restore state with its input position and make published results versioned or idempotent.
+>
+> **At 12:05:03 can you count the last five minutes exactly using only ten-second totals?** For a start-inclusive interval ending just before 12:05:03, inspect the final seven seconds of the first bucket and first three of the last. A record at 12:00:02 is out and one at 12:00:03 is in. Retain finer data or agree to aligned answers.
 
 > [!hint]- Quick revision
 >
@@ -184,6 +186,8 @@ Design an AI chatbot that streams replies under a latency and cost budget.
 > **How do you reduce cost without silently degrading answers?** Compare shorter context or model routing on a representative evaluation set and monitor answer quality.
 >
 > **Should partial output be treated as final?** No. Record finish status and guard any downstream actions separately.
+>
+> **Does the example fit a USD 0.005 cap and a one-second first-token target?** At illustrative prices of USD 1 and 10 per million input and output tokens, 2,000 in and 400 out cost USD 0.006. With fixed input and no other fees, cap output at 300 or change routing. If queue and setup consume 650 ms, measure whether first generation fits the remaining 350 ms. Check quality after truncation.
 
 > [!hint]- Quick revision
 >

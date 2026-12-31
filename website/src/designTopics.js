@@ -252,5 +252,11 @@ export const designChapters = [
     topic('05 Case Studies/05.25 - Design Pattern and System Design - Scaling Chat with a Small Team', 'small-team-chat',
       'I attempted the design from the prompt and stated the user promise and assumptions.',
       'I compared my design with the worked review and explained one change or trade-off.', {review: '05 Case Studies/05.26 - Design Pattern and System Design - Scaling Chat with a Small Team Worked Design'}),
+    topic('05 Case Studies/05.27 - Design Pattern and System Design - Payments', 'payments-lifecycle',
+      'I attempted the design from the prompt and stated the user promise and assumptions.',
+      'I compared my design with the worked review and explained one change or trade-off.', {review: '05 Case Studies/05.28 - Design Pattern and System Design - Payments Worked Design'}),
+    topic('05 Case Studies/05.29 - Design Pattern and System Design - Rate Limiter', 'global-rate-limiter',
+      'I attempted the design from the prompt and stated the user promise and assumptions.',
+      'I compared my design with the worked review and explained one change or trade-off.', {review: '05 Case Studies/05.30 - Design Pattern and System Design - Rate Limiter Worked Design'}),
   ]},
 ];

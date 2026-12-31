@@ -250,6 +250,8 @@ Parking fees now depend on time bands and vehicle type. Where should pricing liv
 > **What if the plan changes mid-stay?** This contract pins the entry plan. A split-rate contract needs effective intervals instead.
 >
 > **Which clock handles daylight saving?** Measure elapsed time between instants. Apply a zone only for local tariff rules.
+>
+> **How do you catch started-hour rounding errors?** Test stays of 59, 60 and 61 minutes. Only the last enters the second band. Use exact elapsed units before rounding once.
 
 > [!hint]- Quick revision
 >
@@ -346,6 +348,8 @@ How would you find the nearest eligible parking spot without scanning every floo
 > **What if there is only one small floor?** A simple scan can be easier and fast enough.
 >
 > **What if distance changes with blocked ramps?** Refresh the affected routes or treat the index as a candidate generator and verify the actual route.
+>
+> **Can equal distances produce unstable allocation tests?** Define a secondary order by spot ID. Insert two equidistant eligible spots in reversed orders and require the same winner from both indexes.
 
 > [!hint]- Quick revision
 >

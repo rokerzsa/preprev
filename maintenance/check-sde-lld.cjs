@@ -6,15 +6,29 @@ const root = path.resolve(__dirname, '..', 'Revision Library/SDE II Interview Qu
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'sde-lld-'));
 try {
   const classes = [];
-  for (const name of fs.readdirSync(root).filter(n => n.endsWith('.md') && !n.startsWith('00'))) {
+  const variations = '../00 - Low-Level Design Machine Coding Variations.md';
+  const files = fs.readdirSync(root).filter(n => n.endsWith('.md') && !n.startsWith('00'));
+  for (const name of [...files, variations]) {
     const md = fs.readFileSync(path.join(root, name), 'utf8').replaceAll('\r', '');
     const examples = [...md.matchAll(/^> ~~~java\n([\s\S]+?)^> ~~~$/gm)];
     assert.equal(examples.length, (md.match(/~~~java/g) || []).length);
+    if (name === variations) {
+      const sections = md.split(/^## /m).slice(1);
+      assert.equal(sections.length, 18);
+      for (const section of sections) {
+        assert.equal((section.match(/^> ~~~java$/gm) || []).length, 1, section.split('\n')[0]);
+        const cls = section.match(/^> public class (\w+)/m)?.[1];
+        assert(cls && section.includes('java ' + cls + '.java'), 'Check the Java launch command');
+      }
+    }
     for (const [,block] of examples) {
       const source = block.replace(/^> ?/gm, '');
-      const cls = source.match(/^class (\w+)/m)[1];
+      const cls = source.match(/^(?:public )?class (\w+)/m)[1];
       assert(!classes.includes(cls));
-      assert.match(source, /\bassert /);
+      if (name === variations) {
+        assert.match(source, /^ +check\(/m);
+        assert.doesNotMatch(source, /\bassert /);
+      } else assert.match(source, /\bassert /);
       if (['Parking','Vend'].includes(cls))
         assert.doesNotMatch(source, /assert [^;]*\.(?:enter|exit|begin)\(/);
       classes.push(cls);
@@ -23,7 +37,9 @@ try {
   }
   assert(classes.includes('Seat'));
   if (process.argv.includes('--complete')) assert.deepEqual(classes.slice().sort(),
-    ['Seat','Parking','Cache','Expenses','Limiter','Vend','Delivery','Schedule','Editor'].sort());
+    ['Seat','Parking','Cache','Expenses','Limiter','Vend','Delivery','Schedule','Editor',
+     'Hotel','Rental','Rooms','Dispatch','Withdrawal','Eviction','VersionedStore','LogBuffer',
+     'Offsets','Loans','TreeMove','Stock','Ride','Custody','Publish','PoolSlot','Approval','Refunds'].sort());
   const run = (exe,args) => execFileSync(exe, args, {cwd:temp,stdio:'inherit',timeout:30000});
   run('javac', ['--release','21','-encoding','UTF-8', ...classes.map(c=>c+'.java')]);
   for (const cls of classes) run('java',['-ea','-cp','.',cls]);

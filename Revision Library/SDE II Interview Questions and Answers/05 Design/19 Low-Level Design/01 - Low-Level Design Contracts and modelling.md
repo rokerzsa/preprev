@@ -25,6 +25,8 @@ You have 45 minutes for a machine-coding round. How do you take a vague requirem
 > **What if priorities change halfway?** Keep the working path, restate the new invariant and update one failing test first.
 >
 > **How do you make decisions visible?** Explain the alternatives at the point where the implementation commits to one.
+>
+> **What would you cut if the interviewer takes ten minutes for questions?** Keep a working happy path and one passing test that rejects an invalid boundary input. Defer the second allocation strategy and explain where it plugs in.
 
 > [!hint]- Quick revision
 >
@@ -170,6 +172,8 @@ When would you use a Java record, an enum, a sealed hierarchy or a regular class
 > **Does a record validate its inputs automatically?** No. Its constructor must enforce domain constraints.
 >
 > **How does a sealed type help extension?** Exhaustive switches can reveal operations that need to handle a newly permitted variant.
+>
+> **Can two records with identical byte arrays compare unequal?** Separate arrays use identity equality by default. Use an immutable content value and test equality and hash codes across two independently decoded requests.
 
 > [!hint]- Quick revision
 >

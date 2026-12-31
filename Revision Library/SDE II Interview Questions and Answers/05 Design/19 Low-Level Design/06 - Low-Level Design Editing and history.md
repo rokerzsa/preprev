@@ -92,6 +92,8 @@ How would you support a million-character document without copying the whole tex
 > **What happens after many tiny edits?** Coalesce adjacent compatible pieces and compact when history permits.
 >
 > **What does a character offset mean?** Define UTF-16 units, code points or user-visible grapheme boundaries and translate consistently.
+>
+> **How do you test a deletion that crosses piece boundaries?** After inserting xy into ABCDEF after B, remove yC. Expect ABxDEF. Undo must restore ABxyCDEF with unchanged source buffers.
 
 > [!hint]- Quick revision
 >

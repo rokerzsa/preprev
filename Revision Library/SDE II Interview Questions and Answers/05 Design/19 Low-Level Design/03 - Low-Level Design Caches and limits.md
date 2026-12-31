@@ -261,6 +261,8 @@ What changes when a cache is bounded by bytes instead of entry count?
 > **What if a cached object grows after insertion?** Cache immutable snapshots or require mutations to reweigh through the same owner.
 >
 > **Can this promise an exact JVM heap limit?** Only the declared weight is bounded. Object overhead and shared references complicate actual memory.
+>
+> **What if the replacement alone exceeds capacity?** For a reject-without-change policy, check weight before unlinking the old entry. Replace a four-unit value with eleven under a ten-unit cap. Assert the original value, recency order and total weight survive.
 
 > [!hint]- Quick revision
 >

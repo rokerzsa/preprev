@@ -310,6 +310,8 @@ Expense sharing now supports multiple currencies. What changes in the model and 
 > **Why avoid binary floating point?** Decimal amounts and explicit rounding make the conversion rule reproducible.
 >
 > **When should you split the converted amount?** Define whether to convert the total first or individual shares. Allocate any rounding remainder deterministically.
+>
+> **How do you settle a converted total of 101 minor units across two equal shares?** Allocate 50 each and assign the remaining unit by a stable member order. Reverse the input order and require the same recipient of 51 and an unchanged total.
 
 > [!hint]- Quick revision
 >

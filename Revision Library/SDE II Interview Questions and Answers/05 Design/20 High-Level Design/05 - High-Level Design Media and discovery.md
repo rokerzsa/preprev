@@ -104,6 +104,8 @@ Design low-latency search autocomplete with frequent popularity updates.
 > **What if a term must disappear now?** Apply a current suppression filter at serving time before the next rebuild.
 >
 > **What if the overlay fails?** Serve the last known base ranking under the same safety filters.
+>
+> **Can old autocomplete entries leak a removed phrase when the overlay fails?** Keep mandatory suppressions separate from optional rankings. Simulate loss of the overlay after removal and verify the old prefix cannot return the phrase. Withhold affected suggestions if suppression cannot be verified.
 
 > [!hint]- Quick revision
 >
