@@ -558,7 +558,7 @@ How would you implement rename and prevent directory cycles?
 **Java exercise.** Can two valid-looking moves create a cycle? Save as `TreeMove.java` and run `java TreeMove.java`. Predict each check before running it.
 
 > [!example]- Compare your implementation
-> Serialize the ancestor walk with the move. Use stable IDs and simple case-sensitive path components. The root is zero. For this small tree scan all nodes for matching siblings instead of maintaining a second index. See [[05.08 - Design Pattern and System Design - File Synchronization Worked Design|file identity across edits]].
+> Serialize the ancestor walk with the move. Use stable IDs and simple case-sensitive path components. The root is zero. For this small tree scan all nodes for matching siblings instead of maintaining a second index. See [file identity across edits](<../../Design Pattern and System Design/05 Case Studies/05.08 - Design Pattern and System Design - File Synchronization Worked Design.md>).
 >
 > ~~~java
 > import java.util.*;
